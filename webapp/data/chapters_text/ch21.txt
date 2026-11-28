@@ -1,0 +1,94 @@
+CHAPTER ch21: Indicators of Compromise
+
+=== LESSON L229 | Indicators of Compromise (OBJ. 2.5) | PDF page 239 ===
+[Key Takeaways]
+- An indicator of compromise (IoC) is forensic evidence, a digital breadcrumb, suggesting a system, network, or account has been breached or is under attack. Defenders use IoCs to detect intrusions earlier, scope damage faster, and share findings with the security community.
+- IoCs are distributed by organizations like CISA, industry ISACs, and threat intelligence platforms such as VirusTotal, AlienVault OTX, and the MISP project, so defenders can search their own environments for the same artifacts after a campaign is published.
+- The IoC categories covered are hash IoCs, network IoCs, malicious processes, file system artifacts, log manipulation, plaintext strings, excessive resource consumption, and account-based IoCs.
+- Hash IoCs are cryptographic fingerprints of files, network IoCs are malicious IPs and domains, and account-based IoCs include lockouts, impossible travel, and concurrent sessions.
+[Exam Tips]
+- This section maps to objective 2.5, analyzing indicators of malicious activity, so be ready to identify which IoC category a described observation belongs to.
+
+=== LESSON L230 | Hash IoCs (OBJ. 2.5) | PDF page 239 ===
+[Key Takeaways]
+- A hash is a cryptographic fingerprint of a file, a fixed-length string that uniquely represents its contents, and changing even one bit completely changes the hash. Hashes identify known malware, validate file integrity, and confirm a file matches a reported sample.
+- MD5 produces a 128-bit hash shown as 32 hex characters and is cryptographically broken (collisions are possible) but still used in threat feeds because accidental collisions are extremely unlikely. SHA-256 produces a 256-bit hash shown as 64 hex characters and is the modern collision-resistant standard used by VirusTotal and CISA.
+- In a typical workflow, researchers publish the MD5 and SHA-256 of a malware sample (as with LockBit 3.0 encryptors in CISA/FBI advisories), and defenders search endpoint, email gateway, and backup logs for that exact file.
+- Hashes also validate file integrity: a vendor publishes the SHA-256 of a legitimate download, and a mismatch indicates a tampered or trojanized file. A changed hash on a critical system file like a Windows DLL indicates it was replaced or patched by an attacker.
+- The weakness of hash IoCs is that polymorphic malware mutates on every infection to produce a different hash each time, so defenders also rely on behavioral indicators and fuzzy hashes like ssdeep or imphash.
+[Exam Tips]
+- Remember the lengths: MD5 is 32 hex characters (128-bit) and SHA-256 is 64 hex characters (256-bit). Hash IoCs are precise and reliable when they match but are defeated by attackers who change the file between infections.
+
+=== LESSON L231 | Network IoCs (OBJ. 2.5) | PDF page 240 ===
+[Key Takeaways]
+- Network IoCs are the digital addresses connecting your environment to attacker infrastructure. The two key artifacts are malicious IP addresses and malicious domain names, which malware contacts to receive commands, exfiltrate data, or download payloads.
+- IP-address IoCs are valuable but have a short shelf life because attackers rotate infrastructure sometimes every few hours. Domain names are more durable indicators because attackers often keep the same domain after moving servers, though domain generation algorithms create thousands of random domains.
+- The three categories of malicious infrastructure are command-and-control (C2) servers (used to send commands and receive stolen data, as with Qakbot and LockBit takedowns), phishing domains (lookalikes like microsoft-secure-login.com hosting fake login pages), and known-bad IPs (from reputation feeds like AbuseIPDB, Spamhaus, and Cisco Talos).
+- You hunt network IoCs in firewall logs, proxy logs, DNS query logs, NetFlow records, and endpoint network telemetry, comparing them against published threat intelligence such as Volt Typhoon indicators.
+[Exam Tips]
+- Investigate IP-based IoCs before treating them as confirmed compromises, because malicious IPs often use shared infrastructure (cloud servers, residential proxies, Tor exit nodes). Domain-based hits are higher confidence because legitimate users rarely visit freshly registered phishing domains.
+
+=== LESSON L232 | Malicious Processes (OBJ. 2.5) | PDF page 241 ===
+[Key Takeaways]
+- A malicious process is a running program performing harmful, unauthorized, or unexpected activity. Since every piece of malware must run as a process to do its job, recognizing the process lets defenders detect the attack. The three patterns are unexpected processes, unusual parent-child relationships, and abnormal resource consumption.
+- Unexpected processes are programs with no business on the system, such as mimikatz.exe (credential dumping) or psexec.exe (lateral movement). Defenders maintain approved software inventories and use EDR to alert on processes not on the list.
+- Unusual parent-child relationships are one of the most powerful indicators: Microsoft Word should not spawn PowerShell, Outlook should not spawn cmd.exe, and the print spooler should not spawn rundll32. EDR products like CrowdStrike Falcon, Microsoft Defender for Endpoint, and SentinelOne watch these process trees.
+- Attackers hide processes by mimicking legitimate names (scvhost.exe with c and v swapped), using official-looking paths (C:\Windows\System32_), or process hollowing, where a legitimate process is launched and its memory replaced with malicious code. The SolarWinds Sunburst incident loaded malicious code inside the legitimate, signed Orion process and was only caught through behavioral analysis.
+[Exam Tips]
+- When investigating, look beyond the process name to the full path, command-line arguments, parent process, digital signature, loaded DLLs, and network connections, using tools like Process Explorer, Autoruns, or the EDR console.
+
+=== LESSON L233 | File System Artifacts (OBJ. 2.5) | PDF page 241 ===
+[Key Takeaways]
+- A file system artifact is any file, folder, or metadata change on disk that points to attacker activity. The four categories are unexpected files, modified system files, suspicious paths, and timestamp anomalies.
+- Unexpected files are files with no reason to be where they are, such as update.exe in a temp directory or a password-protected RAR archive in C:\ProgramData. Executables in the Recycle Bin, AppData, or user profile are suspicious because legitimate software rarely runs from those locations.
+- Modified system files no longer match their original hash. Tools like System File Checker, Tripwire, and AIDE compare current state against a known-good baseline. The 2020 SolarWinds compromise replaced the legitimate, signed Orion DLL with a trojanized version detectable only by hash.
+- Suspicious paths are writable, often AV-excluded folders like C:\Users\Public, C:\ProgramData, C:\Windows\Temp, and AppData, where ransomware families like LockBit, Black Basta, and Akira stage their tools.
+- Timestamp anomalies indicate timestomping, where an attacker manipulates creation, modified, or accessed times. A System32 file with a 2024 creation date but a 2009 modification date, or many files sharing the exact same timestamp, are red flags revealed by comparing against the NTFS Master File Table.
+[Exam Tips]
+- Hunt artifacts using EDR telemetry, Windows Sysmon events 11, 15, and 23 (file creation, file hash, file deletion), and forensic imaging tools like FTK Imager and Velociraptor, comparing against published IoCs.
+
+=== LESSON L234 | Log Manipulation (OBJ. 2.5) | PDF page 242 ===
+[Key Takeaways]
+- Log manipulation is one of the highest-confidence IoCs because tampering itself is a loud signal. The four forms are gaps in log files, modified timestamps, deleted events, and disabled logging.
+- A gap is a stretch of time with no events when events should have been recorded, such as a domain controller logging nothing between 2 and 4 AM. SIEM platforms alert when log volume drops below baseline.
+- Deleted events are the simplest form. On Windows, clearing the security log is itself logged as event ID 1102 (the audit log was cleared), one of the highest-confidence IoCs. On Linux, attackers delete or truncate /var/log/auth.log, /var/log/secure, or /var/log/messages.
+- Disabled logging turns off future recording, by stopping the Windows Event Log service, disabling Sysmon, modifying audit policy with auditpol.exe, or killing rsyslog or auditd on Linux.
+- Ransomware operators routinely manipulate logs. LockBit clears event logs and disables Defender as early steps, Conti did the same, and Volt Typhoon used native Windows commands to remove only the specific events tied to their activity.
+[Exam Tips]
+- The defensive answer is to ship logs off-host in near real time to a central SIEM like Splunk, Microsoft Sentinel, or Elastic, so the central copy survives even if the local log is cleared, and comparing the two reveals what was deleted.
+
+=== LESSON L235 | Plaintext Strings (OBJ. 2.5) | PDF page 243 ===
+[Key Takeaways]
+- A plaintext string is human-readable text embedded in binaries, memory dumps, or network captures, including URLs, IP addresses, file paths, registry keys, command-line arguments, and hard-coded credentials. The strings utility extracts every printable sequence above a certain length, and FLOSS extracts lightly obfuscated strings.
+- Strings in binaries can reveal an embedded C2 URL, a hard-coded user agent, or a Bitcoin wallet address. LockBit samples revealed the Tor ransom portal address and the encrypted-file extension.
+- Strings in memory dumps capture indicators that were never visible on disk, because encrypted malware must decrypt itself to run. Cobalt Strike beacons leave recognizable strings in memory including the C2 URL and watermark, captured with WinPmem, FTK Imager, or Volatility.
+- Strings in network captures reveal base64-encoded blobs posted to strange URLs, malware-family user agents, or long random DNS subdomains, as with the DNS tunneling discovered in FrameworkPOS and DNSCat.
+- Plaintext strings also expose credentials and secrets. Heartbleed in 2014 leaked process memory containing plaintext usernames, passwords, and session tokens, and 2023 MOVEit attackers pulled plaintext database connection strings out of memory and config files.
+[Exam Tips]
+- Combine three techniques: run strings against suspicious binaries, use YARA rules (pattern-matching signatures built around plaintext strings) to scan for known families, and search telemetry for strings published in threat intelligence.
+
+=== LESSON L236 | Excessive Resource Consumption (OBJ. 2.5) | PDF page 243 ===
+[Key Takeaways]
+- Excessive resource consumption is when a system, process, or link uses significantly more resources than its baseline with no legitimate reason. The four categories are CPU, memory, network, and disk consumption.
+- CPU spikes most commonly indicate cryptojacking, where mining software burns your electricity and hardware, as in the 2018 Tesla AWS incident where attackers mined inside a misconfigured Kubernetes console for weeks.
+- Network consumption is the most reliable indicator because data exfiltration shows up as a massive outbound spike. Double-extortion ransomware groups like LockBit, Akira, BlackCat, and Cl0p steal data before encrypting, often via MEGA, Rclone to S3, or file-sharing services. The 2023 MOVEit campaign was detected primarily through high outbound volume.
+- Memory consumption can indicate fileless malware in RAM or staged stolen data, and disk consumption can indicate staged archives or ransomware encryption, especially heavy disk reads across many user shares at once.
+- Detection requires a baseline of normal behavior. Tools like Microsoft Defender for Endpoint, CrowdStrike Falcon, Datadog, Prometheus/Grafana, AWS CloudWatch, and Azure Monitor build baselines and alert on deviations, with cloud billing alerts often catching cryptojacking first.
+[Exam Tips]
+- Excessive consumption is not always malicious (backups, updates, AV scans, and builds spike resources legitimately), so the real skill is correlating the spike with other indicators like an unknown process plus a mining-pool connection, or file access plus archive creation plus a cloud-storage connection.
+
+=== LESSON L237 | Account-based IoCs (OBJ. 2.5) | PDF page 244 ===
+[Key Takeaways]
+- An account-based IoC is a signal in authentication and identity logs suggesting an account has been targeted, abused, or taken over. Because almost every modern intrusion involves credential abuse, these are often the earliest signs, before any malware runs. The three primary indicators are account lockout, impossible travel, and concurrent sessions.
+- Account lockout is a defensive control but also an indicator. Hundreds of accounts locked out within an hour, or one privileged account locked repeatedly during off-hours, signals brute force or password spraying, as seen in the Volt Typhoon and Midnight Blizzard intrusions.
+- Impossible travel is two sign-ins from geographically distant locations within a window no real travel could cover (New York at 9 AM, Singapore at 9:15 AM). Microsoft Entra ID, Okta, and Google Workspace have built-in detection that adapts to a user's normal travel pattern.
+- Concurrent sessions are the same account active from multiple devices or regions at once. Combined with impossible travel and differing device fingerprints, this is one of the highest-confidence compromise indicators, especially when an attacker resumes a stolen session token from anywhere.
+- Related signals include unusual sign-in times, sign-ins from Tor or VPNs or cloud hosting providers, sudden MFA changes, and registration of new authenticator devices, as in the 2024 Midnight Blizzard intrusion into Microsoft's tenant.
+[Exam Tips]
+- Look in identity provider sign-in logs: Entra ID and the unified audit log for Microsoft 365, the Admin console audit log for Google Workspace, and Active Directory event IDs 4624 (logon), 4625 (failed logon), 4740 (lockout), and 4720-4732 (account creation and group changes).
+- Account-based IoCs are prone to false positives since real users travel, use multiple devices, and mistype passwords, so tune detections and rely on risk-scoring tools like Microsoft Identity Protection or Okta ThreatInsight that blend multiple signals.
+
+=== LESSON L238 | Section Review | PDF page 245 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

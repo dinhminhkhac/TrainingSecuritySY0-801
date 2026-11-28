@@ -1,0 +1,65 @@
+CHAPTER ch01: Introduction
+
+=== LESSON L001 | Introduction | PDF page 16 ===
+[Key Takeaways]
+- The CompTIA Security+ SY0-801 is an intermediate-level IT certification and an entry-level cybersecurity certification that validates your ability to assess an enterprise's security posture, recommend and implement security solutions, monitor and secure hybrid environments, respond to security events, and demonstrate an understanding of governance, risk, and compliance.
+- CompTIA recommends earning the A+ and Network+ certifications first, along with one to two years of hands-on experience with hardware, software, and networks, but this is a recommendation rather than a strict requirement. Knowledge from A+ and Network+ is treated as assumed knowledge.
+- The exam is organized into five domains of knowledge that questions are drawn from.
+  - Domain 1, General Security Concepts: fundamental security concepts, security controls, change management, and cryptographic solutions including post-quantum readiness.
+  - Domain 2, Threats, Vulnerabilities, and Mitigations: threat actors and motivations, threat vectors and attack surfaces, vulnerability types, indicators of malicious activity, and mitigation techniques.
+  - Domain 3, Security Architecture: architecture models, securing enterprise infrastructure, data protection, resilience and recovery, including zero trust and SASE.
+  - Domain 4, Security Operations: threat management, vulnerability management, incident response, common security techniques, and AI-assisted detection and response.
+  - Domain 5, Security Program Management and Oversight: security governance, risk management, compliance, auditing, assessments, and security awareness.
+- On test day you have 90 minutes to answer up to 90 questions, which are mostly multiple-choice with some multiple-select and a handful of performance-based questions (PBQs) that simulate performing a job function in a simulated environment.
+- The exam is scored on a 100 to 900 point scale, and you must score at least 750 to pass. As a rule of thumb, answering about 80 percent of the questions correctly will earn a passing score.
+- Taking the exam requires purchasing an exam voucher from CompTIA, which typically costs around 450 dollars in the United States.
+[Exam Tips]
+- Download and print the official CompTIA exam objectives PDF and use it as a checklist of every topic the exam can test, since all exam questions are drawn directly from these published objectives.
+- Plan your time around the structure: roughly one minute per question across 90 minutes and 90 questions, with three to five PBQs that can be more time-consuming than the multiple-choice items.
+
+=== LESSON L002 | What to Expect in This Course | PDF page 17 ===
+[Key Takeaways]
+- The Security+ covers a substantial body of knowledge, equivalent to roughly 40 hours of classroom instruction or a 500 to 700 page textbook, so the volume of material is genuinely large and requires dedicated study time.
+- The Security+ is a vendor-neutral, foundation-level introduction to cybersecurity that surveys all five domains. Passing it proves you know the vocabulary, understand core concepts, and can reason through basic security scenarios.
+- The certification is intentionally a mile wide and an inch deep. It touches a very large number of topics without going deeply into any one of them, and it is not designed to make you a master of any single area or a finished cybersecurity professional.
+- Exam depth is recognition and reasoning, not deep hands-on mastery.
+  - For a SIEM, you may be given 5 to 10 log lines and asked to recognize the attack (for example, identifying a SQL injection or password spraying attack), not to perform line-by-line forensic threat hunting.
+  - For firewalls, you may configure 3 to 5 rules in a simple GUI by choosing actions like allow or block, not build a full enterprise rule set.
+  - For tools like Nmap, you must know what it is and why you would use it, not master every scan type and flag.
+- Security+ is a starting line rather than a finish line. Natural next steps to go deeper include follow-on certifications such as CompTIA CySA+ (deeper into threat hunting and defensive security) and PenTest+ (hands-on penetration testing), plus specialized study in your area of focus.
+[Exam Tips]
+- Calibrate your expectations to the exam's depth: you are being tested on recognizing concepts and reasoning through scenarios, so focus study on understanding what a tool or attack is and why it matters rather than memorizing low-level configuration or command syntax.
+
+=== LESSON L003 | Exam Tips | PDF page 18 ===
+[Key Takeaways]
+- There are no trick questions on the exam; every question is precisely worded to match the studied material, so read each question carefully and answer the question actually being asked rather than the one you assume is being asked.
+- Watch for distractors or red herrings. There is almost always at least one of the four answer choices written specifically to pull you away from the correct answer, and eliminating it greatly improves your odds.
+- Any keyword shown in bold, italics, or all uppercase has been flagged by the test writers as extremely important to your answer choice and should be given close attention.
+- Always answer based on the Security+ course material and the official CompTIA student guide rather than personal workplace experience, because the test writers used the book terminology when writing the questions.
+- Always select the BEST answer. A question may have several technically correct options, but only one is most correct because it is true most often; when in doubt, choose the answer correct in the highest number of situations.
+- Train your brain on the core keyword triggers now.
+  - Confidentiality triggers encryption.
+  - Integrity triggers hashing.
+  - Availability triggers redundancy and resiliency.
+- You do not need to memorize definitions word for word because there are no fill-in-the-blank questions; you only need to recognize the correct concept among multiple-choice or multiple-select answers. Everything is vendor-neutral, so for tools you only need to know their purpose, and for AI topics you only need to recognize concepts like prompt injection, model poisoning, and data leakage.
+[Exam Tips]
+- Expect roughly three to five performance-based questions, usually at the very beginning of the exam. If a PBQ is dragging you down, flag it for review and skip it, bank the fast multiple-choice questions first (often 20 to 30 seconds each), then return to the PBQs so a single simulation does not consume excessive time.
+- Manage stress and pacing, since rushing and stress are the two biggest reasons people miss questions they actually knew. Use the roughly one-minute-per-question budget, and set a target certification date within 30 to 90 days to keep material fresh.
+
+=== LESSON L004 | 60 Day Pass Guarantee | PDF page 19 ===
+[Key Takeaways]
+- The 60-Day Pass Guarantee is available exclusively to students who enrolled in the course directly at diontraining.com, and it covers the cost of a replacement exam voucher if a qualifying student does not pass on the first attempt.
+- Four requirements must be met to qualify for the guarantee.
+  - Purchase the course directly from diontraining.com.
+  - Complete one hundred percent of the course videos, watching every lesson all the way through.
+  - Take all included practice exams and score at least 85 percent on each.
+  - Take and fail the official CompTIA Security+ exam within 60 days of enrolling in the course.
+- Consistently scoring 85 percent or higher on the practice exams indicates strong readiness for the real exam, and the vast majority of students who reach that benchmark pass without needing the guarantee.
+- The guarantee covers only the cost of a replacement voucher and does not apply to students who fail after the 60-day window has closed, so it is important to set a study plan and schedule the exam within that period.
+[Exam Tips]
+- Use 85 percent on practice exams as your personal readiness benchmark before scheduling the real exam, since consistently hitting that score is a strong predictor of passing on the first attempt.
+
+=== LESSON L005 | Section Review | PDF page 19 ===
+What are the most important things you learned in this section?
+What is your study goal for this course, and what is your target exam date?
+

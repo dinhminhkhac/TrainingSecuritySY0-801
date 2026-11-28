@@ -1,0 +1,165 @@
+CHAPTER ch28: Digital Forensics
+
+=== LESSON L303 | Digital Forensics (OBJ. 4.7) | PDF page 305 ===
+[Key Takeaways]
+- Digital forensics is the systematic process of identifying, collecting, preserving, analyzing, and reporting on digital evidence in a way that is legally defensible and scientifically sound.
+- Forensic work is focused more on the legality, accuracy, and repeatability of your processes than on raw technical skill, because evidence that is thrown out of court for not following proper processes is useless no matter what it contains.
+- This section maps to Domain 4, Security Operations, covering objective 4.7 (summarize concepts associated with incident response activities, focused on gathering digital evidence) and objective 4.8 (use data, artifacts, and sources to support a security investigation).
+- The section covers a broad set of forensic topics.
+  - Digital evidence: chain of custody, evidence preservation including order of volatility and write-blockers, and e-discovery with legal holds.
+  - User activity logs: access and accounting logs, authentication logs, and audit logs that record who did what, where, and when.
+  - System logs: device, server, application, and endpoint logs.
+  - Network and metadata logs: firewall, IDS, and router logs, communication logs from email, IM, and VoIP, and metadata.
+  - File and log integrity: cryptographic hashes like MD5 and SHA-256, digital signatures, and integrity monitoring.
+  - Log-parsing techniques: command-line tools, regular expressions, SIEM queries, and log analysis platforms.
+  - Other data sources: vulnerability scans, automated reports, NetFlow and IPFIX, surveillance footage, security tools, dashboards, and packet captures.
+  - System imaging: memory dumps, bit-level copies, and snapshots.
+  - Forensic stakeholders: Human Resources, Accounts, and Legal.
+[Exam Tips]
+- Digital forensics follows a strict process (identify, collect, preserve, analyze, report) so the evidence is legally defensible. The integrity and repeatability of your process matters more than the volume of evidence collected.
+- This section spans two objectives: 4.7 (gathering digital evidence during incident response) and 4.8 (using data, artifacts, and sources to support a security investigation).
+
+=== LESSON L304 | Digital Evidence (OBJ. 4.7) | PDF page 306 ===
+[Key Takeaways]
+- Digital evidence is any information of probative value stored or transmitted in digital form, including hard drive contents, memory images, network captures, log files, emails, chat messages, mobile device data, and cloud records; it is fragile and easily invalidated by a careless command or a missing transfer log.
+- The chain of custody is a documented and verifiable record tracking the seizure, custody, transfer, analysis, and disposition of every piece of evidence from collection until it is presented in court or returned; any gap, even a few hours unaccounted for, can render the evidence inadmissible.
+- Evidence preservation protects the original state of the evidence using two key concepts.
+  - Order of volatility: collect the most volatile data first, in the order CPU registers and cache, then system memory (RAM), then network state and routing tables, then temporary files and swap space, then non-volatile storage like hard drives and SSDs, then remotely logged data, and finally archival media like backup tapes and printouts.
+  - Write-blocker: a hardware or software device sitting between the forensic workstation and suspect media that physically prevents any write commands from reaching the media, so the operating system cannot alter timestamps, write files, or change the master boot record.
+- E-discovery is the legal process of identifying, collecting, and producing electronically stored information in response to a lawsuit, regulatory inquiry, or government investigation; when litigation is reasonably anticipated, the legal team issues a legal hold instructing everyone to stop deleting or modifying potentially relevant data and suspending routine retention policies.
+- After a legal hold, e-discovery teams, often using platforms like Relativity, Logikcull, or Microsoft Purview eDiscovery, search relevant terms, deduplicate, redact privileged content, and produce the remaining material to opposing counsel in a legally defensible format.
+- Make these associations: chain of custody answers who had the evidence and when, evidence preservation answers how we kept the evidence from changing, and e-discovery answers how we produce evidence to a court or regulator.
+[Exam Tips]
+- Memorize the order of volatility from most to least volatile: CPU registers and cache, RAM, network state and routing tables, temporary files and swap, non-volatile storage (disks and SSDs), remotely logged data, then archival media. Always capture RAM before powering off.
+- A write-blocker prevents any write to suspect media during collection, preserving the original. A legal hold suspends normal data deletion so evidence is preserved for e-discovery.
+
+=== LESSON L305 | User Activity Logs (OBJ. 4.8) | PDF page 307 ===
+[Key Takeaways]
+- User activity logs answer the most important forensic question, which is who did what, where, and when, and they come in three forms: access and accounting logs, authentication logs, and audit logs.
+- Access logs record who attempted to access a resource and whether it was allowed or denied, while accounting logs record what the user did once granted access, how long the session lasted, and what resources were consumed, covering both logical and physical access.
+  - Logical access logs track activity on digital systems, such as opening a file share, running a database query, or accessing a SharePoint folder.
+  - Physical access logs track real-world activity such as a badge swipe at a data center door or a fingerprint reader, and they are critical for proving where someone was and for detecting impossible travel scenarios.
+- Authentication logs record every attempt to verify a user's identity, including successful logins, failed attempts, password changes, multi-factor prompts, and privileged-account elevations.
+  - On Windows, these are security event logs with IDs like 4624 (successful logon), 4625 (failed logon), and 4672 (special privileges assigned to a new logon).
+  - On Linux, they are in /var/log/auth.log or /var/log/secure.
+  - In the cloud, they come from Microsoft Entra ID sign-in logs, AWS CloudTrail, or Google Workspace login audit reports.
+- Authentication logs are usually the first place an analyst looks during a credential-theft investigation, searching for unusual sign-ins from unfamiliar IP addresses, anomalous user agents, and forged tokens such as those produced by the golden SAML technique.
+- Audit logs record sensitive or privileged actions that affect security or compliance, such as creating a user account, running a bulk export, or changing a security group rule, and they are intentionally noisy because regulators want a complete trail; they are required by Sarbanes-Oxley, HIPAA, and PCI DSS.
+- A typical forensic workflow ties the log types together: start with authentication logs (which accounts logged in, when, from where), move to access logs (what they touched), then accounting logs (how long and what resources), and finally audit logs (sensitive privileged actions), correlating across all to reconstruct the timeline.
+[Exam Tips]
+- On Windows, memorize the key security event IDs: 4624 for successful logon, 4625 for failed logon, and 4672 for special privileges assigned. On Linux, authentication events land in /var/log/auth.log or /var/log/secure.
+- Authentication logs are the first place to look in a credential-theft investigation. Physical access logs (badge swipes) versus authentication logs are key to detecting impossible-travel account compromise.
+
+=== LESSON L306 | System Logs (OBJ. 4.8) | PDF page 308 ===
+[Key Takeaways]
+- System logs are produced by the systems themselves rather than by users, recording boot events, service crashes, configuration changes, software updates, hardware failures, and operational state; they tell you what was happening on the machine while the user was acting.
+- There are four main categories of system logs.
+  - Device logs: produced by network and infrastructure devices like switches, routers, firewalls, access points, load balancers, and storage arrays, recording link-up and link-down events, configuration changes, firmware updates, and routing activity, usually shipped by syslog to a central server or SIEM.
+  - Server logs: produced by the operating system, including the Windows System, Application, and Security event logs (viewed in Event Viewer or pulled with PowerShell or wevtutil), and Linux files in /var/log such as syslog, messages, kern.log, and dmesg.
+  - Application logs: produced by individual applications, such as Apache's access.log and error.log, Microsoft IIS W3C-formatted logs in the inetpub logs directory, SQL Server's error log, and Exchange message tracking and transport logs.
+  - Endpoint logs: from laptops, desktops, and mobile devices, now the most valuable forensic source thanks to EDR platforms like CrowdStrike Falcon, Microsoft Defender for Endpoint, and SentinelOne that stream every process start, file write, network connection, and PowerShell command.
+- Endpoint detection and response (EDR) data is especially valuable because it captures the actual command lines used to launch malicious processes and the parent-child relationships between processes, which traditional logs miss entirely.
+- Bringing the four log types together with timestamps enables correlation, where a device log, server log, application log, and EDR endpoint log can each contribute a piece that, tied together, tells the entire story.
+[Exam Tips]
+- Distinguish the four system log categories: device logs (network gear), server logs (the operating system), application logs (individual applications), and endpoint logs (EDR-instrumented workstations and laptops).
+- EDR endpoint logs are the most valuable modern forensic source because they capture process command lines and parent-child process relationships that traditional logs cannot.
+
+=== LESSON L307 | Network and Metadata Logs (OBJ. 4.8) | PDF page 309 ===
+[Key Takeaways]
+- Network, communication, and metadata logs describe the conversations across your environment; while system logs tell what is happening on a single host, these tell how that host and your people are talking to the rest of the world.
+- Network logs are produced by network security and routing devices and come in three main sources.
+  - Firewall logs: record every allowed or denied connection including source and destination IP, source and destination port, protocol, and action; next-generation firewalls from Palo Alto, Fortinet, and Cisco also log application identity, user identity, URL category, and threat verdicts.
+  - IDS and IPS logs: record alerts that fire when traffic matches a known malicious signature or behavioral anomaly, from tools like Suricata, Snort, and Zeek, useful for spotting exploit attempts, port scans, and command-and-control beacons.
+  - Router logs: record routing changes, interface state, and access-control list hits, critical for tracing the path traffic took through the network.
+- Communication logs record human-to-human or system-to-human conversations.
+  - Email logs: from servers like Microsoft Exchange Online and Google Workspace, recording sender, recipient, subject, message ID, attachment names, and transport path.
+  - Instant messaging logs: from Microsoft Teams, Slack, and Zoom Chat, logging message content and metadata.
+  - Voice over IP (VoIP) logs: from platforms like Cisco Webex Calling, Microsoft Teams Phone, and Zoom Phone, logging caller ID, called number, start time, duration, and call quality, and storing recordings if enabled.
+- Metadata is data about data, describing the properties or context of another piece of data without containing its content, such as a phone call log showing who called whom and for how long but not what was said.
+- Common forms of metadata used in investigations include file metadata (creation, modification, and last-accessed timestamps, size, owner, permissions), email metadata (sender, recipient, time, subject, SMTP routing path in headers), photograph EXIF data (GPS coordinates, camera make and model, capture time), and document metadata (author, company, revision history, embedded comments).
+- Metadata is powerful because it survives even when content has been altered or partially deleted, and photo EXIF data has been used to place suspects at specific locations and times.
+[Exam Tips]
+- Match the network log source to its job: firewall logs record allowed and denied connections with the 5-tuple, IDS/IPS logs record signature and anomaly alerts, and router logs trace the path of traffic. Communication logs (email, IM, VoIP) tell you how people are talking.
+- Metadata is data about data and often survives content alteration or deletion. Know examples like file timestamps, email SMTP routing headers, and photo EXIF GPS coordinates.
+
+=== LESSON L308 | File and Log Integrity (OBJ. 4.8) | PDF page 310 ===
+[Key Takeaways]
+- File and log integrity is about proving a piece of evidence has not been altered, corrupted, or tampered with from the time it was created or collected to the time it is analyzed or presented in court; without it, the entire investigation falls apart.
+- There are three main techniques to establish and verify integrity.
+  - Cryptographic hashes: a hash function takes any input and produces a fixed-length digest or fingerprint, and a single-bit change produces a completely different output, proving data has not changed.
+  - Digital signatures: created when the signer hashes the data and encrypts the hash with their private key, providing integrity, authenticity, and non-repudiation, verified by anyone with the public key.
+  - Integrity monitoring: the continuous, automated practice of watching critical files, logs, registry entries, and configurations for unauthorized change.
+- The two most common forensic hash algorithms are MD5 and SHA-256.
+  - MD5 (Message Digest 5) produces a 128-bit hash shown as 32 hexadecimal characters; it is fast and widely supported but has been considered cryptographically broken since the mid-2000s due to deliberate collisions.
+  - SHA-256, part of the SHA-2 family, produces a 256-bit hash shown as 64 hexadecimal characters, is considered cryptographically strong, and is the default for new forensic work.
+- Digital signatures appear in code-signing certificates that prove an executable came from a specific vendor, and in S/MIME signatures and DKIM headers that prove an email came from its sending domain; a signature is only as trustworthy as the private key that produced it.
+- Integrity monitoring tools, often called file integrity monitoring (FIM), compute a hash of every protected object on a schedule and compare it to a stored baseline, alerting on unauthorized change; common tools include Tripwire, OSSEC, Wazuh, and FIM features in EDR platforms.
+- File integrity monitoring is required by major compliance frameworks, including PCI DSS Requirement 11.5 for change detection on critical files, with references in HIPAA, NIST 800-53, and the CIS Critical Security Controls; it can detect an attacker wiping a log file because the file's size and hash suddenly change.
+[Exam Tips]
+- Know the hash details: MD5 is 128-bit (32 hex characters) and cryptographically broken due to collisions, while SHA-256 is 256-bit (64 hex characters), strong, and the recommended default for forensic work.
+- A cryptographic hash proves integrity only, while a digital signature proves integrity, authenticity, and non-repudiation. File integrity monitoring (FIM) detects tampering, including an attacker wiping a log file.
+
+=== LESSON L309 | Log-Parsing Techniques (OBJ. 4.8) | PDF page 312 ===
+[Key Takeaways]
+- Modern environments produce enormous volumes of log data, easily several terabytes per day in a mid-sized enterprise, so analysts must rely on log-parsing techniques to extract meaningful events from the noise.
+- There are four main categories of log-parsing techniques.
+  - Command-line tools like grep, awk, and sed.
+  - Regular expressions (regex) for flexible pattern matching.
+  - SIEM query languages.
+  - Dedicated log analysis platforms.
+- The classic command-line tools each serve a distinct purpose.
+  - grep (global regular expression print) searches text and returns lines matching a pattern, with flags like -i (case-insensitive), -v (invert match), -c (count), and -E (extended regex).
+  - awk is a small programming language for processing structured columnar text, strong at summing, counting, and grouping.
+  - sed (stream editor) performs find-and-replace and inline transformations, used to redact fields, normalize timestamps, or reformat log lines.
+- Regular expressions are a pattern-matching syntax that powers grep, awk, sed, and almost every SIEM query language, letting an analyst pull every IPv4 address, email address, Bitcoin wallet, or base64 blob out of a log file in seconds.
+- SIEM query languages are the two big ones to recognize: Splunk's Search Processing Language (SPL) and Microsoft's Kusto Query Language (KQL).
+- Dedicated log analysis platforms are purpose-built for parsing, indexing, and analyzing logs at scale, with Splunk and the Elastic Stack (ELK, for Elasticsearch, Logstash, and Kibana) being the two most common, alongside Microsoft Sentinel, IBM QRadar, Sumo Logic, Graylog, Datadog, and Google Chronicle; they include connectors, prebuilt parsers, dashboards, alerting, and machine learning for baselining.
+[Exam Tips]
+- Match the command-line tool to its job: grep searches and returns matching lines, awk processes structured columns for summing and grouping, and sed does find-and-replace and stream editing.
+- Recognize the two big SIEM query languages by name: Splunk SPL (Search Processing Language) and Microsoft KQL (Kusto Query Language). Regex is the underlying pattern-matching engine for nearly all of these tools.
+
+=== LESSON L310 | Other Data Sources (OBJ. 4.8) | PDF page 313 ===
+[Key Takeaways]
+- Beyond logs, there are seven commonly used non-log data sources in digital forensics: vulnerability scans, automated reports, NetFlow and IPFIX, surveillance footage, security tools, dashboards, and packet captures.
+- Vulnerability scans, from tools like Tenable Nessus, Qualys, Rapid7 InsightVM, and Microsoft Defender Vulnerability Management, document known weaknesses such as missing patches, weak configurations, default credentials, and exposed services; a pre-incident scan can show exactly which holes the attacker likely used.
+- Automated reports are scheduled outputs like daily endpoint summaries, weekly compliance reports, and monthly SIEM dashboards that capture a point-in-time snapshot of the environment, which can be compared against later snapshots to identify drift, missing controls, or anomalous changes before an incident.
+- NetFlow (developed by Cisco) and IPFIX (its open-standard successor) record metadata about network conversations, not full packet content, with each flow containing source and destination IP and port, protocol, bytes and packets transferred, and start and end timestamps, letting you see who talked to whom for days without the storage cost of full packet capture.
+- Surveillance footage becomes critical when an investigation has a physical component such as an insider stealing a laptop or tailgating into a data center; modern systems retain footage for only 30 to 90 days, so part of the IR plan should be to place a hold on relevant cameras the moment an incident is declared.
+- Security tools as a data source means the outputs of every security product (EDR, XDR, antivirus, web proxy, email gateway, DLP, CASB, identity threat detection), each generating alerts and case data that may not flow into a central SIEM, so analysts often log into each console directly; dashboards are visual aggregations that capture the human view of the environment at the time of the incident.
+- A packet capture (pcap) is a bit-for-bit recording of actual frames on a network segment, captured with tools like Wireshark, tcpdump, or appliances from Corelight, Endace, or Arkime; unlike NetFlow, a pcap contains the entire payload, making it the most detailed network forensic source but very expensive to store, so it is usually used selectively on high-value segments or triggered on demand.
+[Exam Tips]
+- Know the key distinction: NetFlow and IPFIX record only metadata about network conversations (the 5-tuple, byte counts, timestamps) and are cheap to store, while a packet capture (pcap) records the full payload and is the most detailed but most expensive network source.
+- Surveillance footage is often retained only 30 to 90 days, so place a hold on relevant cameras as soon as an incident is declared. Pre-incident vulnerability scans can reveal the exact weakness the attacker exploited.
+
+=== LESSON L311 | System Image (OBJ. 4.8) | PDF page 314 ===
+[Key Takeaways]
+- A system image is a forensically captured copy of a system's state at a specific moment in time; the moment you touch a live system you begin changing it, so analysts use three types of imaging to preserve a pristine evidence state: memory dumps, bit-level copies, and snapshots.
+- A memory dump (RAM image) is a complete snapshot of volatile memory containing running processes, loaded drivers, open network connections, decrypted data, in-memory malware, command-and-control beacons, encryption keys, session tokens, and freshly typed passwords; this is why memory has the highest priority in the order of volatility after CPU registers.
+  - Memory is captured with tools like Magnet RAM Capture, FTK Imager, WinPmem, and LiME on Linux.
+  - The Volatility framework is the most widely used memory analysis tool, with plug-ins like pslist, netscan, and malfind to identify processes, connections, and injected code.
+- A bit-level copy (also called a forensic image, bit-for-bit copy, or physical disk image) duplicates every bit of a storage device, including the active file system, deleted files, slack space, unallocated space, and bad sectors, preserving data a logical copy would never touch.
+  - Bit-level copies are produced with tools like FTK Imager, dd on Linux, dcfldd, and EnCase, always through a write-blocker so imaging does not modify the original.
+  - Both the source drive and the image are hashed with MD5 and SHA-256 and recorded in the chain-of-custody log, and all analysis is performed on the copy.
+  - Forensic suites like Autopsy (the front-end to The Sleuth Kit), FTK, and EnCase can extract artifacts like browser history, registry hives, link files, prefetch records, USB device history, and shadow copies.
+- A snapshot is a point-in-time copy of a virtual machine or virtualized storage volume, built into platforms like VMware vSphere and Microsoft Hyper-V and clouds like AWS EBS snapshots, Azure managed disk snapshots, and Google Compute Engine persistent disk snapshots, capturing the entire disk and optionally running memory; analysts often snapshot a compromised cloud instance before isolating it, then mount it to a clean forensic workstation in a separate VPC or subscription.
+- The three techniques fit together by following the order of volatility: take a memory dump first because RAM disappears fastest, then a bit-level copy of the disk, and in cloud or virtualized environments take a snapshot that captures both disk and memory in one cloneable artifact, always hashing and documenting chain of custody.
+[Exam Tips]
+- Match the imaging artifact to the analysis tool: memory dumps (RAM) are analyzed with Volatility, bit-level copies of disks are analyzed with FTK and Autopsy, and snapshots capture point-in-time virtual machine or cloud volume state.
+- Capture the memory dump before the disk image because RAM is the most volatile. Always image through a write-blocker, then hash with MD5 and SHA-256 and record it on the chain of custody, performing all analysis on the copy.
+
+=== LESSON L312 | Forensic Stakeholders (OBJ. 4.8) | PDF page 315 ===
+[Key Takeaways]
+- Forensic investigations almost never serve a single audience; the same evidence may support multiple stakeholders, each with different goals, timelines, and definitions of success, which directly drives what you collect, how you document it, and how you communicate findings.
+- There are three common forensic stakeholder groups: Human Resources, Accounts, and Legal.
+- Human Resources is the primary stakeholder for personnel matters like an insider stealing intellectual property, inappropriate content on a corporate device, or harassing messages; HR cares about admissibility under company policy and employment law, the privacy of the individual, and a plain-language narrative, and usually needs a defensible summary with chain of custody and a small set of artifacts rather than disk images or memory dumps.
+- Accounts (finance, internal audit, the controller, and the CFO) is the primary stakeholder for financial fraud, embezzlement, business email compromise, vendor invoice fraud, or theft of payment data; Accounts cares about the chain of custody for financial records, exact dollar figures, transaction-level detail, and precise timing to support insurance recovery and SEC disclosure obligations.
+- Legal (in-house general counsel and outside law firms) is the primary stakeholder whenever litigation is reasonably anticipated, a regulator or law enforcement is involved, or evidence may end up in court; Legal cares above all about admissibility, requiring strict chain of custody, defensible imaging with hash verification, write-blockers, properly issued legal holds, defensible e-discovery, and documentation good enough for an expert witness, and also cares about privilege since work performed at the direction of counsel can be protected as attorney work product.
+- In real investigations you often serve more than one stakeholder simultaneously, so design your collection and documentation to meet the highest bar of any stakeholder involved; whenever Legal is in the picture, build to courtroom standards from the first artifact, because you can step a case down for HR or Accounts but can never retroactively step it up for Legal.
+[Exam Tips]
+- Match the stakeholder to its need: HR needs defensible plain-language summaries for personnel actions, Accounts needs precise dollar figures and transaction detail for insurance and disclosures, and Legal needs courtroom-grade evidence handling.
+- Always collect and document to the highest standard required by any stakeholder, and treat every case as if Legal is involved, because you can step a case down but never retroactively step it up to courtroom standards.
+
+=== LESSON L313 | Section Review | PDF page 316 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

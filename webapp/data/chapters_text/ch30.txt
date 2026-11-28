@@ -1,0 +1,87 @@
+CHAPTER ch30: Security Awareness
+
+=== LESSON L326 | Security Awareness (OBJ. 5.6) | PDF page 328 ===
+[Key Takeaways]
+- Security awareness is the program organizations use to teach people how to recognize threats, behave safely, and report problems before they become incidents. The Verizon Data Breach Investigations Report found the human element was involved in roughly 68% of breaches, making a well-trained workforce the cheapest and most effective control.
+- The goal is not to make every employee a cybersecurity expert but to build a culture of security where people pause before clicking, question unusual requests, and feel comfortable reporting. NIST Special Publication 800-50 Revision 1, finalized in 2024, frames this as integrating awareness into daily operations.
+- The major components of a complete program include the types of training, delivery mechanisms, common training topics, business email compromise (BEC), anti-phishing campaigns, and reporting and monitoring effectiveness.
+- Business email compromise (BEC) caused over $2.9 billion in adjusted losses in a single year according to the FBI Internet Crime Complaint Center 2023 report, making it one of the most financially damaging attacks an organization can face.
+- A security awareness program is only as good as the data measured against it, so reporting and monitoring covers metrics, managerial reports, and personnel behavior risk scoring to demonstrate changed user behavior over time.
+[Exam Tips]
+- This section maps to Objective 5.6 in Domain 5, Security Program Management and Oversight: apply security awareness concepts to improve organizational security.
+- Associate the human element with roughly 68% of breaches (Verizon DBIR) and BEC with $2.9 billion in annual losses (FBI IC3) as the headline statistics justifying security awareness investment.
+
+=== LESSON L327 | Types of Training (OBJ. 5.6) | PDF page 328 ===
+[Key Takeaways]
+- Security awareness is not a single annual event; a modern program built on NIST 800-50 Revision 1 layers four types of training: initial or onboarding training, ongoing training, targeted training, and corrective training.
+- Initial or onboarding training is what every new employee, contractor, and long-term vendor receives in their first week, covering acceptable use policy, authentication requirements, recognizing phishing, handling sensitive data, incident reporting, and physical security, and is usually when they sign the acceptable use policy and NDAs.
+- Ongoing training is recurring content delivered as monthly or quarterly micro-modules, an annual refresher, newsletters, and simulated phishing, addressing changing threats and countering the fact that users forget most of what they learned within weeks without reinforcement.
+- Targeted training, also called role-based training, is tailored to the specific risks of a job role, such as BEC and wire fraud for finance, secure coding and the OWASP Top 10 for developers, credential hygiene for administrators, and whaling and travel security for executives.
+- Corrective training, also called remediation training, is assigned to a specific user immediately after they fall for a simulated phishing email, click a malicious link, or violate policy, and is highly effective because it is contextual, personalized, and delivered while the mistake is fresh.
+[Exam Tips]
+- Memorize the four types: initial/onboarding (foundation for new hires), ongoing (keeps the workforce current), targeted/role-based (role-specific risks), and corrective/remediation (delivered right after a mistake or violation).
+- Corrective training delivered within hours of a click is the best-answer remediation; targeted training is the answer when a scenario describes role-specific risk like finance facing BEC.
+
+=== LESSON L328 | Delivery Mechanisms (OBJ. 5.6) | PDF page 329 ===
+[Key Takeaways]
+- The four main delivery mechanisms for security awareness training are learning management systems, self-service portals, one-to-one delivery, and one-to-many delivery, and mature programs blend all four.
+- A learning management system (LMS) is a platform that delivers, tracks, and reports on training, such as KnowBe4, Proofpoint, Mimecast, SANS, Cornerstone, and Workday Learning. It is the workhorse because it assigns training, sends reminders, tracks completion, captures quiz scores, and produces compliance evidence for regulations like HIPAA, PCI DSS, and SOX.
+- A self-service portal is a website, intranet page, or knowledge base where employees voluntarily find guidance, used for just-in-time learning rather than mandatory training, putting the right answer in front of the user at the moment they need it.
+- One-to-one delivery is a security professional, manager, or mentor delivering content directly to one person; it is the most expensive per user but the most personal and effective, and is reserved for high-value targets like executives and administrators and for corrective post-incident conversations.
+- One-to-many delivery is one presenter delivering live content to a large audience through all-hands meetings, town halls, webinars, and lunch-and-learns, which reaches many people quickly with a consistent message but is harder to verify attention compared to an LMS module with an embedded quiz.
+[Exam Tips]
+- Match the mechanism to the job: LMS for tracked mandatory training and compliance evidence, self-service portal for just-in-time reference, one-to-one for executives and corrective conversations, and one-to-many for town halls and rapid responses.
+- When a scenario needs documented proof that training was completed for an audit, the answer is the learning management system (LMS).
+
+=== LESSON L329 | Common Training Topics (OBJ. 5.6) | PDF page 330 ===
+[Key Takeaways]
+- There are eight common training topics every modern program should include: social engineering, emerging security topics, password and credential management, remote and hybrid work, bring your own device, removable media and cables, situational awareness, and operational security.
+- Social engineering training covers phishing, spear phishing, whaling, vishing, smishing, pretexting, baiting, tailgating, and quid pro quo, and should now include AI-generated content, deepfake voice and video, and LLM-assisted phishing. Emerging security topics cover newly significant threats like generative AI risks, prompt injection, deepfake fraud, supply chain attacks, and MFA fatigue or push bombing.
+- Password and credential management covers long, strong, unique passwords stored in a password manager like Bitwarden, 1Password, or Dashlane, enabling MFA, recognizing credential phishing pages, and enrolling in passkeys. Remote, telework, and hybrid covers VPNs or zero trust network access, securing home wireless, privacy screens, and locking devices.
+- Bring your own device (BYOD) covers mobile device management agents, patching, separating work and personal data with a corporate container, and reporting lost or stolen devices for remote wipe. Removable media and cables covers baiting with USB drives, malicious cables like the O.MG cable, and juice jacking at public charging stations.
+- Situational awareness teaches mindfulness of physical surroundings, including shoulder surfing, tailgating into secure areas, and noticing rushed or emotional requests. Operational security (OPSEC) teaches protecting small pieces of information attackers can piece together, including social media oversharing, sensitive conversations in public, locking screens, and shredding documents.
+[Exam Tips]
+- Memorize the eight topics: social engineering, emerging topics, password/credential management, remote and hybrid work, BYOD, removable media and cables, situational awareness, and operational security (OPSEC).
+- Know the threat terms tied to removable media: baiting (planted USB drives), malicious cables (O.MG cable with hidden radio and keystroke injection), and juice jacking (malicious public charging stations).
+
+=== LESSON L330 | Business Email Compromise (OBJ. 5.6) | PDF page 331 ===
+[Key Takeaways]
+- Business email compromise (BEC) is targeted email fraud where an attacker impersonates a trusted figure such as an executive, vendor, partner, or attorney to manipulate an employee into authorizing a fraudulent payment, transferring data, or buying gift cards. Unlike mass phishing, BEC is well-researched, personalized, and focused on a specific target.
+- BEC caused approximately $2.9 billion in adjusted U.S. losses in a single year per the FBI IC3 2023 report, with cumulative losses exceeding $50 billion globally, making it one of the largest cybercrime categories in the world.
+- BEC falls into common patterns to recognize: CEO fraud or executive impersonation using urgency, secrecy, and appeal to authority; vendor email compromise or invoice fraud with changed banking instructions; attorney impersonation using privilege language; payroll diversion changing direct deposit; and data theft BEC requesting W-2 forms or employee PII.
+- Attackers now add AI-generated voice cloning follow-up calls, as in the widely reported 2024 Arup case in Hong Kong where an employee transferred about $25 million after a deepfake video conference call with a fake CFO.
+- The most effective defense is training users to verify unusual financial requests through a separate, trusted channel before acting, to slow down because urgency and secrecy are the biggest red flags, to follow a strong banking-change verification procedure, to deploy DMARC, DKIM, and SPF, to scrutinize look-alike domains, and to report suspicious emails in a no-blame culture.
+[Exam Tips]
+- The single best defense for a BEC wire-transfer request is out-of-band verification, calling the requester back on a known-good number rather than the one in the email. Urgency and secrecy are the classic red flags.
+- Recognize the BEC patterns by name: CEO fraud, vendor email compromise/invoice fraud, attorney impersonation, payroll diversion, and data theft BEC. DMARC, DKIM, and SPF are the email authentication controls that make spoofing harder.
+
+=== LESSON L331 | Anti-Phishing Campaigns (OBJ. 5.6) | PDF page 332 ===
+[Key Takeaways]
+- Anti-phishing campaigns are simulated phishing exercises plus reinforcement training run by the security team, often with platforms like KnowBe4, Proofpoint, or Mimecast, to build measurable, continuously improving resilience rather than to embarrass employees.
+- Simulated phishing recreates the real conditions in which phishing is encountered, which is the only reliable way to train and measure actual workforce behavior rather than just knowledge.
+- A campaign starts with a baseline measurement, where organizations new to a program typically have a phish-prone percentage of roughly 30% or higher, then continues with an ongoing simulation cadence of once or twice a month using varied themes, difficulty, and vectors including email, smishing, and vishing.
+- The click rate is the headline metric and is driven down over time, with mature multi-year programs dropping from 30% into the 3 to 5% range. When a user clicks, they get immediate reinforcement through a teachable-moment landing page rather than being scolded.
+- The report rate, the percentage who click the report phishing button, is just as important or more important than the click rate, because a low click rate with a low report rate means users are just deleting emails, not defending the organization.
+- Escalation policies address repeat clickers, such as a teachable moment on a first click, an assigned module on a second click within 90 days, and a manager conversation on a third, balanced against the risk of fear-based hiding of mistakes. Continuous campaigns reduce phish-prone percentage by 60 to 90% within 12 to 18 months.
+[Exam Tips]
+- Distinguish the two key metrics: click rate measures who fell for the simulation (drive it down), and report rate measures who reported it (drive it up). A high report rate gives the SOC the threat intelligence to catch real campaigns earlier.
+- A clicked simulation should trigger an immediate teachable-moment landing page, not punishment; immediate reinforcement dramatically improves retention over waiting for annual training.
+
+=== LESSON L332 | Reporting and Monitoring Effectiveness (OBJ. 5.6) | PDF page 333 ===
+[Key Takeaways]
+- A security awareness program that cannot be measured cannot be defended, so modern programs treat awareness as a measurable security control with defined metrics, regular reporting cadences, and risk-based scoring of individual user behavior.
+- Key metrics to track include click rates, completion rates, knowledge assessment results, report rates, time-to-report, repeat offender rates, and real-world incident metrics.
+  - Click rate is the percentage who clicked a simulated phishing email, tracked by department, role, location, and tenure to find concentrations of risk.
+  - Completion rate is the percentage who finished assigned training by deadline, needed for HIPAA, PCI DSS, and SOX compliance, with a healthy program above 95% within 30 days.
+  - Time-to-report is how quickly users report suspicious email, with best-in-class median under 5 minutes, so the SOC can pull malicious emails before others click.
+- A knowledge assessment is a short quiz at the end of a module that measures understanding rather than attendance, and a repeat offender is a user who falls for more than one simulation within a defined window, typically 90 days. Real-world incident metrics are the ultimate measure of effectiveness.
+- Metrics are rolled into managerial reports tailored to each audience: an executive dashboard with org-wide phish-prone percentage and financial loss, a middle-manager report comparing teams, a compliance report for auditors, and a security operations report on report rates and time-to-report.
+- Personnel behavior risk scoring, popularized by platforms like KnowBe4 SmartRisk, Proofpoint Nexus People Risk Explorer, and Mimecast Human Risk, assigns each user a numerical risk score (often 0 to 100) from factors like clicking, reporting, training speed, recent incidents, access privileges, and sensitive data handled, letting teams focus expensive one-on-one coaching on the highest-risk users.
+[Exam Tips]
+- Know the metric set and what each proves: click rate (susceptibility), completion rate (compliance evidence), report rate and time-to-report (active defense), repeat offender rate (whether remediation works), and real-world incidents (true effectiveness).
+- Behavior risk scoring assigns a per-user numeric risk score to target the highest-risk users with corrective and one-to-one training; tailored managerial reports give each audience only the data they can act on.
+
+=== LESSON L333 | Section Review | PDF page 334 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

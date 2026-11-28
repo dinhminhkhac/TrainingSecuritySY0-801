@@ -1,0 +1,97 @@
+CHAPTER ch19: Network Attacks
+
+=== LESSON L205 | Network Attacks (OBJ. 2.5) | PDF page 222 ===
+[Key Takeaways]
+- Network attacks abuse the shared infrastructure of routers, switches, DNS servers, and wireless access points rather than going after individual applications. They map to objective 2.5, analyzing indicators of malicious activity.
+- The major categories of network attacks covered in this domain are distributed denial of service (DDoS), botnets, sniffing, spoofing, on-path attacks, DNS attacks, protocol downgrade attacks, and rogue devices.
+- DDoS attacks flood services with more traffic than they can handle, and botnets are the engine that powers most large-scale DDoS, spam, and credential stuffing operations through command-and-control channels.
+- On-path attack is the modern term that replaces man-in-the-middle, where the attacker positions between two parties to read, modify, or replay traffic. Spoofing forges the source of traffic to abuse trust.
+- DNS attacks tamper with name-to-IP resolution to redirect users, exfiltrate data, or amplify denial of service, while protocol downgrade attacks force parties to fall back to a weaker, exploitable protocol version.
+[Exam Tips]
+- Know the keyword triggers for each attack category, since objective 2.5 is scenario-based and asks you to recognize indicators of malicious activity rather than just definitions.
+
+=== LESSON L206 | Distributed Denial of Service (OBJ. 2.5) | PDF page 222 ===
+[Key Takeaways]
+- A denial of service (DoS) attack targets availability, the third leg of the CIA triad, and comes from one source. A distributed denial of service (DDoS) attack does the same thing from thousands or millions of compromised devices at once, making it much harder to filter and block.
+- There are three main DDoS categories: volumetric attacks that saturate bandwidth (UDP floods, ICMP floods, DNS amplification, measured in bits per second), protocol-based attacks that abuse how a protocol works (SYN flood, Ping of Death, Smurf, measured in packets per second), and application-layer (layer 7) attacks that hammer the application (HTTP flood, Slowloris, measured in requests per second).
+- A SYN flood sends TCP SYN packets but never completes the three-way handshake, filling the server's connection table with half-open connections. It is mitigated with SYN cookies, stateful firewalls, and rate limiting.
+- Reflected DDoS spoofs the victim's IP as the source so a third-party server sends the response to the victim. Amplified DDoS chooses protocols where a small request triggers a much larger response (DNS, NTP, memcached) with ratios up to 50,000 to 1.
+- Real-world examples include the 2018 GitHub memcached amplification attack peaking at 1.35 Tbps and the 2023 HTTP/2 Rapid Reset attacks crossing 400 million requests per second against Google Cloud, AWS, and Cloudflare.
+- Layered DDoS defense uses upstream scrubbing services (Cloudflare, Akamai, AWS Shield), rate limiting and geofencing at the edge, a web application firewall, and a tested incident response plan.
+[Exam Tips]
+- Match the measurement unit to the attack type: bits per second for volumetric, packets per second for protocol, and requests per second for application-layer attacks.
+- Remember that application-layer attacks are dangerous because they look like normal user traffic and can take down a site with relatively little volume, since each request forces real server work.
+
+=== LESSON L207 | Botnets (OBJ. 2.5) | PDF page 223 ===
+[Key Takeaways]
+- A botnet is a network of compromised devices, called bots or zombies, remotely controlled by an attacker without the owner's knowledge. The operator is called a bot herder, and the bots phone home to a command-and-control (C2) server.
+- C2 channels come in three designs: centralized C2 (one or a few servers, easy to build but a single point of failure, often IRC or HTTPS), peer-to-peer C2 (bots talk directly, resilient, used by Gameover Zeus), and domain generation algorithm (DGA) C2 (bots generate thousands of pseudo-random domains daily, used by Conficker).
+- Botnets are used primarily for DDoS, spam, and credential stuffing, plus cryptojacking and click fraud. The Mirai botnet of 2016 attacked the Dyn DNS provider and was built from IoT devices with default passwords.
+- Credential stuffing uses leaked username and password combinations spread across thousands of botnet IPs so the attempts look like normal traffic and evade rate limiting.
+- Law enforcement takedowns include the Emotet disruption in January 2021 and the FBI's Operation Duck Hunt in August 2023 that dismantled Qakbot by pushing an uninstaller from the C2 servers.
+[Exam Tips]
+- To prevent your devices from joining a botnet, patch endpoints, use EDR, block known C2 domains and IPs, segment IoT devices, and change all default credentials.
+
+=== LESSON L208 | Sniffing (OBJ. 2.5) | PDF page 224 ===
+[Key Takeaways]
+- Sniffing (packet capture or eavesdropping) is intercepting and reading network traffic. A sniffer puts a network interface into promiscuous mode to capture every frame on the wire or in the air, not just frames addressed to that machine.
+- Sniffing is harder on a switched network because a switch only forwards traffic to the destination MAC's port, but attackers use ARP poisoning, SPAN ports, or network taps to capture traffic anyway. On open wireless, anyone with a card in monitor mode can capture frames.
+- Wireshark is the most popular packet analyzer, a free graphical tool with thousands of protocol dissectors and display filters. tcpdump is a command-line capture utility on Linux and Unix, often used to capture to a pcap file that is later analyzed in Wireshark.
+- Unencrypted protocols leak everything to a sniffer: plain HTTP exposes cookies and POST bodies, FTP and Telnet send credentials in clear text, and SNMPv1/v2, plain SMTP, and older POP3/IMAP leak credentials. The Firesheep tool in 2010 hijacked sessions over open Wi-Fi by sniffing session cookies.
+- Defenses include encrypting everything in transit with TLS 1.3, SSH, IPsec, or VPN, disabling Telnet/FTP/HTTP, network segmentation with VLANs, 802.1X, port security, dynamic ARP inspection, and WPA3 for wireless.
+[Exam Tips]
+- Remember Wireshark is the graphical analyzer and tcpdump is the command-line capture tool. Both are the two tools to know for sniffing scenarios.
+
+=== LESSON L209 | Spoofing (OBJ. 2.5) | PDF page 225 ===
+[Key Takeaways]
+- Spoofing is forging identity information so traffic, messages, or requests appear to come from someone else, with the goal of abusing trust. The four types to know are IP spoofing, MAC spoofing, ARP spoofing, and email spoofing.
+- IP spoofing forges the source IP in a packet header and is the basis of reflected and amplified DDoS attacks and bypassing IP-based access control lists. The defense is ingress and egress filtering at the network edge, documented in BCP 38.
+- MAC spoofing changes the hardware address on a network interface to bypass MAC filtering or impersonate a device. ARP spoofing (ARP poisoning) sends forged ARP replies so other devices map the attacker's MAC to a victim's IP, redirecting traffic to the attacker. The defense for ARP spoofing is dynamic ARP inspection combined with DHCP snooping.
+- Email spoofing forges the From address because SMTP was designed without sender verification, and it is the foundation of business email compromise and phishing, with FBI IC3 reporting BEC losses over 2.9 billion dollars in a single year.
+- Three email authentication standards fight spoofing: SPF (a DNS record listing authorized sending IPs), DKIM (a cryptographic signature verified against a public key in DNS), and DMARC (ties SPF and DKIM together with a published policy and reporting).
+[Exam Tips]
+- The general defense against spoofing is to authenticate the source of data rather than trusting what the data claims about itself, using signatures, mutual TLS, 802.1X, IPsec, SPF/DKIM/DMARC, dynamic ARP inspection, and ingress filtering.
+
+=== LESSON L210 | On-path Attacks (OBJ. 2.5) | PDF page 225 ===
+[Key Takeaways]
+- An on-path attack (formerly man-in-the-middle) places the attacker between two communicating parties so they can intercept, read, modify, or replay traffic. Both endpoints think they are talking directly to each other while every byte flows through the attacker.
+- ARP poisoning is the classic way to set up an on-path attack on a local network, sending forged ARP replies to the victim and gateway so both map the attacker's MAC to the other party's IP. Tools like ettercap and Bettercap automate this.
+- SSL stripping (documented by Moxie Marlinspike in 2009) intercepts a user's initial HTTP request, talks HTTPS to the real server, and talks plain HTTP back to the victim, capturing keystrokes in the clear. The defense is HSTS and the HSTS preload list.
+- Session hijacking steals a valid session token (usually a session cookie) so the attacker becomes the victim without knowing the password. Infostealers like RedLine and Lumma are major sources of stolen cookies, and the 2024 Snowflake breaches started with stolen credentials and tokens.
+- Modern phishing kits like Evilginx and Tycoon 2FA are on-path proxies that sit between the victim and the real Microsoft 365 or Google login page to steal both credentials and the resulting session token in real time, defeating traditional MFA.
+[Exam Tips]
+- Defense relies on strong end-to-end encryption (TLS 1.2+, SSHv2, IPsec), strict certificate validation and pinning, HSTS, switch hardening (dynamic ARP inspection, DHCP snooping, 802.1X), and phishing-resistant MFA based on FIDO2 or hardware keys that cannot be relayed by a proxy.
+
+=== LESSON L211 | DNS Attacks (OBJ. 2.5) | PDF page 226 ===
+[Key Takeaways]
+- DNS translates names to IP addresses, and because almost every connection starts with a DNS query it is a prime target. The four attacks to know are DNS cache poisoning, DNS hijacking, DNS amplification, and DNS tunneling.
+- DNS cache poisoning (DNS spoofing) corrupts a resolver's cache with false records so users get the attacker's IP. Famously documented by Dan Kaminsky in 2008 and revisited as the SAD DNS attack in 2020-2021. The defense is DNSSEC, which cryptographically signs DNS records.
+- DNS hijacking takes control of the resolution path itself by changing router or endpoint DNS settings, compromising a registrar account, or sitting on path at an ISP. Defenses include registry lock with MFA at the registrar, monitoring DNS records, and DNS over HTTPS or DNS over TLS.
+- DNS amplification is a reflected DDoS technique using open resolvers, where a small spoofed-source query (often an ANY query) triggers a large response sent to the victim. Defenses are to not run open resolvers, deploy response rate limiting, and use DDoS scrubbing.
+- DNS tunneling hides non-DNS data such as C2 traffic or stolen files inside DNS queries, exploiting that UDP port 53 is allowed out of most firewalls without inspection. Tools include dnscat2 and iodine. Defenses include DNS firewalls, watching for abnormally long or high-entropy subdomains, and forcing use of sanctioned resolvers.
+[Exam Tips]
+- Core DNS defenses to remember are DNSSEC, registry locks, controlled internal resolvers with filtering, encrypted DNS (DoH/DoT), and active DNS log monitoring.
+
+=== LESSON L212 | Protocol Downgrade (OBJ. 2.5) | PDF page 227 ===
+[Key Takeaways]
+- A protocol downgrade attack forces two parties to fall back to a weaker, older protocol version so the attacker can break the encryption. The defining trait is that both parties can use a strong protocol, but the attacker manipulates the negotiation, usually during the initial handshake.
+- Downgrade attacks most often target TLS. Older SSLv2/v3 and TLS 1.0/1.1 have cryptographic weaknesses, while TLS 1.3 removes legacy ciphers and tightens the handshake to resist these attacks.
+- Three SSL/TLS downgrade attacks to know: SSL stripping (keeps the connection on plain HTTP, defended by HSTS), POODLE (Padding Oracle On Downgraded Legacy Encryption, 2014, forces a fallback to SSLv3, fixed by disabling SSLv3 and using TLS Fallback SCSV), and FREAK/Logjam (2015, force export-grade ciphers with tiny key sizes, fixed by removing export ciphers and requiring 2048-bit or larger keys).
+- Downgrade attacks also hit other protocols: KRACK against WPA2 (2017) and Dragonblood against WPA3 (2019), STARTTLS stripping in SMTP that forces clear-text email, and SMB downgrades to the vulnerable SMBv1.
+[Exam Tips]
+- Defense principles are to disable old versions and weak ciphers (PCI DSS 4.0 requires TLS 1.2 or higher), remove export/anonymous/NULL/RC4 ciphers, enable downgrade protection like TLS Fallback SCSV and HSTS, use modern versions, and scan regularly with tools like Qualys SSL Server Test, sslyze, or testssl.sh.
+
+=== LESSON L213 | Rogue Devices (OBJ. 2.5) | PDF page 227 ===
+[Key Takeaways]
+- A rogue device is unauthorized network infrastructure planted to intercept traffic, steal credentials, or open a hidden door. They are dangerous because they impersonate legitimate infrastructure, so users connect and trust them by default. The three main types are rogue access points, evil twin Wi-Fi networks, and rogue DHCP servers.
+- A rogue access point is any wireless AP connected to the corporate network without authorization, whether malicious or a well-meaning employee's home router. The defense is wireless intrusion detection/prevention (WIDS/WIPS) plus 802.1X on the wired side.
+- An evil twin is a rogue AP that impersonates a legitimate one, broadcasting the same SSID with a stronger signal so devices prefer it. Tools like the Wi-Fi Pineapple make this trivial. Defenses include a corporate VPN on untrusted networks, disabling auto-connect to open networks, and enterprise authentication with mutual certificate validation.
+- A rogue DHCP server races the legitimate server and, if it wins, hands the victim a malicious default gateway (putting the attacker on path) and a malicious DNS server. The defense is DHCP snooping, which is also a prerequisite for dynamic ARP inspection.
+- Related threats include implant devices like the Hak5 LAN Turtle, Bash Bunny, and O.MG cable that hide network and keystroke-injection hardware, and unmanaged IoT devices added without IT oversight.
+[Exam Tips]
+- Layered defense against rogue devices: 802.1X NAC on every port, wireless intrusion prevention, DHCP snooping plus dynamic ARP inspection plus port security, network segmentation, physical walk-downs, and user training combined with a corporate VPN.
+
+=== LESSON L214 | Section Review | PDF page 228 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

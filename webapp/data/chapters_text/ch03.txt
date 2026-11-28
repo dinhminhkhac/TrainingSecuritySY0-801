@@ -1,0 +1,185 @@
+CHAPTER ch03: Threat Actors
+
+=== LESSON L021 | Threat Actors (OBJ. 2.1) | PDF page 35 ===
+[Key Takeaways]
+- A threat actor is any individual or entity responsible for an action, whether intentional or accidental, that has the potential to harm an organization's security or its data. They range from a curious teenager with a downloaded tool to government-funded intelligence agencies spending billions annually.
+- This section maps to Domain 2, objectives 2.1 (explain characteristics of threats and vulnerabilities) and 2.2 (describe common threat actors and motivations).
+- Threat actor motivations include financial gain, influence, intellectual property theft, notoriety, espionage, fear and chaos, extortion, general curiosity, revenge, ideological beliefs, political objectives, ethical reasons, and war.
+- The three core threat actor attributes used to differentiate one actor from another are internal versus external, level of resources and funding, and level of sophistication and capability.
+- The major threat actor types covered are unskilled attackers, hacktivists, organized crime, nation-state actors (including APTs and terrorist groups), insider threats, competitors, and the accidental or unintentional actor.
+  - Unskilled attackers: individuals with limited technical expertise who use readily available tools and downloaded scripts.
+  - Hacktivists: attackers driven by political, social, or environmental ideologies.
+  - Organized crime (crime syndicates): structured criminal groups attacking for financial gain via ransomware, identity theft, business email compromise, and credit card fraud.
+  - Nation-state actors: government-sponsored, highly skilled attackers conducting espionage, sabotage, or cyber warfare.
+  - Insider threats: actors originating from within the organization, motivated by revenge, bribery, or carelessness.
+  - Competitors: businesses conducting industrial espionage to steal trade secrets and intellectual property.
+  - Accidental/unintentional: well-meaning users whose mistakes create security incidents.
+- The threat lifecycle progresses through reconnaissance, weaponization, delivery, exploitation, and action on objectives, and threats are measured by their likelihood and impact.
+[Exam Tips]
+- Know that a threat actor is defined by the potential to cause harm, intentional or accidental, so accidental actors still qualify even with no malicious intent.
+- Be able to look at any breach scenario and identify the likely actor type by combining its motivation with the three attributes: internal/external, resources/funding, and sophistication/capability.
+
+=== LESSON L022 | Threat Actor Motivations (OBJ. 2.1) | PDF page 36 ===
+[Key Takeaways]
+- Understanding motivation predicts who is likely to attack, what they will take, and what they will do with it. The full list of motivations is financial gain, influence, intellectual property theft, notoriety, espionage, fear and chaos, extortion, general curiosity, revenge, ideological beliefs, political objectives, ethical reasons, and war.
+- Financial gain is the most common motivation in cybercrime, driving ransomware operators like LockBit and BlackCat, business email compromise, banking trojans, and cryptocurrency theft. A demand for Bitcoin payment signals a financial motive.
+- Espionage is quietly gathering information for strategic advantage, usually for a government, with the goal of staying undetected for years rather than making headlines. APT29 (Cozy Bear), linked to Russian intelligence, is a classic espionage actor.
+- Extortion has evolved beyond simple encryption: double extortion steals data first, then encrypts systems, then threatens to publish on a leak site, used by groups like Conti and Cl0p. Triple extortion adds a third stage attacking the victim's customers.
+- Fear and chaos motivate purely disruptive attacks, such as the 2017 NotPetya wiper that masqueraded as ransomware but was designed to destroy data rather than collect ransom.
+  - Influence: shaping public opinion or swaying elections, exemplified by the Russian Internet Research Agency.
+  - Intellectual property theft: stealing blueprints, source code, and research, as APT41 has done against semiconductor, gaming, and pharmaceutical firms.
+  - Notoriety: bragging rights, common among unskilled attackers.
+  - Revenge: damaging insider acts such as a fired employee deleting records or planting a logic bomb.
+  - Ideological and political: belief-driven (Anonymous, IT Army of Ukraine, Killnet) or aimed at a specific government, party, or policy.
+  - Ethical: rationalizing unauthorized attacks as morally justified.
+  - War: nation-on-nation cyber conflict targeting critical infrastructure and civilian morale, such as Volt Typhoon pre-positioning in U.S. infrastructure.
+[Exam Tips]
+- Map keyword triggers to motivations: Bitcoin/ransom demand means financial gain, double or triple extortion means extortion, election interference and propaganda mean influence or political, and quiet long-term data access means espionage.
+- Distinguish ideological from political motivation: ideological is belief-driven generally, while political is focused on a specific government, party, or policy outcome.
+- Remember NotPetya as the textbook example of fear and chaos: it looked like ransomware but was a destructive wiper, so disruption rather than payment was the true motive.
+
+=== LESSON L023 | Threat Actor Attributes (OBJ. 2.1) | PDF page 37 ===
+[Key Takeaways]
+- Attributes describe and differentiate threat actors by what they are capable of and where they operate from, whereas motivation describes why they attack. The three core attribute groupings are internal versus external, resources and funding, and sophistication and capability.
+- An external threat actor operates from outside the organization with no badge or account and must gain entry through phishing, exploiting public-facing vulnerabilities, or stealing credentials. Hacktivists, organized crime, nation-states, and competitors are typically external.
+- An internal threat actor already has legitimate access, such as an employee, contractor, vendor with VPN credentials, or cleaning crew with physical access. They are dangerous because most security tools watch the perimeter, not insiders, and the line blurs when an external actor steals credentials and logs in looking like an insider, which is why zero trust is used.
+- Resources and funding refers to the money, people, time, and infrastructure an actor has. A script kiddie has almost none, organized crime groups like LockBit and BlackCat operate like businesses with affiliate programs and reinvested profits, and nation-states such as APT29 and APT41 are the best-resourced actors with salaried hackers and expensive zero-days.
+- Sophistication describes how technically advanced the actor's tools and techniques are, while capability describes the breadth of what they can actually do. Unskilled attackers reuse public exploits, mid-tier actors chain exploits and adapt, and APTs develop their own zero-days and custom malware and remain hidden for months or years.
+- The SolarWinds supply chain compromise (attributed to APT29, disclosed late 2020) exemplifies high sophistication: attackers compromised a trusted vendor's build pipeline and pushed malicious updates to roughly 18,000 customers, remaining undetected for many months.
+- Controls should match the threat: patching, firewalling, and password hygiene defend against unskilled attackers, while APTs require threat hunting, behavioral analytics, network segmentation, and dedicated incident response.
+[Exam Tips]
+- Memorize the three attribute groupings exactly: internal vs. external (what access they have), resources and funding (how much firepower), and sophistication and capability (whether they can defeat your defenses).
+- Nation-states are the best-resourced and most sophisticated actors; if a scenario describes custom zero-days, multi-year persistence, and undetected access, the best answer is an APT or nation-state.
+
+=== LESSON L024 | Unskilled Attackers (OBJ. 2.1) | PDF page 38 ===
+[Key Takeaways]
+- An unskilled attacker, also called a script kiddie, lacks the technical knowledge to develop their own tools, write exploits, or understand the vulnerabilities they exploit, and instead downloads and runs tools and scripts built by others. They are called script kiddies because they run the script but did not write it.
+- Despite low skill, they cause real damage because automated, free tools lower the barrier to entry to nearly zero, letting them find and exploit an unpatched, publicly vulnerable server without understanding what they did.
+- The most common unskilled attacks are distributed denial-of-service attacks, basic website defacements, and off-the-shelf malware. The Low Orbit Ion Cannon (LOIC) is a classic free DDoS tool where the attacker enters a target IP or URL and clicks fire.
+- They also use booter and stresser sites, paid DDoS-as-a-service platforms usable by anyone with a credit card. A 2022 U.S. Department of Justice operation seized 48 booter sites at once, whose customers were almost all unskilled attackers.
+- Their motivations are recognition, the thrill of disruption, or curiosity rather than money or ideology, and they are opportunistic rather than targeted, scanning the internet for low-hanging fruit. This makes them a threat to small organizations, schools, and individuals without security teams.
+- Their sheer volume means any internet-facing system is attacked within minutes of going live, generating constant baseline noise of SSH brute-force, scanning, and exploit attempts. They are easy to defend against with patching, strong passwords, multi-factor authentication, basic firewalling, and monitoring.
+[Exam Tips]
+- Script kiddie and unskilled attacker are the same thing: low sophistication, minimal resources, relying on others' tools, motivated by notoriety or curiosity, and opportunistic not targeted.
+- Associate LOIC and booter/stresser sites with unskilled attackers and DDoS; recognizing these tools in a scenario points to the unskilled attacker as the best answer.
+
+=== LESSON L025 | Hacktivists (OBJ. 2.1) | PDF page 39 ===
+[Key Takeaways]
+- A hacktivist is an individual or group that uses technical skills to advance a political, social, or ideological cause rather than for personal gain or profit. Their motivation is the cause, not the cash.
+- The term hacktivism combines hacking and activism and refers to using hacking and cyber techniques to promote a political or social cause; the activist intent is as important as the hacking.
+- The four most common hacktivist methods are website defacement, distributed denial-of-service attacks, doxing, and the public release of stolen sensitive data.
+  - Website defacement: digital graffiti replacing a homepage with a political message to embarrass the target and draw media attention.
+  - DDoS: overwhelming a target with traffic to disrupt operations loudly and visibly at a chosen moment.
+  - Doxing: collecting and publishing private information such as addresses, phone numbers, and financial records to invite real-world consequences.
+  - Public data leak: exfiltrating and releasing sensitive information to expose perceived wrongdoing and maximize embarrassment.
+- Hacktivists vary widely in capability and resources, from unskilled individuals following tutorials to sophisticated operators developing custom exploits, and from lone actors to loosely organized global collectives.
+- They target organizations or individuals they believe act against their cause, including governments accused of corruption or rights abuses, corporations involved in environmental damage or censorship, and public figures seen as the face of an institution.
+- The best-known hacktivist group is Anonymous, a loosely affiliated collective active over twenty years that declared cyber war on Russia in 2022. Other examples are the government-organized IT Army of Ukraine and the pro-Russian group Killnet, which has run DDoS attacks against NATO governments, hospitals, banks, and airports.
+[Exam Tips]
+- The defining trait of a hacktivist is ideological, political, or social motivation rather than financial gain; if a scenario describes website defacement or DDoS to make a statement, the answer is hacktivist.
+- Anonymous is the canonical hacktivist example to recognize on the exam.
+
+=== LESSON L026 | Organized Crime (OBJ. 2.1) | PDF page 40 ===
+[Key Takeaways]
+- Organized crime, also called a crime syndicate, is a coordinated, well-structured group that conducts cybercrime for financial gain. Their motivation is almost always money, pursued through whatever method gives the highest return.
+- These groups operate like real businesses with specialized roles: developers who build malware, negotiators who handle ransom demands, operators who run infrastructure, and sometimes dedicated public relations staff.
+- They operate across national borders to frustrate law enforcement, for example attacking from one country using rented infrastructure in another and laundering cryptocurrency through exchanges in a third, so the money is gone before a case is built.
+- They have high technical capability and significant resources: custom ransomware, purchased zero-days when needed, sophisticated phishing, and embrace of cryptocurrency for payments and the dark web for marketing and recruiting affiliates.
+  - Conti: a top ransomware operator from 2020-2022 whose 2022 attack made Costa Rica declare a national emergency; disbanded after chat-log leaks and reorganized into successors.
+  - LockBit: a leading ransomware-as-a-service with an affiliate model; the most prolific group by 2023; infrastructure seized in February 2024 by Operation Cronos but rebuilt.
+  - BlackCat (ALPHV): an early ransomware family written in Rust to resist analysis; behind the 2024 Change Healthcare attack that cost UnitedHealth billions and exposed roughly a third of Americans' records.
+  - FIN7: long-running financially motivated group targeting retail, hospitality, and restaurants via phishing to steal payment cards, also deploying ransomware.
+- Their tools of choice have evolved from credit card theft and bank fraud to business email compromise and now ransomware with double extortion (steal data, encrypt systems, threaten to leak).
+- Although not politically motivated, some groups operate from countries that tolerate them as long as domestic victims are spared, even coding malware to exit if it detects a Russian-language keyboard, which blurs the line between organized crime and nation-state activity by creating deniable assets.
+[Exam Tips]
+- Organized crime is defined by financial motivation plus high capability and cross-border operations; if a scenario describes a structured, profit-driven ransomware operation, the answer is organized crime.
+- Ransomware-as-a-service with an affiliate model is a hallmark of organized crime (LockBit, BlackCat); recognize these names and the RaaS model on the exam.
+
+=== LESSON L027 | Nation-State Actors (OBJ. 2.1) | PDF page 41 ===
+[Key Takeaways]
+- A nation-state actor is a group or individual sponsored by a government to conduct cyber operations against other nations, organizations, or individuals. They are usually part of an intelligence service, military, or signals intelligence agency, but may pose as independent contractors to give the government plausible deniability.
+- A false flag attack is when the attacker deliberately makes the operation look like someone else did it, using another group's malware style, planted language strings, or another country's infrastructure, to misdirect investigators. This makes attribution one of the hardest problems in cybersecurity.
+- Nation-state actors are at the top of the sophistication scale with effectively unlimited resources: they write custom malware, hoard zero-days, run multi-year operations, and operate as advanced persistent threats.
+- An advanced persistent threat (APT) is a prolonged, targeted attack in which the intruder gains unauthorized access and remains undetected for an extended period, quietly stealing data or monitoring rather than causing immediate damage. The term once meant only nation-states but now also covers the most capable organized crime groups.
+  - APT29 (Cozy Bear): attributed to Russia's foreign intelligence service; behind the SolarWinds supply chain compromise (disclosed late 2020) that reached about 18,000 organizations.
+  - APT41: a Chinese state-linked group with a dual mandate, conducting government espionage by day and financially motivated cybercrime by night.
+  - Lazarus Group: North Korea's intelligence-run actor that also generates cash for the sanctioned regime; responsible for WannaCry (2017), the Bangladesh Bank heist, the Ronin Network bridge hack (2022, over $600 million), and linked to the 3CX supply chain attack (2023).
+  - Stuxnet: a 2010 operation widely attributed to a joint U.S.-Israeli effort that physically sabotaged Iranian uranium centrifuges, proving malware could damage even air-gapped critical infrastructure.
+- Nation-states are mostly motivated by long-term strategic goals: espionage (diplomatic, military, IP, and trade secrets), disruption of critical infrastructure, influence and election interference, and cyber warfare. North Korea is the major exception, using financial theft to fund the regime's weapons program.
+- Terrorist groups are often grouped with nation-states due to ideological, fear, and political motivations, but have not yet reached nation-state cyber capability; they mainly use the internet for recruitment, propaganda, and communication, with ISIS-affiliated groups doing only basic defacements and leaks.
+[Exam Tips]
+- Nation-state actors are the most sophisticated and best-resourced; scenarios with custom zero-days, multi-year undetected persistence, and supply chain compromise point to a nation-state or APT.
+- Know the canonical names by country: APT29 (Russia), APT41 (China), and Lazarus Group (North Korea, financially motivated), plus Stuxnet as the example of cyber causing physical destruction.
+- A false flag attack is designed to misdirect attribution by impersonating another actor; recognize this term as why attribution is so difficult.
+
+=== LESSON L028 | Insider Threats (OBJ. 2.1) | PDF page 43 ===
+[Key Takeaways]
+- An insider threat is a cybersecurity threat originating from within the organization, from current or former employees, contractors, vendors, business partners, or anyone with legitimate access. Unlike external attackers, they already have the keys on day one.
+- Insiders are dangerous because they already know the network layout, systems, processes, weaknesses, and blind spots, giving them a massive advantage when they decide to act.
+- An insider's capability depends on both level of access and level of skill; a skilled insider with low access can escalate privileges, while a high-access insider with no skill can still exfiltrate files they legitimately reach.
+- Insider threats take many forms: data theft, sabotage, misuse of access (such as snooping on a celebrity's medical records), and facilitating an external attack by installing malware, sharing credentials, or creating backdoors.
+- Insider motivations vary widely, including financial gain (selling secrets), revenge (deleting records or planting a logic bomb), ideology (leaking documents), and accidental, non-malicious carelessness (clicking phishing links or copying data to personal storage).
+  - Edward Snowden (2013): an NSA contractor who used legitimate access to copy and leak massive volumes of classified surveillance documents, called the most damaging theft of intelligence in U.S. history.
+  - Jack Teixeira (2023): a Massachusetts Air National Guard airman with Top Secret clearance who leaked classified Pentagon documents to a Discord server and was sentenced to fifteen years.
+  - Tesla (2023): two former employees leaked over 100 GB of confidential data, including personal information on more than 75,000 current and former employees, to a news outlet.
+- Defenses against insider threats include zero trust architecture, least privilege, regular access reviews, user and entity behavior analytics to detect anomalies, separation of duties, and ongoing security awareness training.
+[Exam Tips]
+- Insider threats are internal actors with legitimate access; they can be malicious or accidental and motivated by money, revenge, ideology, or carelessness.
+- The best defenses to recognize are least privilege, separation of duties, zero trust, and behavior monitoring (UEBA), because perimeter tools do not catch trusted insiders.
+
+=== LESSON L029 | Competitors (OBJ. 2.1) | PDF page 44 ===
+[Key Takeaways]
+- A competitor as a threat actor is another business in your industry that engages in cyber espionage to gain an unfair marketplace advantage, focused on industrial espionage and theft of trade secrets, intellectual property, and competitive intelligence such as R&D, customer lists, pricing strategy, and unreleased designs.
+- This activity was called industrial espionage long before the internet; cyberspace has made it dramatically easier, faster, and harder to attribute than physically planting a spy or stealing paper.
+- Competitor motivations are narrow and almost always reduce to financial gain through competitive advantage, such as skipping years of development by stealing source code or undercutting a rival's bid by stealing negotiation positions.
+- Capability ranges widely: a small startup likely lacks resources, while a large multinational, especially where government and industry blur, can build a sophisticated capability. Many competitors hire contractors, organized crime, or freelance hackers in hack-for-hire operations.
+  - Dark Basin: exposed by Citizen Lab in 2020, hired by corporate clients to spy on environmentalists, journalists, and rival businesses.
+  - Appin: an India-based hack-for-hire firm documented targeting law firms, hedge funds, and corporations, often during legal disputes or M&A battles.
+- Common attack patterns include spear phishing of key engineers and executives, supply chain compromise of smaller suppliers or law firms holding confidential data, and recruiting or bribing insiders.
+  - Anthony Levandowski (2017): accused of taking thousands of confidential files from Google's Waymo before joining Uber, which settled for hundreds of millions; he was sentenced in 2020, then pardoned.
+  - Former Apple engineer (2023): charged with stealing Apple's autonomous vehicle technology for a Chinese EV startup.
+- The line between competitor and nation-state can blur into economic espionage when state-owned or state-influenced companies use intelligence services to gather competitive intelligence; APT41 is an example of a nation-state acting as a competitor.
+[Exam Tips]
+- A competitor's motivation is competitive advantage, which is effectively financial gain; if a scenario describes trade secret or IP theft by a rival business, the answer is competitor.
+- Recognize hack-for-hire and insider recruitment as how many competitors operate rather than doing the technical work themselves, and economic espionage as the state-backed version.
+
+=== LESSON L030 | Accidental Unintentional (OBJ. 2.1) | PDF page 45 ===
+[Key Takeaways]
+- The accidental or unintentional threat actor is a well-meaning employee, contractor, or partner who makes a mistake that creates a real security incident with no malicious intent. In any given year, mistakes by well-meaning users cause more incidents than malicious attackers do.
+- They are still classified as threat actors because threat actors are defined by the impact of their actions, not just intent; accidentally exposed data is just as damaging as stolen data.
+- The common forms are misconfigurations, lost or stolen devices, shadow IT, falling for phishing or social engineering, accidental data exposure, and accidental code or credential leaks.
+  - Misconfigurations: the biggest type, such as a public S3 bucket or a database left without authentication; the 2019 Capital One breach exposed over 100 million records starting from a misconfigured web application firewall.
+  - Lost or stolen devices: unencrypted laptops, tablets, or phones that leak all data when lost.
+  - Shadow IT: systems, software, and services used inside the organization without IT or security approval, such as uploading customer data to a personal Dropbox, creating blind spots attackers exploit.
+  - Phishing and social engineering: honest employees clicking links or wiring money, as in the 2021 Colonial Pipeline and 2023 MGM Resorts incidents.
+  - Accidental data exposure: Reply All errors, wrong attachments, or screenshots revealing API keys.
+  - Code or credential leaks: developers committing secrets to public GitHub repos, where bots scrape and abuse them within minutes.
+- Their behavior is driven by lack of training or awareness, time pressure, frustration with cumbersome controls, or plain human error rather than any real motivation.
+- By attribute, the accidental actor is internal, has minimal resources, and has variable capability; their actions do not look like attacks, so traditional security tooling often misses them.
+- Defenses include security awareness training, data loss prevention tools, mandatory full-disk encryption, continuous scanning of repos for secrets, cloud security posture management audits, and reducing shadow IT by providing easy approved alternatives.
+[Exam Tips]
+- An accidental threat actor is internal, unsophisticated, and non-malicious, but still a threat actor because impact, not intent, defines the category.
+- Misconfiguration is the single most common cause of accidental data exposure; recognize a public cloud bucket or unauthenticated database as the accidental actor, not an external attacker.
+
+=== LESSON L031 | Threat Lifecycle (OBJ. 2.2) | PDF page 46 ===
+[Key Takeaways]
+- The threat lifecycle describes the stages a cyber threat moves through from an attacker first considering a target to achieving their objective. It is most commonly modeled by the Cyber Kill Chain, developed by Lockheed Martin, with five stages: reconnaissance, weaponization, delivery, exploitation, and action on objectives.
+  - Reconnaissance: gathering target information passively (LinkedIn, website, DNS records) or actively (port and service scanning).
+  - Weaponization: combining gathered info with an exploit and payload into an attack tool, done entirely on the attacker's side so defenders cannot see it.
+  - Delivery: getting the payload to the target, most often via phishing email, but also malicious sites, USB media, supply chain compromise, or direct exploitation; the first stage defenders can realistically catch.
+  - Exploitation: the payload triggers and gives initial code execution, after which the attacker installs persistence, escalates privileges, and moves laterally.
+  - Action on objectives: the attacker does what they intended (steal data, deploy ransomware, sabotage, espionage, or pivot) after getting past most perimeter defenses.
+- A threat feed is a continuously updated stream of indicators of compromise (IOCs) such as malicious IP addresses, domains, file hashes, URLs, and email subject lines. Feeds can be commercial (CrowdStrike, Recorded Future, Mandiant), open source (AlienVault OTX, abuse.ch), or governmental (FBI InfraGard, CISA).
+- Intelligence sources are the broader pool beyond raw indicators, including OSINT from public information, closed-source intelligence from paid vendors, ISACs (Information Sharing and Analysis Centers) that share data within an industry, and dark web monitoring.
+- Threat intelligence is categorized by level: strategic (who the major actors are and what they want), operational (specific campaigns and tactics), and tactical (granular IOCs fed into security tools). A mature team uses all three together.
+- Every threat is assessed along two dimensions: likelihood (the probability it materializes against your organization, depending on industry, geography, size, visibility, and data) and impact (the magnitude of damage if it occurs).
+- Likelihood and impact are combined into a risk rating, usually on a matrix, to prioritize defensive investment. High-likelihood, high-impact threats get the most resources, while low-likelihood, low-impact threats may be accepted or transferred via insurance, which is the core of risk-based security.
+[Exam Tips]
+- Memorize the five Cyber Kill Chain stages in order: reconnaissance, weaponization, delivery, exploitation, action on objectives. Delivery is the first stage defenders can realistically detect.
+- Risk is a function of likelihood times impact, plotted on a risk matrix to prioritize defenses; low-likelihood, low-impact risks may be accepted or transferred (insurance).
+- Know the intelligence levels (strategic, operational, tactical) and that IOCs are the tactical indicators delivered through threat feeds; ISACs share intelligence within a specific industry.
+
+=== LESSON L032 | Section Review | PDF page 47 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

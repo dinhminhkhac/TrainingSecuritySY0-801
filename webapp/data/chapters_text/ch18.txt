@@ -1,0 +1,182 @@
+CHAPTER ch18: Vulnerabilities
+
+=== LESSON L192 | Vulnerabilities (OBJ. 2.4) | PDF page 209 ===
+[Key Takeaways]
+- A vulnerability is any weakness, flaw, or gap in a system that a threat actor could potentially exploit. Vulnerabilities can exist in hardware, software, configurations, processes, people, or the protocols systems rely on.
+- A vulnerability becomes a real-world breach only when a threat actor pairs it with a working exploit. The defender's job is to find weaknesses first and then fix, mitigate, or accept the risk based on business context.
+- Objective 2.4 requires you to explain types of vulnerabilities and attack surfaces, falling under Domain 2: Threats, Vulnerabilities, and Attacks.
+- Vulnerabilities are grouped into the major categories covered in this section, each representing a distinct attack surface.
+  - Legacy and rogue systems
+  - Configuration vulnerabilities
+  - Application vulnerabilities
+  - Code vulnerabilities
+  - Operating system and virtualization vulnerabilities
+  - Cryptographic vulnerabilities
+  - Zero-day vulnerabilities
+  - Credential and identity provider vulnerabilities
+  - Wireless vulnerabilities
+  - Mobile vulnerabilities
+  - Large language model (LLM) vulnerabilities
+[Exam Tips]
+- Remember that a vulnerability is a weakness while an exploit is the technique that takes advantage of it; the two terms are distinct and frequently tested together.
+- Objective 2.4 is about identifying and categorizing vulnerability types and attack surfaces, so be able to match a described weakness to its correct category.
+
+=== LESSON L193 | Legacy and Rogue Systems (OBJ. 2.4) | PDF page 210 ===
+[Key Takeaways]
+- Legacy and rogue systems are devices and software that fall outside proper IT lifecycle management, because they are too old to support, unmanaged, or never authorized. They create blind spots that attackers exploit.
+- There are six categories of legacy and rogue systems to know.
+  - Unsupported products: hardware or software the vendor has stopped supporting, so no more security patches, bug fixes, or technical support (e.g., Windows Server 2012/2012 R2 reached end-of-support in October 2023).
+  - Unpatched systems: still supported by the vendor, but the available patches have not been applied, leaving a known fixable flaw exposed.
+  - Obsolete systems: functionally replaced by newer alternatives even if they still work, and often cannot run modern security tools or encryption.
+  - Unmanaged systems: connected to the network but not enrolled in patch management, EDR, or vulnerability scanning, so they are invisible to security teams.
+  - Rogue devices: hardware connected to the network without authorization, bypassing normal onboarding controls.
+  - Shadow IT: technology, software, or cloud services used for business without IT knowledge or approval, bypassing DLP, access reviews, baselines, and offboarding.
+- An unpatched system differs from an unsupported one in that the fix exists but was not installed. The MOVEit Transfer breach (2023) and Ivanti Connect Secure flaws (2024) showed organizations being compromised because they failed to apply released patches quickly.
+- Mitigations include maintaining an accurate asset inventory, deploying network access control to block unauthorized devices, performing rogue device detection, setting a clear shadow IT policy with an easy approval path, and isolating legacy systems with network segmentation to limit the blast radius.
+[Exam Tips]
+- Know the precise distinction between the six categories. Unsupported means the vendor no longer issues patches, while unpatched means patches exist but were not applied; obsolete means functionally replaced; unmanaged means not under enterprise tools.
+- If a question describes employees using cloud or SaaS tools without IT approval, the answer is shadow IT; an unauthorized device physically plugged into the network is a rogue device.
+
+=== LESSON L194 | Configuration Vulnerabilities (OBJ. 2.4) | PDF page 211 ===
+[Key Takeaways]
+- Configuration vulnerabilities come from how systems are set up and deployed rather than from flaws in the underlying code. They are usually caused by human error or by leaving default settings in place, which also makes them highly preventable.
+- There are four categories of configuration vulnerabilities.
+  - Open ports and services: every open, network-exposed port is a potential entry point, such as Remote Desktop Protocol (RDP) left open on port 3389.
+  - Misconfiguration: any setting not optimally tuned for security, including default credentials, overly permissive shares, weak encryption settings, unnecessary admin privileges, and debug modes left on in production.
+  - Exposed public repositories: public code repos (GitHub, GitLab, Bitbucket) where developers accidentally commit secrets like API keys, connection strings, and AWS credentials.
+  - Exposed public object storage: cloud storage buckets (Amazon S3, Azure Blob Storage, Google Cloud Storage) accidentally left publicly accessible.
+- The Capital One breach (2019) was caused by a misconfigured web application firewall on AWS that exposed over 100 million customer records, illustrating how a small misconfiguration can have massive consequences.
+- Once a secret is committed to a public repository, you must assume automated bots have scraped it within minutes, so any exposed secret must be rotated immediately.
+- Mitigations include establishing secure baseline configurations, automating enforcement with tools like Ansible or Puppet or infrastructure as code, running regular configuration audits and vulnerability scans, integrating secrets scanning and cloud security posture management into pipelines, and training staff on secure configuration.
+[Exam Tips]
+- Configuration vulnerabilities are not flaws in the software itself; they result from deployment choices, which is the key distinction from code vulnerabilities on the exam.
+- Default usernames and passwords, unnecessary open ports, public S3 buckets, and secrets in public repos are all classic misconfiguration triggers; the fix is secure baselines, private-by-default storage, and continuous posture management.
+
+=== LESSON L195 | Application Vulnerabilities (OBJ. 2.4) | PDF page 212 ===
+[Key Takeaways]
+- Application vulnerabilities are weaknesses in how an application processes data, handles concurrent operations, or trusts external inputs and updates. The two main types are race conditions and malicious update attacks.
+- A race condition occurs when the outcome of an operation depends on the precise timing or sequence of events, allowing an attacker to exploit the gap between when a resource is checked and when it is used.
+  - Time-of-check (TOC) is the moment the application verifies the state of a resource, such as checking whether an account has enough funds.
+  - Time-of-use (TOU) is the moment the application actually uses that resource, such as performing the money transfer.
+- By inserting a transaction in the window between TOC and TOU, an attacker can make the application act on stale state; this has been used to drain accounts and bypass file permissions. The Dirty COW Linux kernel flaw exploited a copy-on-write race condition for privilege escalation.
+- Race conditions are prevented with proper synchronization controls such as mutexes, semaphores, and atomic operations that lock a resource from the moment it is checked through the moment it is used, supported by code reviews and concurrency testing.
+- A malicious update attack is when a threat actor compromises a legitimate software update channel to push malware to everyone who installs the update, abusing the trust users place in update mechanisms. The SolarWinds Orion compromise (Sunburst backdoor, APT29, December 2020) affected roughly 18,000 organizations; the 3CX (2023) and XZ Utils (2024) incidents are similar.
+- Defenses against malicious updates include verifying digital signatures on every update, using software bill of materials (SBOM) tracking, deploying EDR to watch for unusual post-update behavior, and staging updates in a test environment before production.
+[Exam Tips]
+- Memorize TOC (time-of-check) and TOU (time-of-use); a scenario describing an exploit in the gap between checking and using a resource is a race condition, also called a TOCTOU flaw.
+- SolarWinds/Sunburst is the canonical example of a malicious update (supply chain) attack; the defense keyword is verifying digital signatures on updates.
+
+=== LESSON L196 | Code Vulnerabilities (OBJ. 2.4) | PDF page 213 ===
+[Key Takeaways]
+- Code vulnerabilities are flaws in the source code itself, written by developers, and cannot be fixed by changing a setting; they must be fixed by editing and redeploying the code. The two categories are hardcoded secrets and unsafe exception handling.
+- A hardcoded secret is any sensitive credential written directly into source code, including passwords, API keys, encryption keys, OAuth tokens, database connection strings, certificates, and SSH keys. Developers often add them during testing and forget to remove them before pushing the code.
+- Once a secret is in source code, anyone with access to that code can read it; in a public repository the entire internet can. The Toyota breach (2022) involved an access key posted to a public GitHub repo that sat for nearly five years, and the Uber breach (2022) partly involved hardcoded credentials.
+- Hardcoded secrets are mitigated with a dedicated secrets management solution such as HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault, referenced at runtime, plus pre-commit and CI secret scanning. Any secret found in code must be considered compromised and rotated immediately.
+- Unsafe exception handling means the application either fails to handle errors properly or handles them in a way that leaks information or destabilizes the application.
+  - Verbose error messages returned to the user that expose stack traces, database queries, internal file paths, and configuration details.
+  - Exceptions swallowed silently, hiding that something serious went wrong.
+  - Fail-open behavior, where an exception in a security check defaults to granting access rather than denying it.
+- Mitigations for unsafe exception handling include catching exceptions at the appropriate layer, logging full details internally but returning only generic messages to clients, and making security-critical code paths fail closed by default so access is denied when anything unexpected happens.
+[Exam Tips]
+- Verbose error messages that leak stack traces or full SQL queries are a hallmark of unsafe exception handling and often lead directly to SQL injection; security checks should fail closed, not fail open.
+- A secret found anywhere in source code must be treated as compromised and rotated immediately, even if you believe no one else has seen it.
+
+=== LESSON L197 | OS and Virtualization Vulnerabilities (OBJ. 2.4) | PDF page 214 ===
+[Key Takeaways]
+- Operating systems and hypervisors sit at the foundation of everything that runs on top of them, so a flaw at this layer can affect every application above it.
+- OS-based vulnerabilities are usually kernel flaws and privilege escalation paths.
+  - A kernel flaw is a bug in the core of the OS; because the kernel runs at the highest privilege, code executed there owns the entire system (e.g., PrintNightmare in 2021, the Linux pwnkit/polkit flaw disclosed in 2022).
+  - A privilege escalation path is a sequence an attacker uses to move from a low-privilege account to a higher one such as administrator, SYSTEM, or root, often combining an OS flaw with a misconfiguration.
+- Virtualization lets one physical server run multiple virtual machines, each with its own OS, while the hypervisor creates the VMs and enforces isolation between them. Because clouds and data centers depend heavily on virtualization, flaws here have outsized impact.
+- The major virtualization vulnerabilities are VM escape, hypervisor flaws, and shared-resource attacks.
+  - VM escape: an attacker breaks out of a guest VM to reach the hypervisor or other VMs on the same host, potentially breaking isolation between separate cloud tenants (e.g., Venom in 2015, CVE-2024-22252 use-after-free in VMware ESXi).
+  - Hypervisor flaws: vulnerabilities in the hypervisor software itself (VMware ESXi, Hyper-V, KVM, Xen); ransomware groups like Akira and Black Basta targeted ESXi to encrypt all VMs on a host at once.
+  - Shared-resource attacks: side-channel attacks like Spectre, Meltdown, L1 Terminal Fault, and Downfall (2023) leak data between VMs through shared CPU caches and memory.
+- Mitigations include aggressive patching of both OS and hypervisors, baseline hardening, EDR, application allow-listing, least privilege, restricting hypervisor management access, segmenting management networks, applying CPU microcode updates, and avoiding mixing high- and low-sensitivity workloads on the same host.
+[Exam Tips]
+- VM escape is the most-tested virtualization concept: an attacker breaking out of a guest VM to reach the hypervisor or other tenants. Side-channel attacks (Spectre, Meltdown) are shared-resource attacks exploiting shared hardware.
+- A scenario describing a low-privilege user gaining administrator, SYSTEM, or root access is privilege escalation, often combining a kernel flaw with a misconfiguration.
+
+=== LESSON L198 | Cryptographic Vulnerabilities (OBJ. 2.4) | PDF page 215 ===
+[Key Takeaways]
+- Cryptographic vulnerabilities are weaknesses in the algorithms, key sizes, implementations, or protocols used to provide confidentiality, integrity, and authentication. One wrong detail can collapse the whole system. There are four categories: weak algorithms, small key sizes, improper implementations, and broken protocols.
+- Weak algorithms have been mathematically broken or have practical attacks against them. DES uses a 56-bit key that modern computers brute force in minutes, and even Triple DES (3DES) was disallowed by NIST for new applications in 2024; the replacement is AES with a 128-bit key or larger. MD5 (128-bit digest) and SHA-1 are broken by collision attacks; use SHA-256, SHA-384, or SHA-512.
+- Small key sizes let an attacker brute force every possible key even with a strong algorithm. Use at least 128-bit (256-bit preferred) keys for AES, at least 2048-bit (3072 or 4096 recommended) for RSA, and elliptic curve options like P-256 or Curve25519; NIST standardized the first three post-quantum algorithms in 2024.
+- Improper implementations can defeat strong crypto through predictable random number generators, reused initialization vectors, timing or power side channels, or insecure ECB mode. Heartbleed in OpenSSL let attackers read up to 64 KB of server memory including private keys.
+- Broken protocols can fail even when the underlying algorithms are sound. SSL 2.0 and 3.0 are deprecated (POODLE attacked SSL 3.0), TLS 1.0 and 1.1 were deprecated by the IETF in 2021 leaving only TLS 1.2 and 1.3, WEP can be cracked in minutes, and WPA3 is now the gold standard for wireless.
+- Mitigations include following current NIST and industry guidance on algorithms and key sizes, planning for cryptographic agility, using vetted libraries instead of writing your own crypto, enforcing minimum protocol versions, and regularly scanning for deprecated algorithms.
+[Exam Tips]
+- Know the weak-versus-strong pairs cold: DES/3DES are replaced by AES, MD5/SHA-1 are replaced by SHA-256/384/512, SSL and TLS 1.0/1.1 are replaced by TLS 1.2/1.3, and WEP/WPA are replaced by WPA3.
+- Cryptography only works when every layer is strong, so any single weakness, whether a weak algorithm, short key, bad implementation, or broken protocol, is enough to compromise the whole chain.
+
+=== LESSON L199 | Zero-day Vulnerabilities (OBJ. 2.4) | PDF page 216 ===
+[Key Takeaways]
+- A zero-day vulnerability is a flaw in software or hardware that is unknown to the vendor and has no patch available at the time it is being exploited. The name reflects that the developer has had zero days to fix it.
+- The term zero-day is used three ways, and context determines the meaning.
+  - A zero-day vulnerability is the flaw itself.
+  - A zero-day exploit is the working code or technique that takes advantage of the flaw.
+  - A zero-day attack is the actual incident in which an attacker uses the exploit against a real target.
+- Zero-days are especially dangerous for three reasons: there is no patch, so even fully updated systems are vulnerable; there is usually no signature, so signature-based defenses miss them; and there is no vendor or community awareness, so no public mitigation guidance exists.
+- Zero-days are expensive to develop and are typically reserved for high-value targets, with nation-state actors, advanced ransomware crews, and commercial spyware vendors as the main buyers. Brokers like Zerodium have offered millions for exploits against iOS, Android, Chrome, and WhatsApp.
+- Major recent zero-days include Log4Shell (December 2021, CVSS 10 in Apache Log4j), the Ivanti Connect Secure flaws (2024), and the MOVEit Transfer zero-day exploited by Cl0p (2023). Volt Typhoon and Salt Typhoon (China-attributed) used zero-days for strategic pre-positioning in U.S. critical infrastructure and telecom carriers.
+- Because you cannot patch a zero-day, defense relies on layered, behavior-based controls: defense in depth, EDR and NDR, behavior-based analytics, application allow-listing, least privilege, network segmentation, and threat intelligence.
+[Exam Tips]
+- A zero-day is defined by being unknown to the vendor and unpatched at the time of exploitation; the key trap is that signature-based and patch-based defenses cannot stop it, so the correct answer emphasizes behavioral and layered defenses.
+- Distinguish zero-day vulnerability (the flaw), zero-day exploit (the technique), and zero-day attack (the incident) when the question hinges on terminology.
+
+=== LESSON L200 | Credential and Identity Provider Vulnerabilities (OBJ. 2.4) | PDF page 217 ===
+[Key Takeaways]
+- Identity has become the new perimeter, so when credentials go stale or the identity system has a flaw, attackers simply log in with a valid credential instead of breaking in.
+- An unmanaged credential is not tracked, rotated, or monitored under identity governance, while a stale credential has existed too long without updating, often belonging to a former employee, old contractor, abandoned service account, or retired application. The 2024 Snowflake-related incidents abused valid stolen credentials on tenants lacking MFA to exfiltrate data from brands like AT&T and Ticketmaster.
+- Service accounts, API keys, personal access tokens, OAuth refresh tokens, and SSH keys are major sources of stale credential risk because they have powerful privileges, rarely get rotated, and often have no owner.
+- An identity provider (IdP) authenticates users and issues tokens or assertions that other applications trust, such as Microsoft Entra ID, Okta, Ping Identity, and AWS IAM Identity Center, typically using SAML and OAuth 2.0 with OpenID Connect for single sign-on (SSO). Compromising the IdP compromises everything those applications trust.
+- Key identity provider vulnerabilities include SAML and OAuth flaws, federation trust weaknesses, and SSO compromise.
+  - A golden SAML attack lets an attacker who has the SAML signing key forge assertions that look legitimate to every relying application.
+  - OAuth flaws abuse misconfigured redirect URIs, steal refresh tokens, or trick users into granting malicious apps long-lived access.
+  - Federation trust weaknesses occur when an organization trusts a partner IdP without strong controls, so a partner compromise grants the attacker trusted access.
+  - SSO compromise is the worst case, letting an attacker pivot into every connected application (e.g., the 2023 Okta support case management breach that exposed session tokens in HAR files).
+- Mitigations include enforcing phishing-resistant MFA on every admin account, device binding and conditional access for session tokens, monitoring for impossible travel, scrubbing HAR files for tokens, reviewing federation trusts, rotating SAML signing keys, and a strong identity governance program with access reviews and immediate offboarding.
+[Exam Tips]
+- Stale and unmanaged credentials, especially unrotated service accounts and access for departed employees, are prime targets; the mitigation keywords are identity governance, access reviews, automatic disabling of dormant accounts, and immediate offboarding.
+- Because an IdP and SSO sit at the center of trust, a single IdP compromise (golden SAML, stolen OAuth/session tokens) cascades to all connected applications; phishing-resistant MFA is the top defense.
+
+=== LESSON L201 | Wireless Vulnerabilities (OBJ. 2.4) | PDF page 218 ===
+[Key Takeaways]
+- Wireless signals travel through open air, so anyone in range with the right antenna can intercept them, and many wireless protocols were designed with limited security. Six technologies are covered: Wi-Fi, Bluetooth, Zigbee, Z-Wave, NFC, and RFID.
+- Wi-Fi vulnerabilities include weak encryption, rogue access points, and evil twins. WEP is completely broken and crackable in minutes, WPA2 is vulnerable to KRACK (2017), and even WPA3 had the Dragonblood flaws (2019). A rogue access point is an unauthorized AP on the network, while an evil twin mimics a legitimate network to harvest credentials. Defend with WPA3, 802.1X enterprise authentication, and wireless intrusion prevention systems.
+- Bluetooth vulnerabilities include insecure pairing and eavesdropping plus named attacks such as bluejacking, bluesnarfing, bluebugging, BlueBorne, and the BLUFFS attack (2023). Keep Bluetooth off when not in use, set devices to non-discoverable, only pair with trusted devices, and avoid pairing in untrusted environments.
+- Zigbee and Z-Wave are low-powered mesh and home-automation protocols for IoT devices. Zigbee has flaws in its key exchange and replay protections, and older Z-Wave used the weak S0 framework while newer devices use the stronger S2 framework. Mitigate by using modern devices with strong encryption, segmenting IoT onto a separate network, and applying firmware updates.
+- NFC is a very short-range technology (a few centimeters) used for contactless payments and ID cards; it is vulnerable to skimming and relay attacks where two devices extend the effective range. Use shielded sleeves and tokenization, as Apple Pay and Google Pay do, to avoid sending the actual card number.
+- RFID is used for inventory, access badges, and passports; many older systems used weak or no encryption, allowing badge cloning from a few feet away. Mitigate with encrypted credential technologies like HID Seos or DESFire EV3, RFID-blocking sleeves, and pairing badges with PINs or biometrics.
+[Exam Tips]
+- Know the encryption progression for Wi-Fi: WEP and WPA are broken, WPA2 is vulnerable to KRACK, and WPA3 is the current standard. Distinguish a rogue access point (unauthorized AP) from an evil twin (an AP impersonating a legitimate network).
+- Match each protocol to its range and risk: NFC is centimeters and faces relay attacks, RFID badges can be cloned at a distance, and Bluetooth attacks have distinct names (bluejacking, bluesnarfing, bluebugging, BlueBorne).
+
+=== LESSON L202 | Mobile Vulnerabilities (OBJ. 2.4) | PDF page 219 ===
+[Key Takeaways]
+- Mobile devices are central to work and hold email, MFA prompts, documents, and cloud access, which makes them high-value targets. The main mobile vulnerabilities are BYOD risks, mobile malware, jailbroken and rooted devices, and side-loaded apps.
+- BYOD (Bring Your Own Device) lets employees use personal devices for corporate resources, but the organization no longer fully controls the device, so personal apps sit alongside corporate data and removing corporate data at offboarding is difficult. Mitigate with mobile device management (MDM) plus mobile application management (MAM) to create a managed work container that can be wiped independently of personal data.
+- Mobile malware includes banking trojans, spyware, adware, and ransomware. Pegasus (NSO Group) and Predator (Intellexa) spyware target journalists and officials, and Android banking trojans like SharkBot, Anubis, and Hook spread through fake and side-loaded apps. Mobile malware can capture MFA text messages, record keystrokes, exfiltrate files, and turn on the camera and microphone.
+- Jailbreaking (iOS) and rooting (Android) bypass the manufacturer's built-in security restrictions to gain administrative access to the OS, stripping away security boundaries and leaving the device open to malware. A jailbroken or rooted device cannot be trusted for sensitive work, and most MDM solutions can detect and block them.
+- Side-loading installs apps from outside the official app store, bypassing the store's review process so there is no guarantee the app is malware-free. Android banking trojans often trick users into side-loading via phishing texts posing as delivery or banking alerts. Mitigate by disabling side-loading through MDM, training users to use only official stores, and using mobile threat defense.
+- An effective mobile security program combines MDM for configuration baselines and remote wipe, mobile threat defense, conditional access that checks device posture, mandatory device encryption, automatic patch enforcement, strong screen locks, and clear acceptable use policies.
+[Exam Tips]
+- Match the term to the platform: jailbreaking is iOS and rooting is Android, but both bypass built-in OS security and should be blocked from corporate access by MDM.
+- Side-loaded apps bypass official app store review and are a top malware delivery method; the BYOD mitigation keyword is MDM combined with MAM to create a wipeable managed work container.
+
+=== LESSON L203 | LLM Vulnerabilities (OBJ. 2.4) | PDF page 220 ===
+[Key Takeaways]
+- Large language models (LLMs) are the AI systems behind tools like ChatGPT, Claude, Gemini, and Copilot, and their rapid adoption in chatbots, productivity assistants, and code tools has created a new and fast-evolving attack surface. The four concepts to know are training data exposure, prompt injection susceptibility, hallucinations, and data leakage.
+- Training data exposure happens because models are trained on massive datasets that may accidentally include sensitive information, and fragments can sometimes be coaxed back out through crafted prompts. Extraction attacks against ChatGPT have recovered training data verbatim, and the risk sharpens for organizations that fine-tune models on confidential data without proper access controls.
+- Prompt injection is the attack where an adversary inserts malicious instructions into the input an LLM processes to override its intended behavior. It can be direct from a user or indirect through content the model is asked to summarize, such as a webpage or email. Prompt injection is to LLMs what SQL injection is to databases and is the top item in the OWASP Top Ten for LLM applications.
+- A hallucination is when an LLM confidently generates information that is wrong or fabricated. Attackers register domains and publish malicious packages with names that LLMs hallucinate, so developers who blindly trust the model install malware, a growing supply chain risk called slopsquatting.
+- Data leakage is sensitive information ending up where it should not because of how the LLM is integrated, such as employees pasting confidential data or source code into a public chatbot, or an internal assistant surfacing one user's data to another because of poor session isolation.
+- Mitigations include treating LLM inputs as untrusted, keeping the LLM's privileges as narrow as possible, sanitizing and filtering inputs and outputs, monitoring for anomalous prompt patterns, educating users about what not to paste into public tools, and choosing enterprise AI offerings with contractual protections against training on your data.
+[Exam Tips]
+- Prompt injection is the most-tested LLM vulnerability and is the LLM equivalent of SQL injection, topping the OWASP Top Ten for LLM applications; the defense is treating all LLM input as untrusted and applying least privilege.
+- Distinguish the four concepts: training data exposure leaks data the model learned, hallucinations are confident fabrications (leading to slopsquatting), and data leakage is sensitive data escaping through how the LLM is used in a workflow.
+
+=== LESSON L204 | Section Review | PDF page 221 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

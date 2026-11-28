@@ -1,0 +1,1173 @@
+{
+  "schema_version": 1,
+  "chapter": "ch03",
+  "lessons": [
+    {
+      "lesson_id": "L021",
+      "summary_vi": [
+        "Threat actor là bất kỳ cá nhân hay tổ chức nào chịu trách nhiệm cho hành động, cố ý hoặc vô tình, có khả năng gây hại cho tổ chức.",
+        "Ba thuộc tính cốt lõi: internal vs external, mức tài nguyên và nguồn vốn, mức sophistication và capability.",
+        "Các loại chính: unskilled attacker, hacktivist, organized crime, nation-state, insider threat, competitor và accidental actor.",
+        "Vòng đời mối đe dọa đi từ reconnaissance đến action on objectives và được đo bằng likelihood và impact."
+      ],
+      "summary_ja": [
+        "脅威アクターとは、意図的か偶発的かを問わず、組織に害を及ぼす可能性のある行為の責任を負う個人または主体です。",
+        "3つの中核属性は、内部か外部か、リソースと資金のレベル、高度さと能力のレベルです。",
+        "主な種類は、未熟な攻撃者、ハクティビスト、組織犯罪、国家主体、内部脅威、競合他社、偶発的アクターです。",
+        "脅威ライフサイクルはreconnaissanceからaction on objectivesまで進み、可能性と影響で評価されます。"
+      ],
+      "terms": [
+        {
+          "en": "threat actor",
+          "ja": "脅威アクター",
+          "vi": "Tác nhân đe dọa",
+          "def_en": "Any individual or entity responsible for an action, whether intentional or accidental, that has the potential to harm an organization's security or its data.",
+          "def_ja": "意図的か偶発的かを問わず、組織のセキュリティやデータに害を及ぼす可能性のある行為に責任を持つ個人または主体です。",
+          "def_vi": "Bất kỳ cá nhân hay thực thể nào chịu trách nhiệm cho hành động, cố ý hoặc vô tình, có khả năng gây hại cho an ninh hay dữ liệu của tổ chức.",
+          "source_quote": "A threat actor is any individual or entity responsible for an action, whether intentional or accidental"
+        },
+        {
+          "en": "Hacktivists",
+          "ja": "ハクティビスト",
+          "vi": "Hacktivist (tin tặc vì mục đích chính trị/xã hội)",
+          "def_en": "Attackers driven by political, social, or environmental ideologies.",
+          "def_ja": "政治的、社会的、環境的なイデオロギーに突き動かされる攻撃者です。",
+          "def_vi": "Kẻ tấn công bị thúc đẩy bởi hệ tư tưởng chính trị, xã hội hoặc môi trường.",
+          "source_quote": "Hacktivists: attackers driven by political, social, or environmental ideologies."
+        },
+        {
+          "en": "Insider threats",
+          "ja": "内部脅威",
+          "vi": "Mối đe dọa từ bên trong",
+          "def_en": "Actors originating from within the organization, motivated by revenge, bribery, or carelessness.",
+          "def_ja": "組織内部から生じるアクターで、復讐、買収、不注意が動機となります。",
+          "def_vi": "Tác nhân xuất phát từ bên trong tổ chức, với động cơ là trả thù, hối lộ hoặc bất cẩn.",
+          "source_quote": "Insider threats: actors originating from within the organization, motivated by revenge, bribery, or carelessness."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sophistication",
+          "ipa": "/səˌfɪstɪˈkeɪʃən/",
+          "pos": "noun",
+          "vi": "mức độ tinh vi",
+          "ja": "高度さ、洗練度",
+          "source_quote": "internal versus external, level of resources and funding, and level of sophistication and capability"
+        },
+        {
+          "word": "readily",
+          "ipa": "/ˈrɛdɪli/",
+          "pos": "adv",
+          "vi": "một cách dễ dàng, sẵn có",
+          "ja": "容易に、すぐに",
+          "source_quote": "individuals with limited technical expertise who use readily available tools and downloaded scripts."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "Which set lists the three core attributes used to differentiate one threat actor from another?",
+          "choices": [
+            "Motivation, location, and malware family",
+            "Internal versus external, level of resources and funding, and level of sophistication and capability",
+            "Reconnaissance, delivery, and exploitation",
+            "Likelihood, impact, and risk rating"
+          ],
+          "answer": [1],
+          "explain_vi": "Ba thuộc tính cốt lõi là internal/external, tài nguyên và nguồn vốn, sophistication và capability.",
+          "choice_notes_vi": [
+            "Sai: motivation không phải thuộc tính trong bộ ba này.",
+            "Đúng: đây chính là ba thuộc tính cốt lõi.",
+            "Sai: đây là các giai đoạn của vòng đời mối đe dọa.",
+            "Sai: đây là các thước đo đánh giá mối đe dọa."
+          ],
+          "source_quote": "The three core threat actor attributes used to differentiate one actor from another are internal versus external, level of resources and funding, and level of sophistication and capability."
+        },
+        {
+          "type": "single",
+          "stem": "An employee accidentally exposes customer data with no malicious intent. How should this person be classified?",
+          "choices": [
+            "Not a threat actor, because there was no malicious intent",
+            "A hacktivist",
+            "A nation-state actor",
+            "Still a threat actor, because accidental actors qualify even with no malicious intent"
+          ],
+          "answer": [3],
+          "explain_vi": "Threat actor được định nghĩa bởi khả năng gây hại, nên actor vô ý vẫn đủ điều kiện.",
+          "choice_notes_vi": [
+            "Sai: không có ý đồ xấu vẫn là threat actor.",
+            "Sai: hacktivist có động cơ ý thức hệ.",
+            "Sai: nation-state được chính phủ bảo trợ.",
+            "Đúng: accidental actor vẫn đủ điều kiện."
+          ],
+          "source_quote": "accidental actors still qualify even with no malicious intent"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L022",
+      "summary_vi": [
+        "Hiểu động cơ giúp dự đoán ai sẽ tấn công, lấy gì và làm gì với nó.",
+        "Financial gain là động cơ phổ biến nhất; đòi Bitcoin là dấu hiệu động cơ tài chính.",
+        "Espionage là thu thập thông tin lặng lẽ trong nhiều năm; double extortion đánh cắp dữ liệu trước rồi mới mã hóa.",
+        "NotPetya là ví dụ điển hình của fear and chaos: giả ransomware nhưng thực chất phá hủy dữ liệu."
+      ],
+      "summary_ja": [
+        "動機を理解すると、誰が攻撃し、何を奪い、それをどうするかを予測できます。",
+        "金銭的利益はサイバー犯罪で最も一般的な動機で、ビットコインの要求は金銭目的を示します。",
+        "スパイ活動は何年も発見されずに情報を集めることを目指し、二重恐喝は先にデータを盗んでから暗号化します。",
+        "NotPetyaは恐怖と混乱の典型例で、ランサムウェアを装いながらデータ破壊を目的としていました。"
+      ],
+      "terms": [
+        {
+          "en": "double extortion",
+          "ja": "二重恐喝",
+          "vi": "Tống tiền kép",
+          "def_en": "Steals data first, then encrypts systems, then threatens to publish on a leak site.",
+          "def_ja": "まずデータを盗み、次にシステムを暗号化し、さらにリークサイトでの公開を脅します。",
+          "def_vi": "Đánh cắp dữ liệu trước, sau đó mã hóa hệ thống, rồi đe dọa công bố trên leak site.",
+          "source_quote": "double extortion steals data first, then encrypts systems, then threatens to publish on a leak site"
+        },
+        {
+          "en": "Espionage",
+          "ja": "スパイ活動",
+          "vi": "Gián điệp",
+          "def_en": "Quietly gathering information for strategic advantage, usually for a government.",
+          "def_ja": "戦略的優位を得るために、通常は政府のために、静かに情報を収集することです。",
+          "def_vi": "Lặng lẽ thu thập thông tin để có lợi thế chiến lược, thường cho một chính phủ.",
+          "source_quote": "Espionage is quietly gathering information for strategic advantage, usually for a government"
+        },
+        {
+          "en": "NotPetya",
+          "ja": "NotPetya",
+          "vi": "NotPetya (wiper giả ransomware)",
+          "def_en": "A 2017 wiper that masqueraded as ransomware but was designed to destroy data rather than collect ransom.",
+          "def_ja": "ランサムウェアを装っていましたが、身代金の回収ではなくデータ破壊を目的に設計された2017年のワイパーです。",
+          "def_vi": "Wiper năm 2017 giả dạng ransomware nhưng được thiết kế để phá hủy dữ liệu thay vì thu tiền chuộc.",
+          "source_quote": "the 2017 NotPetya wiper that masqueraded as ransomware but was designed to destroy data rather than collect ransom"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "masqueraded",
+          "ipa": "/ˌmæskəˈreɪdɪd/",
+          "pos": "verb",
+          "vi": "giả dạng, đội lốt",
+          "ja": "装った",
+          "source_quote": "the 2017 NotPetya wiper that masqueraded as ransomware but was designed to destroy data rather than collect ransom"
+        },
+        {
+          "word": "rationalizing",
+          "ipa": "/ˈræʃənəˌlaɪzɪŋ/",
+          "pos": "verb",
+          "vi": "biện minh, hợp lý hóa",
+          "ja": "正当化する",
+          "source_quote": "Ethical: rationalizing unauthorized attacks as morally justified."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A malicious program looks like ransomware, but analysis shows it was designed only to destroy data. Which motivation best fits?",
+          "choices": [
+            "Financial gain",
+            "Fear and chaos",
+            "Notoriety",
+            "Espionage"
+          ],
+          "answer": [1],
+          "explain_vi": "NotPetya giả ransomware nhưng chỉ để phá hủy, đúng với fear and chaos.",
+          "choice_notes_vi": [
+            "Sai: mục đích không phải thu tiền chuộc.",
+            "Đúng: tấn công thuần gây rối loạn.",
+            "Sai: notoriety là khoe khoang, thường ở unskilled attacker.",
+            "Sai: espionage là lặng lẽ thu thập thông tin."
+          ],
+          "source_quote": "so disruption rather than payment was the true motive"
+        },
+        {
+          "type": "single",
+          "stem": "A ransom note demands payment in Bitcoin. Which motivation does this keyword signal?",
+          "choices": [
+            "Influence",
+            "Revenge",
+            "Financial motive",
+            "War"
+          ],
+          "answer": [2],
+          "explain_vi": "Yêu cầu thanh toán bằng Bitcoin báo hiệu động cơ tài chính.",
+          "choice_notes_vi": [
+            "Sai: influence là định hướng dư luận.",
+            "Sai: revenge là hành vi của insider bất mãn.",
+            "Đúng: Bitcoin gợi động cơ tài chính.",
+            "Sai: war là xung đột mạng giữa các quốc gia."
+          ],
+          "source_quote": "A demand for Bitcoin payment signals a financial motive."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L023",
+      "summary_vi": [
+        "Attributes mô tả actor làm được gì và hoạt động từ đâu, còn motivation mô tả vì sao họ tấn công.",
+        "External actor không có tài khoản hợp lệ; internal actor đã có quyền truy cập hợp lệ và nguy hiểm vì công cụ thường canh perimeter.",
+        "Nation-state có nguồn lực tốt nhất và sophistication cao nhất; SolarWinds là ví dụ.",
+        "Biện pháp kiểm soát phải tương xứng với mối đe dọa."
+      ],
+      "summary_ja": [
+        "属性は何ができ、どこから活動するかを表し、動機はなぜ攻撃するかを表します。",
+        "外部アクターは正規のアカウントを持たず、内部アクターは正規のアクセスを持ち、境界防御が内部者を監視しないため危険です。",
+        "国家主体は最も資源が豊富で高度であり、SolarWindsがその例です。",
+        "対策は脅威に合わせる必要があります。"
+      ],
+      "terms": [
+        {
+          "en": "external threat actor",
+          "ja": "外部の脅威アクター",
+          "vi": "Tác nhân đe dọa bên ngoài",
+          "def_en": "Operates from outside the organization with no badge or account and must gain entry through phishing, exploiting public-facing vulnerabilities, or stealing credentials.",
+          "def_ja": "組織外部から活動しバッジもアカウントも持たず、フィッシング、公開された脆弱性の悪用、認証情報の窃取で侵入する必要があります。",
+          "def_vi": "Hoạt động từ bên ngoài, không có thẻ hay tài khoản, phải xâm nhập qua phishing, khai thác lỗ hổng công khai hoặc đánh cắp thông tin xác thực.",
+          "source_quote": "An external threat actor operates from outside the organization with no badge or account"
+        },
+        {
+          "en": "internal threat actor",
+          "ja": "内部の脅威アクター",
+          "vi": "Tác nhân đe dọa bên trong",
+          "def_en": "Already has legitimate access, such as an employee, contractor, vendor with VPN credentials, or cleaning crew with physical access.",
+          "def_ja": "従業員、契約社員、VPN認証情報を持つベンダー、物理アクセスを持つ清掃員など、すでに正規のアクセスを持ちます。",
+          "def_vi": "Đã có quyền truy cập hợp lệ, như nhân viên, nhà thầu, vendor có VPN hoặc nhân viên vệ sinh có quyền vào vật lý.",
+          "source_quote": "An internal threat actor already has legitimate access"
+        },
+        {
+          "en": "Sophistication",
+          "ja": "高度さ",
+          "vi": "Mức độ tinh vi",
+          "def_en": "Describes how technically advanced the actor's tools and techniques are.",
+          "def_ja": "アクターのツールや技術がどれだけ技術的に高度かを表します。",
+          "def_vi": "Mô tả công cụ và kỹ thuật của actor tiên tiến đến mức nào.",
+          "source_quote": "Sophistication describes how technically advanced the actor's tools and techniques are"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "perimeter",
+          "ipa": "/pəˈrɪmɪtər/",
+          "pos": "noun",
+          "vi": "vành đai, ranh giới bảo vệ",
+          "ja": "境界",
+          "source_quote": "They are dangerous because most security tools watch the perimeter, not insiders"
+        },
+        {
+          "word": "reinvested",
+          "ipa": "/ˌriːɪnˈvɛstɪd/",
+          "pos": "adj",
+          "vi": "được tái đầu tư",
+          "ja": "再投資された",
+          "source_quote": "operate like businesses with affiliate programs and reinvested profits"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An external attacker steals credentials and logs in, appearing to be an insider. Which approach does the lesson say is used because of this blurred line?",
+          "choices": [
+            "Perimeter firewalling only",
+            "Zero trust",
+            "Ignoring the activity",
+            "Reducing resources and funding"
+          ],
+          "answer": [1],
+          "explain_vi": "Ranh giới mờ giữa insider và external khiến zero trust được sử dụng.",
+          "choice_notes_vi": [
+            "Sai: công cụ perimeter không thấy được insider.",
+            "Đúng: zero trust được dùng vì lý do này.",
+            "Sai: không phải cách xử lý.",
+            "Sai: không liên quan."
+          ],
+          "source_quote": "which is why zero trust is used"
+        },
+        {
+          "type": "single",
+          "stem": "Which controls does the lesson say defend against unskilled attackers?",
+          "choices": [
+            "Threat hunting and behavioral analytics",
+            "Network segmentation and dedicated incident response only",
+            "Purchasing zero-days",
+            "Patching, firewalling, and password hygiene"
+          ],
+          "answer": [3],
+          "explain_vi": "Unskilled attacker được chặn bằng patching, firewall và password hygiene; APT mới cần threat hunting.",
+          "choice_notes_vi": [
+            "Sai: dành cho APT.",
+            "Sai: dành cho APT.",
+            "Sai: đây là hành vi của kẻ tấn công, không phải biện pháp phòng thủ.",
+            "Đúng: đây là các biện pháp cho unskilled attacker."
+          ],
+          "source_quote": "patching, firewalling, and password hygiene defend against unskilled attackers"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L024",
+      "summary_vi": [
+        "Unskilled attacker (script kiddie) chạy công cụ và script do người khác viết mà không hiểu lỗ hổng.",
+        "Họ thường dùng DDoS, defacement và off-the-shelf malware; LOIC và booter/stresser sites là dấu hiệu nhận biết.",
+        "Động cơ là sự công nhận, cảm giác gây gián đoạn hoặc tò mò; họ mang tính cơ hội, không nhắm mục tiêu.",
+        "Dễ phòng thủ bằng patching, mật khẩu mạnh, MFA, firewall cơ bản và giám sát."
+      ],
+      "summary_ja": [
+        "未熟な攻撃者（スクリプトキディ）は、脆弱性を理解せず他人が作ったツールやスクリプトを実行します。",
+        "DDoS、改ざん、既製マルウェアが一般的で、LOICやbooter/stresserサイトが目印です。",
+        "動機は承認欲求、妨害の興奮、好奇心で、標的型ではなく日和見的です。",
+        "パッチ適用、強力なパスワード、多要素認証、基本的なファイアウォール、監視で防御しやすいです。"
+      ],
+      "terms": [
+        {
+          "en": "script kiddie",
+          "ja": "スクリプトキディ",
+          "vi": "Script kiddie (kẻ tấn công thiếu kỹ năng)",
+          "def_en": "An unskilled attacker who lacks the technical knowledge to develop their own tools and instead downloads and runs tools and scripts built by others.",
+          "def_ja": "自分でツールを開発する技術知識がなく、他人が作ったツールやスクリプトをダウンロードして実行する未熟な攻撃者です。",
+          "def_vi": "Kẻ tấn công thiếu kỹ năng, không tự phát triển công cụ mà tải và chạy công cụ, script do người khác viết.",
+          "source_quote": "An unskilled attacker, also called a script kiddie, lacks the technical knowledge to develop their own tools"
+        },
+        {
+          "en": "Low Orbit Ion Cannon",
+          "ja": "Low Orbit Ion Cannon（LOIC）",
+          "vi": "Công cụ DDoS miễn phí LOIC",
+          "def_en": "A classic free DDoS tool where the attacker enters a target IP or URL and clicks fire.",
+          "def_ja": "攻撃者が標的のIPまたはURLを入力して発射をクリックするだけの、古典的な無料DDoSツールです。",
+          "def_vi": "Công cụ DDoS miễn phí kinh điển, kẻ tấn công nhập IP hoặc URL mục tiêu rồi bấm fire.",
+          "source_quote": "The Low Orbit Ion Cannon (LOIC) is a classic free DDoS tool"
+        },
+        {
+          "en": "booter and stresser sites",
+          "ja": "ブーター／ストレッサーサイト",
+          "vi": "Trang booter và stresser",
+          "def_en": "Paid DDoS-as-a-service platforms usable by anyone with a credit card.",
+          "def_ja": "クレジットカードがあれば誰でも使える、有料のDDoSサービス型プラットフォームです。",
+          "def_vi": "Nền tảng DDoS-as-a-service trả phí, ai có thẻ tín dụng cũng dùng được.",
+          "source_quote": "They also use booter and stresser sites, paid DDoS-as-a-service platforms usable by anyone with a credit card."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "opportunistic",
+          "ipa": "/ˌɑːpərtuːˈnɪstɪk/",
+          "pos": "adj",
+          "vi": "mang tính cơ hội",
+          "ja": "日和見的な",
+          "source_quote": "they are opportunistic rather than targeted, scanning the internet for low-hanging fruit"
+        },
+        {
+          "word": "barrier to entry",
+          "ipa": "/ˈbæriər tu ˈɛntri/",
+          "pos": "phrase",
+          "vi": "rào cản gia nhập",
+          "ja": "参入障壁",
+          "source_quote": "automated, free tools lower the barrier to entry to nearly zero"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An analyst sees an attacker scanning the internet for easy targets using a free tool, motivated only by the thrill of disruption. Which actor is most likely?",
+          "choices": [
+            "Nation-state actor",
+            "Organized crime syndicate",
+            "Unskilled attacker",
+            "Competitor"
+          ],
+          "answer": [2],
+          "explain_vi": "Động cơ là sự công nhận, cảm giác gây gián đoạn hoặc tò mò, không phải tiền hay ý thức hệ, là dấu hiệu unskilled attacker.",
+          "choice_notes_vi": [
+            "Sai: nation-state có nguồn lực và kỹ năng cao.",
+            "Sai: organized crime vì tiền.",
+            "Đúng: công cụ miễn phí, cơ hội, vì sự hứng thú.",
+            "Sai: competitor nhắm đánh cắp trade secret."
+          ],
+          "source_quote": "Their motivations are recognition, the thrill of disruption, or curiosity rather than money or ideology"
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO defenses the lesson lists as effective against unskilled attackers.",
+          "choices": [
+            "Patching",
+            "Hoarding zero-days",
+            "Multi-factor authentication",
+            "Planting a logic bomb"
+          ],
+          "answer": [0, 2],
+          "explain_vi": "Patching và MFA nằm trong danh sách biện pháp phòng thủ dễ áp dụng.",
+          "choice_notes_vi": [
+            "Đúng: patching được liệt kê.",
+            "Sai: hoarding zero-days là hành vi của nation-state.",
+            "Đúng: MFA được liệt kê.",
+            "Sai: logic bomb là hành vi của insider."
+          ],
+          "source_quote": "They are easy to defend against with patching, strong passwords, multi-factor authentication, basic firewalling, and monitoring."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L025",
+      "summary_vi": [
+        "Hacktivist dùng kỹ năng kỹ thuật để thúc đẩy mục tiêu chính trị, xã hội hoặc ý thức hệ chứ không vì lợi nhuận.",
+        "Bốn phương pháp phổ biến: website defacement, DDoS, doxing và public data leak.",
+        "Năng lực rất đa dạng, từ cá nhân thiếu kỹ năng đến tập thể toàn cầu.",
+        "Anonymous là ví dụ hacktivist điển hình cần nhận biết trong kỳ thi."
+      ],
+      "summary_ja": [
+        "ハクティビストは、利益ではなく政治的・社会的・思想的な大義のために技術を使います。",
+        "一般的な手法は、Webサイト改ざん、DDoS、ドキシング、盗んだ機密データの公開の4つです。",
+        "能力は未熟な個人からグローバルな集団まで幅広いです。",
+        "Anonymousは試験で認識すべき代表的なハクティビストの例です。"
+      ],
+      "terms": [
+        {
+          "en": "hacktivist",
+          "ja": "ハクティビスト",
+          "vi": "Hacktivist",
+          "def_en": "An individual or group that uses technical skills to advance a political, social, or ideological cause rather than for personal gain or profit.",
+          "def_ja": "個人的利益や利益のためではなく、政治的・社会的・思想的な大義を推進するために技術を使う個人または集団です。",
+          "def_vi": "Cá nhân hoặc nhóm dùng kỹ năng kỹ thuật để thúc đẩy mục tiêu chính trị, xã hội hay ý thức hệ, không vì lợi ích cá nhân.",
+          "source_quote": "A hacktivist is an individual or group that uses technical skills to advance a political, social, or ideological cause"
+        },
+        {
+          "en": "Doxing",
+          "ja": "ドキシング",
+          "vi": "Doxing (công bố thông tin riêng tư)",
+          "def_en": "Collecting and publishing private information such as addresses, phone numbers, and financial records to invite real-world consequences.",
+          "def_ja": "住所、電話番号、金融記録などの個人情報を収集・公開し、現実世界での影響を招くことです。",
+          "def_vi": "Thu thập và công bố thông tin riêng tư như địa chỉ, số điện thoại, hồ sơ tài chính để gây hậu quả ngoài đời thực.",
+          "source_quote": "Doxing: collecting and publishing private information such as addresses, phone numbers, and financial records"
+        },
+        {
+          "en": "Website defacement",
+          "ja": "Webサイト改ざん",
+          "vi": "Phá giao diện website",
+          "def_en": "Digital graffiti replacing a homepage with a political message to embarrass the target and draw media attention.",
+          "def_ja": "ホームページを政治的メッセージに置き換える、デジタルの落書きで、標的を困らせメディアの注目を集めます。",
+          "def_vi": "Graffiti kỹ thuật số thay trang chủ bằng thông điệp chính trị để làm xấu mặt mục tiêu và thu hút truyền thông.",
+          "source_quote": "Website defacement: digital graffiti replacing a homepage with a political message"
+        },
+        {
+          "en": "Anonymous",
+          "ja": "アノニマス",
+          "vi": "Anonymous (nhóm hacktivist nổi tiếng)",
+          "def_en": "The best-known hacktivist group, a loosely affiliated collective active over twenty years that declared cyber war on Russia in 2022.",
+          "def_ja": "最もよく知られたハクティビスト集団で、20年以上活動する緩やかな集合体であり、2022年にロシアにサイバー戦争を宣言しました。",
+          "def_vi": "Nhóm hacktivist nổi tiếng nhất, tập thể liên kết lỏng lẻo hoạt động hơn hai mươi năm, tuyên bố chiến tranh mạng với Nga năm 2022.",
+          "source_quote": "The best-known hacktivist group is Anonymous, a loosely affiliated collective"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "embarrass",
+          "ipa": "/ɪmˈbɛrəs/",
+          "pos": "verb",
+          "vi": "làm xấu mặt",
+          "ja": "恥をかかせる",
+          "source_quote": "to embarrass the target and draw media attention"
+        },
+        {
+          "word": "canonical",
+          "ipa": "/kəˈnɑːnɪkəl/",
+          "pos": "adj",
+          "vi": "điển hình, chuẩn mực",
+          "ja": "代表的な、典型的な",
+          "source_quote": "Anonymous is the canonical hacktivist example to recognize on the exam."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A group replaces a government website's homepage with a political message to make a statement. Which actor does this scenario describe?",
+          "choices": [
+            "Organized crime",
+            "Insider threat",
+            "Competitor",
+            "Hacktivist"
+          ],
+          "answer": [3],
+          "explain_vi": "Defacement hoặc DDoS để tuyên bố quan điểm là dấu hiệu hacktivist.",
+          "choice_notes_vi": [
+            "Sai: organized crime vì tiền.",
+            "Sai: insider có truy cập hợp lệ bên trong.",
+            "Sai: competitor đánh cắp trade secret.",
+            "Đúng: động cơ ý thức hệ/chính trị/xã hội."
+          ],
+          "source_quote": "if a scenario describes website defacement or DDoS to make a statement, the answer is hacktivist"
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO of the four most common hacktivist methods.",
+          "choices": [
+            "Doxing",
+            "Selling zero-days to governments",
+            "Public release of stolen sensitive data",
+            "Running a ransomware-as-a-service affiliate program"
+          ],
+          "answer": [0, 2],
+          "explain_vi": "Bốn phương pháp: defacement, DDoS, doxing và public release of stolen data.",
+          "choice_notes_vi": [
+            "Đúng: doxing là một trong bốn phương pháp.",
+            "Sai: không nằm trong bốn phương pháp.",
+            "Đúng: public data leak là một trong bốn phương pháp.",
+            "Sai: RaaS là đặc trưng của organized crime."
+          ],
+          "source_quote": "The four most common hacktivist methods are website defacement, distributed denial-of-service attacks, doxing, and the public release of stolen sensitive data."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L026",
+      "summary_vi": [
+        "Organized crime là nhóm có cấu trúc, phạm tội mạng vì lợi ích tài chính.",
+        "Hoạt động như doanh nghiệp với vai trò chuyên biệt và vượt biên giới để gây khó cho cơ quan thực thi pháp luật.",
+        "Có năng lực kỹ thuật và nguồn lực cao; ví dụ Conti, LockBit, BlackCat, FIN7.",
+        "Ransomware-as-a-service với mô hình affiliate là dấu hiệu đặc trưng."
+      ],
+      "summary_ja": [
+        "組織犯罪は、金銭的利益のためにサイバー犯罪を行う、調整された構造的な集団です。",
+        "専門的な役割を持つ企業のように運営され、法執行を妨げるため国境をまたいで活動します。",
+        "技術力と資源が高く、Conti、LockBit、BlackCat、FIN7などが例です。",
+        "アフィリエイトモデルのランサムウェア・アズ・ア・サービスが特徴です。"
+      ],
+      "terms": [
+        {
+          "en": "Organized crime",
+          "ja": "組織犯罪",
+          "vi": "Tội phạm có tổ chức",
+          "def_en": "Also called a crime syndicate, a coordinated, well-structured group that conducts cybercrime for financial gain.",
+          "def_ja": "犯罪シンジケートとも呼ばれ、金銭的利益のためにサイバー犯罪を行う、調整された構造的な集団です。",
+          "def_vi": "Còn gọi là crime syndicate, nhóm có tổ chức chặt chẽ thực hiện tội phạm mạng vì lợi ích tài chính.",
+          "source_quote": "Organized crime, also called a crime syndicate, is a coordinated, well-structured group that conducts cybercrime for financial gain."
+        },
+        {
+          "en": "ransomware-as-a-service",
+          "ja": "ランサムウェア・アズ・ア・サービス（RaaS）",
+          "vi": "Ransomware-as-a-service (RaaS)",
+          "def_en": "A model used by groups such as LockBit, a leading ransomware operation with an affiliate model.",
+          "def_ja": "LockBitのような集団が用いる、アフィリエイトモデルを持つ代表的なランサムウェア運営の形態です。",
+          "def_vi": "Mô hình được các nhóm như LockBit sử dụng, với mô hình affiliate.",
+          "source_quote": "LockBit: a leading ransomware-as-a-service with an affiliate model"
+        },
+        {
+          "en": "BlackCat",
+          "ja": "BlackCat（ALPHV）",
+          "vi": "BlackCat (ALPHV)",
+          "def_en": "An early ransomware family written in Rust to resist analysis.",
+          "def_ja": "解析に耐えるためRustで書かれた、初期のランサムウェアファミリーです。",
+          "def_vi": "Họ ransomware ban đầu được viết bằng Rust để chống phân tích.",
+          "source_quote": "BlackCat (ALPHV): an early ransomware family written in Rust to resist analysis"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "frustrate",
+          "ipa": "/ˈfrʌˌstreɪt/",
+          "pos": "verb",
+          "vi": "cản trở, làm thất bại",
+          "ja": "妨げる",
+          "source_quote": "They operate across national borders to frustrate law enforcement"
+        },
+        {
+          "word": "prolific",
+          "ipa": "/prəˈlɪfɪk/",
+          "pos": "adj",
+          "vi": "hoạt động dày đặc, nhiều",
+          "ja": "多産の、活発な",
+          "source_quote": "the most prolific group by 2023"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A scenario describes a structured, profit-driven ransomware operation with affiliates and cross-border infrastructure. Which actor is described?",
+          "choices": [
+            "Hacktivist",
+            "Organized crime",
+            "Accidental actor",
+            "Unskilled attacker"
+          ],
+          "answer": [1],
+          "explain_vi": "Hoạt động ransomware có cấu trúc, vì lợi nhuận là organized crime.",
+          "choice_notes_vi": [
+            "Sai: hacktivist vì ý thức hệ.",
+            "Đúng: có cấu trúc, vì tiền.",
+            "Sai: accidental actor không có ý đồ xấu.",
+            "Sai: unskilled attacker thiếu tổ chức và nguồn lực."
+          ],
+          "source_quote": "if a scenario describes a structured, profit-driven ransomware operation, the answer is organized crime"
+        },
+        {
+          "type": "single",
+          "stem": "Why do organized crime groups operate across national borders?",
+          "choices": [
+            "To make the money untraceable for their victims' insurers",
+            "To frustrate law enforcement",
+            "To reduce their technical capability",
+            "To avoid earning any profit"
+          ],
+          "answer": [1],
+          "explain_vi": "Hoạt động xuyên biên giới nhằm gây khó cho cơ quan thực thi pháp luật.",
+          "choice_notes_vi": [
+            "Sai: văn bản không nêu lý do này.",
+            "Đúng: để cản trở thực thi pháp luật.",
+            "Sai: họ có năng lực kỹ thuật cao.",
+            "Sai: động cơ của họ là tiền."
+          ],
+          "source_quote": "They operate across national borders to frustrate law enforcement"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L027",
+      "summary_vi": [
+        "Nation-state actor được chính phủ bảo trợ, ở đỉnh thang sophistication với nguồn lực gần như không giới hạn.",
+        "APT là cuộc tấn công kéo dài, có mục tiêu, kẻ xâm nhập không bị phát hiện trong thời gian dài.",
+        "False flag attack khiến việc attribution trở thành một trong những vấn đề khó nhất.",
+        "Tên tiêu biểu: APT29 (Nga), APT41 (Trung Quốc), Lazarus Group (Triều Tiên) và Stuxnet."
+      ],
+      "summary_ja": [
+        "国家主体は政府の支援を受け、ほぼ無制限のリソースを持つ最高レベルの高度さを備えています。",
+        "APTは、侵入者が長期間発見されずに留まる、持続的で標的型の攻撃です。",
+        "偽旗作戦により、攻撃者の特定はサイバーセキュリティで最も難しい問題の一つです。",
+        "代表例は、APT29（ロシア）、APT41（中国）、Lazarus Group（北朝鮮）、Stuxnetです。"
+      ],
+      "terms": [
+        {
+          "en": "nation-state actor",
+          "ja": "国家主体の攻撃者",
+          "vi": "Tác nhân nhà nước",
+          "def_en": "A group or individual sponsored by a government to conduct cyber operations against other nations, organizations, or individuals.",
+          "def_ja": "他国、組織、個人に対してサイバー作戦を行うよう政府に支援された集団または個人です。",
+          "def_vi": "Nhóm hoặc cá nhân được chính phủ bảo trợ để thực hiện hoạt động mạng nhằm vào quốc gia, tổ chức hoặc cá nhân khác.",
+          "source_quote": "A nation-state actor is a group or individual sponsored by a government to conduct cyber operations"
+        },
+        {
+          "en": "false flag attack",
+          "ja": "偽旗攻撃",
+          "vi": "Tấn công cờ giả",
+          "def_en": "An attack where the attacker deliberately makes the operation look like someone else did it.",
+          "def_ja": "攻撃者が意図的に、他の誰かの仕業に見えるようにする攻撃です。",
+          "def_vi": "Cuộc tấn công mà kẻ tấn công cố ý làm cho nó trông như do người khác thực hiện.",
+          "source_quote": "A false flag attack is when the attacker deliberately makes the operation look like someone else did it"
+        },
+        {
+          "en": "advanced persistent threat",
+          "ja": "APT（高度で持続的な脅威）",
+          "vi": "Mối đe dọa dai dẳng nâng cao (APT)",
+          "def_en": "A prolonged, targeted attack in which the intruder gains unauthorized access and remains undetected for an extended period.",
+          "def_ja": "侵入者が不正アクセスを得て、長期間発見されずに留まる、長期的で標的型の攻撃です。",
+          "def_vi": "Cuộc tấn công kéo dài, có mục tiêu, kẻ xâm nhập truy cập trái phép và không bị phát hiện trong thời gian dài.",
+          "source_quote": "An advanced persistent threat (APT) is a prolonged, targeted attack in which the intruder gains unauthorized access"
+        },
+        {
+          "en": "Stuxnet",
+          "ja": "Stuxnet",
+          "vi": "Stuxnet",
+          "def_en": "A 2010 operation widely attributed to a joint U.S.-Israeli effort that physically sabotaged Iranian uranium centrifuges.",
+          "def_ja": "米国とイスラエルの共同作戦とされる2010年の作戦で、イランのウラン遠心分離機を物理的に破壊しました。",
+          "def_vi": "Chiến dịch năm 2010 được cho là của Mỹ và Israel, phá hoại vật lý các máy ly tâm uranium của Iran.",
+          "source_quote": "Stuxnet: a 2010 operation widely attributed to a joint U.S.-Israeli effort that physically sabotaged Iranian uranium centrifuges"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "plausible deniability",
+          "ipa": "/ˈplɔːzəbəl dɪˌnaɪəˈbɪləti/",
+          "pos": "noun",
+          "vi": "khả năng chối bỏ hợp lý",
+          "ja": "もっともらしい否認可能性",
+          "source_quote": "to give the government plausible deniability"
+        },
+        {
+          "word": "misdirect",
+          "ipa": "/ˌmɪsdəˈrɛkt/",
+          "pos": "verb",
+          "vi": "đánh lạc hướng",
+          "ja": "誤った方向に導く",
+          "source_quote": "to misdirect investigators"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A scenario describes custom zero-days, multi-year undetected persistence, and a supply chain compromise. Which actor is the best answer?",
+          "choices": [
+            "Unskilled attacker",
+            "Hacktivist",
+            "Nation-state or APT",
+            "Accidental actor"
+          ],
+          "answer": [2],
+          "explain_vi": "Zero-day tùy biến, hiện diện nhiều năm và supply chain compromise là dấu hiệu nation-state hoặc APT.",
+          "choice_notes_vi": [
+            "Sai: không đủ kỹ năng.",
+            "Sai: hacktivist theo đuổi ý thức hệ.",
+            "Đúng: dấu hiệu điển hình của APT.",
+            "Sai: không có yếu tố cố ý."
+          ],
+          "source_quote": "scenarios with custom zero-days, multi-year undetected persistence, and supply chain compromise point to a nation-state or APT"
+        },
+        {
+          "type": "single",
+          "stem": "Which group is described as North Korea's actor that is financially motivated?",
+          "choices": [
+            "APT29",
+            "APT41",
+            "Stuxnet",
+            "Lazarus Group"
+          ],
+          "answer": [3],
+          "explain_vi": "Lazarus Group gắn với Triều Tiên và có động cơ tài chính.",
+          "choice_notes_vi": [
+            "Sai: APT29 là của Nga.",
+            "Sai: APT41 là của Trung Quốc.",
+            "Sai: Stuxnet là chiến dịch năm 2010, không phải nhóm Triều Tiên.",
+            "Đúng: Lazarus Group (North Korea)."
+          ],
+          "source_quote": "Lazarus Group (North Korea, financially motivated)"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L028",
+      "summary_vi": [
+        "Insider threat xuất phát từ bên trong tổ chức; họ đã có chìa khóa ngay từ ngày đầu.",
+        "Họ nguy hiểm vì biết rõ mạng, hệ thống, quy trình và điểm yếu.",
+        "Động cơ gồm tiền, trả thù, ý thức hệ hoặc sự bất cẩn không ác ý.",
+        "Phòng thủ: zero trust, least privilege, separation of duties, UEBA và đào tạo nhận thức."
+      ],
+      "summary_ja": [
+        "内部脅威は組織内部から生じ、初日からすでに鍵を持っています。",
+        "ネットワーク構成、システム、プロセス、弱点を知っているため危険です。",
+        "動機は金銭、復讐、思想、悪意のない不注意などさまざまです。",
+        "防御策はゼロトラスト、最小権限、職務分離、UEBA、啓発教育です。"
+      ],
+      "terms": [
+        {
+          "en": "insider threat",
+          "ja": "内部脅威",
+          "vi": "Mối đe dọa nội bộ",
+          "def_en": "A cybersecurity threat originating from within the organization, from current or former employees, contractors, vendors, business partners, or anyone with legitimate access.",
+          "def_ja": "現職・元従業員、契約社員、ベンダー、ビジネスパートナーなど、正規のアクセスを持つ者を含む組織内部から生じる脅威です。",
+          "def_vi": "Mối đe dọa bắt nguồn từ bên trong tổ chức, từ nhân viên hiện tại hoặc cũ, nhà thầu, vendor, đối tác hoặc bất kỳ ai có quyền truy cập hợp lệ.",
+          "source_quote": "An insider threat is a cybersecurity threat originating from within the organization"
+        },
+        {
+          "en": "least privilege",
+          "ja": "最小権限",
+          "vi": "Đặc quyền tối thiểu",
+          "def_en": "Listed among the defenses against insider threats.",
+          "def_ja": "内部脅威への防御策の一つとして挙げられています。",
+          "def_vi": "Được liệt kê trong các biện pháp phòng thủ chống insider threat.",
+          "source_quote": "Defenses against insider threats include zero trust architecture, least privilege"
+        },
+        {
+          "en": "separation of duties",
+          "ja": "職務分離",
+          "vi": "Phân tách nhiệm vụ",
+          "def_en": "Listed among the defenses against insider threats.",
+          "def_ja": "内部脅威への防御策の一つとして挙げられています。",
+          "def_vi": "Được liệt kê trong các biện pháp phòng thủ chống insider threat.",
+          "source_quote": "user and entity behavior analytics to detect anomalies, separation of duties, and ongoing security awareness training"
+        },
+        {
+          "en": "user and entity behavior analytics",
+          "ja": "ユーザーおよびエンティティの行動分析（UEBA）",
+          "vi": "Phân tích hành vi người dùng và thực thể (UEBA)",
+          "def_en": "Used to detect anomalies as a defense against insider threats.",
+          "def_ja": "内部脅威に対する防御として、異常を検出するために使われます。",
+          "def_vi": "Dùng để phát hiện bất thường như một biện pháp phòng thủ chống insider threat.",
+          "source_quote": "user and entity behavior analytics to detect anomalies"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "exfiltrate",
+          "ipa": "/ɛksˈfɪltreɪt/",
+          "pos": "verb",
+          "vi": "đánh cắp dữ liệu ra ngoài",
+          "ja": "（データを）外部へ持ち出す",
+          "source_quote": "a high-access insider with no skill can still exfiltrate files they legitimately reach"
+        },
+        {
+          "word": "facilitating",
+          "ipa": "/fəˈsɪlɪˌteɪtɪŋ/",
+          "pos": "verb",
+          "vi": "tạo điều kiện, hỗ trợ",
+          "ja": "容易にする、手助けする",
+          "source_quote": "facilitating an external attack by installing malware, sharing credentials, or creating backdoors"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A fired employee deletes records and plants a logic bomb before leaving. Which insider motivation does this represent?",
+          "choices": [
+            "Financial gain",
+            "Ideology",
+            "Accidental carelessness",
+            "Revenge"
+          ],
+          "answer": [3],
+          "explain_vi": "Xóa hồ sơ hoặc cài logic bomb là ví dụ của động cơ revenge.",
+          "choice_notes_vi": [
+            "Sai: financial gain là bán bí mật.",
+            "Sai: ideology là rò rỉ tài liệu vì niềm tin.",
+            "Sai: carelessness là không ác ý.",
+            "Đúng: revenge (deleting records or planting a logic bomb)."
+          ],
+          "source_quote": "revenge (deleting records or planting a logic bomb)"
+        },
+        {
+          "type": "single",
+          "stem": "Which defense is used to detect anomalies in insider behavior?",
+          "choices": [
+            "User and entity behavior analytics",
+            "Perimeter firewall only",
+            "Clicking links in emails",
+            "Copying data to personal storage"
+          ],
+          "answer": [0],
+          "explain_vi": "UEBA được dùng để phát hiện bất thường.",
+          "choice_notes_vi": [
+            "Đúng: UEBA phát hiện bất thường.",
+            "Sai: công cụ perimeter không bắt được insider.",
+            "Sai: đây là hành vi bất cẩn, không phải phòng thủ.",
+            "Sai: đây là hành vi bất cẩn, không phải phòng thủ."
+          ],
+          "source_quote": "user and entity behavior analytics to detect anomalies"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L029",
+      "summary_vi": [
+        "Competitor là doanh nghiệp cùng ngành thực hiện gián điệp mạng để có lợi thế thị trường không công bằng.",
+        "Động cơ hầu như luôn quy về lợi ích tài chính thông qua lợi thế cạnh tranh.",
+        "Nhiều competitor thuê hack-for-hire thay vì tự làm kỹ thuật.",
+        "Ranh giới với nation-state có thể mờ thành economic espionage."
+      ],
+      "summary_ja": [
+        "競合他社は、不当な市場優位を得るためにサイバースパイ活動を行う同業他社です。",
+        "動機はほぼ常に、競争優位を通じた金銭的利益に集約されます。",
+        "多くの競合他社は自ら技術作業を行わず、ハッキング代行を利用します。",
+        "国家主体との境界は経済スパイ活動へと曖昧になります。"
+      ],
+      "terms": [
+        {
+          "en": "industrial espionage",
+          "ja": "産業スパイ",
+          "vi": "Gián điệp công nghiệp",
+          "def_en": "Activity that was called industrial espionage long before the internet; cyberspace has made it dramatically easier, faster, and harder to attribute.",
+          "def_ja": "インターネット以前から産業スパイと呼ばれてきた行為で、サイバー空間により劇的に容易・迅速になり、特定も困難になりました。",
+          "def_vi": "Hoạt động đã được gọi là gián điệp công nghiệp từ trước internet; không gian mạng khiến nó dễ hơn, nhanh hơn và khó quy kết hơn nhiều.",
+          "source_quote": "This activity was called industrial espionage long before the internet"
+        },
+        {
+          "en": "hack-for-hire",
+          "ja": "ハッキング代行",
+          "vi": "Thuê hacker",
+          "def_en": "Operations in which competitors hire contractors, organized crime, or freelance hackers.",
+          "def_ja": "競合他社が請負業者、組織犯罪、フリーランスのハッカーを雇う活動です。",
+          "def_vi": "Hoạt động trong đó competitor thuê nhà thầu, tội phạm có tổ chức hoặc hacker tự do.",
+          "source_quote": "Many competitors hire contractors, organized crime, or freelance hackers in hack-for-hire operations."
+        },
+        {
+          "en": "economic espionage",
+          "ja": "経済スパイ活動",
+          "vi": "Gián điệp kinh tế",
+          "def_en": "What the line between competitor and nation-state can blur into when state-owned or state-influenced companies use intelligence services to gather competitive intelligence.",
+          "def_ja": "国有または国の影響下にある企業が情報機関を使って競争情報を収集する場合に、競合他社と国家主体の境界が曖昧になる行為です。",
+          "def_vi": "Điều mà ranh giới giữa competitor và nation-state có thể mờ thành khi công ty nhà nước dùng cơ quan tình báo thu thập thông tin cạnh tranh.",
+          "source_quote": "can blur into economic espionage when state-owned or state-influenced companies use intelligence services"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "undercutting",
+          "ipa": "/ˌʌndərˈkʌtɪŋ/",
+          "pos": "verb",
+          "vi": "chào giá thấp hơn đối thủ",
+          "ja": "（価格で）下回る",
+          "source_quote": "undercutting a rival's bid by stealing negotiation positions"
+        },
+        {
+          "word": "blur",
+          "ipa": "/blɝ/",
+          "pos": "verb",
+          "vi": "làm mờ đi",
+          "ja": "曖昧になる",
+          "source_quote": "The line between competitor and nation-state can blur into economic espionage"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "What is a competitor's motivation as a threat actor?",
+          "choices": [
+            "Notoriety among peers",
+            "Political ideology",
+            "Financial gain through competitive advantage",
+            "Revenge on former employees"
+          ],
+          "answer": [2],
+          "explain_vi": "Động cơ của competitor hầu như luôn quy về lợi ích tài chính thông qua lợi thế cạnh tranh.",
+          "choice_notes_vi": [
+            "Sai: notoriety là của unskilled attacker.",
+            "Sai: ideology là của hacktivist.",
+            "Đúng: lợi thế cạnh tranh, tức lợi ích tài chính.",
+            "Sai: revenge là của insider."
+          ],
+          "source_quote": "Competitor motivations are narrow and almost always reduce to financial gain through competitive advantage"
+        },
+        {
+          "type": "single",
+          "stem": "A rival business is found to have stolen trade secrets and intellectual property. Which actor does this scenario indicate?",
+          "choices": [
+            "Competitor",
+            "Hacktivist",
+            "Unskilled attacker",
+            "Accidental actor"
+          ],
+          "answer": [0],
+          "explain_vi": "Đánh cắp trade secret hoặc IP bởi doanh nghiệp đối thủ chỉ ra competitor.",
+          "choice_notes_vi": [
+            "Đúng: rival business đánh cắp trade secret/IP.",
+            "Sai: hacktivist theo đuổi mục tiêu ý thức hệ.",
+            "Sai: unskilled attacker thiếu động cơ chiến lược.",
+            "Sai: accidental actor không có ý đồ."
+          ],
+          "source_quote": "if a scenario describes trade secret or IP theft by a rival business, the answer is competitor"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L030",
+      "summary_vi": [
+        "Accidental actor là người có thiện chí nhưng mắc lỗi gây sự cố bảo mật, không có ý đồ xấu.",
+        "Vẫn là threat actor vì được định nghĩa bởi tác động của hành động, không chỉ ý định.",
+        "Các dạng phổ biến: misconfiguration, thiết bị mất, shadow IT, phishing, lộ dữ liệu, rò rỉ mã hoặc thông tin xác thực.",
+        "Misconfiguration là nguyên nhân phổ biến nhất; phòng thủ gồm đào tạo, DLP và mã hóa toàn bộ ổ đĩa."
+      ],
+      "summary_ja": [
+        "偶発的アクターは、悪意なくミスを犯してセキュリティインシデントを引き起こす善意の人です。",
+        "脅威アクターは意図だけでなく行動の影響で定義されるため、これも脅威アクターです。",
+        "一般的な形態は、設定ミス、デバイスの紛失、シャドーIT、フィッシング、データ露出、コードや認証情報の漏洩です。",
+        "設定ミスが最も多く、防御策は教育、DLP、ディスク全体の暗号化などです。"
+      ],
+      "terms": [
+        {
+          "en": "accidental or unintentional threat actor",
+          "ja": "偶発的・意図しない脅威アクター",
+          "vi": "Tác nhân đe dọa vô ý",
+          "def_en": "A well-meaning employee, contractor, or partner who makes a mistake that creates a real security incident with no malicious intent.",
+          "def_ja": "悪意なく、実際のセキュリティインシデントを引き起こすミスをする、善意の従業員、契約社員、パートナーです。",
+          "def_vi": "Nhân viên, nhà thầu hoặc đối tác có thiện chí mắc lỗi gây sự cố bảo mật thực sự mà không có ý đồ xấu.",
+          "source_quote": "The accidental or unintentional threat actor is a well-meaning employee, contractor, or partner who makes a mistake"
+        },
+        {
+          "en": "Shadow IT",
+          "ja": "シャドーIT",
+          "vi": "Shadow IT",
+          "def_en": "Systems, software, and services used inside the organization without IT or security approval.",
+          "def_ja": "IT部門やセキュリティ部門の承認なしに組織内で使われるシステム、ソフトウェア、サービスです。",
+          "def_vi": "Hệ thống, phần mềm và dịch vụ được dùng trong tổ chức mà không có sự phê duyệt của IT hay bảo mật.",
+          "source_quote": "Shadow IT: systems, software, and services used inside the organization without IT or security approval"
+        },
+        {
+          "en": "Misconfigurations",
+          "ja": "設定ミス",
+          "vi": "Cấu hình sai",
+          "def_en": "The biggest type of accidental threat, such as a public S3 bucket or a database left without authentication.",
+          "def_ja": "公開されたS3バケットや認証なしのデータベースなど、偶発的脅威の最大の類型です。",
+          "def_vi": "Loại lớn nhất của mối đe dọa vô ý, như S3 bucket công khai hoặc cơ sở dữ liệu không có xác thực.",
+          "source_quote": "Misconfigurations: the biggest type, such as a public S3 bucket or a database left without authentication"
+        },
+        {
+          "en": "data loss prevention",
+          "ja": "データ損失防止（DLP）",
+          "vi": "Ngăn ngừa mất dữ liệu (DLP)",
+          "def_en": "Tools listed among the defenses against accidental threat actors.",
+          "def_ja": "偶発的な脅威アクターへの防御策として挙げられているツールです。",
+          "def_vi": "Công cụ được liệt kê trong các biện pháp phòng thủ chống accidental actor.",
+          "source_quote": "Defenses include security awareness training, data loss prevention tools, mandatory full-disk encryption"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "well-meaning",
+          "ipa": "/ˌwɛl ˈmiːnɪŋ/",
+          "pos": "adj",
+          "vi": "có thiện chí",
+          "ja": "善意の",
+          "source_quote": "mistakes by well-meaning users cause more incidents than malicious attackers do"
+        },
+        {
+          "word": "cumbersome",
+          "ipa": "/ˈkʌmbərsəm/",
+          "pos": "adj",
+          "vi": "rườm rà, bất tiện",
+          "ja": "煩雑な",
+          "source_quote": "frustration with cumbersome controls"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An employee uploads customer data to a personal Dropbox account without IT approval. Which accidental form does this represent?",
+          "choices": [
+            "Lost or stolen device",
+            "Shadow IT",
+            "Phishing",
+            "Code leak"
+          ],
+          "answer": [1],
+          "explain_vi": "Dùng dịch vụ không được IT phê duyệt như Dropbox cá nhân là shadow IT.",
+          "choice_notes_vi": [
+            "Sai: không có thiết bị bị mất.",
+            "Đúng: dịch vụ dùng mà không có phê duyệt của IT.",
+            "Sai: không có email lừa đảo.",
+            "Sai: không phải commit bí mật lên repo."
+          ],
+          "source_quote": "such as uploading customer data to a personal Dropbox, creating blind spots attackers exploit"
+        },
+        {
+          "type": "single",
+          "stem": "A public cloud bucket exposes data. How should the scenario be classified?",
+          "choices": [
+            "An external attacker",
+            "A nation-state actor",
+            "The accidental actor",
+            "A hacktivist"
+          ],
+          "answer": [2],
+          "explain_vi": "Public cloud bucket hoặc database không xác thực là accidental actor, không phải kẻ tấn công bên ngoài.",
+          "choice_notes_vi": [
+            "Sai: không phải external attacker.",
+            "Sai: không có dấu hiệu của chính phủ bảo trợ.",
+            "Đúng: lỗi cấu hình là accidental actor.",
+            "Sai: không có động cơ ý thức hệ."
+          ],
+          "source_quote": "recognize a public cloud bucket or unauthenticated database as the accidental actor, not an external attacker"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L031",
+      "summary_vi": [
+        "Threat lifecycle thường được mô hình hóa bằng Cyber Kill Chain của Lockheed Martin với năm giai đoạn.",
+        "Threat feed là luồng IOC được cập nhật liên tục; ISAC chia sẻ thông tin trong cùng một ngành.",
+        "Threat intelligence chia thành strategic, operational và tactical.",
+        "Mỗi mối đe dọa được đánh giá bằng likelihood và impact, kết hợp thành risk rating để ưu tiên phòng thủ."
+      ],
+      "summary_ja": [
+        "脅威ライフサイクルは、Lockheed MartinのCyber Kill Chainの5段階で最もよくモデル化されます。",
+        "脅威フィードは侵害指標（IOC）の継続的に更新されるストリームで、ISACは同一業界内でデータを共有します。",
+        "脅威インテリジェンスは戦略・運用・戦術の各レベルに分類されます。",
+        "各脅威は可能性と影響で評価され、リスク評価に統合して防御の優先順位を決めます。"
+      ],
+      "terms": [
+        {
+          "en": "Cyber Kill Chain",
+          "ja": "サイバーキルチェーン",
+          "vi": "Cyber Kill Chain",
+          "def_en": "The model developed by Lockheed Martin with five stages: reconnaissance, weaponization, delivery, exploitation, and action on objectives.",
+          "def_ja": "Lockheed Martinが開発したモデルで、reconnaissance、weaponization、delivery、exploitation、action on objectivesの5段階からなります。",
+          "def_vi": "Mô hình do Lockheed Martin phát triển với năm giai đoạn: reconnaissance, weaponization, delivery, exploitation, action on objectives.",
+          "source_quote": "most commonly modeled by the Cyber Kill Chain, developed by Lockheed Martin, with five stages"
+        },
+        {
+          "en": "threat feed",
+          "ja": "脅威フィード",
+          "vi": "Nguồn cấp dữ liệu mối đe dọa",
+          "def_en": "A continuously updated stream of indicators of compromise (IOCs) such as malicious IP addresses, domains, file hashes, URLs, and email subject lines.",
+          "def_ja": "悪意のあるIPアドレス、ドメイン、ファイルハッシュ、URL、メールの件名などの侵害指標（IOC）の、継続的に更新されるストリームです。",
+          "def_vi": "Luồng chỉ báo thỏa hiệp (IOC) được cập nhật liên tục như IP độc hại, domain, hash tệp, URL và tiêu đề email.",
+          "source_quote": "A threat feed is a continuously updated stream of indicators of compromise (IOCs)"
+        },
+        {
+          "en": "ISACs",
+          "ja": "ISAC（情報共有分析センター）",
+          "vi": "ISAC (Trung tâm chia sẻ và phân tích thông tin)",
+          "def_en": "Information Sharing and Analysis Centers that share data within an industry.",
+          "def_ja": "同一業界内でデータを共有する情報共有分析センターです。",
+          "def_vi": "Trung tâm chia sẻ và phân tích thông tin, chia sẻ dữ liệu trong cùng một ngành.",
+          "source_quote": "ISACs (Information Sharing and Analysis Centers) that share data within an industry"
+        },
+        {
+          "en": "risk rating",
+          "ja": "リスク評価値",
+          "vi": "Xếp hạng rủi ro",
+          "def_en": "Likelihood and impact combined, usually on a matrix, to prioritize defensive investment.",
+          "def_ja": "可能性と影響を、通常マトリクス上で組み合わせ、防御投資の優先順位付けに用います。",
+          "def_vi": "Kết hợp likelihood và impact, thường trên ma trận, để ưu tiên đầu tư phòng thủ.",
+          "source_quote": "Likelihood and impact are combined into a risk rating, usually on a matrix, to prioritize defensive investment."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "materializes",
+          "ipa": "/məˈtɪriəˌlaɪzɪz/",
+          "pos": "verb",
+          "vi": "trở thành hiện thực",
+          "ja": "現実になる",
+          "source_quote": "likelihood (the probability it materializes against your organization"
+        },
+        {
+          "word": "prioritize",
+          "ipa": "/praɪˈɔːrɪˌtaɪz/",
+          "pos": "verb",
+          "vi": "ưu tiên",
+          "ja": "優先順位をつける",
+          "source_quote": "Likelihood and impact are combined into a risk rating, usually on a matrix, to prioritize defensive investment."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "Which Cyber Kill Chain stage is the first one defenders can realistically catch?",
+          "choices": [
+            "Reconnaissance",
+            "Weaponization",
+            "Delivery",
+            "Action on objectives"
+          ],
+          "answer": [2],
+          "explain_vi": "Delivery là giai đoạn đầu tiên bên phòng thủ có thể phát hiện thực tế.",
+          "choice_notes_vi": [
+            "Sai: reconnaissance có thể thụ động nên khó thấy.",
+            "Sai: weaponization diễn ra hoàn toàn phía kẻ tấn công.",
+            "Đúng: delivery là giai đoạn đầu tiên có thể bắt được.",
+            "Sai: đây là giai đoạn cuối, sau khi vượt qua phần lớn phòng thủ perimeter."
+          ],
+          "source_quote": "the first stage defenders can realistically catch"
+        },
+        {
+          "type": "single",
+          "stem": "At which intelligence level do granular IOCs fed into security tools belong?",
+          "choices": [
+            "Strategic",
+            "Operational",
+            "Tactical",
+            "Commercial"
+          ],
+          "answer": [2],
+          "explain_vi": "IOC chi tiết đưa vào công cụ bảo mật thuộc mức tactical.",
+          "choice_notes_vi": [
+            "Sai: strategic nói về các actor chính và mục tiêu của họ.",
+            "Sai: operational nói về chiến dịch và chiến thuật cụ thể.",
+            "Đúng: tactical là IOC chi tiết.",
+            "Sai: commercial là loại nguồn của feed, không phải mức intelligence."
+          ],
+          "source_quote": "tactical (granular IOCs fed into security tools)"
+        }
+      ]
+    }
+  ]
+}

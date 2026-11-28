@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security+ Study Hub</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="layout">
+  <aside id="sidebar">
+    <div class="brand"><span class="logo">S+</span><span class="brand-text">Security+ Study Hub</span></div>
+    <nav id="nav">
+      <a href="#/" data-route="">Tổng quan</a>
+      <a href="#/chapters" data-route="chapters">Học theo chương</a>
+      <a href="#/objectives" data-route="objectives">Exam Objectives</a>
+      <a href="#/search" data-route="search">Tìm kiếm</a>
+      <a href="#/acronyms" data-route="acronyms">Acronym</a>
+      <a href="#/vocab" data-route="vocab">Từ vựng</a>
+      <a href="#/flashcards" data-route="flashcards">Flashcard</a>
+      <a href="#/practice" data-route="practice">Luyện câu hỏi</a>
+      <a href="#/exam" data-route="exam">Thi thử</a>
+      <a href="#/mistakes" data-route="mistakes">Câu sai &amp; điểm yếu</a>
+      <a href="#/notes" data-route="notes">Ghi chú &amp; Bookmark</a>
+      <a href="#/settings" data-route="settings">Cài đặt</a>
+    </nav>
+    <div class="side-foot">Chạy offline trên máy bạn · 127.0.0.1</div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <button id="toggleSidebar" class="icon-btn" title="Ẩn/hiện menu" aria-label="Ẩn/hiện menu">☰</button>
+      <div id="crumb"></div>
+      <form id="quickSearch" role="search"><input id="quickSearchInput" type="search" placeholder="Tìm (EN / 日本語 / Tiếng Việt)…" aria-label="Tìm kiếm"></form>
+    </header>
+    <div id="view" tabindex="-1"><div class="loading">Đang tải dữ liệu…</div></div>
+  </main>
+</div>
+<div id="ttsbar" hidden>
+  <span id="ttsText"></span>
+  <button id="ttsPause" class="btn sm">Tạm dừng</button>
+  <button id="ttsRepeat" class="btn sm">Lặp lại</button>
+  <button id="ttsStop" class="btn sm">Dừng</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

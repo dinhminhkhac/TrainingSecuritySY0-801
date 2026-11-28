@@ -1,0 +1,192 @@
+"""Run from the webapp folder:  python -I -m unittest discover -s tests -v"""
+import http.client
+import json
+import os
+import sys
+import tempfile
+import threading
+import unittest
+
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, APP)
+sys.path.insert(0, os.path.join(APP, "tools"))
+import server  # noqa: E402
+import validate_content  # noqa: E402
+
+PORT = 8765
+SRC = json.load(open(os.path.join(APP, "data", "source.json"), encoding="utf-8"))
+
+
+class SourceDataTest(unittest.TestCase):
+    def test_counts(self):
+        self.assertEqual(len(SRC["chapters"]), 31)
+        self.assertEqual(len(SRC["lessons"]), 336)
+        self.assertEqual(len(SRC["domains"]), 5)
+        self.assertEqual(len(SRC["objectives"]), 27)
+        self.assertEqual(len(SRC["acronyms"]), 106)
+
+    def test_pages_monotonic_and_in_range(self):
+        pages = [l["page"] for l in SRC["lessons"]]
+        self.assertEqual(pages, sorted(pages))
+        self.assertTrue(all(16 <= p <= 336 for p in pages))
+
+    def test_objective_tags_exist(self):
+        ids = {o["id"] for o in SRC["objectives"]}
+        for l in SRC["lessons"]:
+            for o in l["objectives"]:
+                self.assertIn(o, ids, l["title"])
+
+    def test_domain_weights_official(self):
+        self.assertEqual([v["pct"] for v in SRC["domain_weights"]["values"]][:5], ["16%", "24%", "19%", "27%", "14%"])
+
+    def test_platform_diversity_is_a_lesson(self):  # regression: PDF TOC typo "Plaform"
+        self.assertTrue(any(l["title"] == "Platform Diversity (OBJ. 3.4)" for l in SRC["lessons"]))
+
+
+class ValidatorTest(unittest.TestCase):
+    def setUp(self):
+        self.lesson = next(l for l in SRC["lessons"] if l["id"] == "L009")
+        self.quote = next(b["x"] for b in self.lesson["blocks"] if b["t"] == "li")
+
+    def item(self, **over):
+        base = {"lesson_id": "L009", "summary_vi": ["a"], "summary_ja": ["b"],
+                "terms": [{"en": "Integrity", "ja": "完全性", "vi": "toàn vẹn", "def_en": "x", "def_ja": "x", "def_vi": "x",
+                           "source_quote": self.quote}],
+                "vocab": [], "questions": []}
+        base.update(over)
+        return base
+
+    def test_valid_term_kept(self):
+        errs = []
+        out = validate_content.check_lesson(self.item(), self.lesson, errs)
+        self.assertEqual(len(out["terms"]), 1, errs)
+
+    def test_invented_quote_dropped(self):
+        it = self.item()
+        it["terms"][0]["source_quote"] = "Integrity is guaranteed by quantum blockchain firewalls."
+        errs = []
+        out = validate_content.check_lesson(it, self.lesson, errs)
+        self.assertEqual(out["terms"], [])
+        self.assertTrue(any("source_quote" in e for e in errs))
+
+    def test_term_not_in_lesson_dropped(self):
+        it = self.item()
+        it["terms"][0]["en"] = "Zero Trust"
+        errs = []
+        self.assertEqual(validate_content.check_lesson(it, self.lesson, errs)["terms"], [])
+
+    def test_bad_question_dropped(self):
+        q = {"type": "single", "stem": "s", "choices": ["a", "b", "c", "d"], "answer": [0, 1], "explain_vi": "e",
+             "choice_notes_vi": ["1", "2", "3", "4"], "source_quote": self.quote}
+        errs = []
+        self.assertEqual(validate_content.check_lesson(self.item(questions=[q]), self.lesson, errs)["questions"], [])
+
+
+class ServerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.db = os.path.join(cls.tmp, "t.sqlite")
+        server.BACKUP_DIR = os.path.join(cls.tmp, "backups")
+        cls.start()
+
+    @classmethod
+    def start(cls):
+        cls.srv = server.make_server(PORT, cls.db)
+        cls.th = threading.Thread(target=cls.srv.serve_forever, daemon=True)
+        cls.th.start()
+
+    @classmethod
+    def stop(cls):
+        cls.srv.shutdown(); cls.srv.server_close(); server.Handler.db.close()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.stop()
+
+    def req(self, method, path, body=None, headers=None):
+        c = http.client.HTTPConnection("127.0.0.1", PORT, timeout=10)
+        h = {"Host": f"127.0.0.1:{PORT}"}
+        if isinstance(body, dict):
+            body = json.dumps(body); h["Content-Type"] = "application/json"
+        h.update(headers or {})
+        c.request(method, path, body=body, headers=h)
+        r = c.getresponse()
+        data = r.read()
+        c.close()
+        return r.status, r.getheader("Content-Type"), data
+
+    def test_static_and_data(self):
+        for p in ("/", "/static/app.js", "/static/style.css", "/data/source.json", "/api/state", "/data/content/ch02.json"):
+            s, _, _ = self.req("GET", p)
+            self.assertEqual(s, 200, p)
+
+    def test_pdf(self):
+        s, ct, data = self.req("GET", "/pdf/comptia")
+        self.assertEqual((s, ct), (200, "application/pdf"))
+        self.assertTrue(data.startswith(b"%PDF"))
+
+    def test_path_traversal_blocked(self):
+        for p in ("/static/../server.py", "/static/..%2fserver.py", "/pdf/../server.py", "/data/content/../../server.py",
+                  "/data/study.sqlite", "/server.py", "/pdf/x"):
+            s, _, _ = self.req("GET", p)
+            self.assertEqual(s, 404, p)
+
+    def test_bad_host_rejected(self):  # DNS rebinding protection
+        s, _, _ = self.req("GET", "/api/state", headers={"Host": "evil.example:8765"})
+        self.assertEqual(s, 403)
+
+    def test_post_rules(self):
+        s, _, _ = self.req("POST", "/api/lesson", body='{"lesson_id":"L001"}', headers={"Content-Type": "text/plain"})
+        self.assertEqual(s, 415)
+        s, _, _ = self.req("POST", "/api/lesson", {"lesson_id": "L001", "studied": True}, headers={"Origin": "http://evil.example"})
+        self.assertEqual(s, 403)
+        s, _, _ = self.req("POST", "/api/lesson", {"lesson_id": "../x", "studied": True})
+        self.assertEqual(s, 400)
+        s, _, _ = self.req("POST", "/api/settings", {"key": "not_allowed", "value": 1})
+        self.assertEqual(s, 400)
+
+    def test_progress_persists_after_restart(self):
+        self.assertEqual(self.req("POST", "/api/lesson", {"lesson_id": "L007", "studied": True})[0], 200)
+        self.req("POST", "/api/note", {"lesson_id": "L007", "body": "ghi chú <script>alert(1)</script> 日本語"})
+        type(self).stop(); type(self).start()
+        st = json.loads(self.req("GET", "/api/state")[2])
+        self.assertIn("L007", [p["lesson_id"] for p in st["progress"] if p["studied"]])
+        self.assertTrue(any("日本語" in n["body"] for n in st["notes"]))
+
+    def test_srs_schedule(self):
+        c1 = json.loads(self.req("POST", "/api/srs", {"card_id": "term-vi:L009:Integrity", "rating": "good"})[2])["card"]
+        c2 = json.loads(self.req("POST", "/api/srs", {"card_id": "term-vi:L009:Integrity", "rating": "good"})[2])["card"]
+        c3 = json.loads(self.req("POST", "/api/srs", {"card_id": "term-vi:L009:Integrity", "rating": "again"})[2])["card"]
+        self.assertEqual((c1["interval"], c2["interval"], c3["interval"]), (1, 3, 0))
+        self.assertEqual(c3["lapses"], 1)
+        self.assertEqual(self.req("POST", "/api/srs", {"card_id": "x", "rating": "bogus"})[0], 400)
+
+    def test_attempts_and_exam(self):
+        body = {"mode": "exam", "items": [{"question_id": "L009-Q1", "chosen": [1], "correct": True},
+                                          {"question_id": "L010-Q1", "chosen": [0], "correct": False}],
+                "exam": {"total": 2, "correct": 1, "duration_sec": 30, "by_domain": {"1": {"n": 2, "ok": 1}}}}
+        self.assertEqual(self.req("POST", "/api/attempts", body)[0], 200)
+        st = json.loads(self.req("GET", "/api/state")[2])
+        qs = {q["question_id"]: q for q in st["question_stats"]}
+        self.assertEqual(qs["L010-Q1"]["last"], 0)
+        self.assertTrue(st["exams"])
+
+    def test_search(self):
+        for q in ("phishing", "SIEM", "AI", "機密性"):
+            s, _, data = self.req("GET", "/api/search?q=" + __import__("urllib.parse").parse.quote(q))
+            self.assertEqual(s, 200)
+            self.assertTrue(json.loads(data)["results"], q)
+
+    def test_backup_and_bad_restore(self):
+        s, _, data = self.req("GET", "/api/backup")
+        self.assertEqual(s, 200)
+        self.assertTrue(data.startswith(b"SQLite format 3"))
+        s, _, _ = self.req("POST", "/api/restore", body=b"not a db", headers={"Content-Type": "application/octet-stream"})
+        self.assertEqual(s, 400)
+        s, _, _ = self.req("POST", "/api/restore", body=data, headers={"Content-Type": "application/octet-stream"})
+        self.assertEqual(s, 200)
+
+
+if __name__ == "__main__":
+    unittest.main()

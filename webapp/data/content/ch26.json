@@ -1,0 +1,992 @@
+{
+  "schema_version": 1,
+  "chapter": "ch26",
+  "lessons": [
+    {
+      "lesson_id": "L283",
+      "summary_vi": [
+        "Alerting and monitoring là quá trình quan sát liên tục môi trường, thu thập dữ liệu từ mọi thiết bị/ứng dụng, phân tích dấu hiệu bất thường và báo cho đúng người.",
+        "Giám sát tốt có thể phát hiện ransomware trong vài phút đầu; làm kém thì tổ chức thành tiêu đề vụ vi phạm dù dấu hiệu đã nằm trong log.",
+        "Mục này thuộc Domain 4 (Security Operations), objective 4.4.",
+        "Các chủ đề gồm: giám sát tài nguyên, log aggregation, alert tuning, SIEM, giao thức giám sát, công cụ giám sát, dashboard/báo cáo và port mirroring."
+      ],
+      "summary_ja": [
+        "アラートと監視とは、環境を継続的に観察し、あらゆるデバイスやアプリからデータを収集・分析して、適切な担当者に通知するプロセスです。",
+        "適切な監視はランサムウェアを最初の数分で検知できますが、不十分だとログに兆候があっても見逃され、侵害事件として報道されます。",
+        "このセクションはドメイン4(セキュリティ運用)の目標4.4に対応します。",
+        "扱う内容は、リソース監視、ログ集約、アラートチューニング、SIEM、監視プロトコル、監視ツール、ダッシュボード/レポート、ポートミラーリングです。"
+      ],
+      "terms": [
+        {
+          "en": "Alerting and monitoring",
+          "ja": "アラートと監視",
+          "vi": "Cảnh báo và giám sát",
+          "def_en": "The process of continuously observing the environment, collecting and analyzing data from devices and applications, and notifying the right people when something needs attention.",
+          "def_ja": "環境を継続的に観察し、デバイスやアプリのデータを収集・分析して、対応が必要なときに適切な担当者へ通知するプロセスです。",
+          "def_vi": "Quá trình quan sát liên tục môi trường, thu thập và phân tích dữ liệu từ thiết bị/ứng dụng và báo cho đúng người khi cần chú ý.",
+          "source_quote": "Alerting and monitoring is the process of continuously observing the environment, collecting data from every device and application that produces it, analyzing that data for signs of trouble, and notifying the right people when something needs attention."
+        },
+        {
+          "en": "Security Information and Event Management (SIEM)",
+          "ja": "セキュリティ情報イベント管理(SIEM)",
+          "vi": "Nền tảng quản lý thông tin và sự kiện bảo mật",
+          "def_en": "The central platform for monitoring, including products such as Splunk, IBM QRadar, ArcSight, Elastic, and Microsoft Sentinel.",
+          "def_ja": "Splunk、IBM QRadar、ArcSight、Elastic、Microsoft Sentinelなどを含む、監視の中心となるプラットフォームです。",
+          "def_vi": "Nền tảng trung tâm cho giám sát, gồm các sản phẩm như Splunk, IBM QRadar, ArcSight, Elastic và Microsoft Sentinel.",
+          "source_quote": "Security Information and Event Management (SIEM): the central platform, including Splunk, IBM QRadar, ArcSight, Elastic, and Microsoft Sentinel."
+        },
+        {
+          "en": "Port mirroring",
+          "ja": "ポートミラーリング",
+          "vi": "Nhân bản cổng",
+          "def_en": "Using SPAN ports to copy traffic for analysis without disrupting normal flow.",
+          "def_ja": "SPANポートを使って、通常の通信を妨げずに分析用にトラフィックをコピーすることです。",
+          "def_vi": "Dùng cổng SPAN để sao chép lưu lượng phục vụ phân tích mà không làm gián đoạn luồng bình thường.",
+          "source_quote": "Port mirroring: using SPAN ports to copy traffic for analysis without disrupting normal flow."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "pivots",
+          "ipa": "/ˈpɪvəts/",
+          "pos": "verb",
+          "vi": "chuyển hướng, di chuyển sâu hơn (trong mạng)",
+          "ja": "(攻撃者が)横展開する、方向転換する",
+          "source_quote": "Done well, monitoring can detect a ransomware attack in its first few minutes and stop an account takeover before the attacker pivots deeper."
+        },
+        {
+          "word": "understaffed",
+          "ipa": "/ˌʌndɚˈstæft/",
+          "pos": "adj",
+          "vi": "thiếu nhân sự",
+          "ja": "人員不足の",
+          "source_quote": "attackers count on organizations being too noisy, understaffed, or disorganized to notice unusual activity"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A post-incident review finds that a breach went undetected even though the warning signs were already recorded in the logs. Which conclusion matches this section?",
+          "choices": [
+            "Logging was unnecessary because attackers can always hide their activity",
+            "No one was watching the logs effectively, so the data was not analyzed and acted upon",
+            "Monitoring only helps for ransomware, not for account takeover",
+            "The organization needed fewer devices producing data"
+          ],
+          "answer": [1],
+          "explain_vi": "Bài học nêu rằng vi phạm thường xảy ra dù dấu hiệu đã nằm trong log vì không ai theo dõi đúng cách; dữ liệu giám sát chỉ hữu ích khi được thu thập, phân tích và hành động.",
+          "choice_notes_vi": [
+            "Sai: bài học không nói log là vô ích.",
+            "Đúng: dấu hiệu có trong log nhưng không ai theo dõi đúng cách.",
+            "Sai: giám sát giúp cả ransomware lẫn account takeover.",
+            "Sai: vấn đề là không phân tích, không phải thiết bị quá nhiều."
+          ],
+          "source_quote": "where in several cases the warning signs were already in the logs but nobody was watching the right way"
+        },
+        {
+          "type": "single",
+          "stem": "Which topic from objective 4.4 involves using SPAN ports to copy traffic for analysis without disrupting normal flow?",
+          "choices": [
+            "Log aggregation and archiving",
+            "Monitoring protocols",
+            "Port mirroring",
+            "Dashboards and reporting"
+          ],
+          "answer": [2],
+          "explain_vi": "Port mirroring dùng SPAN port để sao chép lưu lượng cho phân tích mà không làm gián đoạn luồng bình thường.",
+          "choice_notes_vi": [
+            "Sai: đây là thu thập và lưu trữ log.",
+            "Sai: đây là NetFlow, SNMP, Syslog, SCAP.",
+            "Đúng: port mirroring dùng SPAN port.",
+            "Sai: đây là biến dữ liệu thô thành thông tin hành động được."
+          ],
+          "source_quote": "Port mirroring: using SPAN ports to copy traffic for analysis without disrupting normal flow."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L284",
+      "summary_vi": [
+        "Trước khi phát hiện sự cố phải biết trạng thái bình thường; giám sát tài nguyên gồm 3 nhóm: systems, applications, infrastructure.",
+        "System monitoring dùng 4 chỉ số: CPU, memory, disk, processes.",
+        "Application monitoring dùng 3 chỉ số: response time, errors, transactions.",
+        "Infrastructure monitoring theo dõi thiết bị mạng, server và các dịch vụ như DNS, DHCP, Active Directory.",
+        "Kết hợp cả ba tạo ra baseline; lệch đáng kể so với baseline cần điều tra và kích hoạt cảnh báo."
+      ],
+      "summary_ja": [
+        "インシデント検知の前に「正常」を知る必要があり、リソース監視はシステム、アプリケーション、インフラの3分類です。",
+        "システム監視はCPU、メモリ、ディスク、プロセスの4指標を使います。",
+        "アプリケーション監視は応答時間、エラー、トランザクションの3指標を使います。",
+        "インフラ監視はネットワーク機器、サーバー、DNS・DHCP・Active Directoryなどのサービスを対象とします。",
+        "3つを組み合わせてベースラインを作り、大きな逸脱は調査しアラートの対象とします。"
+      ],
+      "terms": [
+        {
+          "en": "Baseline",
+          "ja": "ベースライン",
+          "vi": "Đường cơ sở (mức bình thường)",
+          "def_en": "A documented record of normal performance and behavior under typical conditions, created by combining system, application, and infrastructure monitoring.",
+          "def_ja": "通常条件下での正常な性能と挙動を記録した文書で、システム・アプリ・インフラ監視を組み合わせて作成されます。",
+          "def_vi": "Bản ghi có tài liệu về hiệu năng và hành vi bình thường trong điều kiện thông thường, tạo ra bằng cách kết hợp giám sát system, application và infrastructure.",
+          "source_quote": "Combining all three categories creates a baseline, a documented record of normal performance and behavior under typical conditions."
+        },
+        {
+          "en": "System monitoring",
+          "ja": "システム監視",
+          "vi": "Giám sát hệ thống",
+          "def_en": "Observing the performance and health of individual servers, workstations, virtual machines, and cloud instances using four key metrics.",
+          "def_ja": "個々のサーバー、ワークステーション、仮想マシン、クラウドインスタンスの性能と健全性を4つの主要指標で観察することです。",
+          "def_vi": "Quan sát hiệu năng và tình trạng của từng server, workstation, máy ảo và cloud instance bằng bốn chỉ số chính.",
+          "source_quote": "System monitoring observes the performance and health of individual servers, workstations, virtual machines, and cloud instances using four key metrics."
+        },
+        {
+          "en": "Application monitoring",
+          "ja": "アプリケーション監視",
+          "vi": "Giám sát ứng dụng",
+          "def_en": "Monitoring that focuses on the performance, availability, and security of software using response time, errors, and transactions.",
+          "def_ja": "ソフトウェアの性能、可用性、セキュリティに着目し、応答時間・エラー・トランザクションを用いる監視です。",
+          "def_vi": "Giám sát tập trung vào hiệu năng, tính sẵn sàng và bảo mật của phần mềm, dùng response time, errors và transactions.",
+          "source_quote": "Application monitoring focuses on the performance, availability, and security of software using three key metrics: response time"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "deviation",
+          "ipa": "/ˌdiːviˈeɪʃən/",
+          "pos": "noun",
+          "vi": "sự lệch khỏi mức bình thường",
+          "ja": "逸脱、ずれ",
+          "source_quote": "Any significant deviation from baseline, such as a domain controller jumping from 20 percent CPU in the workday to 90 percent at 3am, becomes something worth investigating and should trigger an alert."
+        },
+        {
+          "word": "sustained",
+          "ipa": "/səˈsteɪnd/",
+          "pos": "adj",
+          "vi": "kéo dài, liên tục",
+          "ja": "持続的な",
+          "source_quote": "CPU usage: high sustained use may be a normal workload or a cryptominer."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An analyst is asked which key metrics apply to application monitoring. Which set is correct?",
+          "choices": [
+            "CPU, memory, disk, and processes",
+            "Interface utilization, error counts, and dropped packets",
+            "Response time, errors, and transactions",
+            "Uptime, hardware health, and service availability"
+          ],
+          "answer": [2],
+          "explain_vi": "Application monitoring dùng ba chỉ số: response time, errors, transactions.",
+          "choice_notes_vi": [
+            "Sai: đây là chỉ số của system monitoring.",
+            "Sai: đây là chỉ số cho thiết bị mạng (infrastructure).",
+            "Đúng: ba chỉ số của application monitoring.",
+            "Sai: đây thuộc infrastructure (server/dịch vụ)."
+          ],
+          "source_quote": "Application monitoring focuses on the performance, availability, and security of software using three key metrics: response time"
+        },
+        {
+          "type": "single",
+          "stem": "A security analyst notices unexpected growth in disk activity on a file server. According to the lesson, what could this indicate?",
+          "choices": [
+            "Ransomware encryption",
+            "A cryptominer",
+            "An unauthorized child process",
+            "A bad software release"
+          ],
+          "answer": [0],
+          "explain_vi": "Bài học nêu tăng trưởng bất thường của disk activity có thể là ransomware encryption; cryptominer liên quan CPU, child process liên quan processes.",
+          "choice_notes_vi": [
+            "Đúng: disk tăng bất ngờ có thể là ransomware mã hóa.",
+            "Sai: cryptominer gắn với CPU cao kéo dài.",
+            "Sai: child process thuộc chỉ số processes.",
+            "Sai: bad release liên quan lỗi HTTP 500 của ứng dụng."
+          ],
+          "source_quote": "Disk activity: covers capacity and input/output, and unexpected growth could be ransomware encryption."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L285",
+      "summary_vi": [
+        "Log aggregation là thu thập log từ nhiều nguồn về một nơi tập trung để phân tích và tương quan.",
+        "Nhiều nguồn log cùng cấp giá trị bảo mật: antivirus, DLP, vulnerability scanner, firewall, IDS/IPS, web proxy, identity provider, cloud platform...",
+        "Archiving là lưu trữ log dài hạn vì ba lý do: compliance, forensics, investigations.",
+        "PCI DSS 4.0 yêu cầu ít nhất 12 tháng audit log (3 tháng gần nhất truy cập ngay); HIPAA thực tế yêu cầu 6 năm.",
+        "Log thường được lưu trữ ở object storage giá rẻ theo tầng hot sang cold và được bảo vệ chống tampering."
+      ],
+      "summary_ja": [
+        "ログ集約は、複数のソースからログを集めて一元的な場所に統合し、分析することです。",
+        "ウイルス対策、DLP、脆弱性スキャナー、ファイアウォール、IDS/IPS、Webプロキシ、IDプロバイダー、クラウドなど多くのログが集約されます。",
+        "アーカイブは長期保存で、コンプライアンス、フォレンジック、調査の3つが理由です。",
+        "PCI DSS 4.0は少なくとも12か月(直近3か月はすぐ利用可能)、HIPAAは実質6年の保持を求めます。",
+        "ログは低コストのオブジェクトストレージに階層化して保管し、改ざんから保護します。"
+      ],
+      "terms": [
+        {
+          "en": "Log aggregation",
+          "ja": "ログ集約",
+          "vi": "Tổng hợp log",
+          "def_en": "The process of collecting log data from multiple sources and consolidating it into a centralized location for analysis.",
+          "def_ja": "複数のソースからログデータを収集し、分析のために一元的な場所に統合するプロセスです。",
+          "def_vi": "Quá trình thu thập dữ liệu log từ nhiều nguồn và hợp nhất vào một nơi tập trung để phân tích.",
+          "source_quote": "Log aggregation is the process of collecting log data from multiple sources and consolidating it into a centralized location for analysis."
+        },
+        {
+          "en": "Archiving",
+          "ja": "アーカイブ",
+          "vi": "Lưu trữ dài hạn",
+          "def_en": "The long-term storage of log data, usually after it ages out of the hot search tier on the SIEM.",
+          "def_ja": "ログデータの長期保存で、通常はSIEMのホット検索階層から古くなった後に行います。",
+          "def_vi": "Lưu trữ dài hạn dữ liệu log, thường sau khi hết thời hạn ở tầng tìm kiếm nóng của SIEM.",
+          "source_quote": "Archiving is the long-term storage of log data, usually after it ages out of the hot search tier on the SIEM."
+        },
+        {
+          "en": "Identity provider logs",
+          "ja": "IDプロバイダーログ",
+          "vi": "Log của identity provider",
+          "def_en": "Logs showing who logged in, from where, and whether it succeeded, catching credential stuffing and impossible travel.",
+          "def_ja": "誰が、どこから、ログインに成功したかを示し、クレデンシャルスタッフィングや不可能な移動を検知できるログです。",
+          "def_vi": "Log cho biết ai đăng nhập, từ đâu và có thành công không, giúp bắt credential stuffing và impossible travel.",
+          "source_quote": "Identity provider logs: who logged in, from where, and whether it succeeded, catching credential stuffing and impossible travel"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "scattered",
+          "ipa": "/ˈskætɚd/",
+          "pos": "adj",
+          "vi": "rải rác, phân tán",
+          "ja": "散在した",
+          "source_quote": "Logs are otherwise scattered across thousands of systems in different formats with different timestamps"
+        },
+        {
+          "word": "tampering",
+          "ipa": "/ˈtæmpɚɪŋ/",
+          "pos": "noun",
+          "vi": "sự giả mạo, can thiệp trái phép",
+          "ja": "改ざん",
+          "source_quote": "while keeping archived logs protected from tampering and retrievable for investigations"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A company is subject to PCI DSS version 4.0. What audit log retention does the lesson say is required?",
+          "choices": [
+            "Thirty days with all of it immediately available",
+            "At least twelve months, with the most recent three months immediately available",
+            "Six years, with the most recent year immediately available",
+            "At least three months, with all of it archived"
+          ],
+          "answer": [1],
+          "explain_vi": "PCI DSS 4.0 yêu cầu ít nhất 12 tháng lưu audit log, 3 tháng gần nhất phải truy cập ngay. Sáu năm là của HIPAA.",
+          "choice_notes_vi": [
+            "Sai: 30 ngày quá ngắn cho forensics và compliance.",
+            "Đúng: 12 tháng, 3 tháng gần nhất sẵn sàng ngay.",
+            "Sai: 6 năm là yêu cầu thực tế của HIPAA.",
+            "Sai: 3 tháng chỉ là phần phải truy cập ngay."
+          ],
+          "source_quote": "PCI DSS version 4.0 requires at least twelve months of audit log retention with the most recent three months immediately available"
+        },
+        {
+          "type": "single",
+          "stem": "Which log source reveals attempts to send sensitive data outside the organization, showing insider risk and exfiltration?",
+          "choices": [
+            "Firewall logs",
+            "Web proxy logs",
+            "Vulnerability scanner logs",
+            "Data loss prevention (DLP) logs"
+          ],
+          "answer": [3],
+          "explain_vi": "DLP logs ghi lại các nỗ lực gửi dữ liệu nhạy cảm ra ngoài, cho thấy insider risk và exfiltration.",
+          "choice_notes_vi": [
+            "Sai: firewall logs cho thấy traffic được phép/bị chặn, port scan, C2.",
+            "Sai: web proxy logs cho thấy site đã truy cập và file tải về.",
+            "Sai: scanner logs cho biết hệ thống nào có lỗ hổng nào.",
+            "Đúng: DLP logs ghi nỗ lực đưa dữ liệu nhạy cảm ra ngoài."
+          ],
+          "source_quote": "Data loss prevention (DLP) logs: attempts to send sensitive data outside the organization, revealing insider risk and exfiltration."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L286",
+      "summary_vi": [
+        "Alerting là tạo thông báo khi điều kiện giám sát được thỏa, nhằm đưa đúng thông tin tới đúng người đúng lúc.",
+        "Cảnh báo có thể gửi qua email, SMS, chat, ticket ITSM hoặc hệ thống paging; quan trọng là actionable.",
+        "Alerting hiện đại chủ yếu tự động nhờ rule/query của công cụ giám sát và SIEM.",
+        "Alert fatigue là khi analyst bị quá tải cảnh báo kém chất lượng và bắt đầu bỏ qua; ví dụ vụ Target 2013.",
+        "Alert tuning tinh chỉnh rule để giảm false positive: chỉnh ngưỡng, thêm ngữ cảnh, loại trừ hành vi hợp lệ, ưu tiên, đo lường và lặp lại."
+      ],
+      "summary_ja": [
+        "アラートは、監視条件が満たされたときに通知を生成し、適切な人に適切なタイミングで情報を届けることです。",
+        "メール、SMS、チャット、ITSMチケット、ページングなどで配信でき、対応可能な内容であることが重要です。",
+        "現代のアラートは、監視ツールやSIEMのルール/クエリにより主に自動で生成されます。",
+        "アラート疲れは、低品質なアラートが多すぎてアナリストが無視し始める状態で、2013年のTarget事件が例です。",
+        "アラートチューニングは誤検知を減らすためのルール調整で、しきい値、コンテキスト、既知の正常動作の抑制、優先度付け、測定と反復を含みます。"
+      ],
+      "terms": [
+        {
+          "en": "Alerting",
+          "ja": "アラート",
+          "vi": "Cảnh báo",
+          "def_en": "The process of generating a notification when a monitored condition is met.",
+          "def_ja": "監視している条件が満たされたときに通知を生成するプロセスです。",
+          "def_vi": "Quá trình tạo thông báo khi một điều kiện được giám sát xảy ra.",
+          "source_quote": "Alerting is the process of generating a notification when a monitored condition is met"
+        },
+        {
+          "en": "Alert fatigue",
+          "ja": "アラート疲れ",
+          "vi": "Mệt mỏi vì cảnh báo",
+          "def_en": "What happens when analysts are bombarded with so many alerts, especially low-quality ones, that they start to ignore, dismiss, or burn out.",
+          "def_ja": "特に低品質なアラートが多すぎて、アナリストが無視・却下したり燃え尽きたりする状態です。",
+          "def_vi": "Tình trạng analyst bị dội quá nhiều cảnh báo, đặc biệt là cảnh báo kém chất lượng, nên bắt đầu phớt lờ, bỏ qua hoặc kiệt sức.",
+          "source_quote": "Alert fatigue is what happens when analysts are bombarded with so many alerts, especially low-quality ones, that they start to ignore, dismiss, or burn out."
+        },
+        {
+          "en": "Alert tuning",
+          "ja": "アラートチューニング",
+          "vi": "Tinh chỉnh cảnh báo",
+          "def_en": "The process of refining alert rules and detection logic to reduce false positives, suppress noise, and ensure real threats rise to the surface.",
+          "def_ja": "アラートルールと検知ロジックを調整し、誤検知を減らしノイズを抑えて、本物の脅威が浮かび上がるようにするプロセスです。",
+          "def_vi": "Quá trình tinh chỉnh rule và logic phát hiện để giảm false positive, giảm nhiễu và làm nổi bật mối đe dọa thật.",
+          "source_quote": "Alert tuning is the process of refining alert rules and detection logic to reduce false positives, suppress noise, and ensure real threats rise to the surface."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "bombarded",
+          "ipa": "/bɑːmˈbɑːrdɪd/",
+          "pos": "verb",
+          "vi": "bị dồn dập, bị dội liên tục",
+          "ja": "(大量に)浴びせられる",
+          "source_quote": "Alert fatigue is what happens when analysts are bombarded with so many alerts, especially low-quality ones, that they start to ignore, dismiss, or burn out."
+        },
+        {
+          "word": "actionable",
+          "ipa": "/ˈækʃənəbəl/",
+          "pos": "adj",
+          "vi": "có thể hành động được",
+          "ja": "対応可能な",
+          "source_quote": "The channel matters less than making sure the alert is actionable and reaches someone who can respond."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A SOC team is overwhelmed by low-quality alerts and analysts have started ignoring them. What remedy does the lesson give?",
+          "choices": [
+            "Generate more alerts so nothing is missed",
+            "Disable automated alerting",
+            "Send every alert by email only",
+            "Alert tuning to reduce false positives"
+          ],
+          "answer": [3],
+          "explain_vi": "Giải pháp là alert tuning để giảm false positive, không phải tạo thêm cảnh báo.",
+          "choice_notes_vi": [
+            "Sai: thêm cảnh báo làm alert fatigue tệ hơn.",
+            "Sai: tự động hóa là thiết yếu vì firewall sinh hàng triệu log mỗi ngày.",
+            "Sai: kênh gửi ít quan trọng hơn việc cảnh báo có actionable.",
+            "Đúng: tuning giảm false positive và nhiễu."
+          ],
+          "source_quote": "The remedy is alert tuning to reduce false positives, not generating more alerts."
+        },
+        {
+          "type": "single",
+          "stem": "Approved vulnerability scanner traffic keeps tripping the IDS. Which tuning technique addresses this?",
+          "choices": [
+            "Suppress known-good behavior by building exceptions",
+            "Adjust thresholds to require sustained high CPU",
+            "Prioritize alerts by severity tier",
+            "Retire the IDS"
+          ],
+          "answer": [0],
+          "explain_vi": "Bài học nêu rõ: loại trừ hành vi hợp lệ, tạo ngoại lệ cho traffic scanner đã được phê duyệt gây kích hoạt IDS.",
+          "choice_notes_vi": [
+            "Đúng: suppress known-good behavior bằng ngoại lệ.",
+            "Sai: chỉnh ngưỡng dùng cho spike CPU ngắn khi backup.",
+            "Sai: phân tầng severity quyết định ai nhận cảnh báo, không loại bỏ nhiễu này.",
+            "Sai: bài học không đề xuất bỏ IDS."
+          ],
+          "source_quote": "Suppress known-good behavior: build exceptions for approved vulnerability scanner traffic that trips the IDS."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L287",
+      "summary_vi": [
+        "SIEM là nền tảng tập trung thu thập log, chuẩn hóa, tương quan sự kiện và phân tích cảnh báo gần thời gian thực.",
+        "Correlation là giá trị cốt lõi: hai sự kiện bình thường riêng lẻ nhưng bất khả thi khi đi cùng nhau (impossible travel) sẽ báo hiệu gian lận.",
+        "SOC hiện đại thường chạy SIEM, SOAR và XDR cùng nhau.",
+        "Bốn SIEM chính: Splunk, IBM QRadar, ArcSight, Elastic Security; ngoài ra có Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon Next-Gen SIEM, Cortex XSIAM.",
+        "Triển khai SIEM cần xác định sự kiện trong phạm vi, use case, hành động ứng phó, quy trình ticket, threat hunting và bằng chứng cho auditor."
+      ],
+      "summary_ja": [
+        "SIEMはログを収集・正規化し、イベントを相関分析して、リアルタイムまたは準リアルタイムで分析する集中プラットフォームです。",
+        "相関分析がSIEMの中核で、単独では普通のイベントも組み合わせると不可能で不正を示します。",
+        "現代のSOCはSIEM、SOAR、XDRを併用することが多いです。",
+        "主要SIEMはSplunk、IBM QRadar、ArcSight、Elastic Securityで、Microsoft SentinelやCortex XSIAMなどのクラウドネイティブ製品もあります。",
+        "SIEM導入には対象イベントの定義、ユースケース、対応計画、チケット運用、脅威ハンティング、監査向けの証跡が必要です。"
+      ],
+      "terms": [
+        {
+          "en": "SIEM",
+          "ja": "SIEM(セキュリティ情報イベント管理)",
+          "vi": "Hệ thống quản lý thông tin và sự kiện bảo mật",
+          "def_en": "A centralized platform that collects log data from across the environment, normalizes it, correlates events across sources, and provides real-time or near-real-time analysis of security alerts.",
+          "def_ja": "環境全体のログを収集・正規化し、ソース間でイベントを相関させ、リアルタイムまたは準リアルタイムでセキュリティアラートを分析する集中プラットフォームです。",
+          "def_vi": "Nền tảng tập trung thu thập log toàn môi trường, chuẩn hóa, tương quan sự kiện giữa các nguồn và phân tích cảnh báo bảo mật theo thời gian (gần) thực.",
+          "source_quote": "A Security Information and Event Management system (SIEM) is a centralized platform that collects log data from across the environment, normalizes it, correlates events across different sources"
+        },
+        {
+          "en": "Correlation",
+          "ja": "相関分析",
+          "vi": "Tương quan sự kiện",
+          "def_en": "The core value of a SIEM: connecting events from different sources that are unremarkable alone but signal fraud together.",
+          "def_ja": "SIEMの中核的価値で、単独では普通でも組み合わせると不正を示す異なるソースのイベントを結び付けることです。",
+          "def_vi": "Giá trị cốt lõi của SIEM: kết nối các sự kiện từ nhiều nguồn mà riêng lẻ thì bình thường nhưng khi kết hợp lại báo hiệu gian lận.",
+          "source_quote": "Correlation is the core value of a SIEM."
+        },
+        {
+          "en": "SOAR",
+          "ja": "SOAR(セキュリティオーケストレーション・自動化・対応)",
+          "vi": "Nền tảng điều phối và tự động hóa phản ứng bảo mật",
+          "def_en": "A platform in the SOC that takes automated action like disabling an account or isolating an endpoint.",
+          "def_ja": "SOCで、アカウントの無効化やエンドポイントの隔離などの自動対応を行うプラットフォームです。",
+          "def_vi": "Nền tảng trong SOC thực hiện hành động tự động như vô hiệu hóa tài khoản hoặc cô lập endpoint.",
+          "source_quote": "SOAR takes automated action like disabling an account or isolating an endpoint"
+        },
+        {
+          "en": "Elastic Security",
+          "ja": "Elastic Security",
+          "vi": "Elastic Security (ELK Stack)",
+          "def_en": "A SIEM often called the ELK Stack (Elasticsearch, Logstash, Kibana), available as a free or open option and a commercial SIEM.",
+          "def_ja": "ELKスタック(Elasticsearch、Logstash、Kibana)と呼ばれることが多く、無償/オープンな選択肢と商用SIEMがあります。",
+          "def_vi": "SIEM thường gọi là ELK Stack (Elasticsearch, Logstash, Kibana), có bản miễn phí/mở và bản SIEM thương mại.",
+          "source_quote": "Elastic Security: often called the ELK Stack (Elasticsearch, Logstash, Kibana), available as a free or open option and a commercial SIEM."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "unremarkable",
+          "ipa": "/ˌʌnrɪˈmɑːrkəbəl/",
+          "pos": "adj",
+          "vi": "bình thường, không có gì đặc biệt",
+          "ja": "目立たない、ごく普通の",
+          "source_quote": "Two events that are unremarkable alone, such as a user login from a coffee shop in Austin"
+        },
+        {
+          "word": "consolidating",
+          "ipa": "/kənˈsɑːlɪˌdeɪtɪŋ/",
+          "pos": "verb",
+          "vi": "đang hợp nhất, đang thu gọn lại",
+          "ja": "統合が進んでいる",
+          "source_quote": "The SIEM market is consolidating as organizations migrate off legacy tools to reduce cost and complexity."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A user logs in from a coffee shop in Austin and that same user's badge is swiped in New York ten minutes later. Which SIEM capability detects this automatically?",
+          "choices": [
+            "Archiving to object storage",
+            "Correlation across different data sources",
+            "Packet capture",
+            "Port mirroring"
+          ],
+          "answer": [1],
+          "explain_vi": "Correlation là giá trị cốt lõi của SIEM, kết nối hai sự kiện từ nguồn khác nhau để phát hiện impossible travel.",
+          "choice_notes_vi": [
+            "Sai: archiving là lưu trữ dài hạn, không phát hiện tương quan.",
+            "Đúng: SIEM tương quan hai nguồn dữ liệu trong vài giây.",
+            "Sai: packet capture không nối hai nguồn log khác nhau.",
+            "Sai: port mirroring sao chép lưu lượng mạng."
+          ],
+          "source_quote": "Correlation is the core value of a SIEM."
+        },
+        {
+          "type": "single",
+          "stem": "Which modern platform is described as combining SIEM, XDR, and SOAR in one platform?",
+          "choices": [
+            "Splunk",
+            "ArcSight",
+            "Palo Alto Networks Cortex XSIAM",
+            "IBM QRadar"
+          ],
+          "answer": [2],
+          "explain_vi": "Cortex XSIAM kết hợp SIEM, XDR và SOAR trong một nền tảng.",
+          "choice_notes_vi": [
+            "Sai: Splunk là SIEM và big-data analytics với Search Processing Language.",
+            "Sai: ArcSight là nền tảng lâu đời do OpenText sở hữu.",
+            "Đúng: Cortex XSIAM kết hợp SIEM, XDR và SOAR.",
+            "Sai: QRadar nổi tiếng với correlation engine và báo cáo compliance."
+          ],
+          "source_quote": "Palo Alto Networks Cortex XSIAM, which combines SIEM, XDR, and SOAR in one platform."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L288",
+      "summary_vi": [
+        "Monitoring protocol là cách chuẩn để thiết bị báo cáo thông tin về chính nó; bốn giao thức chính: NetFlow, SNMP, Syslog, SCAP.",
+        "NetFlow thu thập metadata của luồng traffic (ai nói chuyện với ai) chứ không ghi nội dung; IPFIX là bản chuẩn hóa.",
+        "SNMP giám sát và quản lý thiết bị mạng; SNMPv1/v2c gửi cleartext nên không an toàn, nên dùng SNMPv3.",
+        "Syslog gửi log tới collector tập trung, có mức severity từ 0 đến 7 và nên gửi qua TLS.",
+        "SCAP là bộ chuẩn mở của NIST tự động hóa quản lý lỗ hổng, đánh giá cấu hình và tuân thủ."
+      ],
+      "summary_ja": [
+        "監視プロトコルは、デバイスが自身の情報を報告する標準的な方法で、主要な4つはNetFlow、SNMP、Syslog、SCAPです。",
+        "NetFlowは通信内容ではなくフローのメタデータ(誰が誰と通信したか)を収集し、標準版はIPFIXです。",
+        "SNMPはネットワーク機器を監視・管理し、SNMPv1/v2cは平文で安全でないため、SNMPv3を使います。",
+        "Syslogはログを集中コレクターへ送り、重大度は0〜7で、TLSで送信すべきです。",
+        "SCAPはNISTのオープン標準群で、脆弱性管理、構成評価、ポリシー準拠を自動化します。"
+      ],
+      "terms": [
+        {
+          "en": "NetFlow",
+          "ja": "NetFlow",
+          "vi": "NetFlow",
+          "def_en": "A Cisco-developed protocol that collects metadata about network traffic flows rather than capturing every byte.",
+          "def_ja": "Cisco開発のプロトコルで、すべてのバイトを取得せずにネットワークトラフィックフローのメタデータを収集します。",
+          "def_vi": "Giao thức do Cisco phát triển, thu thập metadata của các luồng traffic mạng thay vì ghi từng byte.",
+          "source_quote": "NetFlow is a Cisco-developed protocol that collects metadata about network traffic flows rather than capturing every byte"
+        },
+        {
+          "en": "SNMP",
+          "ja": "SNMP(簡易ネットワーク管理プロトコル)",
+          "vi": "Giao thức quản lý mạng đơn giản",
+          "def_en": "The Simple Network Management Protocol monitors and manages network devices; SNMPv3 adds strong authentication and encryption and is the version to use.",
+          "def_ja": "簡易ネットワーク管理プロトコルでネットワーク機器を監視・管理します。SNMPv3は強力な認証と暗号化を備え、使うべきバージョンです。",
+          "def_vi": "Giao thức giám sát và quản lý thiết bị mạng; SNMPv3 bổ sung xác thực và mã hóa mạnh và là phiên bản nên dùng.",
+          "source_quote": "SNMPv1 and SNMPv2c send data in cleartext using community strings and are insecure, while SNMPv3 adds strong authentication and encryption and is the version to use."
+        },
+        {
+          "en": "Syslog",
+          "ja": "Syslog",
+          "vi": "Syslog",
+          "def_en": "A standardized protocol for sending log messages from devices and applications to a centralized collector.",
+          "def_ja": "デバイスやアプリケーションから集中コレクターへログメッセージを送る標準プロトコルです。",
+          "def_vi": "Giao thức chuẩn để gửi thông điệp log từ thiết bị và ứng dụng tới collector tập trung.",
+          "source_quote": "Syslog is a standardized protocol for sending log messages from devices and applications to a centralized collector."
+        },
+        {
+          "en": "Security Content Automation Protocol (SCAP)",
+          "ja": "SCAP(セキュリティコンテンツ自動化プロトコル)",
+          "vi": "Giao thức tự động hóa nội dung bảo mật",
+          "def_en": "A suite of open standards from NIST that automates vulnerability management, configuration assessment, and policy compliance.",
+          "def_ja": "脆弱性管理、構成評価、ポリシー準拠を自動化するNISTのオープン標準群です。",
+          "def_vi": "Bộ chuẩn mở của NIST tự động hóa quản lý lỗ hổng, đánh giá cấu hình và tuân thủ chính sách.",
+          "source_quote": "The Security Content Automation Protocol (SCAP) is a suite of open standards from NIST that automates vulnerability management, configuration assessment, and policy compliance."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "unsolicited",
+          "ipa": "/ˌʌnsəˈlɪsɪtɪd/",
+          "pos": "adj",
+          "vi": "tự gửi, không được yêu cầu",
+          "ja": "要求されていない、自発的な",
+          "source_quote": "devices send unsolicited SNMP traps when something noteworthy happens"
+        },
+        {
+          "word": "tampering",
+          "ipa": "/ˈtæmpɚɪŋ/",
+          "pos": "noun",
+          "vi": "sự can thiệp, sửa đổi trái phép",
+          "ja": "改ざん",
+          "source_quote": "Syslog should be sent over a secure channel like TLS to prevent tampering."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An administrator must configure SNMP securely on network devices. Which choice is correct?",
+          "choices": [
+            "SNMPv1 with a strong community string",
+            "SNMPv2c with a long community string",
+            "SNMPv3 for authentication and encryption",
+            "Disable SNMP and use NetFlow only"
+          ],
+          "answer": [2],
+          "explain_vi": "SNMPv1 và v2c gửi cleartext với community string; SNMPv3 có xác thực và mã hóa mạnh nên là lựa chọn an toàn.",
+          "choice_notes_vi": [
+            "Sai: v1 gửi cleartext, không an toàn.",
+            "Sai: v2c cũng gửi cleartext dùng community string.",
+            "Đúng: SNMPv3 có xác thực và mã hóa mạnh.",
+            "Sai: NetFlow là metadata luồng, không thay thế quản lý thiết bị bằng SNMP."
+          ],
+          "source_quote": "If asked to configure SNMP securely, always choose SNMPv3, because v1 and v2c send data in cleartext with community strings."
+        },
+        {
+          "type": "single",
+          "stem": "A syslog message carries severity level 0. What does this level mean?",
+          "choices": [
+            "Debug: detailed information for troubleshooting",
+            "Emergency: system is unusable",
+            "Notice: a normal but noteworthy event",
+            "Warning: something could become a problem if ignored"
+          ],
+          "answer": [1],
+          "explain_vi": "Mức 0 là Emergency: hệ thống không thể sử dụng. Debug là mức 7.",
+          "choice_notes_vi": [
+            "Sai: Debug là mức 7.",
+            "Đúng: mức 0 là Emergency.",
+            "Sai: Notice là mức 5.",
+            "Sai: Warning là mức 4."
+          ],
+          "source_quote": "0 Emergency: system is unusable."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L289",
+      "summary_vi": [
+        "Có hai cách thu thập dữ liệu giám sát: agent-based và agentless; hầu hết tổ chức dùng kết hợp.",
+        "Agent-based cài phần mềm trên từng hệ thống, cho khả năng quan sát sâu nhất và thời gian thực, nhưng tốn công bảo trì (ví dụ sự cố CrowdStrike 2024).",
+        "Agentless dùng giao thức có sẵn (SNMP, WMI, SSH, cloud API, Syslog), dễ triển khai nhưng ít chi tiết hơn.",
+        "Packet analyzer như Wireshark và tcpdump bắt và giải mã traffic, đều dựa trên libpcap.",
+        "Benchmark là bộ cấu hình khuyến nghị để hardening; hai nguồn chính là CIS Benchmarks và DISA STIGs."
+      ],
+      "summary_ja": [
+        "監視データの収集方法はエージェント型とエージェントレス型の2つで、多くの組織は併用します。",
+        "エージェント型は各システムにソフトを導入し、最も深い可視性とリアルタイム収集を提供しますが、保守負担があります(2024年のCrowdStrike事例)。",
+        "エージェントレス型はSNMP、WMI、SSH、クラウドAPI、Syslogなど既存のプロトコルを使い、導入は容易ですが詳細度は低めです。",
+        "Wiresharkやtcpdumpなどのパケットアナライザーはトラフィックをキャプチャ・デコードし、どちらもlibpcapに依存します。",
+        "ベンチマークはシステム堅牢化の推奨設定集で、主な提供元はCISベンチマークとDISA STIGです。"
+      ],
+      "terms": [
+        {
+          "en": "Agent-based monitoring",
+          "ja": "エージェント型監視",
+          "vi": "Giám sát dựa trên agent",
+          "def_en": "Monitoring that installs software on each monitored system to collect detailed local information and forward it to a central platform.",
+          "def_ja": "監視対象の各システムにソフトウェアを導入し、詳細なローカル情報を収集して中央プラットフォームへ転送する監視方式です。",
+          "def_vi": "Giám sát cài phần mềm lên từng hệ thống để thu thập thông tin cục bộ chi tiết và chuyển về nền tảng trung tâm.",
+          "source_quote": "Agent-based monitoring installs software on each monitored system to collect detailed local information"
+        },
+        {
+          "en": "Agentless monitoring",
+          "ja": "エージェントレス監視",
+          "vi": "Giám sát không agent",
+          "def_en": "Monitoring that collects data without installing software, using existing protocols such as SNMP for network devices.",
+          "def_ja": "ソフトウェアを導入せず、ネットワーク機器のSNMPなど既存のプロトコルでデータを収集する監視方式です。",
+          "def_vi": "Giám sát thu thập dữ liệu mà không cài phần mềm, dùng các giao thức sẵn có như SNMP cho thiết bị mạng.",
+          "source_quote": "Agentless monitoring collects data without installing software, using existing protocols like SNMP for network devices"
+        },
+        {
+          "en": "Packet analyzer",
+          "ja": "パケットアナライザー",
+          "vi": "Công cụ phân tích gói tin",
+          "def_en": "A tool that captures and decodes network traffic for detailed examination, such as Wireshark or tcpdump.",
+          "def_ja": "Wiresharkやtcpdumpのようにネットワークトラフィックをキャプチャしてデコードし、詳細に調べるツールです。",
+          "def_vi": "Công cụ bắt và giải mã lưu lượng mạng để kiểm tra chi tiết, như Wireshark hoặc tcpdump.",
+          "source_quote": "A packet analyzer captures and decodes network traffic for detailed examination."
+        },
+        {
+          "en": "Benchmark",
+          "ja": "ベンチマーク(構成基準)",
+          "vi": "Bộ tiêu chuẩn cấu hình (benchmark)",
+          "def_en": "A documented set of recommended configuration settings to harden a system, used as the standard to measure real configurations against during an audit.",
+          "def_ja": "システムを堅牢化するための推奨設定を文書化したもので、監査で実際の設定を測る基準として使われます。",
+          "def_vi": "Bộ cấu hình khuyến nghị có tài liệu để hardening hệ thống, dùng làm chuẩn đối chiếu cấu hình thực tế khi audit.",
+          "source_quote": "A benchmark is a documented set of recommended configuration settings to harden a system"
+        },
+        {
+          "en": "DISA STIGs",
+          "ja": "DISA STIG",
+          "vi": "DISA STIG (hướng dẫn cấu hình kỹ thuật bảo mật)",
+          "def_en": "Security Technical Implementation Guides, the U.S. military standardized configuration guides, more prescriptive and stricter than CIS.",
+          "def_ja": "セキュリティ技術導入ガイドで、米軍の標準化された構成ガイドです。CISより規範的で厳格です。",
+          "def_vi": "Hướng dẫn cấu hình chuẩn hóa của quân đội Mỹ, quy định chi tiết và nghiêm hơn CIS.",
+          "source_quote": "more prescriptive and stricter than CIS, mandatory for many military systems"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "headless",
+          "ipa": "/ˈhedləs/",
+          "pos": "adj",
+          "vi": "không có giao diện đồ họa",
+          "ja": "ヘッドレスの(GUIのない)",
+          "source_quote": "tcpdump is a lightweight, scriptable command-line tool ideal for headless servers"
+        },
+        {
+          "word": "overhead",
+          "ipa": "/ˈoʊvɚˌhed/",
+          "pos": "noun",
+          "vi": "chi phí vận hành phát sinh",
+          "ja": "オーバーヘッド、運用負担",
+          "source_quote": "The downside is the overhead of maintaining agents, as shown by the 2024 CrowdStrike faulty channel file update that caused widespread Windows outages."
+        },
+        {
+          "word": "prescriptive",
+          "ipa": "/prɪˈskrɪptɪv/",
+          "pos": "adj",
+          "vi": "quy định chi tiết, mang tính áp đặt",
+          "ja": "規範的な",
+          "source_quote": "more prescriptive and stricter than CIS, mandatory for many military systems"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A team must collect monitoring data from a third-party appliance where no software can be installed. Which approach fits best?",
+          "choices": [
+            "Agent-based monitoring",
+            "Agentless monitoring",
+            "Installing the Splunk Universal Forwarder",
+            "Deploying an EDR platform"
+          ],
+          "answer": [1],
+          "explain_vi": "Agentless dùng giao thức sẵn có, không cần cài phần mềm và thường là lựa chọn duy nhất cho thiết bị bên thứ ba.",
+          "choice_notes_vi": [
+            "Sai: agent-based cần cài phần mềm.",
+            "Đúng: agentless thường là lựa chọn duy nhất cho thiết bị bên thứ ba.",
+            "Sai: forwarder là một agent phải cài.",
+            "Sai: EDR là agent-based."
+          ],
+          "source_quote": "It is easier to deploy and is often the only option for third-party appliances"
+        },
+        {
+          "type": "single",
+          "stem": "Which configuration standard is stricter than CIS Benchmarks and mandatory for many U.S. military systems?",
+          "choices": [
+            "CIS-CAT",
+            "OVAL",
+            "DISA STIGs",
+            "libpcap"
+          ],
+          "answer": [2],
+          "explain_vi": "DISA STIGs là hướng dẫn cấu hình của quân đội Mỹ, chặt chẽ hơn CIS và bắt buộc cho nhiều hệ thống quân sự.",
+          "choice_notes_vi": [
+            "Sai: CIS-CAT là công cụ tự động kiểm tra CIS Benchmarks.",
+            "Sai: OVAL là định dạng thuộc SCAP, không phải benchmark.",
+            "Đúng: DISA STIGs nghiêm hơn CIS và bắt buộc cho quân sự.",
+            "Sai: libpcap là thư viện mà Wireshark và tcpdump dựa vào."
+          ],
+          "source_quote": "more prescriptive and stricter than CIS, mandatory for many military systems"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L290",
+      "summary_vi": [
+        "Dashboard và báo cáo biến lượng lớn dữ liệu giám sát thành thông tin con người dùng để ra quyết định, gồm dashboards, network management systems và reporting.",
+        "Dashboard là màn hình trực quan tóm tắt dữ liệu và cảnh báo theo thời gian thực; SOC, IT operations và executive có dashboard khác nhau.",
+        "Thiết kế tốt: tránh rối, chỉ hiện chỉ số quan trọng, ghi nhãn rõ, dùng màu tiết kiệm.",
+        "NMS tổng hợp dữ liệu vận hành và hiệu năng mạng; NMS tập trung sức khỏe vận hành, SIEM tập trung tương quan bảo mật, hai bên bổ trợ nhau.",
+        "Reporting tạo tài liệu tóm tắt và chi tiết, điều chỉnh theo đối tượng: executive, audit/compliance, vận hành."
+      ],
+      "summary_ja": [
+        "ダッシュボードとレポートは大量の監視データを意思決定に使える形にし、ダッシュボード、ネットワーク管理システム、レポートの3要素で構成されます。",
+        "ダッシュボードは監視データとアラートをリアルタイムに要約する視覚的な表示で、SOC、IT運用、経営層で内容が異なります。",
+        "良い設計は、煩雑さを避け、重要な指標だけを示し、明確にラベル付けし、色は控えめに使います。",
+        "NMSはネットワークの運用・性能データを統合し、NMSは運用の健全性、SIEMはセキュリティ相関に注力し、互いに補完します。",
+        "レポートは要約・詳細文書で、経営層、監査/コンプライアンス、運用担当など対象に合わせます。"
+      ],
+      "terms": [
+        {
+          "en": "Dashboard",
+          "ja": "ダッシュボード",
+          "vi": "Bảng điều khiển",
+          "def_en": "A visual display that summarizes monitoring data and alerts in real time using charts, tables, counters, and status indicators.",
+          "def_ja": "グラフ、表、カウンター、ステータス表示で監視データとアラートをリアルタイムに要約する視覚的な画面です。",
+          "def_vi": "Màn hình trực quan tóm tắt dữ liệu giám sát và cảnh báo theo thời gian thực bằng biểu đồ, bảng, bộ đếm và chỉ báo trạng thái.",
+          "source_quote": "A dashboard is a visual display that summarizes monitoring data and alerts in real time using charts, tables, counters, and status indicators"
+        },
+        {
+          "en": "network management system",
+          "ja": "ネットワーク管理システム(NMS)",
+          "vi": "Hệ thống quản lý mạng (NMS)",
+          "def_en": "A system that aggregates operational and performance data from across the network infrastructure into a unified view.",
+          "def_ja": "ネットワークインフラ全体の運用・性能データを統合ビューに集約するシステムです。",
+          "def_vi": "Hệ thống tổng hợp dữ liệu vận hành và hiệu năng từ toàn bộ hạ tầng mạng thành một góc nhìn thống nhất.",
+          "source_quote": "A network management system (NMS) aggregates operational and performance data from across the network infrastructure into a unified view"
+        },
+        {
+          "en": "Reporting",
+          "ja": "レポーティング",
+          "vi": "Báo cáo",
+          "def_en": "Generating summary and detailed documents to share findings with stakeholders, usually scheduled or on-demand and tailored to the audience.",
+          "def_ja": "調査結果を関係者に共有するための要約・詳細文書を作成することで、通常は定期またはオンデマンドで、対象に合わせます。",
+          "def_vi": "Tạo tài liệu tóm tắt và chi tiết để chia sẻ phát hiện với các bên liên quan, thường theo lịch hoặc theo yêu cầu và phù hợp với đối tượng.",
+          "source_quote": "Reporting generates summary and detailed documents to share findings with stakeholders, usually scheduled or on-demand and tailored to the audience."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "at a glance",
+          "ipa": "/æt ə ɡlæns/",
+          "pos": "phrase",
+          "vi": "chỉ cần nhìn qua là thấy",
+          "ja": "一目で",
+          "source_quote": "answering a specific question for a specific audience at a glance"
+        },
+        {
+          "word": "clutter",
+          "ipa": "/ˈklʌtɚ/",
+          "pos": "noun",
+          "vi": "sự lộn xộn, rối mắt",
+          "ja": "煩雑さ、ごちゃごちゃ",
+          "source_quote": "avoid clutter, show only the metrics that matter for the audience"
+        },
+        {
+          "word": "complementary",
+          "ipa": "/ˌkɑːmpləˈmentəri/",
+          "pos": "adj",
+          "vi": "bổ trợ cho nhau",
+          "ja": "補完的な",
+          "source_quote": "The NMS focuses on operational health while the SIEM focuses on security correlation, and they are complementary"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An administrator asks how a network management system differs from a SIEM. Which answer is correct?",
+          "choices": [
+            "The NMS focuses on security correlation while the SIEM focuses on operational health",
+            "The NMS and SIEM cannot share any data",
+            "The NMS focuses on operational and performance health while the SIEM focuses on security correlation",
+            "The NMS replaces the SIEM"
+          ],
+          "answer": [2],
+          "explain_vi": "NMS tập trung sức khỏe vận hành và hiệu năng; SIEM tập trung tương quan bảo mật; hai hệ thống bổ trợ và có thể dùng chung dữ liệu.",
+          "choice_notes_vi": [
+            "Sai: đảo ngược vai trò.",
+            "Sai: flow data và authentication logs có thể đưa vào cả hai.",
+            "Đúng: NMS vận hành/hiệu năng, SIEM tương quan bảo mật.",
+            "Sai: chúng bổ trợ nhau, không thay thế."
+          ],
+          "source_quote": "The NMS focuses on operational health while the SIEM focuses on security correlation, and they are complementary"
+        },
+        {
+          "type": "single",
+          "stem": "A report is being prepared for company executives. What should it emphasize?",
+          "choices": [
+            "Vulnerability counts and patching status",
+            "Detailed evidence for PCI DSS and HIPAA",
+            "High-level risk, business impact, and compliance posture",
+            "Raw packet captures"
+          ],
+          "answer": [2],
+          "explain_vi": "Executive cần mức cao: rủi ro, tác động kinh doanh và tình trạng compliance. Chi tiết bằng chứng dành cho audit; số lỗ hổng/patching dành cho vận hành.",
+          "choice_notes_vi": [
+            "Sai: đây là nhu cầu của bên vận hành.",
+            "Sai: bằng chứng chi tiết dành cho audit và compliance.",
+            "Đúng: executive cần rủi ro, tác động kinh doanh, compliance posture.",
+            "Sai: bài học không nói packet capture cho executive."
+          ],
+          "source_quote": "Executives need high-level risk, business impact, and compliance posture"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L291",
+      "summary_vi": [
+        "Port mirroring cấu hình switch sao chép traffic từ cổng/VLAN nguồn sang cổng đích để thiết bị giám sát phân tích; trên Cisco gọi là SPAN.",
+        "Lợi ích chính là non-disruptive: traffic gốc vẫn chạy bình thường, thiết bị giám sát hỏng cũng không ảnh hưởng production.",
+        "Use case: phân tích gói tin, intrusion detection, flow analysis, compliance và forensics.",
+        "Cần cân nhắc: bandwidth, encryption, network tap so với SPAN port, và segmentation.",
+        "Cũng hoạt động trong môi trường ảo và cloud (vSphere, Hyper-V, AWS VPC Traffic Mirroring, v.v.)."
+      ],
+      "summary_ja": [
+        "ポートミラーリングは、スイッチが送信元ポートやVLANのトラフィックを宛先ポートへコピーし、監視装置が分析できるようにする仕組みで、Ciscoではそれが SPAN と呼ばれます。",
+        "主な利点は非破壊的であることで、元の通信は通常どおり流れ、監視装置が故障しても本番通信に影響しません。",
+        "用途はパケット分析、侵入検知、フロー分析、コンプライアンスとフォレンジックです。",
+        "考慮点は帯域幅、暗号化、ネットワークタップとSPANポートの違い、セグメンテーションです。",
+        "仮想環境やクラウドでも利用できます。"
+      ],
+      "terms": [
+        {
+          "en": "Port mirroring",
+          "ja": "ポートミラーリング",
+          "vi": "Nhân bản cổng",
+          "def_en": "Configuring a network switch to copy traffic from one or more source ports or VLANs to a destination port where a monitoring device can analyze it.",
+          "def_ja": "スイッチを設定して、1つ以上の送信元ポートまたはVLANのトラフィックを、監視装置が分析できる宛先ポートへコピーすることです。",
+          "def_vi": "Cấu hình switch sao chép traffic từ một hoặc nhiều cổng/VLAN nguồn sang cổng đích nơi thiết bị giám sát có thể phân tích.",
+          "source_quote": "Port mirroring is the process of configuring a network switch to copy traffic from one or more source ports or VLANs to a destination port where a monitoring device can analyze it."
+        },
+        {
+          "en": "Switched Port Analyzer (SPAN)",
+          "ja": "SPAN(スイッチドポートアナライザー)",
+          "vi": "SPAN (cổng phân tích của switch)",
+          "def_en": "The name of the port mirroring feature on Cisco switches; the term SPAN port is used interchangeably with port mirroring.",
+          "def_ja": "Ciscoスイッチにおけるポートミラーリング機能の名称で、SPANポートはポートミラーリングと同義で使われます。",
+          "def_vi": "Tên tính năng port mirroring trên switch Cisco; thuật ngữ SPAN port dùng thay thế cho port mirroring.",
+          "source_quote": "On Cisco switches this feature is called a Switched Port Analyzer (SPAN), and the term SPAN port is used interchangeably with port mirroring."
+        },
+        {
+          "en": "network tap",
+          "ja": "ネットワークタップ",
+          "vi": "Network tap (thiết bị tap mạng)",
+          "def_en": "Dedicated inline hardware that copies traffic with higher fidelity and no risk of dropping packets, preferred in high-throughput environments.",
+          "def_ja": "専用のインラインハードウェアで、高い忠実度でパケット欠落のリスクなくトラフィックをコピーし、高スループット環境で好まれます。",
+          "def_vi": "Phần cứng inline chuyên dụng sao chép traffic với độ trung thực cao và không rủi ro rớt gói, ưu tiên trong môi trường thông lượng lớn.",
+          "source_quote": "a network tap is dedicated inline hardware that copies traffic with higher fidelity and no risk of dropping packets"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "non-disruptive",
+          "ipa": "/ˌnɑːn dɪsˈrʌptɪv/",
+          "pos": "adj",
+          "vi": "không gây gián đoạn",
+          "ja": "中断を伴わない",
+          "source_quote": "The key benefit is that port mirroring is non-disruptive"
+        },
+        {
+          "word": "fidelity",
+          "ipa": "/fɪˈdeləti/",
+          "pos": "noun",
+          "vi": "độ trung thực, độ chính xác",
+          "ja": "忠実度",
+          "source_quote": "a network tap is dedicated inline hardware that copies traffic with higher fidelity and no risk of dropping packets"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A network detection tool connected to a SPAN port suddenly fails. What happens to production traffic?",
+          "choices": [
+            "It stops flowing until the tool is restored",
+            "It is rerouted through a backup tool",
+            "It is dropped at peak",
+            "It is unaffected because the device is not in the data path"
+          ],
+          "answer": [3],
+          "explain_vi": "Thiết bị giám sát nhận bản sao và không nằm trong data path nên production không bị ảnh hưởng khi nó hỏng.",
+          "choice_notes_vi": [
+            "Sai: đó là hành vi của thiết bị inline, không phải SPAN.",
+            "Sai: bài học không nói về định tuyến lại.",
+            "Sai: việc rớt gói ở lúc cao điểm liên quan quá tải cổng đích, không phải lỗi thiết bị.",
+            "Đúng: thiết bị không nằm trong data path."
+          ],
+          "source_quote": "If the monitoring device fails or is overloaded, production traffic is unaffected because the device is not in the data path."
+        },
+        {
+          "type": "single",
+          "stem": "An engineer mirrors eight 1-gigabit ports to a single 1-gigabit destination port. Which consideration explains the risk?",
+          "choices": [
+            "Encryption: the SPAN port cannot copy TLS traffic",
+            "Bandwidth: the destination port must handle the combined traffic of all source ports",
+            "Segmentation: the destination must be an isolated network",
+            "Network tap: taps cannot be used with SPAN"
+          ],
+          "answer": [1],
+          "explain_vi": "Cổng đích phải chịu được tổng traffic của mọi cổng nguồn; 8 cổng 1 Gb vào 1 cổng 1 Gb sẽ rớt traffic lúc cao điểm.",
+          "choice_notes_vi": [
+            "Sai: SPAN sao chép đúng traffic TLS, chỉ là không kiểm tra được nội dung.",
+            "Đúng: vấn đề là bandwidth của cổng đích.",
+            "Sai: segmentation nhằm tránh lộ traffic nhạy cảm, không giải thích việc rớt gói.",
+            "Sai: bài học không nói như vậy."
+          ],
+          "source_quote": "mirroring eight 1-gigabit ports to a single 1-gigabit port will drop traffic at peak."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+CHAPTER ch08: Cryptographic Solutions
+
+=== LESSON L081 | Cryptographic Solutions (OBJ. 1.3) | PDF page 97 ===
+[Key Takeaways]
+- Cryptography is the practice of writing and solving codes to hide the true meaning of information from anyone not authorized to see it. The most common form in cybersecurity is encryption, which converts ordinary plaintext into an unintelligible format called ciphertext that only a holder of the correct key can reverse.
+- Encryption protects data across all three data states: data at rest stored on a drive or in the cloud, data in transit moving across a network, and data in use being processed in memory.
+- Cryptography provides four core security services: confidentiality, integrity, authentication, and non-repudiation.
+- The strength of every cryptographic system comes from the secrecy of the key, not the secrecy of the algorithm. Modern algorithms like AES and RSA are publicly known, peer reviewed, and battle tested, so protecting the keys is what protects the data.
+- This section maps to Domain 1, objective 1.3, which states you must be able to explain the importance of using appropriate cryptographic solutions.
+- Modern themes to watch include the looming threat of post-quantum cryptography, the deprecation of older protocols like TLS 1.0 and 1.1, and the rise of free certificate authorities like Let's Encrypt.
+[Exam Tips]
+- Remember Kerckhoffs's principle: security depends on key secrecy, never on keeping the algorithm secret. A 'secret proprietary algorithm' is a red flag, not a strength.
+
+=== LESSON L082 | Symmetric vs. Asymmetric Encryption (OBJ. 1.3) | PDF page 97 ===
+[Key Takeaways]
+- Symmetric encryption uses a single shared key for both encryption and decryption, so it is also called shared key or private key encryption. It mixes plaintext with the key through substitutions, permutations, and XOR operations across multiple rounds; AES performs 10, 12, or 14 rounds on each 128-bit block depending on key size.
+- The main advantage of symmetric encryption is speed, often 100 to 1,000 times faster than asymmetric, making it ideal for bulk data encryption. Its main disadvantage is the key distribution problem of safely sharing the secret key, which worsens as users are added (5 users need 5 pairings, but full mesh among them needs 15 keys).
+- Asymmetric encryption uses a matched key pair, a freely shared public key and a secret private key, so it is also called public key cryptography. Whatever one key encrypts only the other key can decrypt, and the link relies on a trapdoor function that is easy one way but infeasible to reverse.
+- RSA's trapdoor is the difficulty of factoring the product of two very large primes; ECC's trapdoor is the elliptic curve discrete logarithm problem. The private key cannot be practically derived from the freely shared public key.
+- Asymmetric encryption solves the key distribution problem and can provide non-repudiation, but it is roughly 100 to 1,000 times slower than symmetric, so it is rarely used for bulk data on its own.
+- Most real-world systems use a hybrid approach: asymmetric encryption authenticates the parties and exchanges a small symmetric session key, then a fast symmetric algorithm like AES encrypts the bulk data. This pattern appears in HTTPS, IPsec VPNs, and encrypted email.
+- Algorithms are also categorized by how they process data. A block cipher transforms fixed-size chunks (such as 128-bit blocks) and pads the final block as needed, while a stream cipher encrypts one bit or byte at a time by XORing a keystream and is well suited to real-time audio and video. Stream ciphers are almost always symmetric.
+[Exam Tips]
+- If a question asks about bulk data encryption or speed, the answer points to symmetric (AES). If it asks about key exchange, non-repudiation, or solving the key distribution problem, the answer points to asymmetric.
+- In a confidentiality scenario you encrypt with the recipient's public key so only their private key can read it. Watch the direction of key use carefully.
+
+=== LESSON L083 | Encryption Algorithms (OBJ. 1.3) | PDF page 98 ===
+[Key Takeaways]
+- AES (Advanced Encryption Standard) is the de facto modern symmetric standard that replaced DES and 3DES in the early 2000s. It supports 128-bit, 192-bit, and 256-bit keys with a fixed 128-bit block size, is hardware-accelerated via AES-NI, and is approved for U.S. classified data at the 256-bit key size.
+- Several symmetric algorithms are now legacy or deprecated and should be recognized by name.
+  - DES: block cipher with a 56-bit effective key, now considered broken because it can be brute-forced quickly.
+  - 3DES (Triple DES): runs DES three times with three keys for 112-bit effective strength; formally deprecated by NIST in 2023.
+  - Blowfish: fast unpatented block cipher by Bruce Schneier, but its 64-bit block size is weak on large data sets.
+  - Twofish: Schneier's follow-up supporting 128/192/256-bit keys, an AES finalist that never saw wide adoption.
+  - RC4 (Rivest Cipher 4): a stream cipher used in WEP and early SSL/TLS, now broken and prohibited in TLS by RFC 7465.
+- The three main asymmetric algorithms to know are RSA, ECC, and Diffie-Hellman. They are too slow for bulk data but essential for key distribution, digital signatures, and non-repudiation.
+- RSA (Rivest, Shamir, Adleman) is the most widely deployed asymmetric algorithm, based on the difficulty of factoring large primes. It supports 1024-bit to 4096-bit keys with 2048-bit as the modern minimum, and can be used for encryption, key exchange, and digital signatures.
+- ECC (Elliptic Curve Cryptography) provides equivalent security with much smaller keys (a 256-bit ECC key roughly equals a 3072-bit RSA key), making it ideal for mobile, IoT, and smart cards.
+  - ECDSA: the ECC digital signature algorithm, used by the U.S. government for its signatures.
+  - ECDH: the ECC version of Diffie-Hellman key exchange.
+  - ECDHE: ephemeral ECDH that generates a fresh key per session for forward secrecy, the modern default for TLS handshakes.
+- Diffie-Hellman is a key exchange algorithm, not a traditional cipher; it lets two parties agree on a shared symmetric key over an untrusted network without transmitting the key. Its ephemeral variants DHE and ECDHE provide forward secrecy. ElGamal is an older asymmetric algorithm based on Diffie-Hellman, most commonly seen in GPG.
+- Post-quantum cryptography is being standardized by NIST because a large quantum computer running Shor's algorithm could break RSA, ECC, Diffie-Hellman, and ElGamal. Future lattice- and hash-based algorithms such as ML-KEM, ML-DSA, and SLH-DSA will eventually replace today's asymmetric algorithms.
+[Exam Tips]
+- When asked which symmetric algorithm to use in the real world, the answer is almost always AES (128/192/256-bit), with the largest key giving the highest security. Recognize DES, 3DES, Blowfish, Twofish, and RC4 as the legacy or deprecated symmetric algorithms.
+- Ephemeral Diffie-Hellman (DHE/ECDHE) is the keyword for forward secrecy: even if the long-term private key is later stolen, past sessions stay protected.
+
+=== LESSON L084 | Encryption Levels (OBJ. 1.3) | PDF page 100 ===
+[Key Takeaways]
+- Encryption levels describe how granular the encryption is, and choosing one balances how much you protect, the performance cost, and how granular your access control must be. Encryption is a mathematical process, so the more you encrypt, the larger the performance hit.
+- There are six encryption levels, from largest to smallest: full disk, partition, volume, file, database, and record.
+  - Full disk (FDE): protects every bit on the physical drive including OS, apps, and swap; examples are BitLocker, FileVault, and LUKS.
+  - Partition: encrypts a specific partition while leaving others (such as the OS partition) unencrypted.
+  - Volume: protects a logical container that may span partitions or disks; tools include VeraCrypt and BitLocker.
+  - File: encrypts individual files, such as Windows EFS or OneDrive Personal Vault.
+  - Database: encrypts the database file, tables, columns, or rows, often via Transparent Data Encryption (TDE) in SQL Server and Oracle.
+  - Record (field- or column-level): encrypts specific sensitive fields like an SSN or credit card column, the most granular option.
+- Full disk encryption protects against physical theft, since a powered-off stolen laptop's data is unreadable, but it stops protecting once the system is booted and unlocked, leaving data exposed to malware, running processes, and insider threats.
+- File-level encryption gives per-user, per-file granularity, but metadata such as filenames, sizes, and timestamps often stays visible and users can accidentally save data to unencrypted locations.
+- Record-level encryption means even a database administrator cannot read protected fields without the key, but it adds operational complexity from managing many keys and a per-query performance hit. Database-level encryption is often required by PCI DSS, HIPAA, and GDPR.
+- Organizations rarely pick one level; a typical enterprise layers full disk encryption on laptops, database-level encryption on a customer database, and record-level encryption on PII columns. Going deeper improves protection against insiders at the cost of higher management overhead.
+[Exam Tips]
+- Full disk encryption protects data at rest against theft only, not a running or insider-accessed system. For protection from a database administrator, the answer is record/field/column-level encryption.
+
+=== LESSON L085 | Hashing and Salting (OBJ. 1.3) | PDF page 101 ===
+[Key Takeaways]
+- A hash is a one-way mathematical function that takes an input of any size and produces a fixed-length output called a message digest. It cannot be practically reversed, and changing even a single bit of input produces a completely different digest, so hashing verifies integrity, stores passwords, and underpins digital signatures and HMAC.
+- The hashing algorithms to know span deprecated and modern standards.
+  - MD5: 128-bit digest, broken since 2004 due to collisions; only safe as a non-security file checksum.
+  - SHA-1: 160-bit digest, broken by Google's 2017 SHAttered collision attack and now deprecated for security.
+  - SHA-2 family: includes SHA-224, SHA-256, SHA-384, and SHA-512 (digest length matches the name); SHA-256 is the modern workhorse for TLS, code signing, and Bitcoin.
+  - SHA-3: NIST-selected 2015 backup using the Keccak sponge construction, with the same digest sizes as SHA-2.
+  - RIPEMD: comes in 128/160/256/320-bit versions but only RIPEMD-160 saw real use, notably in Bitcoin addresses.
+  - HMAC: not a standalone hash but a construction combining a hash like SHA-256 with a secret key (e.g. HMAC-SHA-256) to provide both integrity and authentication.
+- A collision occurs when two different inputs produce the same hash digest; this is what broke MD5 and SHA-1 for security use.
+- Hashing alone does not protect passwords because attackers precompute hashes of common passwords into a rainbow table and instantly look up stolen hashes.
+- A salt is a random value generated uniquely per password and combined with it before hashing, then stored alongside the hash. Unique salts ensure identical passwords produce different hashes and render precomputed rainbow tables useless.
+- Modern systems pair salting with deliberately slow password hashing functions like bcrypt, scrypt, Argon2, and PBKDF2 that use many iterations (and sometimes a pepper or work factor). This is called key stretching, and combined with salting it makes a stolen password database survivable.
+[Exam Tips]
+- MD5 and SHA-1 are deprecated for security; SHA-2 (SHA-256) and SHA-3 are the modern standards. HMAC adds a secret key to provide authentication on top of integrity.
+- Salting defeats rainbow tables; key stretching (bcrypt, Argon2, PBKDF2, scrypt) slows brute-force attacks. These are the keywords for protecting stored passwords.
+
+=== LESSON L086 | Public Key Infrastructure (OBJ. 1.3) | PDF page 102 ===
+[Key Takeaways]
+- Public Key Infrastructure (PKI) is the entire framework of hardware, software, policies, procedures, and people used to create, manage, distribute, store, and revoke digital certificates and their associated public and private keys. It lets two parties who have never met securely identify each other and establish a private channel.
+- PKI is not the same as public key cryptography. Public key cryptography is the underlying math and algorithms like RSA and ECC, while PKI is the larger ecosystem that answers operational questions of identity, trust, and compromise response.
+- At the heart of PKI is the asymmetric key pair: every entity owns a freely shared public key and a carefully protected private key. PKI solves the trust problem of binding a public key to its true owner by using a trusted third party, the certificate authority (CA), which digitally signs every public key it issues.
+- Key escrow is the practice of storing a copy of an encryption key with a trusted third party so data can be recovered if the original holder loses access, making it essential for business continuity and legal investigations.
+- Key escrow itself becomes a high-value target; if the escrow database is compromised an attacker could obtain keys for every covered account, so escrow is protected with HSMs, multi-person access controls, and detailed auditing.
+- As a whole, PKI provides four security services: confidentiality through encryption, integrity through hashing, authentication through certificate validation, and non-repudiation through digital signatures.
+- Real-world PKI falls into two categories: public PKI run by public CAs such as DigiCert, Sectigo, GlobalSign, and Let's Encrypt for internet-facing sites, and private PKI run internally by enterprises with their own root and intermediate CAs.
+[Exam Tips]
+- Distinguish PKI (the whole framework of people, policies, hardware, and certificates) from public key cryptography (just the math/algorithms). Exam questions often test this difference.
+- Key escrow enables recovery of lost keys for business continuity, but creates a single high-value target that must be heavily protected.
+
+=== LESSON L087 | Certificate Authorities (OBJ. 1.3) | PDF page 103 ===
+[Key Takeaways]
+- A certificate authority (CA) is a trusted third party that issues, manages, and revokes digital certificates. When a CA signs a certificate it vouches for the binding between a public key and the identity of the entity that owns it, so anyone who trusts the CA can trust any certificate it signed.
+- CAs are organized into a hierarchy called the certificate chain. At the top sits the root CA, the root of trust, whose certificate is self-signed and pre-installed in operating systems and browsers by Microsoft, Apple, Google, and Mozilla after a rigorous audit.
+- Below the root are intermediate (subordinate) CAs whose certificates are signed by the root and which sign the end-entity certificates installed on servers, accounts, and devices. The root's private key is kept offline in a hardened, air-gapped facility, often inside an HSM under multi-person control, so a compromised intermediate can be revoked without touching the root.
+- The chain of trust works when a browser receives the server certificate plus all intermediates, walks up verifying each signature until reaching a trusted root, and rejects the connection if any signature fails or any certificate is expired or revoked.
+- There are two categories of CA.
+  - Public CA: DigiCert, Sectigo, GlobalSign, GoDaddy, and the free automated Let's Encrypt, trusted automatically because their roots are pre-installed; used for externally facing sites.
+  - Private/internal CA: enterprise-run (e.g. Microsoft Active Directory Certificate Services) for internal sites, smart cards, code signing, VPN, and IoT, with the private root pushed to managed devices via Group Policy or MDM.
+- A CA compromise is catastrophic because attackers can issue trusted certificates for any site; the 2011 DigiNotar breach issued over 500 fraudulent certificates including one for Google, leading to DigiNotar's removal from trust stores and bankruptcy within weeks.
+- Certificate Transparency requires every public CA to log every certificate it issues to a public, append-only log so rogue certificates can be spotted; modern browsers require evidence of CT logging before trusting a certificate.
+[Exam Tips]
+- The root CA's self-signed certificate is the root of trust and its private key is kept offline; intermediate CAs handle day-to-day issuance so a compromise can be contained without revoking the root.
+- Private CA certificates are not trusted externally and must be distributed to managed devices via Group Policy or MDM.
+
+=== LESSON L088 | Digital Certificates (OBJ. 1.3) | PDF page 104 ===
+[Key Takeaways]
+- A digital certificate is an electronic document that contains a public key, identity information about the key's owner, and a digital signature from the issuing CA. It binds a public key to an identity, answering what the public key is and who vouches that the owner is genuine.
+- Modern certificates follow the X.509 standard published by the ITU, which defines fields including version (version 3 is modern), serial number, signature algorithm, issuer name, validity period, subject name, subject public key, and extensions, with the whole structure signed by the CA's private key.
+  - Subject Alternative Name (SAN): lists the specific hostnames the certificate covers.
+  - Key usage: defines the permitted uses of the key.
+  - CRL and OCSP locations: where to check revocation status.
+- Several certificate types should be recognized.
+  - Self-signed: subject and issuer are the same; free and good for testing, labs, or a private root CA, but untrusted by browsers (users see a warning).
+  - Third-party (CA-signed/commercial): issued by a public CA, trusted automatically; comes in Domain Validated (DV), Organization Validated (OV), and Extended Validation (EV) levels.
+  - Wildcard: uses an asterisk (e.g. *.diontraining.com) to cover all subdomains; convenient but a compromised key impersonates every subdomain.
+  - SAN: lists multiple specific hostnames, even unrelated domains, in one certificate.
+  - Code signing: signs software so users can verify it was not tampered with.
+  - Client: authenticates a user to a server; Server: identifies a server to clients during the TLS handshake.
+- Common certificate file formats include .CER/.CRT (PEM-encoded base64 X.509 certificate), .PFX/.P12 (PKCS#12 bundle of certificate plus private key, often password-encrypted), and .PEM (one or more certificates and keys in base64).
+[Exam Tips]
+- Self-signed certificates trigger browser warnings and should never be used on public sites; third-party CA-signed certificates are trusted automatically. Validation levels rank DV (lowest) to EV (strictest).
+- A .PFX/.P12 file contains the private key as well as the certificate, so it is sensitive and usually password-protected. A wildcard cert covers all subdomains but concentrates risk in one private key.
+
+=== LESSON L089 | Certificate Lifecycle (OBJ. 1.3) | PDF page 105 ===
+[Key Takeaways]
+- Every certificate moves through a lifecycle of five major stages: request, issuance, distribution and use, validation, and revocation or expiration. Most real-world certificate errors, like the 'your connection is not private' warning, come from a breakdown at one of these stages.
+- The lifecycle begins with a certificate signing request (CSR), a structured file containing the requester's public key plus identity information like common name, organization, and country. The matching private key is generated at the same time but never leaves the requesting system, and the CSR is signed with that private key to prove possession.
+- The CA validates the request according to certificate type: a Domain Validated certificate may just confirm domain control (Let's Encrypt automates this with the ACME protocol), while an Extended Validation certificate requires verifying the organization's legal existence, address, and operational status, which takes longer and costs more.
+- After validation the CA issues the certificate by adding the validity period, serial number, and extensions to the public key and identity, then signing the whole thing with its own private key and returning it for installation. During use, the most important thing is that the private key stays protected, or the certificate must be revoked.
+- Relying parties validate a certificate by checking its signature against the issuing CA's public key, walking the chain to a trusted root, verifying the validity period, confirming the hostname matches the SAN field, and checking revocation status.
+- There are two revocation-checking mechanisms.
+  - CRL (Certificate Revocation List): a CA-published, digitally signed list of revoked-but-not-yet-expired serial numbers; clients download it periodically, but it grows large, adds latency, and may lag a fresh revocation by hours.
+  - OCSP (Online Certificate Status Protocol): a small real-time query to the CA's responder returning good, revoked, or unknown; faster and more current but raises privacy concerns, addressed by OCSP Stapling where the server attaches a fresh signed response to the handshake.
+- Certificates eventually expire or are revoked early (for key compromise, mis-issuance, changed information, or CA removal), after which the cycle restarts with a new CSR. Best practice favors short validity: public TLS certificates are capped at 398 days by major browsers and Let's Encrypt certificates last only 90 days to force automation and limit damage.
+[Exam Tips]
+- The private key is generated with the CSR and never sent to the CA; only the public key and identity are submitted. Remember this for questions about what a CSR contains.
+- CRL is a downloadable list (slower, can lag); OCSP is a real-time query returning good/revoked/unknown. OCSP Stapling fixes both the latency and the privacy concern.
+
+=== LESSON L090 | Digital Signatures (OBJ. 1.3) | PDF page 106 ===
+[Key Takeaways]
+- A digital signature is a cryptographic mechanism that proves three things about a message or document: authenticity (who created it), integrity (whether it was altered), and non-repudiation (the signer cannot later deny signing it). It is the mathematically harder-to-forge equivalent of a handwritten signature.
+- A digital signature combines two primitives, a hashing algorithm and an asymmetric algorithm. On the sender's side: hash the message (e.g. with SHA-256), encrypt that digest with the sender's private key to create the signature, then attach the signature to the original message.
+- On the receiver's side: hash the received message with the same algorithm, decrypt the signature with the sender's public key to recover the original digest, and compare. Matching hashes prove the message was unaltered, came from the sender, and cannot be repudiated.
+- A digital signature does not provide confidentiality because the message itself is not encrypted. The keys are used opposite to a confidentiality scenario: signing encrypts the hash with the sender's private key so anyone with the public key can verify it, whereas confidentiality encrypts with the recipient's public key.
+- Digital signatures require a PKI so the recipient can obtain a trustworthy copy of the sender's public key from a certificate signed by a trusted CA; without PKI signatures could be forged with a fake public key.
+- Recognize the main digital signature algorithms.
+  - RSA: the most widely deployed signing algorithm globally.
+  - DSA (Digital Signature Algorithm): a U.S. government standard within the Digital Signature Standard (DSS).
+  - ECDSA: the elliptic curve version, giving strong security at small key sizes for mobile, smart cards, and code signing.
+  - EdDSA (including Ed25519): a newer, faster, arguably safer scheme used in SSH and TLS 1.3.
+- A digital signature is not the same as an electronic signature. An electronic signature is any electronic mark of consent (typing a name, a checkbox, a touchscreen scribble), while a digital signature is a specific cryptographic mechanism providing mathematically verifiable assurance.
+[Exam Tips]
+- Sign with the sender's private key, verify with the sender's public key. Digital signatures provide integrity, authenticity, and non-repudiation but NOT confidentiality.
+- Do not confuse a digital signature (cryptographic, hashing plus asymmetric) with an electronic signature (any electronic mark of consent).
+
+=== LESSON L091 | Key Management (OBJ. 1.3) | PDF page 107 ===
+[Key Takeaways]
+- Key management is the umbrella term for everything done to generate, store, distribute, rotate, and retire cryptographic keys throughout their lifecycle. The strength of every cryptographic system ultimately depends on how well its keys are managed, no matter how strong the algorithm.
+- Key length (key size) is the number of bits in a key; the longer the key, the larger the keyspace and the harder a brute-force attack. Each additional bit doubles the keyspace, so adding twenty bits makes brute force about a million times harder.
+- The right key length depends on the algorithm type.
+  - Symmetric (AES): 128-bit is secure for general use, 256-bit is secure even against future threats; the deprecated 56-bit DES key can be brute-forced in hours.
+  - Asymmetric (RSA): 2048-bit is the modern minimum, with 3072-bit and 4096-bit recommended for long-term security.
+  - ECC: a 256-bit key roughly equals 3072-bit RSA security because it relies on a harder math problem.
+- Key length is the first line of defense against quantum computing. Shor's algorithm could break RSA and ECC at any practical key size, but Grover's algorithm only effectively halves a symmetric key's length, so AES-256 is recommended over AES-128 for data that must stay confidential for decades.
+- A key exchange securely shares a cryptographic key between two parties before communication, solving the chicken-and-egg problem of needing a symmetric key before a secure channel exists. The two main methods are Diffie-Hellman and the RSA key exchange.
+- Diffie-Hellman lets two parties agree on a shared secret over a public channel without transmitting the key, secured by the discrete logarithm problem. Variants include ephemeral DHE, elliptic-curve ECDH, and ephemeral elliptic-curve ECDHE; ECDHE is the modern TLS gold standard because it provides forward secrecy.
+- In the RSA key exchange, the client generates a random symmetric session key, encrypts it with the server's public key, and the server decrypts it with its private key. It is simple but lacks forward secrecy, so a later theft of the server's private key would decrypt all recorded past sessions; TLS 1.3 dropped it in favor of ephemeral Diffie-Hellman.
+- Effective key management also requires generating keys from a strong random source, storing them in protected hardware like a TPM or HSM, rotating them regularly and after any suspected compromise, and securely destroying them when retired.
+[Exam Tips]
+- Modern minimum key lengths: AES-256 (or at least 128), RSA 2048-bit or larger, and ECC 256-bit. Remember Grover's algorithm halves symmetric key strength, so AES-256 is preferred for long-term confidentiality.
+- For modern TLS such as TLS 1.3, ephemeral Diffie-Hellman (ECDHE) is almost always the correct answer because of its forward secrecy guarantee.
+
+=== LESSON L092 | Transport Encryption (OBJ. 1.3) | PDF page 109 ===
+[Key Takeaways]
+- Transport encryption (communication encryption) secures data in transit across the internet, a LAN, or a wireless link, turning readable packets into sealed envelopes only the intended recipient can open. The four protocols to know are TLS, SSH, IPsec, and S/MIME.
+- TLS (Transport Layer Security) is the most widely used transport encryption protocol; it puts the S in HTTPS and wraps IMAPS, SMTPS, secure FTP, and database connections. It combines asymmetric cryptography for authentication and key exchange with symmetric cryptography for bulk encryption, anchored by an X.509 certificate. SSL 2.0/3.0 and TLS 1.0/1.1 are deprecated (TLS 1.0/1.1 declared end-of-life in RFC 8996 in 2021); TLS 1.2 is still supported and TLS 1.3 is the modern default.
+- SSH (Secure Shell) provides an encrypted channel for remote login, command execution, and file transfer, replacing plaintext Telnet, rlogin, and rsh. It uses public-key cryptography for server authentication, supports password and key-based user authentication, and uses ephemeral Diffie-Hellman per connection. SSH listens on TCP port 22, and SFTP tunnels file transfer over it; Ed25519 keys are the recommended modern choice.
+- IPsec (Internet Protocol Security) operates at the network layer, encrypting entire IP packets transparently to applications, making it the workhorse of site-to-site and remote-access VPNs.
+  - AH (Authentication Header): provides integrity and authentication but no confidentiality.
+  - ESP (Encapsulating Security Payload): provides confidentiality, integrity, and authentication.
+  - IKE (Internet Key Exchange): negotiates keys and security associations.
+  - Transport mode: encrypts only the packet payload for end-to-end host communication.
+  - Tunnel mode: encrypts the entire original packet inside a new packet, used by site-to-site VPNs.
+- S/MIME (Secure/Multipurpose Internet Mail Extensions) provides end-to-end email encryption and digital signatures using X.509 certificates issued to each user, closing the gap TLS leaves where messages sit in plaintext at rest and at each server hop. It encrypts with the recipient's public key and signs with the sender's private key.
+- Each protocol has a typical port association.
+  - HTTPS (TLS): TCP port 443.
+  - SSH: TCP port 22.
+  - IPsec: IP protocol 50 for ESP, IP protocol 51 for AH, and IKE on UDP port 500.
+  - S/MIME: no port of its own; rides inside POP3S, IMAPS, or SMTPS.
+- TLS 1.3 dropped weak ciphers like RC4 and 3DES, removed the RSA key exchange in favor of ephemeral Diffie-Hellman for forward secrecy, and reduced the handshake to a single round trip. Free automated Let's Encrypt certificates have helped push HTTPS to nearly every website.
+[Exam Tips]
+- Memorize the ports: HTTPS/TLS 443, SSH 22, IKE UDP 500, IPsec ESP protocol 50 and AH protocol 51. Note ESP provides confidentiality while AH does not.
+- TLS 1.0 and 1.1 are deprecated and TLS 1.3 is the modern standard with ephemeral Diffie-Hellman forward secrecy. S/MIME, not TLS, provides true end-to-end email encryption.
+
+=== LESSON L093 | Cryptographic Tools (OBJ. 1.3) | PDF page 110 ===
+[Key Takeaways]
+- Cryptographic tools are dedicated hardware and software designed to generate, store, and use keys without exposing them to the surrounding operating system. The four to know are the Trusted Platform Module, the Hardware Security Module, the Key Management Service, and the secure enclave.
+- The Trusted Platform Module (TPM) is a small dedicated cryptographic chip soldered onto the motherboard with its own processor and protected memory. It powers BitLocker, UEFI secure boot, and Windows Hello; keys never leave the chip in cleartext. TPM 2.0 is the modern standard and a hard requirement for Windows 11.
+- The Hardware Security Module (HSM) is essentially a TPM scaled up for the enterprise, a tamper-resistant appliance (PCI card, network appliance, or cloud service) that generates and stores keys inside its own boundary. HSMs are validated against FIPS 140-2 or FIPS 140-3 and protect CA root keys, PCI DSS payment processing, code signing keys, and cloud master keys.
+- The Key Management Service (KMS) is a centralized, often cloud-based service that manages the full key lifecycle (generation, storage, rotation, access control, auditing, destruction), typically backing its master keys with HSMs. Examples are AWS KMS, Azure Key Vault, and Google Cloud KMS; developers ask it to encrypt or decrypt while the master keys never leave the service.
+- A secure enclave is an isolated coprocessor or trusted execution environment built into the main system-on-chip, such as Apple's Secure Enclave, Intel SGX, AMD SEV, and ARM TrustZone. It stores material like biometric templates, payment tokens, and keys separately from the OS, so even a fully compromised OS cannot read its contents.
+- These four tools are not mutually exclusive and are often layered for defense in depth; for example a TPM protects a laptop's BitLocker key while cloud data is encrypted by a KMS whose master keys live in an HSM.
+- Related concepts include hardware-backed key storage (the key never leaves protected hardware in plaintext even when used), tamper resistance (hardware detects intrusion and zeroizes its keys), and FIPS 140 validation (independent certification often required in government, finance, and healthcare).
+[Exam Tips]
+- TPM is a single chip on the motherboard for the local system; HSM is the tamper-resistant enterprise-scale appliance (FIPS 140 validated). KMS is the centralized lifecycle service, usually cloud-based and backed by HSMs.
+- A secure enclave protects keys and sensitive operations even from a fully compromised operating system because it runs its own firmware in isolated memory.
+
+=== LESSON L094 | Obfuscation (OBJ. 1.3) | PDF page 111 ===
+[Key Takeaways]
+- Obfuscation is the family of techniques that hide either the existence or the meaning of data to make analysis more difficult. Where encryption makes data unreadable without a key, obfuscation makes data unrecognizable or hard to analyze, often without keys at all.
+- Obfuscation is not a substitute for encryption. It can slow an attacker, but a determined adversary with enough time can usually reverse it, so it should be treated as only one layer of a defense-in-depth strategy.
+- The two main obfuscation techniques to know are steganography and code obfuscation.
+- Steganography (Greek for 'covered writing') hides secret data inside an ordinary carrier file so the very existence of the hidden data is concealed. The most common form hides data in an image by overwriting the least significant bit of each pixel's red, green, and blue values; it can also hide data in audio, video frame by frame, or text via whitespace, capitalization, or invisible Unicode characters.
+- Steganography is often combined with encryption for layered protection: the secret is encrypted first, then hidden in the carrier, so even discovered hidden data cannot be read without the key. Advanced persistent threat groups have used it to exfiltrate data and conceal command-and-control traffic inside images on social media.
+- Code obfuscation deliberately transforms source or compiled code to resist reverse engineering while preserving functionality.
+  - Identifier renaming: replaces meaningful names with meaningless ones like a1 and b2.
+  - String encryption: hides sensitive strings such as API keys, decrypting them only at runtime.
+  - Control flow flattening: rearranges code into a complicated state machine that is hard to follow.
+  - Dead code insertion: adds useless code to mislead readers.
+  - Anti-debugging tricks: detect a debugger and refuse to behave normally.
+- Code obfuscation has legitimate uses (protecting intellectual property, hardening license checks, slowing app modification) with tools like ProGuard, R8, and Dotfuscator, and illegitimate uses where malware authors hide malicious behavior from antivirus and analysts using packers, crypters, and self-modifying code.
+[Exam Tips]
+- Obfuscation hides data or its meaning but is not encryption; hidden data is not encrypted data, so never rely on it as a primary security control.
+- Steganography hides the existence of data inside a carrier file (commonly via least-significant-bit changes in images); code obfuscation hides the meaning of code to resist reverse engineering.
+
+=== LESSON L095 | Section Review | PDF page 112 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

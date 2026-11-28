@@ -1,0 +1,974 @@
+{
+  "schema_version": 1,
+  "chapter": "ch29",
+  "lessons": [
+    {
+      "lesson_id": "L314",
+      "summary_vi": [
+        "Automation là dùng công nghệ làm tác vụ với can thiệp tối thiểu của con người, thường là một phản hồi theo quy tắc cho một sự kiện; orchestration phối hợp nhiều tác vụ, công cụ để hoàn thành workflow lớn hơn.",
+        "Nền tảng SOAR như Splunk SOAR, Tines, Torq kết nối SIEM, EDR, firewall và hệ thống ticketing.",
+        "Sáu lợi ích: hiệu quả và tiết kiệm thời gian, enforce baseline, cải tiến liên tục, năng suất, giảm downtime, chủ động hơn.",
+        "Cần cân nhắc trade-off: guardrails, automation logic, process engineering, complexity, chi phí, process risks, deployment strategy.",
+        "Use case chính: ticket management, user provisioning, resource provisioning (IaC), desired state management, anomaly detection."
+      ],
+      "summary_ja": [
+        "自動化は最小限の人的介入でタスクを実行する技術の利用で、通常は特定のイベントに対する単一のルールベースの対応です。オーケストレーションは複数の自動化タスクやツールを調整し、より大きなワークフローを完成させます。",
+        "Splunk SOAR、Tines、TorqなどのSOARプラットフォームは、SIEM、EDR、ファイアウォール、チケット管理を連携させます。",
+        "6つの成果は、効率と時間削減、ベースラインの強制、継続的改善、生産性向上、ダウンタイム削減、積極性の向上です。",
+        "導入前に、ガードレール、自動化ロジック、プロセスエンジニアリング、複雑さ、財務コスト、プロセスリスク、展開戦略を検討する必要があります。",
+        "主なユースケースは、チケット管理、ユーザープロビジョニング、リソースプロビジョニング(IaC)、望ましい状態管理、異常検知です。"
+      ],
+      "terms": [
+        {
+          "en": "Automation",
+          "ja": "自動化",
+          "vi": "Tự động hóa",
+          "def_en": "The use of technology to perform a task with minimal human intervention, usually a single rule-based response to a specific event.",
+          "def_ja": "最小限の人的介入でタスクを実行するための技術の利用で、通常は特定のイベントに対する単一のルールベースの対応です。",
+          "def_vi": "Dùng công nghệ để thực hiện tác vụ với can thiệp tối thiểu của con người, thường là một phản hồi theo quy tắc cho một sự kiện cụ thể.",
+          "source_quote": "Automation is the use of technology to perform a task with minimal human intervention, usually a single rule-based response to a specific event."
+        },
+        {
+          "en": "Orchestration",
+          "ja": "オーケストレーション",
+          "vi": "Điều phối (orchestration)",
+          "def_en": "Coordinating multiple automated tasks, tools, and systems together to complete a larger workflow.",
+          "def_ja": "複数の自動化タスク、ツール、システムを調整して、より大きなワークフローを完成させることです。",
+          "def_vi": "Phối hợp nhiều tác vụ, công cụ và hệ thống tự động để hoàn thành workflow lớn hơn.",
+          "source_quote": "Orchestration goes a step further by coordinating multiple automated tasks, tools, and systems together to complete a larger workflow."
+        },
+        {
+          "en": "Security Orchestration, Automation, and Response (SOAR)",
+          "ja": "SOAR(セキュリティのオーケストレーション・自動化・対応)",
+          "vi": "Nền tảng SOAR",
+          "def_en": "Platforms like Splunk SOAR, Tines, and Torq that chain together a SIEM, endpoint detection and response tools, firewalls, and ticketing systems to build multi-step security operations.",
+          "def_ja": "Splunk SOAR、Tines、Torqなどのプラットフォームで、SIEM、EDR、ファイアウォール、チケット管理を連鎖させて多段階のセキュリティ運用を構築します。",
+          "def_vi": "Nền tảng như Splunk SOAR, Tines, Torq nối SIEM, EDR, firewall và ticketing thành các hoạt động bảo mật nhiều bước.",
+          "source_quote": "Security Orchestration, Automation, and Response (SOAR) platforms like Splunk SOAR, Tines, and Torq chain together a SIEM, endpoint detection and response tools, firewalls, and ticketing systems to build multi-step security operations."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "trade-offs",
+          "ipa": "/ˈtreɪd ˌɔːfs/",
+          "pos": "noun",
+          "vi": "sự đánh đổi",
+          "ja": "トレードオフ",
+          "source_quote": "Automation has real trade-offs that must be considered before implementation"
+        },
+        {
+          "word": "reshaping",
+          "ipa": "/riːˈʃeɪpɪŋ/",
+          "pos": "verb",
+          "vi": "định hình lại",
+          "ja": "作り変える",
+          "source_quote": "Artificial intelligence is reshaping automation through agentic AI, chatbot interfaces, predictive analysis, and AI-augmented baselines."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A team replaces a single rule-based response to one event with a workflow that coordinates a SIEM, firewall, and ticketing system. What is this called?",
+          "choices": ["Automation", "Orchestration", "Baselining", "Provisioning"],
+          "answer": [1],
+          "explain_vi": "Orchestration phối hợp nhiều tác vụ và công cụ thành workflow lớn hơn; SOAR là nền tảng thực hiện.",
+          "choice_notes_vi": ["Sai: automation là phản hồi đơn theo quy tắc.", "Đúng: orchestration.", "Sai: không được nêu cho trường hợp này.", "Sai: không liên quan."],
+          "source_quote": "Know the difference for the exam: automation is a single rule-based response to one event, while orchestration coordinates multiple automated tasks and tools into a larger workflow."
+        },
+        {
+          "type": "single",
+          "stem": "Which platform category delivers orchestration?",
+          "choices": ["IaC", "UEBA", "SOAR", "SCIM"],
+          "answer": [2],
+          "explain_vi": "SOAR là nhóm nền tảng cung cấp orchestration.",
+          "choice_notes_vi": ["Sai: IaC mô tả hạ tầng bằng code.", "Sai: UEBA phân tích hành vi.", "Đúng: SOAR.", "Sai: SCIM là giao thức provisioning."],
+          "source_quote": "SOAR is the platform category that delivers orchestration."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L315",
+      "summary_vi": [
+        "Workflow là chuỗi bước xác định để hoàn thành một tác vụ; trong SOC có thể đi từ alert trên SIEM đến đóng ticket và tạo báo cáo.",
+        "Workflow gồm hai thành phần: automation (quy tắc khi-trigger-thì-hành-động) và integrations.",
+        "Integration kết nối công cụ qua API, webhook hoặc connector; thiếu nó automation chỉ hoạt động trong một công cụ.",
+        "Mỗi bước cần trigger và action rõ ràng; ghi log mọi hành động và test trong môi trường an toàn trước khi lên production."
+      ],
+      "summary_ja": [
+        "ワークフローはタスクを完了させる定義された一連のステップで、SOCではSIEMでのアラート発生からチケットのクローズとレポート作成までを表せます。",
+        "ワークフローは自動化(トリガーが起きたら処理を行うルール)とインテグレーションの2要素で構築されます。",
+        "インテグレーションはAPI、Webhook、コネクタでツール同士を接続し、なければ自動化は単一ツール内でしか動きません。",
+        "各ステップに明確なトリガーとアクションが必要で、全アクションをログに記録し、本番前に安全な環境でテストします。"
+      ],
+      "terms": [
+        {
+          "en": "workflow",
+          "ja": "ワークフロー",
+          "vi": "Quy trình làm việc (workflow)",
+          "def_en": "A defined sequence of steps that completes a task or process.",
+          "def_ja": "タスクやプロセスを完了させる定義された一連のステップです。",
+          "def_vi": "Chuỗi bước được xác định để hoàn thành một tác vụ hoặc quy trình.",
+          "source_quote": "A workflow is a defined sequence of steps that completes a task or process."
+        },
+        {
+          "en": "integration",
+          "ja": "インテグレーション(連携)",
+          "vi": "Tích hợp (integration)",
+          "def_en": "The connection that lets two tools or systems talk to each other on their own, typically built using application programming interfaces (APIs), webhooks, or pre-built connectors.",
+          "def_ja": "2つのツールやシステムが自動的に通信できるようにする接続で、通常はAPI、Webhook、構築済みコネクタで作られます。",
+          "def_vi": "Kết nối cho phép hai công cụ hoặc hệ thống tự giao tiếp, thường xây bằng API, webhook hoặc connector dựng sẵn.",
+          "source_quote": "An integration is the connection that lets two tools or systems talk to each other on their own, typically built using application programming interfaces (APIs), webhooks, or pre-built connectors."
+        },
+        {
+          "en": "Automation",
+          "ja": "自動化",
+          "vi": "Tự động hóa",
+          "def_en": "A rule-based response that follows a when-this-trigger-happens-then-perform-this-action pattern.",
+          "def_ja": "トリガーが起きたらこのアクションを行うというパターンに従うルールベースの対応です。",
+          "def_vi": "Phản hồi theo quy tắc, theo mẫu khi trigger xảy ra thì thực hiện hành động.",
+          "source_quote": "Automation is a rule-based response that follows a when-this-trigger-happens-then-perform-this-action pattern"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "vague",
+          "ipa": "/veɪɡ/",
+          "pos": "adj",
+          "vi": "mơ hồ",
+          "ja": "曖昧な",
+          "source_quote": "because vague rules produce vague results such as missed threats or time-wasting false positives."
+        },
+        {
+          "word": "turning them loose",
+          "ipa": "/ˈtɝːnɪŋ ðɛm luːs/",
+          "pos": "phrase",
+          "vi": "thả chúng chạy tự do",
+          "ja": "解き放つ",
+          "source_quote": "Test workflows in a safe environment before turning them loose in production to avoid damaging misconfigurations."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An engineer wants to deploy a new automation rule that can isolate hosts. What should be done first?",
+          "choices": ["Deploy directly to production", "Test it in a non-production environment", "Remove logging to save space", "Disable integrations"],
+          "answer": [1],
+          "explain_vi": "Cần test ở môi trường non-production vì rule chưa test có thể cô lập hệ thống quan trọng và gây outage.",
+          "choice_notes_vi": ["Sai: có thể gây outage.", "Đúng: test trước.", "Sai: phải log hành động để audit.", "Sai: integrations cần cho orchestration."],
+          "source_quote": "Always log automation actions for auditability and test workflows in a non-production environment first; an untested rule can isolate critical systems and cause an outage."
+        },
+        {
+          "type": "single",
+          "stem": "What lets automation act across more than one tool, such as passing data and commands between systems?",
+          "choices": ["Integrations", "Baselines", "Playbooks only", "Manual tickets"],
+          "answer": [0],
+          "explain_vi": "Integrations (API, webhook, connector) chuyển dữ liệu và lệnh giữa các hệ thống.",
+          "choice_notes_vi": ["Đúng: integrations.", "Sai: baseline là cấu hình chuẩn.", "Sai: không được nêu.", "Sai: thủ công không phải cơ chế này."],
+          "source_quote": "Without integrations, automation can only act inside a single tool."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L316",
+      "summary_vi": [
+        "Có sáu kết quả chính của tự động hóa vận hành bảo mật.",
+        "Hiệu quả và tiết kiệm thời gian: tác vụ 30 phút của analyst chạy trong vài giây, 24 giờ mỗi ngày.",
+        "Baseline là cấu hình hoặc hành vi chuẩn; công cụ như Ansible, Puppet, Chef enforce baseline và khắc phục drift liên tục.",
+        "Continuous improvement là vòng phản hồi từ dữ liệu workflow; productivity giải phóng analyst cho threat hunting.",
+        "Giảm downtime nhờ rút ngắn thời gian từ phát hiện đến phản hồi; proactivity cho phép threat hunting liên tục."
+      ],
+      "summary_ja": [
+        "セキュリティ運用の自動化には6つの主な成果があります。",
+        "効率と時間削減では、アナリストが30分かかる作業が24時間いつでも数秒で実行できます。",
+        "ベースラインは既知の良好な構成や挙動で、Ansible、Puppet、Chefなどが適用し、ドリフトを継続的に修復します。",
+        "継続的改善は自動ワークフローが生むデータによるフィードバックループで、生産性向上によりアナリストは脅威ハンティングなどに集中できます。",
+        "ダウンタイム削減は検知から対応までの時間短縮によるもので、積極性の向上により継続的な脅威ハンティングが可能になります。"
+      ],
+      "terms": [
+        {
+          "en": "baseline",
+          "ja": "ベースライン",
+          "vi": "Baseline (cấu hình chuẩn)",
+          "def_en": "A known good configuration or behavior all systems should match.",
+          "def_ja": "すべてのシステムが一致すべき、既知の良好な構成または挙動です。",
+          "def_vi": "Cấu hình hoặc hành vi chuẩn đã biết là tốt mà mọi hệ thống nên khớp.",
+          "source_quote": "A baseline is a known good configuration or behavior all systems should match."
+        },
+        {
+          "en": "Continuous improvement",
+          "ja": "継続的改善",
+          "vi": "Cải tiến liên tục",
+          "def_en": "A feedback loop fed by the data automated workflows generate, letting teams refine workflows, remove wasted steps, and sharpen rulesets over time.",
+          "def_ja": "自動ワークフローが生成するデータによるフィードバックループで、ワークフローの改良、無駄なステップの削除、ルールセットの精緻化を可能にします。",
+          "def_vi": "Vòng phản hồi từ dữ liệu do workflow tự động tạo ra, giúp tinh chỉnh workflow, bỏ bước thừa và mài sắc ruleset.",
+          "source_quote": "Continuous improvement is a feedback loop fed by the data automated workflows generate, letting teams refine workflows, remove wasted steps, and sharpen rulesets over time."
+        },
+        {
+          "en": "Increased proactivity",
+          "ja": "積極性の向上",
+          "vi": "Chủ động hơn",
+          "def_en": "Lets teams run continuous threat hunting, vulnerability scanning, and phishing simulations instead of constantly reacting.",
+          "def_ja": "常に事後対応するのではなく、継続的な脅威ハンティング、脆弱性スキャン、フィッシング演習を実行できるようにします。",
+          "def_vi": "Cho phép chạy threat hunting, quét lỗ hổng và mô phỏng phishing liên tục thay vì chỉ phản ứng.",
+          "source_quote": "Increased proactivity lets teams run continuous threat hunting, vulnerability scanning, and phishing simulations instead of constantly reacting."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "drift",
+          "ipa": "/drɪft/",
+          "pos": "noun",
+          "vi": "sự lệch cấu hình",
+          "ja": "ドリフト(構成のずれ)",
+          "source_quote": "enforce baselines such as CIS Benchmarks across the fleet and remediate drift continuously instead of relying on periodic audits."
+        },
+        {
+          "word": "retention",
+          "ipa": "/rɪˈtɛnʃən/",
+          "pos": "noun",
+          "vi": "giữ chân nhân viên",
+          "ja": "定着(人材の維持)",
+          "source_quote": "freeing analysts for higher-value tasks like threat hunting, incident response, and red team exercises, which also aids analyst retention."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "Management asks why the organization should implement security automation. Which set of outcomes is the correct answer?",
+          "choices": ["Lower licensing fees, fewer analysts, no audits", "Efficiency, enforcing baselines, continuous improvements, productivity, reduced downtime, increased proactivity", "Faster hardware, bigger storage, wider bandwidth", "Elimination of all false positives"],
+          "answer": [1],
+          "explain_vi": "Sáu kết quả: hiệu quả, enforce baseline, cải tiến liên tục, năng suất, giảm downtime, chủ động hơn.",
+          "choice_notes_vi": ["Sai: không phải các kết quả được nêu.", "Đúng: sáu outcome.", "Sai: không liên quan.", "Sai: không được nêu."],
+          "source_quote": "If asked why an organization should implement security automation, the answer is the six outcomes: efficiency and time savings, enforcing baselines, continuous improvements, productivity improvements, reduced downtime, and increased proactivity."
+        },
+        {
+          "type": "single",
+          "stem": "In a scenario, automation reduces mean time to respond (MTTR). Which benefits does this most strongly indicate?",
+          "choices": ["Enforced baselines only", "Reduced downtime and increased proactivity", "Higher licensing costs", "Complexity growth"],
+          "answer": [1],
+          "explain_vi": "Giảm MTTR là chỉ báo mạnh cho giảm downtime và tăng proactivity.",
+          "choice_notes_vi": ["Sai: không phải chỉ báo chính.", "Đúng.", "Sai: là cân nhắc, không phải lợi ích.", "Sai: là cân nhắc, không phải lợi ích."],
+          "source_quote": "Automation reducing mean time to respond (MTTR) is a strong indicator of the reduced-downtime and increased-proactivity benefits in scenario questions."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L317",
+      "summary_vi": [
+        "Bảy cân nhắc trước khi triển khai: guardrails, automation logic, process engineering, complexity, financial cost, process risks, deployment strategy.",
+        "Guardrails là ranh giới ngăn automation gây hại, như yêu cầu con người duyệt hành động tác động lớn, giới hạn số host và loại trừ hệ thống quan trọng.",
+        "Logic xấu chạy ở tốc độ máy sinh nhiều kết quả xấu nhanh; phải vẽ và tinh chỉnh quy trình trước khi tự động hóa.",
+        "Nên dùng workflow đơn giản, mô-đun; deployment strategy gồm dev, test, staging, rollback, monitoring, triển khai theo giai đoạn."
+      ],
+      "summary_ja": [
+        "導入前に検討する7項目は、ガードレール、自動化ロジック、プロセスエンジニアリング、複雑さ、財務コスト、プロセスリスク、展開戦略です。",
+        "ガードレールは自動化が損害を与えないための境界で、影響の大きい操作への人の承認、ホスト数の上限、重要システムの除外などです。",
+        "悪いロジックは機械の速度で大量の悪い結果を生むため、自動化の前にプロセスを整理・改善します。",
+        "シンプルでモジュール化したワークフローを目指し、展開戦略は開発・テスト・ステージング、ロールバック、監視、段階的展開を含みます。"
+      ],
+      "terms": [
+        {
+          "en": "Guardrails",
+          "ja": "ガードレール",
+          "vi": "Guardrails (rào chắn)",
+          "def_en": "The boundaries that prevent automation from doing damage when something goes wrong, such as requiring human approval for high-impact actions.",
+          "def_ja": "問題発生時に自動化が損害を与えないようにする境界で、影響の大きい操作に人の承認を求めるなどがあります。",
+          "def_vi": "Ranh giới ngăn automation gây hại khi có sự cố, như yêu cầu con người duyệt hành động tác động lớn.",
+          "source_quote": "Guardrails are the boundaries that prevent automation from doing damage when something goes wrong"
+        },
+        {
+          "en": "Process engineering",
+          "ja": "プロセスエンジニアリング",
+          "vi": "Kỹ thuật quy trình",
+          "def_en": "Mapping, documenting, and refining a process before automating it.",
+          "def_ja": "自動化する前にプロセスを整理し、文書化し、改善することです。",
+          "def_vi": "Vẽ sơ đồ, tài liệu hóa và tinh chỉnh quy trình trước khi tự động hóa.",
+          "source_quote": "Process engineering means mapping, documenting, and refining a process before automating it"
+        },
+        {
+          "en": "Deployment strategy",
+          "ja": "展開戦略",
+          "vi": "Chiến lược triển khai",
+          "def_en": "Moves a workflow through development, testing, and staging before production, and includes a rollback plan, monitoring, and a phased rollout.",
+          "def_ja": "ワークフローを本番前に開発、テスト、ステージングへ進め、ロールバック計画、監視、段階的展開を含みます。",
+          "def_vi": "Đưa workflow qua dev, test, staging trước production, gồm kế hoạch rollback, giám sát và triển khai theo giai đoạn.",
+          "source_quote": "Deployment strategy moves a workflow through development, testing, and staging before production, and includes a rollback plan, monitoring, and a phased rollout."
+        },
+        {
+          "en": "Automation logic",
+          "ja": "自動化ロジック",
+          "vi": "Logic tự động hóa",
+          "def_en": "The set of rules that decides what the automation does and when.",
+          "def_ja": "自動化が何をいつ行うかを決めるルールの集合です。",
+          "def_vi": "Tập quy tắc quyết định automation làm gì và khi nào.",
+          "source_quote": "Automation logic is the set of rules that decides what the automation does and when"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "monolithic",
+          "ipa": "/ˌmɑːnəˈlɪθɪk/",
+          "pos": "adj",
+          "vi": "nguyên khối",
+          "ja": "一枚岩の",
+          "source_quote": "so aim for simple, modular workflows rather than one monolithic workflow."
+        },
+        {
+          "word": "cascading",
+          "ipa": "/kæˈskeɪdɪŋ/",
+          "pos": "adj",
+          "vi": "lan truyền dây chuyền",
+          "ja": "連鎖的な",
+          "source_quote": "pushing changes everywhere at once with no testing can cause cascading failures at machine scale."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "Which control limits the damage from a misfiring automation by requiring human approval, capping hosts, or excluding critical systems?",
+          "choices": ["Guardrails", "Complexity", "Financial cost", "Process risks"],
+          "answer": [0],
+          "explain_vi": "Guardrails (human approval, host caps, critical-system exclusions) giới hạn thiệt hại.",
+          "choice_notes_vi": ["Đúng: guardrails.", "Sai: complexity là cân nhắc về độ phức tạp.", "Sai: là chi phí giấy phép và nhân sự.", "Sai: process risks là đánh giá rủi ro từng workflow."],
+          "source_quote": "Guardrails (human approval, host caps, critical-system exclusions) are the control that limits damage from a misfiring automation."
+        },
+        {
+          "type": "single",
+          "stem": "A team wants to automate a process that is currently broken and undocumented. What does the lesson say will happen?",
+          "choices": ["The automation will fix the process", "It will produce a broken process that runs faster", "It will reduce complexity automatically", "It will remove the need for guardrails"],
+          "answer": [1],
+          "explain_vi": "Tự động hóa quy trình hỏng chỉ tạo ra quy trình hỏng chạy nhanh hơn.",
+          "choice_notes_vi": ["Sai: không sửa được.", "Đúng.", "Sai: phức tạp tăng theo thời gian.", "Sai: guardrails vẫn cần."],
+          "source_quote": "Process engineering means mapping, documenting, and refining a process before automating it, because automating a broken process just produces a broken process that runs faster."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L318",
+      "summary_vi": [
+        "Ticket là bản ghi mô tả công việc cần làm như incident, service request hoặc change; mọi alert và email phishing được báo cuối cùng đều thành ticket.",
+        "Bốn hành động tự động: auto-create, auto-prioritize, auto-assign, auto-resolve.",
+        "Auto-prioritization gán mức severity từ dữ liệu trong ticket; auto-assignment định tuyến theo category, severity, vị trí, lịch on-call.",
+        "Auto-resolution chỉ cho trường hợp automation tự tin, và mọi hành động phải được log cho audit trail."
+      ],
+      "summary_ja": [
+        "チケットはインシデント、サービス要求、変更などの作業を記述する記録で、SOCではすべてのアラートや報告されたフィッシングメールが最終的にチケットになります。",
+        "チケット自動化の4つの操作は、自動作成、自動優先順位付け、自動割り当て、自動解決です。",
+        "自動優先順位付けはチケット内のデータから重大度を割り当て、自動割り当ては分類、重大度、場所、オンコール予定に基づいて振り分けます。",
+        "自動解決は自動化が適切に判断できると確信できる場合に限り、全操作を監査証跡としてログに残します。"
+      ],
+      "terms": [
+        {
+          "en": "ticket",
+          "ja": "チケット",
+          "vi": "Ticket",
+          "def_en": "A record describing work that needs to be done, such as an incident, service request, or change.",
+          "def_ja": "インシデント、サービス要求、変更など、行う必要のある作業を記述した記録です。",
+          "def_vi": "Bản ghi mô tả công việc cần làm, như incident, service request hoặc change.",
+          "source_quote": "A ticket is a record describing work that needs to be done, such as an incident, service request, or change."
+        },
+        {
+          "en": "Auto-prioritization",
+          "ja": "自動優先順位付け",
+          "vi": "Tự động ưu tiên",
+          "def_en": "Uses rules and machine learning to assign a severity level from the data inside the ticket.",
+          "def_ja": "ルールと機械学習を使い、チケット内のデータから重大度を割り当てます。",
+          "def_vi": "Dùng quy tắc và machine learning để gán mức severity từ dữ liệu trong ticket.",
+          "source_quote": "Auto-prioritization uses rules and machine learning to assign a severity level from the data inside the ticket"
+        },
+        {
+          "en": "Auto-assignment",
+          "ja": "自動割り当て",
+          "vi": "Tự động phân công",
+          "def_en": "Routes a ticket to the correct team or individual based on category, severity, location, and on-call schedule.",
+          "def_ja": "分類、重大度、場所、オンコール予定に基づき、チケットを適切なチームや個人に振り分けます。",
+          "def_vi": "Chuyển ticket đến đúng nhóm hoặc cá nhân dựa trên category, severity, vị trí và lịch on-call.",
+          "source_quote": "Auto-assignment routes a ticket to the correct team or individual based on category, severity, location, and on-call schedule"
+        },
+        {
+          "en": "Auto-resolution",
+          "ja": "自動解決",
+          "vi": "Tự động giải quyết",
+          "def_en": "Closes routine tickets end to end, like a self-clearing account lockout or an alert that automated enrichment confirms is a false positive.",
+          "def_ja": "自動で解消するアカウントロックアウトや、自動エンリッチメントで誤検知と確認されたアラートなど、定型のチケットを最初から最後まで終了させます。",
+          "def_vi": "Đóng các ticket thường lệ từ đầu đến cuối, như tài khoản tự mở khóa hoặc alert được enrichment xác nhận là false positive.",
+          "source_quote": "Auto-resolution closes routine tickets end to end, like a self-clearing account lockout or an alert that automated enrichment confirms is a false positive."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "outranks",
+          "ipa": "/aʊtˈræŋks/",
+          "pos": "verb",
+          "vi": "xếp trên, ưu tiên hơn",
+          "ja": "上回る",
+          "source_quote": "so a malware alert on a domain controller outranks one on a lobby kiosk"
+        },
+        {
+          "word": "audit trail",
+          "ipa": "/ˈɔːdɪt treɪl/",
+          "pos": "noun",
+          "vi": "dấu vết kiểm toán",
+          "ja": "監査証跡",
+          "source_quote": "Limit auto-resolution to high-confidence, well-understood tickets and always preserve an audit trail of every automated action."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "Which four actions does ticket-management automation focus on?",
+          "choices": ["Auto-creating, auto-prioritizing, auto-assigning, and auto-resolving", "Auto-deleting, auto-archiving, auto-escalating, and auto-closing", "Auto-scanning, auto-patching, auto-rebooting, and auto-wiping", "Auto-creating, auto-billing, auto-hiring, and auto-resolving"],
+          "answer": [0],
+          "explain_vi": "Bốn hành động: auto-creating, auto-prioritizing, auto-assigning, auto-resolving.",
+          "choice_notes_vi": ["Đúng.", "Sai: không phải các hành động trong bài.", "Sai: không phải các hành động trong bài.", "Sai: lẫn hành động không có trong bài."],
+          "source_quote": "Know the four ticket-automation actions for the exam: auto-creating, auto-prioritizing, auto-assigning, and auto-resolving."
+        },
+        {
+          "type": "single",
+          "stem": "When should auto-resolution be used?",
+          "choices": ["For every ticket to reduce workload", "Only for high-confidence, well-understood tickets", "Only for destructive actions", "Never with audit logging"],
+          "answer": [1],
+          "explain_vi": "Giới hạn auto-resolution cho ticket tự tin, dễ hiểu và luôn giữ audit trail.",
+          "choice_notes_vi": ["Sai: chỉ khi automation tự tin.", "Đúng.", "Sai: không liên quan.", "Sai: phải log mọi hành động."],
+          "source_quote": "Limit auto-resolution to high-confidence, well-understood tickets and always preserve an audit trail of every automated action."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L319",
+      "summary_vi": [
+        "User provisioning là tạo, sửa và vô hiệu hóa tài khoản trên mọi hệ thống nhân viên cần; làm thủ công chậm, dễ lỗi và để lại orphaned account.",
+        "Ba lifecycle event: onboarding, changes, offboarding; offboarding nên vô hiệu hóa ngay trong ngày, gắn với sự kiện HR termination.",
+        "Công cụ IGA như SailPoint, Saviynt, Entra ID Governance dùng mô hình RBAC.",
+        "SCIM cho phép identity provider đẩy thay đổi người dùng tới ứng dụng tự động; cần access review ít nhất hằng quý."
+      ],
+      "summary_ja": [
+        "ユーザープロビジョニングは、従業員が必要とする全システムでアカウントを作成・変更・無効化することで、手動では遅くミスが多く、孤立アカウントが残りがちです。",
+        "3つのライフサイクルイベントは入社、変更、退社で、退社はHRの退職イベントに連動して理想的には当日に無効化します。",
+        "SailPoint、Saviynt、Microsoft Entra ID GovernanceなどのIGAツールがRBACモデルで実行します。",
+        "SCIMはIDプロバイダーがユーザー変更をアプリケーションに自動で送るプロトコルで、少なくとも四半期ごとにアクセスレビューを行います。"
+      ],
+      "terms": [
+        {
+          "en": "User provisioning",
+          "ja": "ユーザープロビジョニング",
+          "vi": "Cấp phát người dùng",
+          "def_en": "The process of creating, modifying, and deactivating user accounts across all the systems an employee needs.",
+          "def_ja": "従業員が必要とするすべてのシステムでユーザーアカウントを作成、変更、無効化するプロセスです。",
+          "def_vi": "Quy trình tạo, sửa và vô hiệu hóa tài khoản người dùng trên mọi hệ thống nhân viên cần.",
+          "source_quote": "User provisioning is the process of creating, modifying, and deactivating user accounts across all the systems an employee needs."
+        },
+        {
+          "en": "Identity Governance and Administration (IGA)",
+          "ja": "IGA(アイデンティティガバナンス管理)",
+          "vi": "Quản trị và quản lý danh tính (IGA)",
+          "def_en": "Tools such as SailPoint, Saviynt, and Microsoft Entra ID Governance that read a user's role, department, and manager to provision access using a role-based access control (RBAC) model.",
+          "def_ja": "SailPoint、Saviynt、Microsoft Entra ID Governanceなどのツールで、ユーザーの役割、部署、上司を読み取りRBACモデルでアクセスを付与します。",
+          "def_vi": "Công cụ như SailPoint, Saviynt, Entra ID Governance đọc vai trò, phòng ban, quản lý của người dùng để cấp quyền theo RBAC.",
+          "source_quote": "The work is performed by Identity Governance and Administration (IGA) tools such as SailPoint, Saviynt, and Microsoft Entra ID Governance, which read a user's role, department, and manager to provision access using a role-based access control (RBAC) model."
+        },
+        {
+          "en": "SCIM",
+          "ja": "SCIM(クロスドメインID管理システム)",
+          "vi": "SCIM",
+          "def_en": "The System for Cross-domain Identity Management, the modern protocol that lets identity providers push user changes to applications automatically without custom integrations for each application.",
+          "def_ja": "アプリケーションごとのカスタム連携なしに、IDプロバイダーがユーザー変更をアプリケーションへ自動的に送れる現代的なプロトコルです。",
+          "def_vi": "Giao thức hiện đại cho phép identity provider tự đẩy thay đổi người dùng tới ứng dụng mà không cần tích hợp riêng cho từng ứng dụng.",
+          "source_quote": "SCIM, the System for Cross-domain Identity Management, is the modern protocol that lets identity providers push user changes to applications automatically without custom integrations for each application."
+        },
+        {
+          "en": "privilege creep",
+          "ja": "権限の肥大化",
+          "vi": "Tích tụ quyền (privilege creep)",
+          "def_en": "A risk prevented by updating entitlements when a user changes roles or departments and removing access the user no longer needs.",
+          "def_ja": "ユーザーの役割や部署が変わった際に権限を更新し、不要になったアクセスを削除することで防ぐリスクです。",
+          "def_vi": "Rủi ro được ngăn bằng cách cập nhật quyền khi người dùng đổi vai trò/phòng ban và gỡ quyền không còn cần.",
+          "source_quote": "Changes update entitlements when a user changes roles or departments, and remove access the user no longer needs to prevent privilege creep."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "orphaned",
+          "ipa": "/ˈɔːrfənd/",
+          "pos": "adj",
+          "vi": "mồ côi (không còn chủ)",
+          "ja": "孤立した",
+          "source_quote": "Manual provisioning is slow, error-prone, and tends to leave orphaned accounts behind when employees leave."
+        },
+        {
+          "word": "authoritative",
+          "ipa": "/əˈθɔːrəˌteɪtɪv/",
+          "pos": "adj",
+          "vi": "có thẩm quyền, chuẩn tin cậy",
+          "ja": "信頼できる(正式な)",
+          "source_quote": "User provisioning automation integrates the HR system as the authoritative system of record"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A company keeps finding active accounts of former employees. Which control eliminates orphaned accounts?",
+          "choices": ["Quarterly password changes", "Automated offboarding tied to the HR termination event", "A larger SIEM", "Manual account reviews yearly"],
+          "answer": [1],
+          "explain_vi": "Offboarding tự động gắn với sự kiện HR termination loại bỏ orphaned accounts.",
+          "choice_notes_vi": ["Sai: không giải quyết tài khoản còn tồn tại.", "Đúng.", "Sai: không liên quan.", "Sai: thủ công là nguyên nhân gây orphaned account."],
+          "source_quote": "Automated offboarding tied to the HR termination event is the control that eliminates orphaned accounts."
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO. Which items are associated with automated user provisioning?",
+          "choices": ["SailPoint and other IGA tools", "SCIM protocol", "Terraform apply", "Chatbot interfaces"],
+          "answer": [0, 1],
+          "explain_vi": "IGA tools và SCIM gắn với user provisioning tự động.",
+          "choice_notes_vi": ["Đúng.", "Đúng.", "Sai: Terraform dành cho resource provisioning.", "Sai: là khả năng AI."],
+          "source_quote": "Associate IGA tools (SailPoint, Saviynt, Entra ID Governance) and the SCIM protocol with automated user provisioning."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L320",
+      "summary_vi": [
+        "Resource provisioning là tạo theo yêu cầu server, network, storage và hạ tầng khác.",
+        "Infrastructure as code (IaC) mô tả hạ tầng mong muốn bằng file cấu hình dạng văn bản, khai báo; có thể lưu trong Git, review và rollback.",
+        "Công cụ IaC: Terraform, AWS CloudFormation, Azure Resource Manager templates.",
+        "GitOps lưu desired state trong Git và công cụ như Argo CD hoặc Flux liên tục đối chiếu, phát hiện drift.",
+        "Không hard-code secret; dùng secret manager và quét IaC bằng Checkov, tfsec, Terrascan."
+      ],
+      "summary_ja": [
+        "リソースプロビジョニングは、サーバー、ネットワーク、ストレージなどのインフラをオンデマンドで作成することです。",
+        "IaCは望ましいインフラをテキストベースの宣言的な設定ファイルで記述し、Gitで管理、コードとしてレビュー、ロールバックできます。",
+        "代表的なIaCツールはTerraform、AWS CloudFormation、Azure Resource Managerテンプレートです。",
+        "GitOpsは望ましい状態をGitに保存し、Argo CDやFluxが実際の状態と継続的に照合してドリフトを検出します。",
+        "シークレットはハードコードせずシークレットマネージャーを使い、IaCをCheckov、tfsec、Terrascanでスキャンします。"
+      ],
+      "terms": [
+        {
+          "en": "Infrastructure as code (IaC)",
+          "ja": "コードとしてのインフラ(IaC)",
+          "vi": "Hạ tầng dưới dạng mã (IaC)",
+          "def_en": "Describes desired infrastructure in a text-based, declarative configuration file; the IaC tool reads it and calls the cloud provider through APIs to create exactly those resources.",
+          "def_ja": "望ましいインフラをテキストベースの宣言的な設定ファイルで記述し、IaCツールがそれを読んでAPI経由でクラウドプロバイダーを呼び出し、そのとおりのリソースを作成します。",
+          "def_vi": "Mô tả hạ tầng mong muốn bằng file cấu hình khai báo dạng văn bản; công cụ IaC đọc và gọi cloud qua API để tạo đúng các tài nguyên đó.",
+          "source_quote": "Infrastructure as code (IaC) describes desired infrastructure in a text-based, declarative configuration file; the IaC tool reads it and calls the cloud provider through APIs to create exactly those resources."
+        },
+        {
+          "en": "Resource provisioning",
+          "ja": "リソースプロビジョニング",
+          "vi": "Cấp phát tài nguyên",
+          "def_en": "The on-demand creation of servers, networks, storage, and other infrastructure.",
+          "def_ja": "サーバー、ネットワーク、ストレージなどのインフラをオンデマンドで作成することです。",
+          "def_vi": "Tạo theo yêu cầu server, network, storage và hạ tầng khác.",
+          "source_quote": "Resource provisioning is the on-demand creation of servers, networks, storage, and other infrastructure."
+        },
+        {
+          "en": "GitOps",
+          "ja": "GitOps",
+          "vi": "GitOps",
+          "def_en": "Stores the desired state of infrastructure in a Git repository, and tools like Argo CD or Flux continuously reconcile actual state against it.",
+          "def_ja": "インフラの望ましい状態をGitリポジトリに保存し、Argo CDやFluxなどが実際の状態を継続的に照合します。",
+          "def_vi": "Lưu desired state của hạ tầng trong Git; công cụ như Argo CD hoặc Flux liên tục đối chiếu trạng thái thực tế.",
+          "source_quote": "GitOps stores the desired state of infrastructure in a Git repository, and tools like Argo CD or Flux continuously reconcile actual state against it"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "reconcile",
+          "ipa": "/ˈrɛkənˌsaɪl/",
+          "pos": "verb",
+          "vi": "đối chiếu, làm cho khớp",
+          "ja": "照合・調整する",
+          "source_quote": "tools like Argo CD or Flux continuously reconcile actual state against it"
+        },
+        {
+          "word": "tears it back down",
+          "ipa": "/tɛrz ɪt bæk daʊn/",
+          "pos": "phrase",
+          "vi": "phá bỏ, gỡ xuống",
+          "ja": "解体する",
+          "source_quote": "With Terraform, terraform apply builds the infrastructure and terraform destroy tears it back down."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A developer is about to commit a cloud password into an IaC file. What does the lesson recommend instead?",
+          "choices": ["Hard-code it in Git", "Use a secret manager and scan IaC before applying", "Email it to the team", "Store it in a comment"],
+          "answer": [1],
+          "explain_vi": "Không hard-code secret; dùng secret manager và quét IaC bằng Checkov, tfsec hoặc Terrascan trước khi apply.",
+          "choice_notes_vi": ["Sai: không bao giờ hard-code.", "Đúng.", "Sai: không an toàn.", "Sai: vẫn là hard-code."],
+          "source_quote": "Never hard-code secrets in IaC files or Git repositories; use a secret manager, and scan IaC with Checkov, tfsec, or Terrascan before applying."
+        },
+        {
+          "type": "single",
+          "stem": "Which tools does the lesson tie to GitOps continuous reconciliation?",
+          "choices": ["Terraform and CloudFormation", "Argo CD and Flux", "Checkov and tfsec", "SailPoint and Saviynt"],
+          "answer": [1],
+          "explain_vi": "GitOps gắn với Argo CD và Flux.",
+          "choice_notes_vi": ["Sai: là công cụ IaC.", "Đúng.", "Sai: là công cụ quét IaC.", "Sai: là IGA."],
+          "source_quote": "Tie infrastructure as code (IaC) to Terraform, CloudFormation, and ARM templates, and tie GitOps continuous reconciliation to Argo CD and Flux."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L321",
+      "summary_vi": [
+        "Desired state management là khai báo cấu hình đúng rồi liên tục enforce bằng cách tự khắc phục drift; bạn mô tả trạng thái đúng thay vì các bước.",
+        "Configuration drift là khi trạng thái thực tế không còn khớp desired state do thay đổi thủ công, update lỗi hoặc kẻ tấn công.",
+        "Bốn công cụ: Ansible (agentless, YAML playbooks), Puppet (agent, DSL), Chef (Ruby recipes, cookbooks), Terraform (tài nguyên cloud, IaC).",
+        "Drift remediation là khái niệm quan trọng nhất; thay đổi desired state phải qua code review và phê duyệt."
+      ],
+      "summary_ja": [
+        "望ましい状態管理は、システムのあるべき構成を宣言し、発生したドリフトを自動修復して継続的に適用する手法で、手順ではなく正しい状態を記述します。",
+        "構成ドリフトは、手動変更、失敗した更新、攻撃者により実際の状態が望ましい状態と一致しなくなることです。",
+        "4つのツールは、Ansible(エージェントレス、YAML Playbook)、Puppet(エージェント型)、Chef(Rubyレシピとクックブック)、Terraform(クラウドリソース、IaC)です。",
+        "ドリフト修復が最も重要な概念で、望ましい状態の変更はコードレビューと承認を経る必要があります。"
+      ],
+      "terms": [
+        {
+          "en": "Desired state management",
+          "ja": "望ましい状態管理",
+          "vi": "Quản lý trạng thái mong muốn",
+          "def_en": "The practice of declaring how a system should be configured and then continuously enforcing that configuration by automatically remediating any drift that occurs.",
+          "def_ja": "システムのあるべき構成を宣言し、発生したドリフトを自動修復することでその構成を継続的に適用する手法です。",
+          "def_vi": "Thực hành khai báo cấu hình đúng của hệ thống rồi liên tục enforce bằng cách tự khắc phục mọi drift.",
+          "source_quote": "Desired state management is the practice of declaring how a system should be configured and then continuously enforcing that configuration by automatically remediating any drift that occurs."
+        },
+        {
+          "en": "Configuration drift",
+          "ja": "構成ドリフト",
+          "vi": "Lệch cấu hình (configuration drift)",
+          "def_en": "When the actual state of a system no longer matches the desired state, caused by manual changes, failed updates, or attackers.",
+          "def_ja": "システムの実際の状態が望ましい状態と一致しなくなることで、手動変更、失敗した更新、攻撃者が原因です。",
+          "def_vi": "Khi trạng thái thực tế của hệ thống không còn khớp trạng thái mong muốn, do thay đổi thủ công, update lỗi hoặc kẻ tấn công.",
+          "source_quote": "Configuration drift is when the actual state of a system no longer matches the desired state, caused by manual changes, failed updates, or attackers"
+        },
+        {
+          "en": "Ansible",
+          "ja": "Ansible",
+          "vi": "Ansible",
+          "def_en": "An agentless, open-source tool maintained by Red Hat that uses YAML playbooks and connects over SSH or WinRM.",
+          "def_ja": "Red Hatが保守するエージェントレスのオープンソースツールで、YAML Playbookを使い、SSHまたはWinRMで接続します。",
+          "def_vi": "Công cụ mã nguồn mở không cần agent do Red Hat duy trì, dùng YAML playbook và kết nối qua SSH hoặc WinRM.",
+          "source_quote": "Ansible is an agentless, open-source tool maintained by Red Hat that uses YAML playbooks and connects over SSH or WinRM."
+        },
+        {
+          "en": "Puppet",
+          "ja": "Puppet",
+          "vi": "Puppet",
+          "def_en": "Uses a client-server model with agents pulling a catalog from a Puppet server, and is favored in large enterprises for scalability and compliance reporting.",
+          "def_ja": "クライアントサーバーモデルで、エージェントがPuppetサーバーからカタログを取得し、拡張性とコンプライアンスレポートのため大企業で好まれます。",
+          "def_vi": "Dùng mô hình client-server, agent kéo catalog từ Puppet server, được ưa chuộng ở doanh nghiệp lớn nhờ khả năng mở rộng và báo cáo tuân thủ.",
+          "source_quote": "Puppet uses a client-server model with agents pulling a catalog from a Puppet server, and is favored in large enterprises for scalability and compliance reporting."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "remediate",
+          "ipa": "/rɪˈmiːdiˌeɪt/",
+          "pos": "verb",
+          "vi": "khắc phục",
+          "ja": "是正する",
+          "source_quote": "desired state tools detect drift on a schedule and either remediate it automatically or alert someone"
+        },
+        {
+          "word": "snowflakes",
+          "ipa": "/ˈsnoʊˌfleɪks/",
+          "pos": "noun",
+          "vi": "máy chủ độc nhất không đồng nhất",
+          "ja": "スノーフレーク(個別に異なるサーバー)",
+          "source_quote": "turning servers into inconsistent snowflakes that create hard-to-find security gaps."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An attacker disables Windows Defender on a server managed by Puppet. What happens according to the lesson?",
+          "choices": ["The change stays until the next audit", "A Puppet run minutes later turns it back on", "Terraform destroys the server", "Nothing detects the change"],
+          "answer": [1],
+          "explain_vi": "Công cụ desired state phát hiện drift theo lịch; Puppet chạy vài phút sau sẽ bật lại Windows Defender.",
+          "choice_notes_vi": ["Sai: không chờ audit.", "Đúng.", "Sai: Terraform không làm vậy trong bài.", "Sai: drift được phát hiện."],
+          "source_quote": "so if an attacker disables Windows Defender, a Puppet run minutes later turns it back on."
+        },
+        {
+          "type": "single",
+          "stem": "Which tool focuses on creating cloud resources rather than configuring inside servers?",
+          "choices": ["Ansible", "Puppet", "Chef", "Terraform"],
+          "answer": [3],
+          "explain_vi": "Terraform tạo server và tài nguyên cloud; Ansible, Puppet, Chef cấu hình bên trong server.",
+          "choice_notes_vi": ["Sai: cấu hình trong server.", "Sai: cấu hình trong server.", "Sai: cấu hình trong server.", "Đúng: Terraform."],
+          "source_quote": "Ansible, Puppet, and Chef enforce configuration inside servers; Terraform creates the servers and cloud resources themselves, and the two approaches are often used together."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L322",
+      "summary_vi": [
+        "Anomaly detection là nhận diện lệch khỏi hành vi bình thường, dựa trên baseline known-good.",
+        "Hai cách tiếp cận: rule-based (chính xác, dễ audit nhưng chỉ bắt điều đã nghĩ trước) và machine-learning-based (học bình thường từ dữ liệu lịch sử).",
+        "Anomaly phổ biến: impossible travel, data exfiltration bất thường, lateral movement, privilege escalation.",
+        "UEBA xây hồ sơ hành vi từng user và thiết bị, chấm điểm rủi ro và có thể tự phản hồi.",
+        "Cần cân bằng false positive/false negative và có baseline tốt."
+      ],
+      "summary_ja": [
+        "異常検知は、環境内の通常の挙動からの逸脱を識別することで、既知の良好なベースラインを定義して行います。",
+        "2つの手法があり、ルールベース(正確で監査しやすいが想定済みの異常のみ)と機械学習ベース(過去データから通常を学習)です。",
+        "代表的な異常は、あり得ない移動のログイン、異常なデータ持ち出し、横展開、権限昇格です。",
+        "UEBAは全ユーザーとデバイスの行動プロファイルを作り、リスクをスコアリングし、自動対応も起動できます。",
+        "誤検知と見逃しのトレードオフと、良いベースラインが重要です。"
+      ],
+      "terms": [
+        {
+          "en": "Anomaly detection",
+          "ja": "異常検知",
+          "vi": "Phát hiện bất thường",
+          "def_en": "The practice of identifying deviations from normal behavior in your environment.",
+          "def_ja": "環境内の通常の挙動からの逸脱を識別する手法です。",
+          "def_vi": "Thực hành nhận diện sự lệch khỏi hành vi bình thường trong môi trường.",
+          "source_quote": "Anomaly detection is the practice of identifying deviations from normal behavior in your environment."
+        },
+        {
+          "en": "rule-based detection",
+          "ja": "ルールベース検知",
+          "vi": "Phát hiện theo quy tắc",
+          "def_en": "Detection where an analyst writes explicit rules describing what counts as an anomaly.",
+          "def_ja": "アナリストが何を異常とみなすかを明示したルールを書く検知方式です。",
+          "def_vi": "Phát hiện mà analyst viết quy tắc tường minh mô tả điều gì là bất thường.",
+          "source_quote": "rule-based detection, where an analyst writes explicit rules describing what counts as an anomaly"
+        },
+        {
+          "en": "User and Entity Behavior Analytics (UEBA)",
+          "ja": "UEBA(ユーザーとエンティティの行動分析)",
+          "vi": "Phân tích hành vi người dùng và thực thể (UEBA)",
+          "def_en": "Builds behavioral profiles of every user and device, continuously scores activity for risk, and can trigger automated responses like requiring additional authentication or disabling an account.",
+          "def_ja": "全ユーザーとデバイスの行動プロファイルを作り、活動のリスクを継続的にスコアリングし、追加認証の要求やアカウント無効化などの自動対応を起動できます。",
+          "def_vi": "Xây hồ sơ hành vi của mọi user và thiết bị, chấm điểm rủi ro liên tục, và có thể tự phản hồi như yêu cầu xác thực thêm hoặc vô hiệu hóa tài khoản.",
+          "source_quote": "User and Entity Behavior Analytics (UEBA) builds behavioral profiles of every user and device, continuously scores activity for risk, and can trigger automated responses like requiring additional authentication or disabling an account."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "deviations",
+          "ipa": "/ˌdiːviˈeɪʃənz/",
+          "pos": "noun",
+          "vi": "sự lệch khỏi",
+          "ja": "逸脱",
+          "source_quote": "Anomaly detection is the practice of identifying deviations from normal behavior in your environment."
+        },
+        {
+          "word": "tuning",
+          "ipa": "/ˈtuːnɪŋ/",
+          "pos": "noun",
+          "vi": "sự tinh chỉnh",
+          "ja": "チューニング",
+          "source_quote": "tuning balances false positives against false negatives."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A session token is used from two distant locations within minutes. Which kind of trigger is this?",
+          "choices": ["A baseline enforcement", "A classic anomaly-detection trigger", "A GitOps reconciliation", "A ticket auto-assignment"],
+          "answer": [1],
+          "explain_vi": "Impossible travel và token dùng từ hai nơi trong vài phút là trigger điển hình của anomaly detection.",
+          "choice_notes_vi": ["Sai: không liên quan.", "Đúng.", "Sai: không liên quan.", "Sai: không liên quan."],
+          "source_quote": "Impossible travel and a session token used from two locations within minutes are classic anomaly-detection triggers"
+        },
+        {
+          "type": "single",
+          "stem": "Which statement about rule-based detection is correct?",
+          "choices": ["It finds unknown patterns automatically", "It is precise and auditable but limited to known patterns", "It needs no tuning", "It learns from historical data"],
+          "answer": [1],
+          "explain_vi": "Rule-based chính xác, dễ audit nhưng chỉ giới hạn ở mẫu đã biết; machine learning mới tìm mẫu chưa biết.",
+          "choice_notes_vi": ["Sai: đó là machine learning.", "Đúng.", "Sai: cần tuning liên tục.", "Sai: đó là machine learning."],
+          "source_quote": "rule-based detection is precise but limited to known patterns and is auditable, while machine learning finds unknown patterns."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L323",
+      "summary_vi": [
+        "SecOps tích hợp bảo mật vào vận hành IT và phát triển; DevSecOps đưa bảo mật vào mọi giai đoạn SDLC, thường qua CI/CD pipeline.",
+        "Continuous delivery giống continuous deployment trừ việc bước đẩy cuối lên production cần con người duyệt.",
+        "Pipeline có ba nhóm security gate: secret scanning, vulnerability checks và các gate khác.",
+        "Vulnerability checks gồm SAST, DAST, SCA; gate khác gồm quét container image, quét IaC, code signing.",
+        "Pipeline là mục tiêu giá trị cao, phải được hardened, giám sát và tách khỏi production."
+      ],
+      "summary_ja": [
+        "SecOpsはセキュリティをIT運用と開発ワークフローに統合することで、DevSecOpsはSDLCの全段階にセキュリティを組み込み、通常CI/CDパイプラインを通じて自動化します。",
+        "継続的デリバリーは継続的デプロイと同じですが、本番への最終反映に人の承認が必要です。",
+        "パイプラインには、シークレットスキャン、脆弱性チェック、その他のゲートの3種類のセキュリティゲートがあります。",
+        "脆弱性チェックはSAST、DAST、SCAで、その他のゲートにはコンテナイメージスキャン、IaCスキャン、コード署名があります。",
+        "パイプライン自体が価値の高い標的なので、堅牢化、監視、本番からの分離が必要です。"
+      ],
+      "terms": [
+        {
+          "en": "DevSecOps",
+          "ja": "DevSecOps",
+          "vi": "DevSecOps",
+          "def_en": "The discipline of building security into every stage of the software development lifecycle, with automation doing most of the heavy lifting, usually through the CI/CD pipeline.",
+          "def_ja": "ソフトウェア開発ライフサイクルの全段階にセキュリティを組み込む手法で、自動化が大部分を担い、通常CI/CDパイプラインを通じて行います。",
+          "def_vi": "Kỷ luật đưa bảo mật vào mọi giai đoạn vòng đời phát triển phần mềm, với automation làm phần lớn việc, thường qua CI/CD pipeline.",
+          "source_quote": "DevSecOps is the discipline of building security into every stage of the software development lifecycle, with automation doing most of the heavy lifting, usually through the CI/CD pipeline."
+        },
+        {
+          "en": "Secret scanning",
+          "ja": "シークレットスキャン",
+          "vi": "Quét secret",
+          "def_en": "Checks every commit for sensitive values like API keys, passwords, and tokens, and can automatically revoke leaked tokens.",
+          "def_ja": "すべてのコミットでAPIキー、パスワード、トークンなどの機密値を確認し、漏えいしたトークンを自動的に失効できます。",
+          "def_vi": "Kiểm tra mọi commit tìm giá trị nhạy cảm như API key, mật khẩu, token và có thể tự thu hồi token bị lộ.",
+          "source_quote": "Secret scanning checks every commit for sensitive values like API keys, passwords, and tokens"
+        },
+        {
+          "en": "SAST",
+          "ja": "SAST(静的アプリケーションセキュリティテスト)",
+          "vi": "SAST (kiểm thử bảo mật tĩnh)",
+          "def_en": "Static application security testing, which scans source code.",
+          "def_ja": "静的アプリケーションセキュリティテストで、ソースコードをスキャンします。",
+          "def_vi": "Kiểm thử bảo mật ứng dụng tĩnh, quét mã nguồn.",
+          "source_quote": "SAST scans source code, DAST tests the running application from the outside, and SCA scans third-party libraries and dependencies."
+        },
+        {
+          "en": "DAST",
+          "ja": "DAST(動的アプリケーションセキュリティテスト)",
+          "vi": "DAST (kiểm thử bảo mật động)",
+          "def_en": "Dynamic application security testing, which tests the running application from the outside.",
+          "def_ja": "動的アプリケーションセキュリティテストで、稼働中のアプリケーションを外部からテストします。",
+          "def_vi": "Kiểm thử bảo mật ứng dụng động, kiểm tra ứng dụng đang chạy từ bên ngoài.",
+          "source_quote": "SAST scans source code, DAST tests the running application from the outside, and SCA scans third-party libraries and dependencies."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "calibrated",
+          "ipa": "/ˈkæləˌbreɪtɪd/",
+          "pos": "adj",
+          "vi": "được hiệu chỉnh",
+          "ja": "調整された",
+          "source_quote": "Security gates must be calibrated so low-risk findings do not block legitimate changes, or developers will bypass the pipeline."
+        },
+        {
+          "word": "segregated",
+          "ipa": "/ˈsɛɡrɪˌɡeɪtɪd/",
+          "pos": "adj",
+          "vi": "được tách biệt",
+          "ja": "分離された",
+          "source_quote": "The CI/CD pipeline is a supply-chain attack target and must be hardened and segregated from production."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "How does continuous delivery differ from continuous deployment?",
+          "choices": ["It skips testing", "The final production push requires human approval", "It does not use a pipeline", "It only scans secrets"],
+          "answer": [1],
+          "explain_vi": "Continuous delivery chỉ khác ở chỗ bước đẩy cuối lên production cần con người duyệt.",
+          "choice_notes_vi": ["Sai: vẫn qua test.", "Đúng.", "Sai: vẫn dùng pipeline.", "Sai: không liên quan."],
+          "source_quote": "Continuous delivery differs from continuous deployment only in that the final production push requires human approval."
+        },
+        {
+          "type": "single",
+          "stem": "Which testing type scans third-party libraries and dependencies?",
+          "choices": ["SAST", "DAST", "SCA", "Code signing"],
+          "answer": [2],
+          "explain_vi": "SCA quét thư viện và dependency của bên thứ ba.",
+          "choice_notes_vi": ["Sai: SAST quét mã nguồn.", "Sai: DAST kiểm thử ứng dụng đang chạy.", "Đúng: SCA.", "Sai: code signing bảo vệ khỏi tấn công chuỗi cung ứng."],
+          "source_quote": "SAST scans source code, DAST tests the running application from the outside, and SCA scans third-party libraries and dependencies."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L324",
+      "summary_vi": [
+        "Bốn khả năng AI trong security automation: agentic AI, chatbot interfaces, predictive analysis, AI-augmented baselines.",
+        "Agentic AI là agent tự chủ không chỉ phân tích mà còn hành động, ví dụ làm giàu alert rồi tự cô lập host.",
+        "Chatbot interface cho phép tương tác bằng ngôn ngữ tự nhiên nhưng có nguy cơ phụ thuộc quá mức.",
+        "Predictive analysis dự báo mối đe dọa trước khi xảy ra; AI-augmented baselines tự học bình thường.",
+        "AI có thể hallucinate hoặc bị đánh lừa, nên hành động tác động lớn vẫn cần con người duyệt và phải audit được."
+      ],
+      "summary_ja": [
+        "セキュリティ自動化のAI機能は、エージェンティックAI、チャットボットインターフェース、予測分析、AI拡張ベースラインの4つです。",
+        "エージェンティックAIは状況を分析するだけでなく自ら対処する自律エージェントで、アラートを補強してホストを自力で隔離する例があります。",
+        "チャットボットは自然言語で操作でき認知負荷を減らしますが、過度の依存のリスクがあります。",
+        "予測分析は脅威を事前に予測し、AI拡張ベースラインは通常パターンを自動で学習します。",
+        "AIは幻覚を起こしたり欺かれたりするため、影響の大きい操作は人のレビューと監査可能性を維持します。"
+      ],
+      "terms": [
+        {
+          "en": "Agentic AI",
+          "ja": "エージェンティックAI",
+          "vi": "AI tác nhân (agentic AI)",
+          "def_en": "An autonomous agent that not only analyzes a situation but also takes actions to address it, often with little or no human prompting.",
+          "def_ja": "状況を分析するだけでなく、多くの場合ほとんど人の指示なしに対処行動も取る自律エージェントです。",
+          "def_vi": "Agent tự chủ không chỉ phân tích mà còn hành động xử lý, thường ít hoặc không cần con người nhắc.",
+          "source_quote": "Agentic AI is an autonomous agent that not only analyzes a situation but also takes actions to address it, often with little or no human prompting"
+        },
+        {
+          "en": "chatbot interface",
+          "ja": "チャットボットインターフェース",
+          "vi": "Giao diện chatbot",
+          "def_en": "A conversational AI that lets analysts and users interact with security systems in natural language instead of complex query languages.",
+          "def_ja": "アナリストやユーザーが複雑なクエリ言語の代わりに自然言語でセキュリティシステムを操作できる対話型AIです。",
+          "def_vi": "AI hội thoại cho phép analyst và người dùng tương tác với hệ thống bảo mật bằng ngôn ngữ tự nhiên thay vì ngôn ngữ truy vấn phức tạp.",
+          "source_quote": "A chatbot interface is a conversational AI that lets analysts and users interact with security systems in natural language instead of complex query languages"
+        },
+        {
+          "en": "Predictive analysis",
+          "ja": "予測分析",
+          "vi": "Phân tích dự đoán",
+          "def_en": "Uses historical data and machine learning to forecast threats and incidents before they happen.",
+          "def_ja": "過去データと機械学習を使い、脅威やインシデントを発生前に予測します。",
+          "def_vi": "Dùng dữ liệu lịch sử và machine learning để dự báo mối đe dọa và sự cố trước khi xảy ra.",
+          "source_quote": "Predictive analysis uses historical data and machine learning to forecast threats and incidents before they happen"
+        },
+        {
+          "en": "AI-augmented baselines",
+          "ja": "AI拡張ベースライン",
+          "vi": "Baseline tăng cường bằng AI",
+          "def_en": "Use machine learning to discover normal patterns automatically and update them continuously, rather than relying on fixed human-defined thresholds.",
+          "def_ja": "固定の人手による閾値に頼らず、機械学習で通常パターンを自動的に発見し継続的に更新します。",
+          "def_vi": "Dùng machine learning tự khám phá mẫu bình thường và cập nhật liên tục, thay vì ngưỡng cố định do con người đặt.",
+          "source_quote": "AI-augmented baselines use machine learning to discover normal patterns automatically and update them continuously, rather than relying on fixed human-defined thresholds."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "over-reliance",
+          "ipa": "/ˌoʊvər rɪˈlaɪəns/",
+          "pos": "noun",
+          "vi": "sự phụ thuộc quá mức",
+          "ja": "過度の依存",
+          "source_quote": "reducing cognitive load but risking over-reliance where analysts stop thinking for themselves."
+        },
+        {
+          "word": "deceived",
+          "ipa": "/dɪˈsiːvd/",
+          "pos": "verb",
+          "vi": "bị đánh lừa",
+          "ja": "欺かれる",
+          "source_quote": "AI can hallucinate, misclassify, or be deceived by adversarial inputs"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An AI tool enriches an alert and then isolates a host on its own with little human prompting. Which AI capability is this?",
+          "choices": ["Chatbot interface", "Predictive analysis", "Agentic AI", "AI-augmented baselines"],
+          "answer": [2],
+          "explain_vi": "Agentic AI tự chủ hành động, ví dụ làm giàu alert rồi cô lập host.",
+          "choice_notes_vi": ["Sai: chatbot là tương tác ngôn ngữ tự nhiên.", "Sai: predictive dự báo.", "Đúng.", "Sai: học mẫu bình thường."],
+          "source_quote": "Memorize the four AI capabilities: agentic AI for autonomous actions, chatbot interfaces for natural-language interaction, predictive analysis for forecasting threats, and AI-augmented baselines for learning what normal looks like."
+        },
+        {
+          "type": "single",
+          "stem": "What is the recurring best-answer theme for AI automation questions?",
+          "choices": ["Let AI act without review", "Keep AI-driven actions auditable and route high-impact actions through human review and guardrails", "Disable logging for AI", "Replace all analysts"],
+          "answer": [1],
+          "explain_vi": "AI không hoàn hảo nên mọi hành động AI phải audit được và hành động tác động lớn qua human review và guardrails.",
+          "choice_notes_vi": ["Sai: cần human review.", "Đúng.", "Sai: phải audit được.", "Sai: không được nêu."],
+          "source_quote": "AI is not perfect, so keep every AI-driven action auditable and route high-impact actions through human review and guardrails"
+        }
+      ]
+    }
+  ]
+}

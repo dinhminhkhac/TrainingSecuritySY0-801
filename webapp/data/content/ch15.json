@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "chapter": "ch15",
+  "lessons": [
+    {
+      "lesson_id": "L159",
+      "summary_vi": [
+        "Security architecture là cách tổ chức thiết kế, cấu trúc và sắp xếp hệ thống, mạng và dịch vụ; hầu hết control khác phụ thuộc vào nó.",
+        "Objective 3.1 yêu cầu so sánh các hệ quả bảo mật của các mô hình kiến trúc khác nhau.",
+        "Kiến trúc được đánh giá theo các yếu tố kỹ thuật như availability, resilience, usability, responsibility.",
+        "Kiến trúc không chỉ là quyết định kỹ thuật mà còn phải cân nhắc yếu tố kinh doanh như data sovereignty, cost, scalability, risk."
+      ],
+      "summary_ja": [
+        "セキュリティアーキテクチャは、組織がシステム、ネットワーク、サービスを設計・構造化・配置する方法であり、他のほとんどの制御はこれに依存します。",
+        "Objective 3.1 では、さまざまなアーキテクチャモデルのセキュリティ上の影響を比較する必要があります。",
+        "アーキテクチャは、可用性、レジリエンス、使いやすさ、責任といった技術的観点で評価されます。",
+        "アーキテクチャは純粋な技術判断ではなく、データ主権、コスト、拡張性、リスクなどのビジネス面も考慮します。"
+      ],
+      "terms": [
+        {"en": "Security architecture", "ja": "セキュリティアーキテクチャ", "vi": "Kiến trúc bảo mật", "def_en": "The way an organization designs, structures, and arranges its systems, networks, and services. Nearly every other security control depends on it.", "def_ja": "組織がシステム、ネットワーク、サービスを設計・構造化・配置する方法。ほぼすべてのセキュリティ制御がこれに依存します。", "def_vi": "Cách tổ chức thiết kế, cấu trúc và sắp xếp hệ thống, mạng và dịch vụ; hầu hết control khác dựa vào nó.", "source_quote": "Security architecture is the way an organization designs, structures, and arranges its systems, networks, and services."},
+        {"en": "Multicloud", "ja": "マルチクラウド", "vi": "Đa đám mây", "def_en": "A model covered in Objective 3.1 alongside IaaS, PaaS, SaaS, serverless, and on-premises infrastructure.", "def_ja": "IaaS、PaaS、SaaS、サーバーレス、オンプレミスと並んで Objective 3.1 で扱われるモデル。", "def_vi": "Mô hình được đề cập trong Objective 3.1 cùng với IaaS, PaaS, SaaS, serverless và on-premises.", "source_quote": "This section covers cloud computing service models (IaaS, PaaS, SaaS, serverless), multicloud, and on-premises infrastructure"},
+        {"en": "Network segmentation", "ja": "ネットワークセグメンテーション", "vi": "Phân đoạn mạng", "def_en": "One of the topics of this section, listed together with Infrastructure as Code and microservices versus monolithic architecture.", "def_ja": "Infrastructure as Code やマイクロサービス対モノリシックと並んで、この節で扱われるトピック。", "def_vi": "Một chủ đề của phần này, cùng với Infrastructure as Code và microservices so với monolithic.", "source_quote": "microservices versus monolithic architecture, and network segmentation."}
+      ],
+      "vocab": [
+        {"word": "underlying", "ipa": "/ˌʌndərˈlaɪɪŋ/", "pos": "adj", "vi": "nằm bên dưới, cơ bản", "ja": "根底にある、基盤となる", "source_quote": "Nearly every other security control depends on the underlying architecture beneath it."},
+        {"word": "weigh", "ipa": "/weɪ/", "pos": "verb", "vi": "cân nhắc", "ja": "比較検討する", "source_quote": "Architecture is never a purely technical decision, so it must also weigh business considerations such as data sovereignty, data classification, cost, ownership, environmental requirements, scalability, and risk."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A student reviewing Objective 3.1 asks what kind of questions to expect. Which description matches the exam tip for this objective?", "choices": ["Scenario questions asking which architecture model best fits a situation", "Questions that only ask for memorized definitions", "Questions about writing application code", "Questions limited to cloud pricing"], "answer": [0], "explain_vi": "Objective 3.1 là dạng compare-and-contrast; sẽ có câu hỏi tình huống hỏi mô hình kiến trúc nào phù hợp nhất.", "choice_notes_vi": ["Đúng: câu hỏi tình huống chọn mô hình phù hợp.", "Sai: không chỉ học thuộc định nghĩa.", "Sai: không liên quan đến viết code.", "Sai: không giới hạn ở giá cloud."], "source_quote": "Expect scenario questions that describe a situation and ask which architecture model best fits, so focus on the distinguishing trade-offs of each model rather than memorizing definitions alone."},
+        {"type": "multi", "stem": "Select TWO. Which of the following are technical considerations listed for evaluating architecture choices?", "choices": ["Availability", "Data sovereignty", "Resilience", "Ownership"], "answer": [0, 2], "explain_vi": "Availability và resilience là yếu tố kỹ thuật; data sovereignty và ownership là yếu tố kinh doanh.", "choice_notes_vi": ["Đúng: yếu tố kỹ thuật.", "Sai: là yếu tố kinh doanh.", "Đúng: yếu tố kỹ thuật.", "Sai: là yếu tố kinh doanh."], "source_quote": "Architecture choices are evaluated against technical considerations such as availability, resilience, proprietary versus open source, usability, responsibility, compute, power requirements, and ease of recovery."}
+      ]
+    },
+    {
+      "lesson_id": "L160",
+      "summary_vi": [
+        "Cloud computing là cung cấp dịch vụ tính toán qua internet; thuê dung lượng và chỉ trả theo mức dùng.",
+        "Bốn service model: IaaS, PaaS, SaaS, serverless; trách nhiệm chuyển dần từ khách hàng sang nhà cung cấp.",
+        "Multicloud dùng từ hai nhà cung cấp trở lên để tăng resilience và tránh vendor lock-in nhưng phức tạp hơn.",
+        "On-premises cho toàn quyền kiểm soát nhưng chi phí đầu tư cao, scale chậm.",
+        "Theo shared responsibility model, khách hàng luôn chịu trách nhiệm về dữ liệu, identity và cấu hình."
+      ],
+      "summary_ja": [
+        "クラウドコンピューティングはインターネット経由でコンピューティングサービスを提供するもので、使った分だけ支払います。",
+        "サービスモデルは IaaS、PaaS、SaaS、サーバーレスの4つで、責任は顧客からプロバイダへ移っていきます。",
+        "マルチクラウドは2つ以上のプロバイダを使い、耐障害性とベンダーロックイン回避を得ますが複雑さが増します。",
+        "オンプレミスは完全な制御が得られますが、初期コストが高くスケールが遅くなります。",
+        "責任共有モデルでも、データ、ID、設定の責任は常に顧客にあります。"
+      ],
+      "terms": [
+        {"en": "Infrastructure as a Service (IaaS)", "ja": "IaaS（サービスとしてのインフラ）", "vi": "Hạ tầng như một dịch vụ", "def_en": "Gives you raw virtual machines, storage, and networking, and you manage everything from the operating system up. It offers the most flexibility but the most security responsibility.", "def_ja": "仮想マシン、ストレージ、ネットワークを提供し、OS から上は利用者が管理します。柔軟性が最大ですが、セキュリティ責任も最大です。", "def_vi": "Cung cấp máy ảo, lưu trữ, mạng thô; bạn quản lý từ hệ điều hành trở lên. Linh hoạt nhất nhưng trách nhiệm bảo mật lớn nhất.", "source_quote": "Infrastructure as a Service (IaaS) gives you raw virtual machines, storage, and networking, and you manage everything from the operating system up; an example is Amazon EC2."},
+        {"en": "Platform as a Service (PaaS)", "ja": "PaaS（サービスとしてのプラットフォーム）", "vi": "Nền tảng như một dịch vụ", "def_en": "The provider manages the operating system, middleware, and runtime while you deploy your application code.", "def_ja": "プロバイダが OS、ミドルウェア、ランタイムを管理し、利用者はアプリケーションコードをデプロイします。", "def_vi": "Nhà cung cấp quản lý OS, middleware, runtime; bạn chỉ triển khai code ứng dụng.", "source_quote": "Platform as a Service (PaaS) has the provider manage the operating system, middleware, and runtime while you deploy your application code"},
+        {"en": "Serverless", "ja": "サーバーレス", "vi": "Serverless (không máy chủ)", "def_en": "Runs your uploaded functions on demand when an event triggers them, billed only for the milliseconds the code runs.", "def_ja": "アップロードした関数をイベントによるトリガー時にオンデマンドで実行し、コードの実行ミリ秒分だけ課金されます。", "def_vi": "Chạy các hàm bạn tải lên theo yêu cầu khi có sự kiện kích hoạt, chỉ tính phí theo mili giây chạy code.", "source_quote": "Serverless computing runs your uploaded functions on demand when an event triggers them, billed only for the milliseconds the code runs"},
+        {"en": "Shared responsibility model", "ja": "責任共有モデル", "vi": "Mô hình trách nhiệm chia sẻ", "def_en": "The cloud security framework dividing obligations between the Cloud Service Provider and the customer. You never offload responsibility for your data, identities, or configurations.", "def_ja": "クラウドサービスプロバイダと顧客の義務を分けるクラウドセキュリティの枠組み。データ、ID、設定の責任は決して手放せません。", "def_vi": "Khung bảo mật cloud chia nghĩa vụ giữa CSP và khách hàng; khách hàng không bao giờ chuyển giao trách nhiệm về dữ liệu, identity, cấu hình.", "source_quote": "You never offload responsibility for your data, identities, or configurations."}
+      ],
+      "vocab": [
+        {"word": "pivot", "ipa": "/ˈpɪvət/", "pos": "verb", "vi": "di chuyển ngang sang hệ thống khác", "ja": "（別の環境へ）横展開する", "source_quote": "Misconfigured Lambda execution roles have been abused to pivot through AWS environments and exfiltrate data."},
+        {"word": "vendor lock-in", "ipa": "/ˈvɛndər lɑk ɪn/", "pos": "phrase", "vi": "bị phụ thuộc nhà cung cấp", "ja": "ベンダーロックイン", "source_quote": "It provides resilience against a single-provider outage and avoids vendor lock-in, but adds complexity because teams must learn each platform's controls and identity systems."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A company's data was exposed because of a misconfigured storage bucket in its cloud account. Under the shared responsibility model, who is responsible?", "choices": ["The cloud provider", "The customer", "Both equally regardless of cause", "The internet service provider"], "answer": [1], "explain_vi": "Bucket S3 cấu hình sai, key bị lộ, IAM role quá rộng đều thuộc phía khách hàng.", "choice_notes_vi": ["Sai: không phải phía provider.", "Đúng: thuộc trách nhiệm khách hàng.", "Sai: văn bản gán cho phía khách hàng.", "Sai: không liên quan."], "source_quote": "Misconfigured S3 buckets, leaked API keys, and overly permissive IAM roles remain the leading causes of cloud breaches, and all fall under the customer's side of the shared responsibility model."},
+        {"type": "single", "stem": "In which service model does the provider manage the operating system so that the customer only deploys application code?", "choices": ["IaaS", "On-premises", "PaaS", "Multicloud"], "answer": [2], "explain_vi": "Trong PaaS nhà cung cấp quản lý OS, bạn chỉ triển khai code.", "choice_notes_vi": ["Sai: IaaS bạn vá OS.", "Sai: on-premises bạn tự chịu mọi lớp.", "Đúng: PaaS.", "Sai: multicloud là chiến lược dùng nhiều provider."], "source_quote": "in IaaS you patch the OS, in PaaS the provider manages the OS so you only deploy code, in SaaS the provider runs the whole application."}
+      ]
+    },
+    {
+      "lesson_id": "L161",
+      "summary_vi": [
+        "Service model mô tả provider cung cấp gì; deployment model mô tả ai sở hữu và chia sẻ hạ tầng.",
+        "Bốn deployment model: public, private, hybrid, community.",
+        "Public cloud chia sẻ giữa nhiều tenant, rủi ro multi-tenancy; private cloud dành riêng cho một tổ chức.",
+        "Hybrid kết hợp private/on-prem với public; community chia sẻ giữa các tổ chức có yêu cầu tương tự.",
+        "Data sovereignty ảnh hưởng đến việc chọn deployment model."
+      ],
+      "summary_ja": [
+        "サービスモデルはプロバイダが提供するもの、デプロイメントモデルは基盤を誰が所有・共有するかを表します。",
+        "デプロイメントモデルはパブリック、プライベート、ハイブリッド、コミュニティの4つです。",
+        "パブリッククラウドは多数のテナントで共有されマルチテナンシーのリスクがあり、プライベートは単一組織専用です。",
+        "ハイブリッドはプライベート/オンプレミスとパブリックを組み合わせ、コミュニティは類似要件の組織で共有します。",
+        "データ主権がデプロイメントモデルの選択を左右します。"
+      ],
+      "terms": [
+        {"en": "Public cloud", "ja": "パブリッククラウド", "vi": "Đám mây công cộng", "def_en": "Infrastructure owned by a third-party provider and shared among many customers, called tenants, accessed over the internet with pay-as-you-go pricing.", "def_ja": "サードパーティのプロバイダが所有し、テナントと呼ばれる多数の顧客で共有され、従量課金でインターネット経由でアクセスする基盤。", "def_vi": "Hạ tầng do bên thứ ba sở hữu, chia sẻ giữa nhiều khách hàng (tenant), truy cập qua internet, trả theo mức dùng.", "source_quote": "In a public cloud the infrastructure is owned by a third-party provider and shared among many customers, called tenants, accessed over the internet with pay-as-you-go pricing."},
+        {"en": "Private cloud", "ja": "プライベートクラウド", "vi": "Đám mây riêng", "def_en": "Infrastructure dedicated to a single organization, hosted in-house or by a third party with no shared hardware.", "def_ja": "単一組織専用の基盤で、社内または第三者がホストし、ハードウェアを共有しません。", "def_vi": "Hạ tầng dành riêng cho một tổ chức, tự host hoặc do bên thứ ba host, không chia sẻ phần cứng.", "source_quote": "In a private cloud the infrastructure is dedicated to a single organization, hosted in-house or by a third party with no shared hardware."},
+        {"en": "Hybrid cloud", "ja": "ハイブリッドクラウド", "vi": "Đám mây lai", "def_en": "Combines a private cloud or on-premises infrastructure with one or more public clouds and connects them so data and applications can move between them.", "def_ja": "プライベートクラウドまたはオンプレミスと1つ以上のパブリッククラウドを組み合わせて接続し、データやアプリケーションを移動できるようにします。", "def_vi": "Kết hợp private cloud/on-prem với một hoặc nhiều public cloud và kết nối để dữ liệu, ứng dụng di chuyển qua lại.", "source_quote": "A hybrid cloud combines a private cloud or on-premises infrastructure with one or more public clouds and connects them so data and applications can move between them."},
+        {"en": "Community cloud", "ja": "コミュニティクラウド", "vi": "Đám mây cộng đồng", "def_en": "Shared between several organizations with similar requirements, such as the same regulatory framework or industry.", "def_ja": "同じ規制枠組みや業界など、類似の要件を持つ複数の組織で共有されます。", "def_vi": "Chia sẻ giữa nhiều tổ chức có yêu cầu tương tự, như cùng khung quy định hoặc ngành.", "source_quote": "A community cloud is shared between several organizations with similar requirements, such as the same regulatory framework or industry."}
+      ],
+      "vocab": [
+        {"word": "elastic", "ipa": "/ɪˈlæstɪk/", "pos": "adj", "vi": "co giãn", "ja": "伸縮性のある", "source_quote": "The classic use case keeps sensitive workloads private while putting elastic, customer-facing workloads in the public cloud"},
+        {"word": "governance", "ipa": "/ˈɡʌvərnəns/", "pos": "noun", "vi": "quản trị", "ja": "ガバナンス、統治", "source_quote": "It lets participants share costs while meeting shared compliance needs but requires strong governance because every member affects the security posture of all the others."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "An organization mixes its on-premises infrastructure with a public cloud and moves workloads between them. Which deployment model is this?", "choices": ["Community", "Private", "Public", "Hybrid"], "answer": [3], "explain_vi": "Trộn on-prem với cloud và di chuyển workload giữa chúng là hybrid.", "choice_notes_vi": ["Sai: community là các tổ chức liên quan chia sẻ.", "Sai: private là một tổ chức với toàn quyền kiểm soát.", "Sai: public là nhiều khách hàng không liên quan.", "Đúng: hybrid."], "source_quote": "mixing on-prem with cloud and moving workloads between them is hybrid"},
+        {"type": "single", "stem": "Data must remain inside a specific country under privacy law. Which choice is described as possible for this requirement?", "choices": ["Any public cloud region worldwide", "A public cloud region physically located in that country", "Ignoring the law for non-sensitive data", "A multi-tenant region in another country"], "answer": [1], "explain_vi": "Có thể buộc phải dùng private/community hoặc public cloud region đặt trong nước đó.", "choice_notes_vi": ["Sai: dữ liệu phải ở trong nước.", "Đúng: region đặt trong nước.", "Sai: không được bỏ qua luật.", "Sai: region nước khác vi phạm yêu cầu."], "source_quote": "you may be forced into a private or community deployment, or a public cloud region physically located in that country."}
+      ]
+    },
+    {
+      "lesson_id": "L162",
+      "summary_vi": [
+        "IaC cấp phát và quản lý hạ tầng qua file định nghĩa máy đọc được, dùng code khai báo (declarative).",
+        "Bốn lợi ích: consistency, version control, speed, repeatability.",
+        "Ba rủi ro: template security, secrets management, drift detection.",
+        "Khái niệm hỗ trợ: idempotence, template module hóa, policy as code."
+      ],
+      "summary_ja": [
+        "IaC は手動操作ではなく機械可読な定義ファイルでインフラを構築・管理し、宣言型コードを使います。",
+        "4つの利点は一貫性、バージョン管理、速度、再現性です。",
+        "3つのリスクはテンプレートのセキュリティ、シークレット管理、ドリフト検出です。",
+        "補足概念として、冪等性、モジュール化テンプレート、ポリシーアズコードがあります。"
+      ],
+      "terms": [
+        {"en": "Infrastructure as Code (IaC)", "ja": "Infrastructure as Code（IaC）", "vi": "Hạ tầng dưới dạng code", "def_en": "The practice of provisioning and managing infrastructure through machine-readable definition files instead of manual console clicking.", "def_ja": "手動のコンソール操作ではなく、機械可読な定義ファイルでインフラを構築・管理する手法。", "def_vi": "Cấp phát và quản lý hạ tầng qua file định nghĩa máy đọc được thay vì thao tác tay trên console.", "source_quote": "It uses declarative code where you describe the desired end state and the tool makes reality match it."},
+        {"en": "Drift", "ja": "ドリフト", "vi": "Drift (lệch cấu hình)", "def_en": "Drift occurs when the live environment changes but the code does not, such as an engineer manually opening a security group during an outage.", "def_ja": "稼働環境が変更されてもコードが変わらない状態。例として、障害中にエンジニアが手動でセキュリティグループを開放する場合があります。", "def_vi": "Xảy ra khi môi trường thực thay đổi nhưng code thì không, ví dụ kỹ sư mở security group thủ công khi có sự cố.", "source_quote": "Drift detection: drift occurs when the live environment changes but the code does not, such as an engineer manually opening a security group during an outage."},
+        {"en": "Idempotence", "ja": "冪等性", "vi": "Tính idempotent", "def_en": "Running the same code many times produces the same result as running it once.", "def_ja": "同じコードを何度実行しても、1回実行した場合と同じ結果になること。", "def_vi": "Chạy cùng một code nhiều lần cho kết quả giống như chạy một lần.", "source_quote": "idempotence, where running the same code many times produces the same result as running it once"},
+        {"en": "Policy as code", "ja": "ポリシーアズコード", "vi": "Chính sách dưới dạng code", "def_en": "Uses tools like Open Policy Agent or HashiCorp Sentinel to block dangerous configurations such as an unencrypted S3 bucket before deployment.", "def_ja": "Open Policy Agent や HashiCorp Sentinel などで、暗号化されていない S3 バケットのような危険な構成をデプロイ前にブロックします。", "def_vi": "Dùng công cụ như Open Policy Agent hay Sentinel để chặn cấu hình nguy hiểm (vd S3 bucket không mã hóa) trước khi triển khai.", "source_quote": "policy as code with tools like Open Policy Agent or HashiCorp Sentinel that block dangerous configurations such as an unencrypted S3 bucket before deployment."}
+      ],
+      "vocab": [
+        {"word": "snowflake servers", "ipa": "/ˈsnoʊˌfleɪk ˈsɜrvərz/", "pos": "phrase", "vi": "máy chủ dựng tay, mỗi cái một kiểu", "ja": "手作業で構築された一点物のサーバー", "source_quote": "Consistency, because the same code builds identical development, staging, and production environments, eliminating snowflake servers."},
+        {"word": "audit trail", "ipa": "/ˈɔdɪt treɪl/", "pos": "noun", "vi": "dấu vết kiểm toán", "ja": "監査証跡", "source_quote": "Version control, because infrastructure is code that can be checked into Git and reviewed, giving a complete audit trail of who changed what and when."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A security analyst finds database credentials hard-coded in an IaC template stored in a public repository. What is the recommended fix?", "choices": ["Delete the repository history only", "Use a dedicated secrets manager and never store secrets in code", "Switch to manual console configuration", "Rename the credentials"], "answer": [1], "explain_vi": "Dùng secrets manager chuyên dụng và không bao giờ lưu secret trong code.", "choice_notes_vi": ["Sai: không giải quyết gốc rễ.", "Đúng: secrets manager.", "Sai: IaC là thực hành đúng, vấn đề là secret.", "Sai: đổi tên không bảo vệ gì."], "source_quote": "the answer is to use a dedicated secrets manager and never store secrets in code."},
+        {"type": "multi", "stem": "Select TWO. Which are among the three IaC security risks?", "choices": ["Template security", "Speed", "Drift detection", "Repeatability"], "answer": [0, 2], "explain_vi": "Ba rủi ro: template security, secrets management, drift detection. Speed và repeatability là lợi ích.", "choice_notes_vi": ["Đúng: rủi ro.", "Sai: là lợi ích.", "Đúng: rủi ro.", "Sai: là lợi ích."], "source_quote": "memorize the three IaC security risks: template security, secrets management, and drift detection."}
+      ]
+    },
+    {
+      "lesson_id": "L163",
+      "summary_vi": [
+        "OT là phần cứng/phần mềm phát hiện hoặc gây thay đổi trong thế giới vật lý.",
+        "OT ưu tiên safety và availability trước, khác với thứ tự IT.",
+        "Bốn loại hệ thống OT: ICS, SCADA, PLC, DCS.",
+        "OT cũ, khó vá, dùng giao thức không xác thực như Modbus và DNP3.",
+        "Air gap là phòng thủ truyền thống nhưng khó duy trì thật sự; cần segmentation, kiểm soát removable media, jump host."
+      ],
+      "summary_ja": [
+        "OT は物理世界の変化を検知または引き起こすハードウェアとソフトウェアです。",
+        "OT では安全性と可用性が最優先で、IT の優先順位とは異なります。",
+        "OT システムの4種類は ICS、SCADA、PLC、DCS です。",
+        "OT は古く、パッチ適用が難しく、Modbus や DNP3 など認証のないプロトコルを使います。",
+        "エアギャップは従来の防御ですが維持は難しく、セグメンテーション、リムーバブルメディア管理、ジャンプホストが必要です。"
+      ],
+      "terms": [
+        {"en": "Operational technology (OT)", "ja": "OT（制御技術）", "vi": "Công nghệ vận hành", "def_en": "The hardware and software that detects or causes a change in the physical world, running processes like the electric grid and water treatment.", "def_ja": "電力網や水処理などのプロセスを動かし、物理世界の変化を検知または引き起こすハードウェアとソフトウェア。", "def_vi": "Phần cứng và phần mềm phát hiện hoặc gây thay đổi trong thế giới vật lý, vận hành lưới điện, xử lý nước...", "source_quote": "Operational technology (OT) is the hardware and software that detects or causes a change in the physical world"},
+        {"en": "SCADA", "ja": "SCADA（監視制御・データ収集）", "vi": "Hệ thống giám sát và thu thập dữ liệu", "def_en": "An ICS used when assets are spread over a wide geographic area, collecting telemetry from remote sensors and sending commands back to remote sites.", "def_ja": "資産が広い地理的範囲に分散している場合に使う ICS で、遠隔センサーからテレメトリを収集し、遠隔サイトへ指令を送ります。", "def_vi": "ICS dùng khi tài sản trải rộng về địa lý, thu thập telemetry từ cảm biến từ xa và gửi lệnh về các site.", "source_quote": "SCADA (Supervisory Control and Data Acquisition) is an ICS used when assets are spread over a wide geographic area"},
+        {"en": "PLCs", "ja": "PLC（プログラマブルロジックコントローラ）", "vi": "Bộ điều khiển logic lập trình", "def_en": "Programmable logic controllers are rugged computers that execute control logic on the factory floor.", "def_ja": "工場フロアで制御ロジックを実行する堅牢なコンピュータ。", "def_vi": "Máy tính bền chắc thực thi logic điều khiển trên sàn nhà máy.", "source_quote": "PLCs (programmable logic controllers) are rugged computers that execute control logic on the factory floor."},
+        {"en": "Air-gapped network", "ja": "エアギャップネットワーク", "vi": "Mạng cách ly vật lý (air gap)", "def_en": "A network physically isolated from all other networks including the internet and corporate IT, with no cable, wireless, or shared storage bridging the gap.", "def_ja": "インターネットや社内 IT を含む他のすべてのネットワークから物理的に隔離され、ケーブル、無線、共有ストレージによる橋渡しがないネットワーク。", "def_vi": "Mạng bị cô lập vật lý khỏi mọi mạng khác, kể cả internet và IT doanh nghiệp, không có cáp, không dây hay lưu trữ dùng chung bắc cầu.", "source_quote": "an air-gapped network, one that is physically isolated from all other networks including the internet and corporate IT, with no cable, wireless, or shared storage bridging the gap."}
+      ],
+      "vocab": [
+        {"word": "rugged", "ipa": "/ˈrʌɡɪd/", "pos": "adj", "vi": "bền chắc", "ja": "堅牢な", "source_quote": "PLCs (programmable logic controllers) are rugged computers that execute control logic on the factory floor."},
+        {"word": "infallible", "ipa": "/ɪnˈfæləbəl/", "pos": "adj", "vi": "không thể sai sót", "ja": "絶対確実な", "source_quote": "An air gap is the strongest isolation but is not infallible, as Stuxnet's USB-borne crossing demonstrates."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A question emphasizes uptime and safety over data secrecy. Which environment does it most likely describe?", "choices": ["A marketing website", "An OT or ICS/SCADA environment", "A SaaS email service", "A development laptop"], "answer": [1], "explain_vi": "OT đảo ngược CIA: safety và availability trước confidentiality.", "choice_notes_vi": ["Sai: không nhấn mạnh safety vật lý.", "Đúng: OT/ICS/SCADA.", "Sai: không phải mô tả OT.", "Sai: không liên quan."], "source_quote": "If a question stresses uptime or safety over data secrecy, it is describing an OT or ICS/SCADA environment."},
+        {"type": "single", "stem": "Which key compensating control helps protect air-gapped OT networks from USB-borne threats like Stuxnet?", "choices": ["Removable media control", "Longer passwords", "Public cloud backup", "More frequent rebooting of controllers"], "answer": [0], "explain_vi": "Kiểm soát removable media là compensating control quan trọng cho mạng air-gapped.", "choice_notes_vi": ["Đúng.", "Sai: không được nêu.", "Sai: không liên quan.", "Sai: reboot controller có thể gây mất điện diện rộng."], "source_quote": "Removable media control is a key compensating control for air-gapped OT networks."}
+      ]
+    },
+    {
+      "lesson_id": "L164",
+      "summary_vi": [
+        "Monolithic đóng gói UI, business logic, data access thành một đơn vị triển khai; một lỗi có thể làm sập tất cả.",
+        "Microservices chia hệ thống thành nhiều service nhỏ độc lập, giao tiếp qua API nhẹ.",
+        "Bốn ưu điểm: scale độc lập, linh hoạt công nghệ, resilience, triển khai nhanh.",
+        "Năm thách thức bảo mật: attack surface lớn, xác thực giữa service, giám sát phức tạp, rủi ro container/orchestration, nhất quán dữ liệu.",
+        "Phòng thủ: service mesh, API gateway, zero trust, Open Policy Agent."
+      ],
+      "summary_ja": [
+        "モノリシックは UI、ビジネスロジック、データアクセスを1つのデプロイ単位にまとめ、1つのクラッシュで全体が停止し得ます。",
+        "マイクロサービスはシステムを小さな独立サービスに分割し、軽量 API で通信します。",
+        "4つの利点は独立したスケーリング、技術の柔軟性、レジリエンス、迅速なデプロイです。",
+        "5つの課題は攻撃対象領域の拡大、サービス間認証、監視の複雑化、コンテナ/オーケストレーションのリスク、データ整合性です。",
+        "防御策はサービスメッシュ、API ゲートウェイ、ゼロトラスト、Open Policy Agent です。"
+      ],
+      "terms": [
+        {"en": "Monolithic architecture", "ja": "モノリシックアーキテクチャ", "vi": "Kiến trúc nguyên khối", "def_en": "The user interface, business logic, and data access layer are packaged as a single deployable unit.", "def_ja": "UI、ビジネスロジック、データアクセス層が1つのデプロイ可能な単位にまとめられた構成。", "def_vi": "UI, business logic và lớp truy cập dữ liệu được đóng gói thành một đơn vị triển khai.", "source_quote": "In a monolithic architecture the user interface, business logic, and data access layer are packaged as a single deployable unit."},
+        {"en": "Microservices architecture", "ja": "マイクロサービスアーキテクチャ", "vi": "Kiến trúc microservices", "def_en": "Breaks the system into many small, independent services, each responsible for a single business capability.", "def_ja": "システムを多数の小さな独立サービスに分割し、各サービスが単一のビジネス機能を担います。", "def_vi": "Chia hệ thống thành nhiều service nhỏ độc lập, mỗi service lo một năng lực nghiệp vụ.", "source_quote": "A microservices architecture breaks the system into many small, independent services, each responsible for a single business capability"},
+        {"en": "Service mesh", "ja": "サービスメッシュ", "vi": "Service mesh", "def_en": "Tools like Istio or Linkerd used to enforce mutual TLS between services.", "def_ja": "Istio や Linkerd のように、サービス間で相互 TLS を強制するツール。", "def_vi": "Công cụ như Istio hay Linkerd dùng để bắt buộc mutual TLS giữa các service.", "source_quote": "a service mesh like Istio or Linkerd to enforce mutual TLS between services"},
+        {"en": "API gateway", "ja": "API ゲートウェイ", "vi": "API gateway", "def_en": "Used in microservices defenses to control north-south traffic.", "def_ja": "マイクロサービスの防御で、南北方向のトラフィックを制御するために使います。", "def_vi": "Dùng trong phòng thủ microservices để kiểm soát lưu lượng north-south.", "source_quote": "an API gateway to control north-south traffic"}
+      ],
+      "vocab": [
+        {"word": "lightweight", "ipa": "/ˈlaɪtˌweɪt/", "pos": "adj", "vi": "nhẹ", "ja": "軽量な", "source_quote": "communicates over the network through lightweight APIs like REST or gRPC."},
+        {"word": "orchestration", "ipa": "/ˌɔrkɪˈstreɪʃən/", "pos": "noun", "vi": "điều phối", "ja": "オーケストレーション", "source_quote": "Container and orchestration risk, since a vulnerable container image, misconfigured Kubernetes role, or exposed Kubernetes API can compromise the platform"}
+      ],
+      "questions": [
+        {"type": "single", "stem": "Which statement correctly contrasts the two architectures?", "choices": ["A monolith is many independently deployable services", "Microservices are a single deployable unit", "A monolith is one deployable unit, while microservices are many independently deployable services", "Both are identical in attack surface"], "answer": [2], "explain_vi": "Monolith là một đơn vị triển khai; microservices là nhiều service triển khai độc lập.", "choice_notes_vi": ["Sai: ngược.", "Sai: ngược.", "Đúng.", "Sai: microservices có attack surface lớn hơn."], "source_quote": "a monolith is one deployable unit, while microservices are many independently deployable services."},
+        {"type": "multi", "stem": "Select TWO. Which are microservices defenses?", "choices": ["Service mesh enforcing mutual TLS", "Packaging everything as a single unit", "Zero-trust principles", "Exposing all internal APIs publicly"], "answer": [0, 2], "explain_vi": "Service mesh/mTLS và zero trust là biện pháp phòng thủ được nêu.", "choice_notes_vi": ["Đúng.", "Sai: đó là monolith, không phải defense.", "Đúng.", "Sai: tăng attack surface."], "source_quote": "zero-trust principles where every request is authenticated and authorized regardless of source"}
+      ]
+    },
+    {
+      "lesson_id": "L165",
+      "summary_vi": [
+        "Network segmentation chia mạng thành các phần nhỏ, cô lập để kiểm soát, kiểm tra và giới hạn lưu lượng.",
+        "Mục đích là làm chậm hoặc chặn lateral movement.",
+        "Logical segmentation gồm VLAN, subnet, security group; linh hoạt nhưng phụ thuộc cấu hình.",
+        "Physical segmentation dùng phần cứng riêng, mạnh hơn nhưng đắt và kém linh hoạt.",
+        "Microsegmentation đặt firewall nhỏ quanh từng workload, nền tảng của zero trust."
+      ],
+      "summary_ja": [
+        "ネットワークセグメンテーションはネットワークを小さな隔離単位に分け、通信を制御・検査・制限します。",
+        "目的は横展開（ラテラルムーブメント）を遅らせる、または止めることです。",
+        "論理セグメンテーションは VLAN、サブネット、セキュリティグループを使い、柔軟ですが設定に依存します。",
+        "物理セグメンテーションは別ハードウェアを使い、より強力ですがコストが高く柔軟性に欠けます。",
+        "マイクロセグメンテーションは各ワークロードを小さなファイアウォールで囲み、ゼロトラストの基盤です。"
+      ],
+      "terms": [
+        {"en": "Network segmentation", "ja": "ネットワークセグメンテーション", "vi": "Phân đoạn mạng", "def_en": "Breaks a network into smaller, isolated pieces so traffic between them can be controlled, inspected, and limited.", "def_ja": "ネットワークを小さな隔離単位に分け、その間の通信を制御・検査・制限します。", "def_vi": "Chia mạng thành các phần nhỏ, cô lập để lưu lượng giữa chúng được kiểm soát, kiểm tra và giới hạn.", "source_quote": "Network segmentation breaks a network into smaller, isolated pieces so traffic between them can be controlled, inspected, and limited."},
+        {"en": "VLANs", "ja": "VLAN", "vi": "Mạng LAN ảo", "def_en": "Use 802.1Q tags inside Ethernet frames to create separate broadcast domains on a single switch.", "def_ja": "イーサネットフレーム内の 802.1Q タグを使い、1台のスイッチ上で独立したブロードキャストドメインを作ります。", "def_vi": "Dùng tag 802.1Q trong khung Ethernet để tạo các broadcast domain riêng trên một switch.", "source_quote": "VLANs use 802.1Q tags inside Ethernet frames to create separate broadcast domains on a single switch"},
+        {"en": "Security groups", "ja": "セキュリティグループ", "vi": "Security group", "def_en": "Stateful virtual firewalls attached to a workload in cloud environments, enforcing inbound and outbound rules at the hypervisor level.", "def_ja": "クラウド環境でワークロードに関連付けられるステートフルな仮想ファイアウォールで、ハイパーバイザレベルでインバウンド/アウトバウンドルールを適用します。", "def_vi": "Tường lửa ảo có trạng thái gắn vào workload trên cloud, áp quy tắc inbound/outbound ở mức hypervisor.", "source_quote": "Security groups are stateful virtual firewalls attached to a workload in cloud environments, enforcing inbound and outbound rules at the hypervisor level"},
+        {"en": "Microsegmentation", "ja": "マイクロセグメンテーション", "vi": "Vi phân đoạn", "def_en": "Places a tiny firewall around every individual workload. It is a core building block of zero-trust architectures.", "def_ja": "個々のワークロードの周囲に小さなファイアウォールを置く手法。ゼロトラストアーキテクチャの中核要素です。", "def_vi": "Đặt một tường lửa nhỏ quanh từng workload; là khối xây dựng cốt lõi của kiến trúc zero trust.", "source_quote": "Microsegmentation places a tiny firewall around every individual workload"}
+      ],
+      "vocab": [
+        {"word": "lateral movement", "ipa": "/ˈlætərəl ˈmuvmənt/", "pos": "phrase", "vi": "di chuyển ngang", "ja": "横展開", "source_quote": "because its whole purpose is to slow or stop lateral movement so an attacker who gets in stays stuck in a small box."},
+        {"word": "collapse", "ipa": "/kəˈlæps/", "pos": "verb", "vi": "sụp đổ, mất tác dụng", "ja": "崩壊させる", "source_quote": "a misconfigured VLAN, missing access control list, or overly permissive security group can collapse the boundary."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A security analyst is asked how to contain a breach and stop an attacker from moving between systems. What is the answer according to the exam tip?", "choices": ["Network segmentation", "Longer log retention", "Open source software", "Vertical scaling"], "answer": [0], "explain_vi": "Hỏi cách contain breach hoặc chặn lateral movement thì đáp án là network segmentation.", "choice_notes_vi": ["Đúng.", "Sai: không được nêu.", "Sai: không liên quan.", "Sai: là về scalability."], "source_quote": "If a question asks how to contain a breach or stop lateral movement, network segmentation is the answer."},
+        {"type": "single", "stem": "Why is physical segmentation described as significantly stronger than logical segmentation?", "choices": ["It is cheaper", "It is more flexible", "There is no software configuration to exploit", "It uses 802.1Q tags"], "answer": [2], "explain_vi": "Vì không có cấu hình phần mềm để khai thác; nhược điểm là đắt và kém linh hoạt.", "choice_notes_vi": ["Sai: chi phí cao.", "Sai: kém linh hoạt.", "Đúng.", "Sai: 802.1Q là của VLAN (logical)."], "source_quote": "It is significantly stronger because there is no software configuration to exploit"}
+      ]
+    },
+    {
+      "lesson_id": "L166",
+      "summary_vi": [
+        "Có tám yếu tố kỹ thuật: availability, resilience, proprietary vs open source, usability, responsibility, compute, power requirements, ease of recovery.",
+        "Availability là phần trăm thời gian hệ thống hoạt động; resilience là khả năng chịu lỗi và vẫn vận hành.",
+        "Proprietary do một vendor kiểm soát; open source cho phép kiểm tra và vá code nhưng phụ thuộc cộng đồng.",
+        "Control quá khó dùng đẩy người dùng sang shadow IT.",
+        "IaC và backup tự động giúp phục hồi nhanh hơn snowflake server."
+      ],
+      "summary_ja": [
+        "技術的考慮事項は、可用性、レジリエンス、プロプライエタリ対オープンソース、使いやすさ、責任、コンピュート、電力要件、復旧の容易さの8つです。",
+        "可用性はシステムが稼働・アクセス可能な時間の割合で、レジリエンスは障害を吸収して稼働を続ける能力です。",
+        "プロプライエタリは単一ベンダーが管理し、オープンソースはコードを自分で検査・修正できますがコミュニティの保守に依存します。",
+        "負担の大きすぎる制御はユーザーをシャドーITに向かわせます。",
+        "IaC と自動バックアップにより、手作りのスノーフレークサーバーより迅速に復旧できます。"
+      ],
+      "terms": [
+        {"en": "Availability", "ja": "可用性", "vi": "Tính sẵn sàng", "def_en": "The percentage of time a system is up and accessible, often defined in service level agreements.", "def_ja": "システムが稼働しアクセス可能な時間の割合で、多くは SLA で定義されます。", "def_vi": "Phần trăm thời gian hệ thống hoạt động và truy cập được, thường định nghĩa trong SLA.", "source_quote": "Availability is the percentage of time a system is up and accessible, often defined in service level agreements"},
+        {"en": "Resilience", "ja": "レジリエンス", "vi": "Khả năng phục hồi/chịu lỗi", "def_en": "The ability to absorb failures and keep operating, often in a degraded state, using redundancy, multiple availability zones, automated failover, and graceful degradation.", "def_ja": "障害を吸収し、縮退状態でも稼働を続ける能力。冗長性、複数のアベイラビリティゾーン、自動フェイルオーバーなどを使います。", "def_vi": "Khả năng hấp thụ lỗi và tiếp tục hoạt động, thường ở trạng thái suy giảm, nhờ dự phòng, nhiều availability zone, failover tự động.", "source_quote": "Resilience is the ability to absorb failures and keep operating, often in a degraded state, using redundancy, multiple availability zones, automated failover, and graceful degradation."},
+        {"en": "Ease of recovery", "ja": "復旧の容易さ", "vi": "Mức độ dễ phục hồi", "def_en": "How quickly and reliably you can restore service after a failure.", "def_ja": "障害後にどれだけ迅速かつ確実にサービスを復旧できるか。", "def_vi": "Mức độ nhanh và đáng tin cậy khi khôi phục dịch vụ sau sự cố.", "source_quote": "Ease of recovery is how quickly and reliably you can restore service after a failure."},
+        {"en": "Compute", "ja": "コンピュート", "vi": "Năng lực tính toán", "def_en": "The processing capacity (CPU, memory, and increasingly GPU) the architecture delivers.", "def_ja": "アーキテクチャが提供する処理能力（CPU、メモリ、近年は GPU も）。", "def_vi": "Năng lực xử lý (CPU, bộ nhớ và ngày càng nhiều GPU) mà kiến trúc cung cấp.", "source_quote": "Compute is the processing capacity (CPU, memory, and increasingly GPU) the architecture delivers"}
+      ],
+      "vocab": [
+        {"word": "overlooked", "ipa": "/ˌoʊvərˈlʊkt/", "pos": "adj", "vi": "bị bỏ sót", "ja": "見落とされがちな", "source_quote": "Power requirements are often overlooked, but modern compute, especially AI, demands large amounts of electricity and cooling, and many older data centers are power-constrained."},
+        {"word": "degraded", "ipa": "/dɪˈɡreɪdɪd/", "pos": "adj", "vi": "suy giảm", "ja": "劣化した、縮退した", "source_quote": "Resilience is the ability to absorb failures and keep operating, often in a degraded state, using redundancy, multiple availability zones, automated failover, and graceful degradation."}
+      ],
+      "questions": [
+        {"type": "single", "stem": "Users of a very secure system keep working around its controls because they are too painful. Which technical consideration does this illustrate?", "choices": ["Compute", "Usability", "Power requirements", "Availability"], "answer": [1], "explain_vi": "Control quá khó dùng đẩy người dùng đến shadow IT; thiết kế an toàn nhất mà không ai dùng còn tệ hơn.", "choice_notes_vi": ["Sai: là năng lực xử lý.", "Đúng: usability.", "Sai: là điện và làm mát.", "Sai: là thời gian hoạt động."], "source_quote": "Usability matters because a control that is too painful drives users toward shadow IT"},
+        {"type": "single", "stem": "According to the exam tip, which statement about the best architecture is correct?", "choices": ["Cloud is always best", "On-premises is always best", "There is no single best architecture, only the best one for the workload, budget, and threat model", "Open source is always best"], "answer": [2], "explain_vi": "Không có kiến trúc tốt nhất duy nhất, chỉ có cái phù hợp nhất cho workload, ngân sách, threat model.", "choice_notes_vi": ["Sai.", "Sai.", "Đúng.", "Sai."], "source_quote": "There is no single best architecture, only the best one for the workload, budget, and threat model in the scenario."}
+      ]
+    },
+    {
+      "lesson_id": "L167",
+      "summary_vi": [
+        "Có bảy yếu tố kinh doanh: data sovereignty, data classification, cost, ownership, environmental considerations, scalability, risk.",
+        "Data sovereignty: dữ liệu chịu luật của quốc gia nơi nó được lưu trữ vật lý.",
+        "Data classification gán nhãn theo độ nhạy cảm, mỗi mức cần bảo vệ kiến trúc khác nhau.",
+        "Cloud giảm capex nhưng chuyển sang opex; cần tính total cost of ownership.",
+        "Scalability gồm vertical và horizontal scaling; mọi lựa chọn kiến trúc đều thay đổi risk profile."
+      ],
+      "summary_ja": [
+        "ビジネス上の考慮事項は、データ主権、データ分類、コスト、所有権、環境面、拡張性、リスクの7つです。",
+        "データ主権は、データが物理的に保存されている国の法律の対象になるという原則です。",
+        "データ分類は機密性に応じてデータにラベルを付け、各レベルに異なるアーキテクチャ上の保護が必要です。",
+        "クラウドは初期設備投資を減らしますが運用費に移り、総所有コストを考慮すべきです。",
+        "拡張性には垂直・水平スケーリングがあり、あらゆるアーキテクチャ選択がリスクプロファイルを変えます。"
+      ],
+      "terms": [
+        {"en": "Data sovereignty", "ja": "データ主権", "vi": "Chủ quyền dữ liệu", "def_en": "The principle that data is subject to the laws of the country where it is physically stored.", "def_ja": "データは物理的に保存されている国の法律の対象になるという原則。", "def_vi": "Nguyên tắc dữ liệu chịu sự điều chỉnh của luật quốc gia nơi nó được lưu trữ vật lý.", "source_quote": "Data sovereignty is the principle that data is subject to the laws of the country where it is physically stored"},
+        {"en": "Data classification", "ja": "データ分類", "vi": "Phân loại dữ liệu", "def_en": "Labels data by sensitivity, such as public, internal, confidential, and restricted, and each level demands different architectural protections.", "def_ja": "公開、社内、機密、制限などデータを機微度でラベル付けし、各レベルに異なるアーキテクチャ上の保護が必要です。", "def_vi": "Gắn nhãn dữ liệu theo độ nhạy cảm (public, internal, confidential, restricted); mỗi mức cần bảo vệ kiến trúc khác nhau.", "source_quote": "Data classification labels data by sensitivity, such as public, internal, confidential, and restricted, and each level demands different architectural protections."},
+        {"en": "Scalability", "ja": "拡張性", "vi": "Khả năng mở rộng", "def_en": "The ability to grow with demand, where vertical scaling makes one system bigger and horizontal scaling adds more systems behind a load balancer.", "def_ja": "需要に応じて成長する能力。垂直スケーリングは1台を大きくし、水平スケーリングはロードバランサの背後にシステムを追加します。", "def_vi": "Khả năng tăng theo nhu cầu; vertical scaling làm một hệ thống to hơn, horizontal scaling thêm nhiều hệ thống sau load balancer.", "source_quote": "Scalability is the ability to grow with demand, where vertical scaling makes one system bigger by adding CPU and RAM and horizontal scaling adds more systems behind a load balancer."},
+        {"en": "Ownership", "ja": "所有権", "vi": "Quyền sở hữu", "def_en": "About who legally owns the data, infrastructure, and configurations. Clear ownership determines responsibility for backups, incident response, and liability.", "def_ja": "データ、インフラ、設定を法的に誰が所有するか。明確な所有権が、バックアップ、インシデント対応、責任の所在を決めます。", "def_vi": "Ai sở hữu hợp pháp dữ liệu, hạ tầng, cấu hình; quyết định trách nhiệm về backup, ứng phó sự cố và trách nhiệm pháp lý.", "source_quote": "Clear ownership determines responsibility for backups, incident response, and liability."}
+      ],
+      "vocab": [
+        {"word": "balloon", "ipa": "/bəˈlun/", "pos": "verb", "vi": "phình to nhanh", "ja": "急激に膨らむ", "source_quote": "shifts spending to ongoing operating expenditure that can balloon into cloud bill shock"},
+        {"word": "residual risk", "ipa": "/rɪˈzɪdʒuəl rɪsk/", "pos": "phrase", "vi": "rủi ro còn lại", "ja": "残存リスク", "source_quote": "The right architecture is the one whose residual risk the business will accept"}
+      ],
+      "questions": [
+        {"type": "single", "stem": "A scenario mentions GDPR and a requirement to keep data within a specific jurisdiction. Which business consideration does this point to?", "choices": ["Scalability", "Cost", "Data sovereignty", "Ownership"], "answer": [2], "explain_vi": "GDPR, country-specific, jurisdiction chỉ đến data sovereignty.", "choice_notes_vi": ["Sai: scalability là growth, peak demand.", "Sai: cost là budget, capex, opex.", "Đúng.", "Sai: không phải từ khóa."], "source_quote": "GDPR, country-specific, or jurisdiction point to data sovereignty"},
+        {"type": "single", "stem": "A team adds more systems behind a load balancer to handle growing demand. What type of scaling is this?", "choices": ["Vertical scaling", "Horizontal scaling", "Data classification", "Drift"], "answer": [1], "explain_vi": "Horizontal scaling thêm nhiều hệ thống sau load balancer; vertical là thêm CPU/RAM cho một hệ thống.", "choice_notes_vi": ["Sai: vertical là thêm CPU và RAM.", "Đúng.", "Sai: không liên quan.", "Sai: không liên quan."], "source_quote": "vertical scaling makes one system bigger by adding CPU and RAM and horizontal scaling adds more systems behind a load balancer."}
+      ]
+    }
+  ]
+}

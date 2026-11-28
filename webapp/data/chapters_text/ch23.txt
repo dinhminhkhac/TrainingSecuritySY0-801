@@ -1,0 +1,103 @@
+CHAPTER ch23: Hardening
+
+=== LESSON L251 | Hardening (OBJ. 4.1) | PDF page 255 ===
+[Key Takeaways]
+- Hardening is the process of reducing your attack surface by configuring systems, networks, applications, and physical facilities to minimize their exposure to threats. Every default password changed, unused service disabled, patch installed, and lock upgraded is an act of hardening.
+- This section spans objective 2.5 (indicators of physical attacks) and objective 4.1 (applying mitigating controls, techniques, and solutions to secure the environment).
+- The topics covered are physical hardening, operating system hardening, endpoint security, application control, sandboxing, mobile device management, application security, secure code practices, and repositories and secrets scanning.
+- Operating system hardening reduces the OS attack surface, endpoint security protects individual devices, application control determines which programs may run, and sandboxing runs untrusted content in isolation.
+[Exam Tips]
+- Hardening questions are scenario-based under objective 4.1; identify which control reduces the attack surface for the described situation, whether physical, OS, endpoint, application, or code-level.
+
+=== LESSON L252 | Physical Hardening (OBJ. 2.5) | PDF page 255 ===
+[Key Takeaways]
+- Physical hardening protects buildings, equipment, and people from unauthorized physical access and forced entry. It is the first layer of defense and works from the outside in, because digital security cannot stop an attacker who walks in and plugs into a server. Techniques include fencing, bollards, surveillance, locks, access control vestibules, and access badges.
+- Fencing is a perimeter barrier acting as a visual deterrent, a physical barrier that slows intruders, and a way to buy detection and response time. Bollards are short, sturdy steel or concrete posts that prevent vehicle ramming attacks, common since the September 11th attacks.
+- Surveillance combines cameras, motion sensors, lighting, and guards, often with analytics like license plate recognition or loitering detection, serving as both a detective and deterrent control. Locks range from pickable padlocks to electronic locks using keypads, NFC, or biometrics, with high-security spaces using two-factor electronic locks that log every entry and exit.
+- An access control vestibule (mantrap) is a double-door system where only one door opens at a time, preventing piggybacking (an authorized person knowingly letting another in) and tailgating (an unauthorized person sneaking in behind someone). Access badges are RFID or NFC credentials checked against a central database, granting role-based access and instant revocation.
+- All controls must resist forced entry using heavy steel doors with reinforced frames, crash-rated bollards (ASTM F2656), shatter-resistant laminated glass, and tamper-evident hardware that triggers alarms.
+[Exam Tips]
+- Know the difference between piggybacking (with consent) and tailgating (without consent), both prevented by access control vestibules. This lesson maps to objective 2.5 indicators of physical attacks.
+
+=== LESSON L253 | Operating System Hardening (OBJ. 4.1) | PDF page 256 ===
+[Key Takeaways]
+- Operating system hardening reduces the OS attack surface by patching known vulnerabilities, disabling unneeded services and features, and applying secure configurations. Systems ship with defaults that favor usability over security, so they must be locked down before production.
+- Patching installs vendor updates to fix known flaws. Attackers reverse-engineer patches within hours, as with the 2017 WannaCry outbreak that exploited a Windows flaw Microsoft had patched two months earlier, encrypting hundreds of thousands of unpatched systems.
+- Disabling unused services removes potential entry points, such as disabling the print spooler if it is not needed. The 2021 PrintNightmare vulnerability let attackers take over Windows servers through the print spooler service that was enabled by default but unused.
+- Applying security configurations includes strong password policies, disabling default accounts, requiring MFA for admins, host-based firewalls, audit logging, and full-disk encryption, often following Center for Internet Security (CIS) benchmarks.
+- On Windows, Group Policy centrally enforces settings across an Active Directory domain via Group Policy Objects (GPOs). On Linux, Security-Enhanced Linux (SELinux), developed by the NSA, adds mandatory access control (MAC) with security labels that even root cannot bypass, running in enforcing, permissive, or disabled mode. Ubuntu and SUSE use AppArmor for similar MAC.
+[Exam Tips]
+- Remember that production systems should run SELinux in enforcing mode, and that Group Policy is the backbone of Windows hardening because it pushes a hardened baseline to thousands of machines at once.
+
+=== LESSON L254 | Endpoint Security (OBJ. 4.1) | PDF page 257 ===
+[Key Takeaways]
+- Endpoint security is the suite of technologies to protect, detect, and respond to threats on individual endpoints like laptops, desktops, servers, and mobile devices. It lives directly on the devices and watches every process, file, and network connection. The tools are antivirus, EDR, and XDR.
+- Antivirus (anti-malware) scans files, processes, and memory for known malware using signatures, then quarantines or deletes matches. Its weakness is that brand-new or modified malware evades signatures, though modern AV adds heuristic and behavior-based detection.
+- Endpoint detection and response (EDR) continuously records detailed telemetry (every process, command-line argument, registry change, and network connection) and uses behavior analytics, machine learning, and threat intelligence to spot patterns like Word spawning PowerShell. Analysts can isolate hosts, kill processes, or roll back changes. Examples are CrowdStrike Falcon, SentinelOne, and Microsoft Defender for Endpoint.
+- Extended detection and response (XDR) correlates telemetry across endpoints, email, cloud, identity, and network into unified incidents instead of separate alerts. Examples are Microsoft Defender XDR, Palo Alto Cortex XDR, and CrowdStrike Falcon XDR.
+- Endpoint tools can be bypassed, as with bring your own vulnerable driver (BYOVD) attacks used by LockBit to load a vulnerable signed driver and disable the EDR agent. They can also fail, as in the July 2024 CrowdStrike Falcon faulty content update that crashed millions of Windows machines.
+[Exam Tips]
+- Remember the progression: antivirus catches known malware by signature, EDR adds rich telemetry and real-time response on the endpoint, and XDR extends visibility across endpoints, email, cloud, identity, and network. Endpoint security must be combined with other layers like segmentation and identity protection.
+
+=== LESSON L255 | Application Control (OBJ. 4.1) | PDF page 258 ===
+[Key Takeaways]
+- Application control is a hardening technique that determines which software may run on a system, approving or denying applications based on file path, publisher signature, or cryptographic hash. The goal is to prevent unauthorized programs, especially malware, from executing. The two approaches are allow lists and block lists.
+- An allow list (whitelist) permits only approved applications and blocks everything else by default, like a nightclub guest list. It is the most secure approach because never-before-seen zero-day malware is not on the list, but it requires significant effort to maintain.
+- A block list (blacklist or deny list) allows everything except specifically banned applications, like an airport no-fly list. It is easier to maintain but only protects against known threats and will not stop brand-new malware.
+- In practice, sensitive systems like servers, POS terminals, and industrial control systems use strict allow lists, while general user laptops use block lists supplemented by EDR and antivirus. On Windows, use AppLocker (via Group Policy) or the more modern Windows Defender Application Control (WDAC); on Linux, use SELinux, AppArmor, or fapolicyd.
+- Attackers bypass application control with living-off-the-land (abusing signed Microsoft tools like PowerShell, certutil, or rundll32 that are already allowed) and DLL sideloading (dropping a malicious DLL where a trusted app loads it). The 2017 NotPetya attack abused the legitimate M.E.Doc update mechanism, and strict allow lists limited its spread.
+[Exam Tips]
+- Allow listing is the most secure approach (blocks everything not approved) but harder to manage; block listing is easier but less secure. Pair application control with EDR, script and macro restrictions, and strong logging to detect living-off-the-land bypasses.
+
+=== LESSON L256 | Sandboxing (OBJ. 4.1) | PDF page 258 ===
+[Key Takeaways]
+- Sandboxing runs an application, code, or suspicious file inside an isolated environment so its activity cannot affect the rest of the system, letting you safely test untrusted content and contain malware. The sandbox records every file created, registry key modified, process spawned, and network connection attempted.
+- Sandboxing defeats evasion because even when malware obfuscates itself to escape signature detection, detonating it in a sandbox reveals its behavior. Sandboxes are used by email gateways (detonating attachments before delivery), next-gen firewalls and secure web gateways, malware analysts, and web browsers (isolating each tab).
+- Sandbox technologies include full virtual machines, container-based isolation, built-in sandboxes like Windows Sandbox on Windows 11 Pro and Enterprise, and the per-app sandboxing on iOS and Android. Analysis platforms include Joe Sandbox, ANY.RUN (interactive), Cuckoo Sandbox (open source), and Hybrid Analysis (run by CrowdStrike).
+- Sophisticated malware is sandbox-aware, checking for low memory, lack of user activity, analysis tools, or known sandbox VM names, and staying dormant if it detects analysis. Modern sandboxes counter this by simulating realistic user activity and running longer.
+[Exam Tips]
+- Know the common platforms (Joe Sandbox, ANY.RUN, Cuckoo, Windows Sandbox) and that the point of a sandbox is to give suspicious code a contained place to run where, even if malicious, it cannot reach real systems or data.
+
+=== LESSON L257 | Mobile Device Management (OBJ. 4.1) | PDF page 259 ===
+[Key Takeaways]
+- Mobile device management (MDM) is a centralized platform to provision, configure, secure, monitor, and wipe mobile devices like smartphones and tablets. It hardens devices at scale through provisioning, configuration, application restrictions, geofencing, and remote wipe.
+- Provisioning prepares a new device, with zero-touch deployment (via Apple Business Manager and Android Enterprise) automatically enrolling, installing apps, and applying policy when the employee first signs in. Configuration pushes a profile enforcing passcodes, biometrics, full-disk encryption, VPN, and disabling risky features, reapplying policy if the user changes settings.
+- Application restrictions control which apps can be installed using allow lists and block lists (such as banning TikTok on government phones since 2023), and use containerization or work profiles to separate work apps from personal apps.
+- Geofencing applies policies based on physical location using GPS or network data, such as disabling the camera inside a sensitive facility or requiring extra authentication outside an approved country.
+- Remote wipe destroys data on a lost, stolen, or departing-employee device. A full wipe resets the device to factory defaults (for company-owned devices), while a selective or enterprise wipe removes only corporate data and leaves personal data intact (critical for BYOD).
+[Exam Tips]
+- Know the difference between full wipe (company-owned, everything erased) and selective wipe (BYOD, only corporate data erased). MDM should also detect and block jailbroken or rooted devices, which defeat its security model. Popular platforms include Microsoft Intune, VMware Workspace ONE, and Jamf.
+
+=== LESSON L258 | Application Security (OBJ. 4.1) | PDF page 260 ===
+[Key Takeaways]
+- Application security is the runtime hardening of applications while they serve real users and are constantly probed by scanners, botnets, and human adversaries. The two most important runtime practices are input validation and secure cookies.
+- Input validation checks, sanitizes, and constrains data from outside sources, because nearly every major web attack starts with attacker-controlled input. Validating properly stops SQL injection, XSS, and command injection before they reach the database, browser, or OS.
+- Good input validation uses an allow list approach (define exactly what is valid and reject everything else), happens on the server side (client-side validation is bypassable with tools like Burp Suite), and is combined with parameterized queries, output encoding, and a CSP. The January 2025 BeyondTrust breach started with a single piece of malformed input exploiting a PostgreSQL SQL injection that reached the US Treasury.
+- Secure cookies use three flags: the Secure flag (only send over HTTPS, preventing sniffing), the HttpOnly flag (JavaScript cannot read the cookie, preventing XSS theft), and the SameSite flag (Strict, Lax, or None, preventing CSRF by not sending the cookie with cross-site requests).
+[Exam Tips]
+- Match each cookie flag to the attack it prevents: Secure stops sniffing in transit, HttpOnly stops XSS cookie theft, and SameSite (Strict or Lax) stops CSRF. Runtime application security also includes a web application firewall and rate limiting.
+
+=== LESSON L259 | Secure Code Practices (OBJ. 4.1) | PDF page 260 ===
+[Key Takeaways]
+- Secure code practices catch and prevent vulnerabilities during development, before deployment, because fixing a flaw in production can cost one hundred times more than fixing it during development. The two foundational practices are static code analysis and code signing.
+- Static code analysis (static application security testing, SAST) scans source code for vulnerabilities without executing the program, detecting SQL injection, XSS, hardcoded credentials, weak cryptography, and insecure deserialization. Tools like Snyk Code, Checkmarx, GitHub Advanced Security, SonarQube, and Veracode integrate into the IDE and CI pipeline, embodying shifting security left.
+- Related analysis types are dynamic application security testing (DAST), which tests a running application by sending requests, and software composition analysis (SCA), which scans third-party open-source dependencies for known vulnerabilities, important after Log4Shell in 2021.
+- Code signing cryptographically signs software with a private key so anyone can verify authenticity (it came from the publisher) and integrity (it was not modified since signing), using a certificate from a trusted CA. It underlies Windows publisher prompts, Apple notarization, signed Android APKs, and signed kernel drivers.
+- Code signing only works if the private key is protected. In the March 2023 3CX supply chain attack, attackers compromised the build environment and inserted malware into the official code-signed installer, which every endpoint trusted.
+[Exam Tips]
+- SAST scans source code statically before compilation; DAST tests a running app. Protect code signing keys in a hardware security module (HSM), use a hardened build environment, require MFA for signing, and keep an immutable audit log.
+
+=== LESSON L260 | Repositories and Secrets Scanning (OBJ. 4.1) | PDF page 261 ===
+[Key Takeaways]
+- Source code repositories store code, history, and sometimes secrets, making them a top attacker target. A repository is a centralized location managed by a version control system like Git, on platforms such as GitHub, GitLab, and Bitbucket, with public repos visible to the internet and private repos restricted.
+- Hardening a repository involves strong authentication (MFA for every contributor, FIDO2 for admins), role-based access control, branch protection on the main branch requiring pull requests and reviews, signed commits, and detailed audit logs.
+- Secrets scanning automatically searches code, config files, commit history, and pull requests for hardcoded credentials, API keys, tokens, and private keys. Once a secret hits a repository it is hard to remove because Git stores full history, and it may already have been cloned within minutes.
+- GitHub offers secrets scanning and push protection (blocking a commit containing a recognized secret) and partners with providers like AWS to auto-revoke detected keys. Dedicated tools include TruffleHog (scans current code and Git history and verifies if secrets are still active), Gitleaks, GitGuardian, and detect-secrets.
+- When a secret is exposed, revoke it immediately (do not just delete the commit), rotate it, audit logs for use, and remove it from history with git-filter-repo or BFG Repo-Cleaner. Broader supply chain attacks include compromised npm, PyPI, and GitHub accounts and the XZ Utils backdoor discovered in early 2024.
+[Exam Tips]
+- Remember that deleting a commit does not remove a leaked secret; you must revoke and rotate it. Know GitHub secrets scanning with push protection and TruffleHog as the named tools for detecting hardcoded credentials.
+
+=== LESSON L261 | Section Review | PDF page 262 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

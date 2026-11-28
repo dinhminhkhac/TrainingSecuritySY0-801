@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "chapter": "ch30",
+  "lessons": [
+    {
+      "lesson_id": "L326",
+      "summary_vi": [
+        "Security awareness là chương trình dạy mọi người nhận biết mối đe dọa, hành xử an toàn và báo cáo vấn đề trước khi thành sự cố.",
+        "Yếu tố con người liên quan khoảng 68% vụ breach (Verizon DBIR), nên đào tạo nhân sự là control rẻ và hiệu quả nhất.",
+        "Mục tiêu là xây dựng văn hóa bảo mật chứ không biến mọi nhân viên thành chuyên gia.",
+        "BEC gây hơn 2,9 tỷ USD thiệt hại điều chỉnh trong một năm (FBI IC3 2023).",
+        "Reporting và monitoring gồm metrics, managerial reports và personnel behavior risk scoring."
+      ],
+      "summary_ja": [
+        "セキュリティ意識向上は、脅威の認識、安全な行動、インシデント化する前の報告を教えるプログラムです。",
+        "人的要素は侵害の約68%に関与しており(Verizon DBIR)、教育された従業員が最も安価で効果的な対策です。",
+        "目標は全従業員を専門家にすることではなく、セキュリティ文化を築くことです。",
+        "BECは1年間で29億ドル超の調整後損失をもたらしました(FBI IC3 2023)。",
+        "報告と監視には、メトリクス、管理者向けレポート、人員行動リスクスコアリングが含まれます。"
+      ],
+      "terms": [
+        {
+          "en": "Security awareness",
+          "ja": "セキュリティ意識向上(セキュリティアウェアネス)",
+          "vi": "Nhận thức an ninh",
+          "def_en": "The program organizations use to teach people how to recognize threats, behave safely, and report problems before they become incidents.",
+          "def_ja": "脅威の認識、安全な行動、問題がインシデントになる前の報告を人々に教えるために組織が用いるプログラムです。",
+          "def_vi": "Chương trình dạy mọi người nhận biết mối đe dọa, hành xử an toàn và báo cáo vấn đề trước khi thành sự cố.",
+          "source_quote": "Security awareness is the program organizations use to teach people how to recognize threats, behave safely, and report problems before they become incidents."
+        },
+        {
+          "en": "Business email compromise (BEC)",
+          "ja": "ビジネスメール詐欺(BEC)",
+          "vi": "Lừa đảo email doanh nghiệp (BEC)",
+          "def_en": "An attack that caused over $2.9 billion in adjusted losses in a single year, one of the most financially damaging attacks an organization can face.",
+          "def_ja": "1年で29億ドル超の調整後損失を生じさせた、組織が直面し得る最も金銭的被害の大きい攻撃の一つです。",
+          "def_vi": "Tấn công gây hơn 2,9 tỷ USD thiệt hại điều chỉnh trong một năm, một trong những cuộc tấn công gây tổn thất tài chính nặng nhất.",
+          "source_quote": "Business email compromise (BEC) caused over $2.9 billion in adjusted losses in a single year according to the FBI Internet Crime Complaint Center 2023 report, making it one of the most financially damaging attacks an organization can face."
+        },
+        {
+          "en": "personnel behavior risk scoring",
+          "ja": "人員行動リスクスコアリング",
+          "vi": "Chấm điểm rủi ro hành vi nhân sự",
+          "def_en": "A part of reporting and monitoring, alongside metrics and managerial reports, used to demonstrate changed user behavior over time.",
+          "def_ja": "メトリクスや管理者向けレポートとともに報告・監視の一部をなし、ユーザー行動の経時的な変化を示すために使われます。",
+          "def_vi": "Một phần của reporting và monitoring, cùng metrics và managerial reports, để chứng minh hành vi người dùng thay đổi theo thời gian.",
+          "source_quote": "A security awareness program is only as good as the data measured against it, so reporting and monitoring covers metrics, managerial reports, and personnel behavior risk scoring to demonstrate changed user behavior over time."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "workforce",
+          "ipa": "/ˈwɝːkˌfɔːrs/",
+          "pos": "noun",
+          "vi": "lực lượng lao động",
+          "ja": "従業員全体",
+          "source_quote": "making a well-trained workforce the cheapest and most effective control."
+        },
+        {
+          "word": "pause",
+          "ipa": "/pɔːz/",
+          "pos": "verb",
+          "vi": "dừng lại một chút",
+          "ja": "立ち止まる",
+          "source_quote": "build a culture of security where people pause before clicking, question unusual requests, and feel comfortable reporting."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A CISO needs a headline statistic to justify investment in security awareness. Which statistic does the lesson associate with the human element?",
+          "choices": ["Roughly 28% of breaches", "Roughly 68% of breaches", "Roughly 12% of breaches", "Roughly 90% of breaches"],
+          "answer": [1],
+          "explain_vi": "Verizon DBIR: yếu tố con người liên quan khoảng 68% vụ breach.",
+          "choice_notes_vi": ["Sai: 28% không được nêu.", "Đúng: khoảng 68%.", "Sai: 12% không được nêu.", "Sai: 90% không được nêu."],
+          "source_quote": "Associate the human element with roughly 68% of breaches (Verizon DBIR) and BEC with $2.9 billion in annual losses (FBI IC3) as the headline statistics justifying security awareness investment."
+        },
+        {
+          "type": "single",
+          "stem": "An executive asks what the realistic goal of a security awareness program is. Which answer matches the lesson?",
+          "choices": ["Make every employee a cybersecurity expert", "Replace technical controls entirely", "Build a culture of security where people pause, question and report", "Eliminate all reporting by employees"],
+          "answer": [2],
+          "explain_vi": "Mục tiêu là xây dựng văn hóa bảo mật, không phải biến mọi người thành chuyên gia.",
+          "choice_notes_vi": ["Sai: bài nói rõ không phải mục tiêu.", "Sai: bài không nói thay thế control kỹ thuật.", "Đúng: văn hóa bảo mật.", "Sai: mục tiêu là cảm thấy thoải mái khi báo cáo."],
+          "source_quote": "The goal is not to make every employee a cybersecurity expert but to build a culture of security where people pause before clicking, question unusual requests, and feel comfortable reporting."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L327",
+      "summary_vi": [
+        "Chương trình hiện đại có bốn loại đào tạo: initial/onboarding, ongoing, targeted và corrective.",
+        "Initial/onboarding dành cho nhân viên mới, contractor, vendor dài hạn trong tuần đầu, gồm cả ký acceptable use policy và NDA.",
+        "Ongoing training định kỳ (micro-module, refresher, newsletter, simulated phishing) chống việc quên kiến thức.",
+        "Targeted (role-based) đào tạo theo rủi ro của vai trò.",
+        "Corrective (remediation) giao ngay sau khi người dùng mắc lỗi nên rất hiệu quả."
+      ],
+      "summary_ja": [
+        "現代的なプログラムは、初期・オンボーディング、継続、対象別、是正の4種類の研修を重ねます。",
+        "初期研修は新入社員、契約社員、長期ベンダーに最初の週に行い、利用規定とNDAへの署名も通常この時です。",
+        "継続研修は定期的に行い、マイクロモジュール、年次リフレッシャー、ニュースレター、模擬フィッシングなどで、忘却に対抗します。",
+        "対象別(ロールベース)研修は職務固有のリスクに合わせます。",
+        "是正研修はミスの直後に割り当てるため、非常に効果的です。"
+      ],
+      "terms": [
+        {
+          "en": "Initial or onboarding training",
+          "ja": "初期・オンボーディング研修",
+          "vi": "Đào tạo ban đầu/onboarding",
+          "def_en": "Training every new employee, contractor, and long-term vendor receives in their first week.",
+          "def_ja": "すべての新入社員、契約社員、長期ベンダーが最初の週に受ける研修です。",
+          "def_vi": "Đào tạo mọi nhân viên mới, contractor và vendor dài hạn nhận trong tuần đầu.",
+          "source_quote": "Initial or onboarding training is what every new employee, contractor, and long-term vendor receives in their first week"
+        },
+        {
+          "en": "Targeted training",
+          "ja": "対象別研修(ロールベース研修)",
+          "vi": "Đào tạo theo đối tượng (role-based)",
+          "def_en": "Training, also called role-based training, tailored to the specific risks of a job role.",
+          "def_ja": "ロールベース研修とも呼ばれ、職務固有のリスクに合わせて調整された研修です。",
+          "def_vi": "Còn gọi là role-based training, được thiết kế theo rủi ro cụ thể của vai trò công việc.",
+          "source_quote": "Targeted training, also called role-based training, is tailored to the specific risks of a job role"
+        },
+        {
+          "en": "Corrective training",
+          "ja": "是正研修",
+          "vi": "Đào tạo khắc phục (remediation)",
+          "def_en": "Training assigned to a specific user immediately after they fall for a simulated phishing email, click a malicious link, or violate policy.",
+          "def_ja": "模擬フィッシングメールに引っかかった、悪意あるリンクをクリックした、またはポリシーに違反した直後に特定のユーザーへ割り当てる研修です。",
+          "def_vi": "Đào tạo giao cho người dùng ngay sau khi họ mắc bẫy phishing mô phỏng, nhấp link độc hại hoặc vi phạm chính sách.",
+          "source_quote": "Corrective training, also called remediation training, is assigned to a specific user immediately after they fall for a simulated phishing email, click a malicious link, or violate policy"
+        },
+        {
+          "en": "Ongoing training",
+          "ja": "継続研修",
+          "vi": "Đào tạo liên tục",
+          "def_en": "Recurring content delivered as monthly or quarterly micro-modules, an annual refresher, newsletters, and simulated phishing.",
+          "def_ja": "月次または四半期のマイクロモジュール、年次リフレッシャー、ニュースレター、模擬フィッシングとして提供される定期的な内容です。",
+          "def_vi": "Nội dung định kỳ dạng micro-module hằng tháng/quý, refresher hằng năm, newsletter và simulated phishing.",
+          "source_quote": "Ongoing training is recurring content delivered as monthly or quarterly micro-modules, an annual refresher, newsletters, and simulated phishing"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "reinforcement",
+          "ipa": "/ˌriːɪnˈfɔːrsmənt/",
+          "pos": "noun",
+          "vi": "sự củng cố",
+          "ja": "強化・補強",
+          "source_quote": "countering the fact that users forget most of what they learned within weeks without reinforcement."
+        },
+        {
+          "word": "tailored",
+          "ipa": "/ˈteɪlərd/",
+          "pos": "adj",
+          "vi": "được điều chỉnh riêng",
+          "ja": "個別に合わせた",
+          "source_quote": "Targeted training, also called role-based training, is tailored to the specific risks of a job role"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A user clicks a link in a simulated phishing email. Which training type is the best-answer remediation?",
+          "choices": ["Initial training in the first week", "Targeted training for finance", "Corrective training delivered within hours of the click", "An annual refresher only"],
+          "answer": [2],
+          "explain_vi": "Corrective training giao trong vài giờ sau cú click là câu trả lời tốt nhất.",
+          "choice_notes_vi": ["Sai: initial dành cho nhân viên mới.", "Sai: targeted là rủi ro theo vai trò.", "Đúng: corrective ngay sau lỗi.", "Sai: refresher hằng năm là ongoing, không ngay lập tức."],
+          "source_quote": "Corrective training delivered within hours of a click is the best-answer remediation"
+        },
+        {
+          "type": "single",
+          "stem": "A scenario describes the finance team facing BEC and wire fraud risks specific to their job. Which training type best fits?",
+          "choices": ["Corrective training", "Initial training", "Ongoing training", "Targeted training"],
+          "answer": [3],
+          "explain_vi": "Targeted training là đáp án khi kịch bản mô tả rủi ro riêng của vai trò như finance đối mặt BEC.",
+          "choice_notes_vi": ["Sai: corrective sau khi mắc lỗi.", "Sai: initial cho người mới.", "Sai: ongoing là nội dung định kỳ chung.", "Đúng: targeted/role-based."],
+          "source_quote": "targeted training is the answer when a scenario describes role-specific risk like finance facing BEC."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L328",
+      "summary_vi": [
+        "Bốn cơ chế phân phối: learning management system, self-service portal, one-to-one và one-to-many; chương trình trưởng thành kết hợp cả bốn.",
+        "LMS giao, theo dõi và báo cáo đào tạo, cung cấp bằng chứng tuân thủ HIPAA, PCI DSS, SOX.",
+        "Self-service portal dùng cho just-in-time learning tự nguyện.",
+        "One-to-one đắt nhất nhưng cá nhân hóa và hiệu quả nhất, dành cho executive, admin và corrective.",
+        "One-to-many (all-hands, town hall, webinar) tiếp cận nhiều người nhanh nhưng khó xác minh sự chú ý."
+      ],
+      "summary_ja": [
+        "配信方式は、LMS、セルフサービスポータル、1対1、1対多の4つで、成熟したプログラムは4つを組み合わせます。",
+        "LMSは研修の配信・追跡・報告を行い、HIPAA、PCI DSS、SOXのコンプライアンス証跡を提供します。",
+        "セルフサービスポータルは、任意のジャストインタイム学習に使います。",
+        "1対1は1人あたりのコストが最も高いものの、最も個人的で効果的で、経営幹部、管理者、是正に用います。",
+        "1対多(全体会議、タウンホール、ウェビナー)は多くの人に素早く届きますが、注意の確認が難しくなります。"
+      ],
+      "terms": [
+        {
+          "en": "learning management system",
+          "ja": "学習管理システム(LMS)",
+          "vi": "Hệ thống quản lý học tập (LMS)",
+          "def_en": "A platform that delivers, tracks, and reports on training.",
+          "def_ja": "研修を配信し、追跡し、報告するプラットフォームです。",
+          "def_vi": "Nền tảng giao, theo dõi và báo cáo đào tạo.",
+          "source_quote": "A learning management system (LMS) is a platform that delivers, tracks, and reports on training"
+        },
+        {
+          "en": "self-service portal",
+          "ja": "セルフサービスポータル",
+          "vi": "Cổng tự phục vụ",
+          "def_en": "A website, intranet page, or knowledge base where employees voluntarily find guidance, used for just-in-time learning rather than mandatory training.",
+          "def_ja": "従業員が自発的にガイダンスを見つけるウェブサイト、イントラネット、ナレッジベースで、必須研修ではなくジャストインタイム学習に使われます。",
+          "def_vi": "Website, trang intranet hoặc knowledge base để nhân viên tự tìm hướng dẫn, dùng cho just-in-time learning chứ không phải đào tạo bắt buộc.",
+          "source_quote": "A self-service portal is a website, intranet page, or knowledge base where employees voluntarily find guidance, used for just-in-time learning rather than mandatory training"
+        },
+        {
+          "en": "One-to-one delivery",
+          "ja": "1対1の配信",
+          "vi": "Phân phối một-một",
+          "def_en": "A security professional, manager, or mentor delivering content directly to one person; the most expensive per user but the most personal and effective.",
+          "def_ja": "セキュリティ担当者、管理者、メンターが1人に直接内容を伝える方式で、1ユーザーあたりのコストは最大ですが最も個人的で効果的です。",
+          "def_vi": "Chuyên gia bảo mật, quản lý hoặc mentor truyền đạt trực tiếp cho một người; đắt nhất mỗi người nhưng cá nhân hóa và hiệu quả nhất.",
+          "source_quote": "One-to-one delivery is a security professional, manager, or mentor delivering content directly to one person; it is the most expensive per user but the most personal and effective"
+        },
+        {
+          "en": "One-to-many delivery",
+          "ja": "1対多の配信",
+          "vi": "Phân phối một-nhiều",
+          "def_en": "One presenter delivering live content to a large audience through all-hands meetings, town halls, webinars, and lunch-and-learns.",
+          "def_ja": "1人の発表者が全体会議、タウンホール、ウェビナー、ランチ勉強会などで大勢にライブで内容を伝える方式です。",
+          "def_vi": "Một người trình bày nội dung trực tiếp cho nhiều người qua all-hands, town hall, webinar, lunch-and-learn.",
+          "source_quote": "One-to-many delivery is one presenter delivering live content to a large audience through all-hands meetings, town halls, webinars, and lunch-and-learns"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "workhorse",
+          "ipa": "/ˈwɝːkˌhɔːrs/",
+          "pos": "noun",
+          "vi": "công cụ chủ lực",
+          "ja": "主力",
+          "source_quote": "It is the workhorse because it assigns training, sends reminders, tracks completion, captures quiz scores, and produces compliance evidence"
+        },
+        {
+          "word": "voluntarily",
+          "ipa": "/ˌvɑːlənˈtɛrəli/",
+          "pos": "adv",
+          "vi": "một cách tự nguyện",
+          "ja": "自発的に",
+          "source_quote": "A self-service portal is a website, intranet page, or knowledge base where employees voluntarily find guidance"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An auditor requests documented proof that all employees completed required training. Which delivery mechanism best supports this?",
+          "choices": ["Self-service portal", "Learning management system (LMS)", "One-to-many town hall", "One-to-one coaching"],
+          "answer": [1],
+          "explain_vi": "Khi cần bằng chứng hoàn thành đào tạo cho audit, đáp án là LMS.",
+          "choice_notes_vi": ["Sai: portal dành cho tra cứu tự nguyện.", "Đúng: LMS theo dõi và tạo bằng chứng tuân thủ.", "Sai: khó xác minh sự chú ý.", "Sai: dành cho executive và corrective."],
+          "source_quote": "When a scenario needs documented proof that training was completed for an audit, the answer is the learning management system (LMS)."
+        },
+        {
+          "type": "single",
+          "stem": "Which delivery mechanism is reserved for high-value targets such as executives and administrators and for corrective post-incident conversations?",
+          "choices": ["One-to-one delivery", "One-to-many delivery", "Self-service portal", "Learning management system"],
+          "answer": [0],
+          "explain_vi": "One-to-one đắt nhất nhưng cá nhân nhất, dành cho executive, admin và corrective.",
+          "choice_notes_vi": ["Đúng: one-to-one.", "Sai: one-to-many cho khán giả lớn.", "Sai: portal cho just-in-time.", "Sai: LMS cho đào tạo bắt buộc có theo dõi."],
+          "source_quote": "is reserved for high-value targets like executives and administrators and for corrective post-incident conversations."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L329",
+      "summary_vi": [
+        "Tám chủ đề phổ biến: social engineering, emerging topics, password/credential management, remote/hybrid work, BYOD, removable media and cables, situational awareness, OPSEC.",
+        "Social engineering gồm phishing, spear phishing, whaling, vishing, smishing, pretexting, baiting, tailgating, quid pro quo và nay cả nội dung do AI tạo, deepfake.",
+        "Password management: mật khẩu dài, mạnh, duy nhất trong password manager, bật MFA, dùng passkeys.",
+        "Removable media: baiting bằng USB, cáp độc hại như O.MG, juice jacking.",
+        "OPSEC bảo vệ các mẩu thông tin nhỏ mà kẻ tấn công có thể ghép lại."
+      ],
+      "summary_ja": [
+        "一般的な8つのトピックは、ソーシャルエンジニアリング、新たなトピック、パスワード・認証情報管理、リモート/ハイブリッド勤務、BYOD、リムーバブルメディアとケーブル、状況認識、運用セキュリティです。",
+        "ソーシャルエンジニアリングはフィッシング、スピアフィッシング、ホエーリング、ビッシング、スミッシング、プリテキスティング、ベイティング、テールゲーティング、クイッドプロクオを含み、AI生成コンテンツやディープフェイクも含めるべきです。",
+        "パスワード管理は、長く強力で一意なパスワードをパスワードマネージャーに保存し、MFAを有効化し、パスキーを登録します。",
+        "リムーバブルメディアでは、USBによるベイティング、O.MGケーブルなどの悪意あるケーブル、ジュースジャッキングを扱います。",
+        "OPSECは、攻撃者がつなぎ合わせられる小さな情報を守ることを教えます。"
+      ],
+      "terms": [
+        {
+          "en": "juice jacking",
+          "ja": "ジュースジャッキング",
+          "vi": "Juice jacking",
+          "def_en": "A threat tied to removable media and cables involving malicious public charging stations.",
+          "def_ja": "リムーバブルメディアやケーブルに関連する脅威で、悪意ある公共の充電ステーションを利用します。",
+          "def_vi": "Mối đe dọa gắn với removable media và cáp, liên quan đến trạm sạc công cộng độc hại.",
+          "source_quote": "juice jacking (malicious public charging stations)"
+        },
+        {
+          "en": "baiting",
+          "ja": "ベイティング",
+          "vi": "Baiting (mồi nhử)",
+          "def_en": "A threat tied to removable media, as in planted USB drives.",
+          "def_ja": "リムーバブルメディアに関連する脅威で、仕掛けられたUSBドライブなどがあります。",
+          "def_vi": "Mối đe dọa gắn với removable media, như USB bị cài sẵn.",
+          "source_quote": "baiting (planted USB drives)"
+        },
+        {
+          "en": "Operational security (OPSEC)",
+          "ja": "運用セキュリティ(OPSEC)",
+          "vi": "An ninh vận hành (OPSEC)",
+          "def_en": "Teaches protecting small pieces of information attackers can piece together, including social media oversharing, sensitive conversations in public, locking screens, and shredding documents.",
+          "def_ja": "攻撃者がつなぎ合わせられる小さな情報を守ることを教え、SNSでの過剰共有、公共の場での機密会話、画面ロック、書類の裁断を含みます。",
+          "def_vi": "Dạy bảo vệ các mẩu thông tin nhỏ mà kẻ tấn công có thể ghép lại, gồm chia sẻ quá mức trên mạng xã hội, nói chuyện nhạy cảm nơi công cộng, khóa màn hình, hủy tài liệu.",
+          "source_quote": "Operational security (OPSEC) teaches protecting small pieces of information attackers can piece together"
+        },
+        {
+          "en": "Situational awareness",
+          "ja": "状況認識",
+          "vi": "Nhận thức tình huống",
+          "def_en": "Teaches mindfulness of physical surroundings, including shoulder surfing, tailgating into secure areas, and noticing rushed or emotional requests.",
+          "def_ja": "物理的な周囲への注意を教え、ショルダーサーフィン、制限区域へのテールゲーティング、急かす・感情的な依頼への気付きを含みます。",
+          "def_vi": "Dạy chú ý đến môi trường xung quanh, gồm shoulder surfing, tailgating vào khu vực bảo mật, nhận ra yêu cầu gấp gáp hoặc cảm xúc.",
+          "source_quote": "Situational awareness teaches mindfulness of physical surroundings"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "mindfulness",
+          "ipa": "/ˈmaɪndfəlnəs/",
+          "pos": "noun",
+          "vi": "sự chú tâm",
+          "ja": "注意深さ",
+          "source_quote": "Situational awareness teaches mindfulness of physical surroundings"
+        },
+        {
+          "word": "piece together",
+          "ipa": "/piːs təˈɡɛðər/",
+          "pos": "phrase",
+          "vi": "ghép lại từ các mảnh",
+          "ja": "つなぎ合わせる",
+          "source_quote": "Operational security (OPSEC) teaches protecting small pieces of information attackers can piece together"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An employee finds a USB drive in the parking lot and an administrator warns about it. Which threat term from the lesson describes planted USB drives?",
+          "choices": ["Juice jacking", "Shoulder surfing", "Baiting", "Quid pro quo"],
+          "answer": [2],
+          "explain_vi": "Baiting là USB bị cài sẵn để dụ nạn nhân.",
+          "choice_notes_vi": ["Sai: juice jacking là trạm sạc công cộng độc hại.", "Sai: shoulder surfing là nhìn trộm.", "Đúng: baiting (planted USB drives).", "Sai: không gắn với USB trong bài."],
+          "source_quote": "baiting (planted USB drives)"
+        },
+        {
+          "type": "single",
+          "stem": "Travelers are warned about malicious public charging stations. Which term describes this threat?",
+          "choices": ["Juice jacking", "Baiting", "Pretexting", "MFA fatigue"],
+          "answer": [0],
+          "explain_vi": "Juice jacking là trạm sạc công cộng độc hại.",
+          "choice_notes_vi": ["Đúng: juice jacking.", "Sai: baiting là USB bị cài sẵn.", "Sai: pretexting là social engineering.", "Sai: MFA fatigue là chủ đề emerging."],
+          "source_quote": "juice jacking (malicious public charging stations)"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L330",
+      "summary_vi": [
+        "BEC là lừa đảo email có mục tiêu, kẻ tấn công giả mạo người đáng tin để buộc nhân viên chuyển tiền, dữ liệu hoặc mua gift card.",
+        "BEC gây khoảng 2,9 tỷ USD thiệt hại điều chỉnh ở Mỹ trong một năm (FBI IC3 2023), tích lũy trên 50 tỷ USD toàn cầu.",
+        "Các mẫu: CEO fraud, vendor email compromise/invoice fraud, attorney impersonation, payroll diversion, data theft BEC.",
+        "Kẻ tấn công thêm voice cloning bằng AI, như vụ Arup 2024 với deepfake video call.",
+        "Phòng thủ tốt nhất: xác minh out-of-band, cùng DMARC, DKIM, SPF và văn hóa không đổ lỗi."
+      ],
+      "summary_ja": [
+        "BECは標的型のメール詐欺で、攻撃者が信頼できる人物になりすまし、従業員に不正な支払い、データ送信、ギフトカード購入をさせます。",
+        "BECは米国で1年に約29億ドルの調整後損失(FBI IC3 2023)、世界累計で500億ドル超です。",
+        "典型パターンは、CEO詐欺、ベンダーメール侵害/請求書詐欺、弁護士なりすまし、給与振込先変更、データ窃取型BECです。",
+        "攻撃者はAIによる音声クローンも加え、2024年のArup事件ではディープフェイク会議が使われました。",
+        "最良の防御は帯域外での確認で、DMARC、DKIM、SPFと非難しない文化も重要です。"
+      ],
+      "terms": [
+        {
+          "en": "Business email compromise (BEC)",
+          "ja": "ビジネスメール詐欺(BEC)",
+          "vi": "Lừa đảo email doanh nghiệp (BEC)",
+          "def_en": "Targeted email fraud where an attacker impersonates a trusted figure such as an executive, vendor, partner, or attorney to manipulate an employee.",
+          "def_ja": "攻撃者が経営幹部、ベンダー、パートナー、弁護士などの信頼できる人物になりすまし、従業員を操る標的型メール詐欺です。",
+          "def_vi": "Lừa đảo email có mục tiêu, kẻ tấn công giả mạo người đáng tin như giám đốc, vendor, đối tác hoặc luật sư để thao túng nhân viên.",
+          "source_quote": "Business email compromise (BEC) is targeted email fraud where an attacker impersonates a trusted figure such as an executive, vendor, partner, or attorney"
+        },
+        {
+          "en": "CEO fraud",
+          "ja": "CEO詐欺",
+          "vi": "CEO fraud (giả mạo lãnh đạo)",
+          "def_en": "A BEC pattern, also called executive impersonation, using urgency, secrecy, and appeal to authority.",
+          "def_ja": "経営幹部なりすましとも呼ばれるBECのパターンで、緊急性、秘密性、権威への訴えを利用します。",
+          "def_vi": "Mẫu BEC, còn gọi là giả mạo executive, dùng sự khẩn cấp, bí mật và viện dẫn quyền lực.",
+          "source_quote": "CEO fraud or executive impersonation using urgency, secrecy, and appeal to authority"
+        },
+        {
+          "en": "payroll diversion",
+          "ja": "給与振込先の変更詐欺",
+          "vi": "Chuyển hướng lương",
+          "def_en": "A BEC pattern that changes direct deposit.",
+          "def_ja": "口座振込先を変更させるBECのパターンです。",
+          "def_vi": "Mẫu BEC thay đổi tài khoản nhận lương trực tiếp.",
+          "source_quote": "payroll diversion changing direct deposit"
+        },
+        {
+          "en": "out-of-band verification",
+          "ja": "帯域外確認",
+          "vi": "Xác minh ngoài luồng",
+          "def_en": "The single best defense for a BEC wire-transfer request: calling the requester back on a known-good number rather than the one in the email.",
+          "def_ja": "BECの送金依頼に対する唯一最良の防御で、メール記載の番号ではなく既知の正しい番号で依頼者に折り返し電話します。",
+          "def_vi": "Biện pháp phòng thủ tốt nhất cho yêu cầu chuyển tiền BEC: gọi lại người yêu cầu bằng số đã biết là đúng, không dùng số trong email.",
+          "source_quote": "The single best defense for a BEC wire-transfer request is out-of-band verification, calling the requester back on a known-good number rather than the one in the email."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "impersonates",
+          "ipa": "/ɪmˈpɝːsəˌneɪts/",
+          "pos": "verb",
+          "vi": "mạo danh",
+          "ja": "なりすます",
+          "source_quote": "Business email compromise (BEC) is targeted email fraud where an attacker impersonates a trusted figure"
+        },
+        {
+          "word": "scrutinize",
+          "ipa": "/ˈskruːtənaɪz/",
+          "pos": "verb",
+          "vi": "xem xét kỹ",
+          "ja": "精査する",
+          "source_quote": "to scrutinize look-alike domains"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An accountant receives an urgent, secretive email from the CEO asking for a wire transfer. What is the best defense?",
+          "choices": ["Reply to the email to confirm", "Call the requester back on a known-good number", "Wire the funds and report later", "Forward the email to coworkers for opinions"],
+          "answer": [1],
+          "explain_vi": "Xác minh out-of-band bằng số đã biết là cách tốt nhất; khẩn cấp và bí mật là red flag.",
+          "choice_notes_vi": ["Sai: trả lời qua cùng kênh email không đủ.", "Đúng: gọi lại số đáng tin.", "Sai: không được hành động trước khi xác minh.", "Sai: không phải biện pháp được nêu."],
+          "source_quote": "The single best defense for a BEC wire-transfer request is out-of-band verification, calling the requester back on a known-good number rather than the one in the email."
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO. Which are the classic red flags in a BEC request, or the controls that make email spoofing harder?",
+          "choices": ["Urgency and secrecy", "Long email subject lines", "DMARC, DKIM, and SPF", "Use of a password manager"],
+          "answer": [0, 2],
+          "explain_vi": "Urgency và secrecy là red flag cổ điển; DMARC, DKIM, SPF là control xác thực email làm giả mạo khó hơn.",
+          "choice_notes_vi": ["Đúng: red flag cổ điển.", "Sai: không được nêu.", "Đúng: email authentication controls.", "Sai: không liên quan đến BEC trong bài."],
+          "source_quote": "DMARC, DKIM, and SPF are the email authentication controls that make spoofing harder."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L331",
+      "summary_vi": [
+        "Anti-phishing campaign là phishing mô phỏng cộng đào tạo củng cố, nhằm xây dựng khả năng chống chịu đo lường được chứ không để làm nhục nhân viên.",
+        "Bắt đầu bằng baseline, tổ chức mới thường có phish-prone percentage khoảng 30% trở lên.",
+        "Click rate là chỉ số chính cần giảm; chương trình trưởng thành giảm từ 30% xuống 3–5%.",
+        "Report rate quan trọng ngang hoặc hơn click rate vì click thấp mà report thấp nghĩa là người dùng chỉ xóa email.",
+        "Escalation policy xử lý người click lặp lại, cân nhắc nguy cơ nhân viên giấu lỗi vì sợ."
+      ],
+      "summary_ja": [
+        "フィッシング対策キャンペーンは、模擬フィッシングと強化研修で、従業員を恥ずかしめるのではなく測定可能な耐性を築くものです。",
+        "最初にベースライン測定を行い、新規の組織ではフィッシング被害率が通常約30%以上です。",
+        "クリック率は主要指標で下げていくもので、成熟したプログラムは30%から3〜5%に下がります。",
+        "報告率はクリック率と同等かそれ以上に重要で、クリック率が低く報告率も低ければ、ユーザーはメールを削除しているだけです。",
+        "エスカレーションポリシーは繰り返しクリックするユーザーに対処し、恐れによるミスの隠蔽リスクとのバランスを取ります。"
+      ],
+      "terms": [
+        {
+          "en": "Simulated phishing",
+          "ja": "模擬フィッシング",
+          "vi": "Phishing mô phỏng",
+          "def_en": "Recreates the real conditions in which phishing is encountered, the only reliable way to train and measure actual workforce behavior rather than just knowledge.",
+          "def_ja": "フィッシングに遭遇する実際の状況を再現するもので、知識だけでなく実際の従業員行動を訓練・測定する唯一確実な方法です。",
+          "def_vi": "Tái tạo điều kiện thực tế gặp phishing, là cách đáng tin duy nhất để huấn luyện và đo hành vi thực của nhân sự chứ không chỉ kiến thức.",
+          "source_quote": "Simulated phishing recreates the real conditions in which phishing is encountered"
+        },
+        {
+          "en": "click rate",
+          "ja": "クリック率",
+          "vi": "Tỷ lệ click",
+          "def_en": "The metric that measures who fell for the simulation; it should be driven down.",
+          "def_ja": "模擬に引っかかった人を測る指標で、下げていくべきものです。",
+          "def_vi": "Chỉ số đo ai mắc bẫy mô phỏng; cần kéo xuống.",
+          "source_quote": "click rate measures who fell for the simulation (drive it down)"
+        },
+        {
+          "en": "report rate",
+          "ja": "報告率",
+          "vi": "Tỷ lệ báo cáo",
+          "def_en": "The percentage who click the report phishing button; it is just as important or more important than the click rate.",
+          "def_ja": "フィッシング報告ボタンをクリックした人の割合で、クリック率と同等かそれ以上に重要です。",
+          "def_vi": "Phần trăm người bấm nút báo cáo phishing; quan trọng ngang hoặc hơn click rate.",
+          "source_quote": "The report rate, the percentage who click the report phishing button, is just as important or more important than the click rate"
+        },
+        {
+          "en": "teachable-moment landing page",
+          "ja": "学習の機会となるランディングページ",
+          "vi": "Trang đích 'khoảnh khắc học tập'",
+          "def_en": "A page shown immediately after a user clicks a simulated phishing link, giving reinforcement rather than punishment.",
+          "def_ja": "模擬フィッシングをクリックした直後に表示され、罰ではなく強化を与えるページです。",
+          "def_vi": "Trang hiện ngay sau khi người dùng click phishing mô phỏng, giúp củng cố kiến thức thay vì trừng phạt.",
+          "source_quote": "A clicked simulation should trigger an immediate teachable-moment landing page, not punishment"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "resilience",
+          "ipa": "/rɪˈzɪljəns/",
+          "pos": "noun",
+          "vi": "khả năng phục hồi, chống chịu",
+          "ja": "回復力・耐性",
+          "source_quote": "to build measurable, continuously improving resilience rather than to embarrass employees."
+        },
+        {
+          "word": "scolded",
+          "ipa": "/skoʊldɪd/",
+          "pos": "verb",
+          "vi": "bị mắng",
+          "ja": "叱られる",
+          "source_quote": "they get immediate reinforcement through a teachable-moment landing page rather than being scolded."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A program shows a low click rate but also a low report rate. What does this most likely mean?",
+          "choices": ["Users are defending the organization well", "Users are just deleting emails, not defending the organization", "The simulations are too easy to measure", "The LMS is misconfigured"],
+          "answer": [1],
+          "explain_vi": "Click thấp mà report thấp nghĩa là người dùng chỉ xóa email.",
+          "choice_notes_vi": ["Sai: không báo cáo thì SOC không có thông tin.", "Đúng: chỉ xóa email.", "Sai: bài không nêu.", "Sai: bài không nêu."],
+          "source_quote": "because a low click rate with a low report rate means users are just deleting emails, not defending the organization."
+        },
+        {
+          "type": "single",
+          "stem": "A user clicks a simulated phishing link. What should the campaign do next?",
+          "choices": ["Trigger an immediate teachable-moment landing page", "Wait for annual training", "Publicly punish the user", "Ignore the click"],
+          "answer": [0],
+          "explain_vi": "Cần củng cố ngay bằng teachable-moment landing page, không trừng phạt.",
+          "choice_notes_vi": ["Đúng: củng cố ngay.", "Sai: chờ training hằng năm kém hiệu quả.", "Sai: không phải trừng phạt.", "Sai: bỏ qua mất cơ hội học."],
+          "source_quote": "A clicked simulation should trigger an immediate teachable-moment landing page, not punishment"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L332",
+      "summary_vi": [
+        "Chương trình awareness phải đo lường được, với metrics, chu kỳ báo cáo và chấm điểm rủi ro hành vi từng người dùng.",
+        "Metrics chính: click rate, completion rate, knowledge assessment, report rate, time-to-report, repeat offender rate, real-world incident metrics.",
+        "Completion rate cần cho HIPAA, PCI DSS, SOX; chương trình tốt trên 95% trong 30 ngày.",
+        "Managerial reports được điều chỉnh theo từng đối tượng: executive, middle manager, compliance, security operations.",
+        "Behavior risk scoring gán điểm rủi ro cho từng người để tập trung coaching vào người rủi ro cao."
+      ],
+      "summary_ja": [
+        "意識向上プログラムは、メトリクス、定期報告、個人の行動に基づくリスクスコアリングを持つ測定可能な対策として扱われます。",
+        "主な指標は、クリック率、完了率、知識評価、報告率、報告までの時間、繰り返し違反者率、実際のインシデント指標です。",
+        "完了率はHIPAA、PCI DSS、SOXに必要で、健全なプログラムは30日以内に95%超です。",
+        "管理者向けレポートは、経営層、中間管理職、コンプライアンス、セキュリティ運用など対象別に調整します。",
+        "行動リスクスコアリングは各ユーザーに数値のスコアを付け、高リスクのユーザーに指導を集中させます。"
+      ],
+      "terms": [
+        {
+          "en": "Completion rate",
+          "ja": "完了率",
+          "vi": "Tỷ lệ hoàn thành",
+          "def_en": "The percentage who finished assigned training by deadline, needed for HIPAA, PCI DSS, and SOX compliance.",
+          "def_ja": "割り当てられた研修を期限までに終えた人の割合で、HIPAA、PCI DSS、SOXのコンプライアンスに必要です。",
+          "def_vi": "Phần trăm hoàn thành đào tạo được giao đúng hạn, cần cho tuân thủ HIPAA, PCI DSS, SOX.",
+          "source_quote": "Completion rate is the percentage who finished assigned training by deadline, needed for HIPAA, PCI DSS, and SOX compliance"
+        },
+        {
+          "en": "Time-to-report",
+          "ja": "報告までの時間",
+          "vi": "Thời gian báo cáo",
+          "def_en": "How quickly users report suspicious email, so the SOC can pull malicious emails before others click.",
+          "def_ja": "ユーザーが不審メールを報告する速さで、他の人がクリックする前にSOCが悪意あるメールを回収できます。",
+          "def_vi": "Tốc độ người dùng báo cáo email đáng ngờ, để SOC gỡ email độc hại trước khi người khác click.",
+          "source_quote": "Time-to-report is how quickly users report suspicious email"
+        },
+        {
+          "en": "knowledge assessment",
+          "ja": "知識評価",
+          "vi": "Đánh giá kiến thức",
+          "def_en": "A short quiz at the end of a module that measures understanding rather than attendance.",
+          "def_ja": "モジュール終了時の短いクイズで、出席ではなく理解度を測ります。",
+          "def_vi": "Bài quiz ngắn cuối module đo mức hiểu chứ không phải sự tham dự.",
+          "source_quote": "A knowledge assessment is a short quiz at the end of a module that measures understanding rather than attendance"
+        },
+        {
+          "en": "repeat offender",
+          "ja": "繰り返し違反者",
+          "vi": "Người vi phạm lặp lại",
+          "def_en": "A user who falls for more than one simulation within a defined window, typically 90 days.",
+          "def_ja": "定められた期間(通常90日)内に複数の模擬に引っかかったユーザーです。",
+          "def_vi": "Người dùng mắc nhiều hơn một mô phỏng trong một khoảng thời gian xác định, thường 90 ngày.",
+          "source_quote": "a repeat offender is a user who falls for more than one simulation within a defined window, typically 90 days"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "cadence",
+          "ipa": "/ˈkeɪdns/",
+          "pos": "noun",
+          "vi": "nhịp độ, tần suất",
+          "ja": "頻度・周期",
+          "source_quote": "modern programs treat awareness as a measurable security control with defined metrics, regular reporting cadences, and risk-based scoring of individual user behavior."
+        },
+        {
+          "word": "tailored",
+          "ipa": "/ˈteɪlərd/",
+          "pos": "adj",
+          "vi": "được điều chỉnh riêng",
+          "ja": "個別に合わせた",
+          "source_quote": "Metrics are rolled into managerial reports tailored to each audience"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "An organization wants to focus expensive one-on-one coaching on the users who pose the greatest risk. Which approach fits?",
+          "choices": ["Executive dashboard", "Personnel behavior risk scoring", "Knowledge assessment only", "Compliance report"],
+          "answer": [1],
+          "explain_vi": "Behavior risk scoring gán điểm cho từng người để nhắm vào người rủi ro cao nhất.",
+          "choice_notes_vi": ["Sai: dashboard cho executive là tổng quan.", "Đúng: risk scoring từng người.", "Sai: chỉ đo mức hiểu.", "Sai: dành cho auditor."],
+          "source_quote": "Behavior risk scoring assigns a per-user numeric risk score to target the highest-risk users with corrective and one-to-one training"
+        },
+        {
+          "type": "single",
+          "stem": "Which metric provides compliance evidence that training was finished by the deadline?",
+          "choices": ["Click rate", "Time-to-report", "Repeat offender rate", "Completion rate"],
+          "answer": [3],
+          "explain_vi": "Completion rate là bằng chứng tuân thủ.",
+          "choice_notes_vi": ["Sai: click rate đo mức dễ bị tấn công.", "Sai: time-to-report đo phòng thủ chủ động.", "Sai: đo xem khắc phục có hiệu quả không.", "Đúng: completion rate."],
+          "source_quote": "completion rate (compliance evidence)"
+        }
+      ]
+    }
+  ]
+}

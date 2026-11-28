@@ -1,0 +1,26 @@
+SECURITY+ STUDY HUB - HUONG DAN SU DUNG
+=======================================
+
+MO APP
+  1. Mo thu muc:  C:\Users\dinhm\Downloads\Z pdf\webapp
+  2. Bam dup file:  Start.bat
+  3. Mot cua so den hien ra va trinh duyet tu mo trang http://127.0.0.1:8000
+     (Neu trinh duyet khong tu mo: tu go dia chi do vao Edge/Chrome.)
+  4. Hoc xong: dong cua so den la app tat. Tien do da duoc luu.
+
+  - Bam Start.bat lan nua khi app dang chay: chi mo them tab, khong chay trung.
+  - Khong can Internet. Chi may cua ban truy cap duoc (127.0.0.1).
+
+NEU GAP LOI
+  - "Khong tim thay Python": can cai Python 3 (python.org).
+  - Trang trang / bao khong tai duoc du lieu: dong cua so den, bam lai Start.bat.
+  - Khong nghe duoc giong doc: Windows Settings > Time & language > Speech
+    > them giong English (US), roi chon trong muc Cai dat cua app.
+
+DU LIEU
+  - Tai lieu goc: 2 file .md (va PDF) o thu muc "Z pdf" - app chi doc, khong sua.
+  - Tien do hoc, ghi chu, lich flashcard: webapp\data\study.sqlite
+  - Sao luu: trong app > Cai dat > "Tai ban sao luu". Khoi phuc cung o do.
+  - Noi dung co nhan "AI tao" (tom tat, thuat ngu, tu vung, cau hoi) la do AI
+    tao tu chinh bai do; moi muc kem trich dan nguyen van va da duoc kiem tra
+    tu dong la co trong bai. Cau hoi la cau luyen tap KHONG chinh thuc.

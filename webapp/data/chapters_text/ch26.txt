@@ -1,0 +1,158 @@
+CHAPTER ch26: Alerting and Monitoring
+
+=== LESSON L283 | Alerting and Monitoring (OBJ. 4.4) | PDF page 282 ===
+[Key Takeaways]
+- Alerting and monitoring is the process of continuously observing the environment, collecting data from every device and application that produces it, analyzing that data for signs of trouble, and notifying the right people when something needs attention. If you cannot see what is happening on your network, servers, and applications, you cannot defend them.
+- Done well, monitoring can detect a ransomware attack in its first few minutes and stop an account takeover before the attacker pivots deeper. Done poorly, organizations become breach headlines like Target, Home Depot, MGM Resorts, Caesars Entertainment, and Change Healthcare, where in several cases the warning signs were already in the logs but nobody was watching the right way.
+- This section maps to Domain 4, Security Operations, objective 4.4, which requires you to explain security alerting and monitoring concepts and tools.
+  - Monitoring computing resources: CPU, memory, disk, application response times, error rates, and the health of network devices and services.
+  - Log aggregation and archiving: collecting logs from many sources and storing them for compliance, forensics, and investigations.
+  - Alerting and alert tuning: generating notifications and reducing false positives to combat alert fatigue.
+  - Security Information and Event Management (SIEM): the central platform, including Splunk, IBM QRadar, ArcSight, Elastic, and Microsoft Sentinel.
+  - Monitoring protocols: NetFlow, SNMP, Syslog, and the Security Content Automation Protocol (SCAP).
+  - Monitoring tools: agent-based versus agentless collection, packet analyzers like Wireshark and tcpdump, and benchmarks from CIS and DISA.
+  - Dashboards and reporting: turning raw data into something humans can act on for executives, auditors, and stakeholders.
+  - Port mirroring: using SPAN ports to copy traffic for analysis without disrupting normal flow.
+- The work of this section concludes with a checkpoint quiz, but the core message is that attackers count on organizations being too noisy, understaffed, or disorganized to notice unusual activity, so the defender's job is to continuously observe the environment and act on the right signals before damage is done.
+[Exam Tips]
+- This section maps to objective 4.4, explain security alerting and monitoring concepts and tools. Expect questions on what to monitor, how logs are aggregated, and which protocol or tool fits a described scenario.
+- A recurring exam theme is that breaches often happen even when warning signs were in the logs, because no one was watching them effectively. Monitoring data only helps if it is collected, analyzed, and acted upon.
+
+=== LESSON L284 | Monitoring Computing Resources (OBJ. 4.4) | PDF page 283 ===
+[Key Takeaways]
+- Before detecting an incident you must know what normal looks like. Monitoring computing resources covers three main categories: systems, applications, and infrastructure.
+- System monitoring observes the performance and health of individual servers, workstations, virtual machines, and cloud instances using four key metrics.
+  - CPU usage: high sustained use may be a normal workload or a cryptominer.
+  - Memory consumption: a sudden spike may be a memory leak or a malicious process loading into memory.
+  - Disk activity: covers capacity and input/output, and unexpected growth could be ransomware encryption.
+  - Processes: watching running programs reveals unauthorized software or unexpected child processes.
+- System monitoring tools include Windows Task Manager, Performance Monitor, and Sysinternals Process Explorer; top, htop, and the systemd journal on Linux; and enterprise Endpoint Detection and Response platforms like CrowdStrike Falcon, Microsoft Defender for Endpoint, and SentinelOne across many endpoints.
+- Application monitoring focuses on the performance, availability, and security of software using three key metrics: response time (a jump from 200 milliseconds to 5 seconds signals trouble), errors (a surge in HTTP 500 errors could be a bad release or an attacker fuzzing endpoints), and transactions (a drop in successful units of work like checkouts can indicate an availability problem or a denial-of-service attack). Tools include Datadog, New Relic, AppDynamics, and Dynatrace.
+- Infrastructure monitoring covers network devices, servers, and services, watching interface utilization, error counts, dropped packets, and device availability for network gear; uptime and hardware health for servers; and whether services like DNS, DHCP, Active Directory, and authentication providers respond correctly. Tools include SolarWinds, PRTG, LibreNMS, Zabbix, Amazon CloudWatch, Azure Monitor, and observability platforms like Grafana, Prometheus, and Datadog.
+- Combining all three categories creates a baseline, a documented record of normal performance and behavior under typical conditions. Any significant deviation from baseline, such as a domain controller jumping from 20 percent CPU in the workday to 90 percent at 3am, becomes something worth investigating and should trigger an alert.
+[Exam Tips]
+- Memorize the metrics per category: systems use CPU, memory, disk, and processes; applications use response time, errors, and transactions; infrastructure covers network devices, servers, and services.
+- The purpose of a baseline is to define normal so meaningful deviations can be investigated. Many modern attacks, including ransomware, cryptojacking, and living-off-the-land techniques, leave footprints in these metrics.
+
+=== LESSON L285 | Log Aggregation and Archiving (OBJ. 4.4) | PDF page 284 ===
+[Key Takeaways]
+- Log aggregation is the process of collecting log data from multiple sources and consolidating it into a centralized location for analysis. Logs are otherwise scattered across thousands of systems in different formats with different timestamps, and only become useful when correlated together to search for patterns, generate alerts, and produce reports.
+- Many log sources feed the aggregation platform, each providing distinct security value.
+  - Antivirus and endpoint protection logs: what malware is detected, blocked, or quarantined (CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne).
+  - Data loss prevention (DLP) logs: attempts to send sensitive data outside the organization, revealing insider risk and exfiltration.
+  - Vulnerability scanner logs: which systems have which vulnerabilities over time (Nessus, Qualys, Rapid7 InsightVM).
+  - Orchestration logs: automated actions and playbook runs from SOAR tools like Splunk SOAR, Cortex XSOAR, and Sentinel playbooks.
+  - Operating system logs: logins, privilege escalations, service changes, and file changes from Windows Event Logs and Linux syslog.
+  - Firewall logs: allowed and denied traffic revealing port scans and command-and-control (Palo Alto, Cisco, Fortinet, Check Point).
+  - Intrusion detection and prevention system logs: signature and behavior alerts from Snort, Suricata, and Cisco Firepower.
+  - Web proxy logs: sites visited and files downloaded, spotting phishing clicks and malware (Zscaler, Cisco Umbrella, Squid).
+  - Identity provider logs: who logged in, from where, and whether it succeeded, catching credential stuffing and impossible travel (Microsoft Entra ID, Okta, Ping Identity, Google Workspace).
+  - Cloud platform logs: every API call and resource change (AWS CloudTrail, Azure Activity Logs, Google Cloud Audit Logs).
+  - Line-of-business application logs: CRM, ERP, EHR, and custom applications that handle business-critical data.
+- Archiving is the long-term storage of log data, usually after it ages out of the hot search tier on the SIEM. Logs are archived for three reasons: compliance, forensics, and investigations.
+- Compliance frameworks impose minimum retention requirements. PCI DSS version 4.0 requires at least twelve months of audit log retention with the most recent three months immediately available, and HIPAA effectively requires six years of retention for certain records. Falling short can mean fines, failed audits, or contractual penalties.
+- Forensics requires long retention because breaches are often not discovered for months. Mandiant M-Trends reports show dwell times measured in weeks, with some intrusions lasting nearly a year, so keeping only thirty days of logs makes it impossible to reconstruct an attack that began six months earlier.
+- Modern environments archive logs to inexpensive object storage like Amazon S3, S3 Glacier, Azure Blob Storage, or Google Cloud Storage, using tiered policies that automatically move data from hot to cold tiers as it ages, while keeping archived logs protected from tampering and retrievable for investigations.
+[Exam Tips]
+- Know the distinction: log aggregation is collecting and centralizing logs for analysis, while archiving is long-term storage to meet compliance, support forensics, and enable later investigations.
+- Remember the retention numbers: PCI DSS 4.0 requires at least twelve months of logs (three months immediately available), and HIPAA effectively requires six years. Long dwell times are the reason short retention windows are dangerous.
+
+=== LESSON L286 | Alerting and Alert Tuning (OBJ. 4.4) | PDF page 286 ===
+[Key Takeaways]
+- Alerting is the process of generating a notification when a monitored condition is met, whether a single event like a domain admin logging in from a new country, or a pattern like ten failed logins followed by a success from a different IP within 60 seconds. The goal is to put the right information in front of the right person at the right time.
+- Alerts can be delivered through email, SMS, push notification, chat platforms like Microsoft Teams or Slack, IT service management tickets in ServiceNow or Jira, and on-call paging systems like PagerDuty or Opsgenie. The channel matters less than making sure the alert is actionable and reaches someone who can respond.
+- Most modern alerting is automated, generated by monitoring tools and the SIEM based on predefined rules, queries, or detection logic without a human manually looking for the condition. A correlation rule can detect impossible travel automatically, firing whenever a user logs in from two distant locations in an impossible timeframe. Automation is essential because a single firewall can generate millions of log entries per day.
+- Alert fatigue is what happens when analysts are bombarded with so many alerts, especially low-quality ones, that they start to ignore, dismiss, or burn out. It is one of the leading causes of missed incidents. In the 2013 Target breach, monitoring tools actually generated alerts about the attack malware, but they were lost in a sea of notifications and not acted upon in time.
+- Alert tuning is the process of refining alert rules and detection logic to reduce false positives, suppress noise, and ensure real threats rise to the surface.
+  - Adjust thresholds: require sustained high CPU for several minutes rather than a brief spike during a backup window.
+  - Add context and conditions: alert on multiple failed logins from the same IP across accounts rather than every single failure.
+  - Suppress known-good behavior: build exceptions for approved vulnerability scanner traffic that trips the IDS.
+  - Prioritize: tier alerts by severity so critical events page on-call analysts and lower-severity events go to a daytime queue.
+  - Measure and iterate: track false positive rate, dismissed-without-investigation rate, and time-to-triage, and refine or retire noisy detections.
+- Modern SIEM and Extended Detection and Response (XDR) platforms like Microsoft Sentinel, CrowdStrike Falcon, and Palo Alto Cortex XDR use machine learning and analyst feedback to suppress noisy alerts and prioritize suspicious ones, while SOAR platforms enrich alerts with context and auto-close benign matches.
+[Exam Tips]
+- The exam ties alert fatigue to missed incidents like the Target breach, where real alerts were drowned out by noise. The remedy is alert tuning to reduce false positives, not generating more alerts.
+- Recognize tuning techniques in scenarios: adjusting thresholds, adding context, suppressing known-good traffic, prioritizing by severity, and measuring false positive rates are all forms of alert tuning.
+
+=== LESSON L287 | SIEM (OBJ. 4.4) | PDF page 287 ===
+[Key Takeaways]
+- A Security Information and Event Management system (SIEM) is a centralized platform that collects log data from across the environment, normalizes it, correlates events across different sources, and provides real-time or near-real-time analysis of security alerts. It adds a security brain on top of all your logs so an analyst can see the full picture.
+- Correlation is the core value of a SIEM. Two events that are unremarkable alone, such as a user login from a coffee shop in Austin and that same user's badge swipe in New York ten minutes later, are impossible together and signal fraud. A SIEM makes that correlation automatically across different data sources in seconds, a connection that might otherwise never be made.
+- A modern Security Operations Center often runs a SIEM, a SOAR, and an XDR together. The SIEM acts as the long-term system of record, SOAR takes automated action like disabling an account or isolating an endpoint, and XDR focuses more deeply on endpoint, identity, and email signals.
+- The four major SIEM platforms to know are Splunk, IBM QRadar, ArcSight, and Elastic Security.
+  - Splunk: a leading SIEM and big-data analytics platform with the Search Processing Language; Cisco completed its acquisition in 2024.
+  - IBM QRadar: known for a strong correlation engine and compliance reporting for HIPAA, SOX, and PCI DSS; IBM announced selling parts of the QRadar SaaS business to Palo Alto Networks in 2024.
+  - ArcSight: a long-standing platform now owned by OpenText, used for log management, correlation, and compliance.
+  - Elastic Security: often called the ELK Stack (Elasticsearch, Logstash, Kibana), available as a free or open option and a commercial SIEM.
+- Modern cloud-native SIEMs to be aware of include Microsoft Sentinel (built on Azure, combining SIEM and SOAR), Google Security Operations (formerly Chronicle), CrowdStrike Falcon Next-Gen SIEM, and Palo Alto Networks Cortex XSIAM, which combines SIEM, XDR, and SOAR in one platform. The SIEM market is consolidating as organizations migrate off legacy tools to reduce cost and complexity.
+- Deploying a SIEM effectively requires more than installing software. You must define in-scope events, build detection use cases, plan incident response actions, establish a ticketing process, schedule regular threat hunting to catch what alerts miss, and provide a clear evidence trail for auditors.
+[Exam Tips]
+- Know the SIEM's defining capability: collecting, normalizing, correlating, and analyzing log data from across the enterprise. The classic exam example is correlating two data sources to detect impossible travel.
+- Be able to recall the four major SIEMs (Splunk, IBM QRadar, ArcSight, Elastic) and recognize modern players like Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon, and Cortex XSIAM.
+
+=== LESSON L288 | Monitoring Protocols (OBJ. 4.4) | PDF page 288 ===
+[Key Takeaways]
+- A monitoring protocol is a standardized way for devices, systems, and applications to report information about themselves so a central platform can collect, analyze, and act on it. The four main protocols are NetFlow, SNMP, Syslog, and SCAP.
+- NetFlow is a Cisco-developed protocol that collects metadata about network traffic flows rather than capturing every byte, recording the source and destination IP, source and destination ports, protocol, packet and byte counts, and timestamps. Like a phone call log, it shows who talked to whom and for how long without recording the contents, and it is useful for spotting data exfiltration, command-and-control beaconing, and lateral movement. The standardized version is IPFIX, and sFlow is a sampled-flow variant used by other vendors.
+- The Simple Network Management Protocol (SNMP) monitors and manages network devices like routers, switches, firewalls, access points, printers, and servers. A management station polls devices for interface utilization, CPU and memory usage, error counters, and uptime, and devices send unsolicited SNMP traps when something noteworthy happens. SNMPv1 and SNMPv2c send data in cleartext using community strings and are insecure, while SNMPv3 adds strong authentication and encryption and is the version to use.
+- Syslog is a standardized protocol for sending log messages from devices and applications to a centralized collector. Each message includes a facility, a severity level from zero through seven, a timestamp, the source hostname, and the message. Modern variations include rsyslog and syslog-ng on Linux and the IETF standard in RFC 5424. Syslog should be sent over a secure channel like TLS to prevent tampering.
+  - 0 Emergency: system is unusable.
+  - 1 Alert: action must be taken immediately.
+  - 2 Critical: a critical condition affecting the system.
+  - 3 Error: an error that needs investigation.
+  - 4 Warning: something could become a problem if ignored.
+  - 5 Notice: a normal but noteworthy event.
+  - 6 Informational: general information about what the system is doing.
+  - 7 Debug: detailed information for troubleshooting.
+- The Security Content Automation Protocol (SCAP) is a suite of open standards from NIST that automates vulnerability management, configuration assessment, and policy compliance. Where the other protocols report what is happening, SCAP determines whether systems are configured securely in the first place. It includes formats like OVAL, XCCDF, and ARF, and enumerations like CVE, CPE, and CCE, and a SCAP-compliant scanner can run a CIS benchmark or a DISA STIG against systems to report passing and failing controls. It is especially common in U.S. federal environments.
+[Exam Tips]
+- Recognize each protocol by purpose: NetFlow is traffic flow metadata, SNMP is device monitoring and management, Syslog is standardized log messaging, and SCAP is automated configuration and vulnerability assessment using NIST standards.
+- If asked to configure SNMP securely, always choose SNMPv3, because v1 and v2c send data in cleartext with community strings.
+
+=== LESSON L289 | Monitoring Tools (OBJ. 4.4) | PDF page 290 ===
+[Key Takeaways]
+- There are two main approaches to collecting monitoring data: agent-based and agentless. Most organizations use a mix, putting agents where they need deep visibility and using agentless collection for everything else.
+- Agent-based monitoring installs software on each monitored system to collect detailed local information like running processes, file system and registry changes, performance counters, and security events, then forwards it to a central platform. It gives the deepest visibility, supports real-time collection, and works even when a device checks in only occasionally. Examples include EDR platforms like CrowdStrike Falcon, SentinelOne, and Microsoft Defender for Endpoint, plus SIEM forwarders like the Splunk Universal Forwarder and Elastic Beats. The downside is the overhead of maintaining agents, as shown by the 2024 CrowdStrike faulty channel file update that caused widespread Windows outages.
+- Agentless monitoring collects data without installing software, using existing protocols like SNMP for network devices, Windows Management Instrumentation (WMI) for Windows, SSH for Unix-like systems, native cloud APIs for cloud workloads, or Syslog. It is easier to deploy and is often the only option for third-party appliances, but generally provides less detail, may not be real-time, and depends on network connectivity.
+- A packet analyzer captures and decodes network traffic for detailed examination. Wireshark is a graphical, cross-platform analyzer that drills into every protocol layer, while tcpdump is a lightweight, scriptable command-line tool ideal for headless servers. Both rely on the libpcap library, so they can read each other's capture files. They are essential for investigating suspicious traffic, troubleshooting protocols, and capturing evidence during incident response.
+- A benchmark is a documented set of recommended configuration settings to harden a system, used as the standard to measure real configurations against during an audit. The two main sources are CIS Benchmarks and DISA STIGs.
+- CIS Benchmarks from the Center for Internet Security are consensus-developed, vendor-neutral guidelines for operating systems, cloud platforms, network devices, and applications, provided in human-readable and SCAP-compatible formats so checks can be automated with tools like CIS-CAT. DISA STIGs (Security Technical Implementation Guides) are the U.S. military's standardized configuration guides, more prescriptive and stricter than CIS, mandatory for many military systems, and also published in SCAP-compatible formats.
+[Exam Tips]
+- Distinguish the approaches: agent-based gives deep, real-time visibility but requires installing and maintaining software, while agentless uses standard protocols with no install but less detail. The 2024 CrowdStrike outage is the example of agent-based risk.
+- Match benchmarks to context: CIS Benchmarks are vendor-neutral consensus guidelines used broadly, while DISA STIGs are stricter and mandatory for U.S. military systems. Both are SCAP-compatible for automated scanning.
+
+=== LESSON L290 | Dashboards and Reporting (OBJ. 4.4) | PDF page 291 ===
+[Key Takeaways]
+- Dashboards and reporting turn the massive volume of collected monitoring data into something humans can use to make decisions, presenting the right view to the right audience. The three elements are dashboards, network management systems, and reporting.
+- A dashboard is a visual display that summarizes monitoring data and alerts in real time using charts, tables, counters, and status indicators, answering a specific question for a specific audience at a glance. A SOC dashboard shows open alerts by severity and failed login counts, an IT operations dashboard emphasizes uptime and performance, and an executive dashboard rolls up to overall risk posture, open critical incidents, and compliance status.
+- Dashboards are typically built into the SIEM, an XDR platform, or visualization tools, with examples including Splunk dashboards, Microsoft Sentinel workbooks, Elastic and Kibana dashboards, Grafana dashboards, and dashboards in Microsoft Defender XDR or CrowdStrike Falcon. Business intelligence tools like Power BI and Tableau are used to combine security data with broader operations or finance data.
+- Good dashboard design creates clarity and relevance: avoid clutter, show only the metrics that matter for the audience, label everything clearly, use color sparingly, and make critical items easy to spot. A dashboard showing fifty tiny graphs is useless, while one showing the five things an analyst needs to act on is actionable.
+- A network management system (NMS) aggregates operational and performance data from across the network infrastructure into a unified view, using protocols like SNMP, NetFlow, ICMP, and Syslog. Tools include SolarWinds, PRTG, ManageEngine OpManager, LibreNMS, Zabbix, and Cisco Meraki and DNA Center. The NMS focuses on operational health while the SIEM focuses on security correlation, and they are complementary; overlapping data like flow data and authentication logs can be fed to both.
+- Reporting generates summary and detailed documents to share findings with stakeholders, usually scheduled or on-demand and tailored to the audience. Executives need high-level risk, business impact, and compliance posture; audit and compliance stakeholders need detailed evidence for PCI DSS, HIPAA, SOC 2, ISO 27001, and government frameworks; and operational stakeholders need actionable details like vulnerability counts, patching status, MTTD, MTTR, and incidents handled. SIEM and SOAR platforms can generate scheduled reports, export PDFs, and email them automatically.
+[Exam Tips]
+- Match the output to the audience: dashboards are visual and real-time, reports are scheduled or on-demand documents, and both must be tailored to executive, compliance, or operational readers. Clarity over clutter is the dashboard design principle.
+- Distinguish an NMS from a SIEM: the network management system focuses on operational and performance health, while the SIEM focuses on security correlation and threat detection. They are complementary and often share data.
+
+=== LESSON L291 | Port Mirroring (OBJ. 4.4) | PDF page 292 ===
+[Key Takeaways]
+- Port mirroring is the process of configuring a network switch to copy traffic from one or more source ports or VLANs to a destination port where a monitoring device can analyze it. On Cisco switches this feature is called a Switched Port Analyzer (SPAN), and the term SPAN port is used interchangeably with port mirroring.
+- The key benefit is that port mirroring is non-disruptive: the original traffic continues to flow normally while the monitoring device receives a copy, so you can deploy an intrusion detection system, packet analyzer, or network detection and response tool without being inline. If the monitoring device fails or is overloaded, production traffic is unaffected because the device is not in the data path.
+- Port mirroring supports several security use cases.
+  - Packet analysis: run Wireshark or tcpdump on a mirrored critical link to confirm whether a host is talking to a command-and-control IP or exfiltrating data.
+  - Intrusion detection: network IDS and NDR tools like Zeek, Suricata, ExtraHop, Vectra AI, Corelight, and Darktrace run on mirrored feeds and send alerts back to the SIEM.
+  - Flow analysis: some tools generate NetFlow or IPFIX records from mirrored traffic even where the upstream device does not support flow export.
+  - Compliance and forensics: capturing traffic at strategic points like the data center edge or the IT/OT boundary to prove monitoring and preserve evidence.
+- Four considerations apply when deploying port mirroring.
+  - Bandwidth: the destination port must handle the combined traffic of all source ports, so mirroring eight 1-gigabit ports to a single 1-gigabit port will drop traffic at peak.
+  - Encryption: a SPAN port faithfully copies TLS-encrypted traffic, but the monitoring tool cannot inspect contents without decryption like a TLS-inspecting proxy.
+  - Network tap versus SPAN port: a network tap is dedicated inline hardware that copies traffic with higher fidelity and no risk of dropping packets, preferred in high-throughput environments, while SPAN ports are more common and flexible because they only require configuration.
+  - Segmentation: the SPAN destination should be on a dedicated, isolated monitoring network so sensitive mirrored traffic is not exposed to unrelated devices.
+- Port mirroring also works in virtual and cloud environments. VMware vSphere, Microsoft Hyper-V, and most hypervisors support virtual port mirroring, and cloud providers offer AWS VPC Traffic Mirroring, Azure Virtual Network TAP, and Google Cloud Packet Mirroring to extend the same capability to cloud workloads.
+[Exam Tips]
+- Know that port mirroring and SPAN port are the same concept, and its defining advantage is being non-disruptive because the monitoring device receives a copy and is not inline with production traffic.
+- Distinguish a network tap from a SPAN port: a tap is dedicated inline hardware with higher fidelity and no dropped packets, preferred in high-throughput environments, while SPAN ports are cheaper and more flexible but can drop traffic when oversubscribed.
+
+=== LESSON L292 | Section Review | PDF page 293 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

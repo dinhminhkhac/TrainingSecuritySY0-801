@@ -1,0 +1,157 @@
+CHAPTER ch13: Audits and Assessments
+
+=== LESSON L135 | Audits and Assessments (OBJ. 5.5) | PDF page 148 ===
+[Key Takeaways]
+- Audits and assessments provide the evidence that an organization's security program is actually working, proving it to customers, regulators, and the board of directors. They identify gaps, validate controls, and demonstrate compliance with applicable laws and standards.
+- As of 2024, SEC rules require publicly traded companies to disclose material cybersecurity incidents within four business days and to describe their cybersecurity risk management, strategy, and governance in annual filings, making auditing a board-level concern rather than a back-office function.
+- Objective 5.5 requires you to explain the concepts associated with audit and assessment activities, which fall under Domain 5: Security Program Management and Oversight.
+- Data gathering relies on four primary techniques: sampling, questionnaires and surveys, interviews, and assertions. Reference sources for describing attacker behavior include the MITRE ATT&CK framework, the Cyber Kill Chain, and the Diamond Model of Intrusion Analysis.
+- Audits are categorized as internal (compliance audits, audit committee oversight, self-assessments) or external (examinations, assessments, regulatory audits, independent third-party audits). Gap analysis compares current state to target state, while benchmarking compares performance to industry peers and standards.
+- A penetration test is an authorized simulated cyberattack used to evaluate the effectiveness of security controls, conducted through planning, execution, and reporting phases. Major frameworks and standards include PCI-DSS, the NIST Cybersecurity Framework, ISO 27001, GDPR, and HIPAA.
+[Exam Tips]
+- Objective 5.5 sits in Domain 5: Security Program Management and Oversight. Expect questions tying audit and assessment concepts to governance and regulatory compliance rather than to hands-on technical configuration.
+
+=== LESSON L136 | Data Gathering (OBJ. 5.5) | PDF page 149 ===
+[Key Takeaways]
+- There are four data gathering techniques commonly used during audits and assessments: sampling, questionnaires and surveys, interviews, and assertion.
+  - Sampling selects a representative subset of data, transactions, or systems from a larger population to draw conclusions about the whole.
+  - Questionnaires and surveys are structured sets of written questions sent to employees, system owners, or vendors to collect information at scale.
+  - Interviews are direct conversations that let the auditor ask follow-up questions, probe inconsistencies, and gain context a written survey would miss.
+  - Assertion is a formal statement made by management or a process owner that something is true, accurate, or in compliance.
+- Sampling comes in two main forms. Statistical sampling uses random selection so every item has an equal chance of being chosen, allowing results to be projected across the whole population with a measurable confidence level. Judgmental sampling deliberately picks items that look risky or unusual, such as transactions over a certain amount or accounts modified outside business hours.
+- The weakness of questionnaires and surveys is that answers are self-reported, so the auditor must still verify the most critical responses with additional evidence. A common example is the Standardized Information Gathering (SIG) questionnaire used in vendor risk reviews.
+- An assertion is not proof by itself, but it puts a named person on the hook for the accuracy of the information, who can be held accountable if it later proves false. Examples include a Sarbanes-Oxley control narrative sign-off and the management assertions underlying a SOC 2 Type 2 attestation report.
+- The four techniques are almost never used in isolation. A strong audit combines all four: starting with management assertions, broadening with questionnaires, clarifying through interviews, and finally validating with sampling of records to confirm a control operates as described.
+[Exam Tips]
+- Memorize the four data gathering techniques: sampling, questionnaires and surveys, interviews, and assertion. Watch for the keyword distinction between statistical sampling (random, projectable to the population) and judgmental sampling (deliberately targeting risky or unusual items).
+- If a question describes a formal, signed statement of accuracy from management or a system owner, the best answer is assertion. Remember that an assertion is a building block, not proof, and must be independently tested.
+
+=== LESSON L137 | Reference Sources (OBJ. 5.5) | PDF page 150 ===
+[Key Takeaways]
+- Auditors, threat hunters, and incident responders use three reference models to give the industry a shared vocabulary for describing adversary behavior: the MITRE ATT&CK framework, the Cyber Kill Chain, and the Diamond Model of Intrusion Analysis.
+- MITRE ATT&CK is a globally accessible, continuously updated knowledge base of adversary tactics, techniques, and procedures (TTPs), maintained by the MITRE Corporation. ATT&CK stands for Adversarial Tactics, Techniques, and Common Knowledge, and it is organized as a matrix where columns are high-level tactics (the why) and rows beneath are specific techniques and sub-techniques (the how).
+- MITRE ATT&CK is used by blue teams to map detection coverage, by red teams to plan realistic engagements, and by threat intelligence analysts to describe specific threat groups. Example tactics include initial access, execution, persistence, privilege escalation, defense evasion, credential access, lateral movement, and exfiltration.
+- The Cyber Kill Chain, developed by Lockheed Martin, breaks an attack into seven sequential stages: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives. Detecting and disrupting the attack at any stage breaks the chain. Its weakness is that modern attacks, especially insider threats and cloud-based attacks, do not always follow this linear flow.
+- The Diamond Model of Intrusion Analysis describes every intrusion event using four core features: adversary, capability, infrastructure, and victim. Its power is that analysts can pivot between these four points to enrich an investigation, for example moving from a malicious IP (infrastructure) to the malware (capability) to the threat group (adversary).
+- The three models are not mutually exclusive. A modern SOC commonly uses MITRE ATT&CK to describe observed techniques, the Cyber Kill Chain to communicate where in the attack lifecycle activity was detected, and the Diamond Model to enrich the investigation by pivoting between its four features.
+[Exam Tips]
+- Match each model to its defining structure: MITRE ATT&CK is a matrix of tactics and techniques (TTPs), the Cyber Kill Chain is seven sequential lifecycle stages, and the Diamond Model has four corners (adversary, capability, infrastructure, victim).
+- If a question describes pivoting between an adversary, their capability, their infrastructure, and the victim to enrich an investigation, the answer is the Diamond Model of Intrusion Analysis.
+
+=== LESSON L138 | Audit Scoping (OBJ. 5.5) | PDF page 151 ===
+[Key Takeaways]
+- Audit scoping is the formal process of defining what is included in an audit and, just as importantly, what is excluded. It answers two key questions: what are we auditing, and how often are we going to audit it. Scoping consists of the audit charter and the audit frequency.
+- The audit charter is the foundational document that authorizes the audit, defines its purpose, and sets its scope. Approved by senior management or the board's audit committee, it specifies in-scope systems and locations, the standards or regulations being measured against, the audit team and its authority, timelines and deliverables, and what is explicitly out of scope.
+- A well-written audit charter prevents scope creep, which is when the audit slowly expands beyond what was originally agreed to as stakeholders push to add their own concerns. When scoping, define in-scope systems, locations and business units, the time period, the objectives or criteria, the data the auditor may access, and any constraints like change freezes or untouchable systems.
+- Audit frequency is driven by three factors: regulatory requirements, the risk profile of what is being audited, and the rate of change.
+  - Regulatory requirements set a floor; for example PCI-DSS requires an annual external audit for Level 1 merchants, and SOC 2 Type 2 covers a continuous period of usually six to twelve months.
+  - Higher-risk systems handling payment card data, PHI, or critical infrastructure are audited more frequently than low-risk systems.
+  - Systems that change constantly due to frequent code deployments may require continuous auditing rather than an annual audit.
+- Since 2024 there is a growing trend toward continuous auditing, where automated tools like Drata, Vanta, and Secureframe collect evidence and assess controls in near real-time, keeping a company essentially audit-ready every day. Event-driven audits are triggered by specific events such as a merger or acquisition, a major security incident, or a new regulation taking effect.
+[Exam Tips]
+- If a question describes a document that authorizes an audit and defines its purpose, scope, objectives, criteria, team, and timeline, the answer is the audit charter. Its primary benefit is preventing scope creep.
+- Remember that audit frequency is driven by regulatory requirements, risk profile, and rate of change. Regulatory mandates set the minimum frequency floor that an organization must meet.
+
+=== LESSON L139 | Internal and External Audits (OBJ. 5.5) | PDF page 152 ===
+[Key Takeaways]
+- An organization can evaluate its security program from the inside (an internal audit) or by bringing in an outside party (an external audit). A mature security program uses both as a layered approach.
+- Internal audits are conducted by the organization's own internal audit team or security team and include three types.
+  - A compliance audit is an internal review that checks whether the organization meets the requirements of a specific law, regulation, or contractual obligation, often run quarterly or annually.
+  - Audit committee oversight is provided by a subcommittee of the board of directors that oversees financial reporting, internal controls, and (since the 2024 SEC rules) cybersecurity. Internal auditors report to the committee rather than to the executives they audit, providing independence.
+  - A self-assessment is when a team evaluates its own controls against a defined standard without an outside auditor, letting teams find and fix problems before a formal audit; CISA's Cyber Resilience Review tool is a free example.
+- External audits are performed by parties outside the organization and include four types.
+  - An examination is a detailed inspection by a regulator or authorized examiner, common in banking, healthcare, and energy, and broader than a focused audit.
+  - An assessment is a less formal outside review of security posture that does not necessarily produce a pass or fail outcome, such as a vulnerability assessment by a consulting firm.
+  - A regulatory audit is performed by or on behalf of a government regulator to verify compliance with a specific law, carrying the weight of law with consequences like fines and public disclosure.
+  - An independent third-party audit is performed by a qualified outside firm with no other business relationship with the organization, such as SOC 2 Type 2 (by CPA firms), ISO 27001 (by accredited registrars), and PCI-DSS Report on Compliance (by Qualified Security Assessors).
+- The independence of a third party is crucial because it gives external stakeholders like customers and investors confidence that the audit results are objective and trustworthy. A strong audit committee provides independence because internal auditors report directly to it rather than to the executives whose work they audit.
+[Exam Tips]
+- Know which audits are internal (compliance audits, audit committee oversight, self-assessments) versus external (examinations, assessments, regulatory audits, independent third-party audits). SOC 2 Type 2, ISO 27001, and PCI-DSS Report on Compliance are independent third-party audits.
+- If a question stresses objectivity for customers or investors, the best answer involves an independent third-party audit, because the firm has no business relationship beyond the engagement itself.
+
+=== LESSON L140 | Gap Analysis and Benchmarking (OBJ. 5.5) | PDF page 153 ===
+[Key Takeaways]
+- Gap analysis and benchmarking are both about comparison but answer different questions. Gap analysis compares your current state to a target state, while benchmarking compares your performance to your peers or to recognized industry standards.
+- A gap analysis is a structured comparison between your current state and your target state, where the difference is the gap. It follows four steps.
+  - Define the target state, usually a framework, standard, or regulation such as NIST CSF 2.0, ISO 27001:2022, PCI-DSS, or internal policy.
+  - Assess the current state by reviewing the controls and processes actually in place today.
+  - Identify the gaps by lining current and target up control by control.
+  - Build a remediation roadmap that prioritizes the gaps based on risk, cost, and effort.
+- Gap analysis is commonly performed after a major change, such as when a new regulation like the EU's NIS2 Directive takes effect, becoming the foundation of the resulting compliance program. It is also the first step when preparing for a certification audit like ISO 27001.
+- Benchmarking comes in two main types. Peer benchmarking compares your organization to other organizations in the same industry or of the same size. Standards benchmarking compares your organization to a recognized framework like the CIS Critical Security Controls, NIST CSF profile tiers, or the Capability Maturity Model.
+- Benchmarking uses specific metrics such as mean time to detect, mean time to respond, percentage of endpoints protected by EDR, percentage of users enrolled in MFA, phishing simulation failure rates, and patching cycle times. The Verizon Data Breach Investigations Report (DBIR) is widely used to benchmark which threats hit an industry hardest.
+- The two techniques work best together: benchmarking tells you what good looks like in your industry, while gap analysis tells you where you specifically fall short, and the combination drives a credible remediation roadmap for executives and the board.
+[Exam Tips]
+- Keep the distinction sharp: gap analysis measures how far you are from a defined target (current versus target state), while benchmarking measures how you compare to peers or to recognized standards.
+- If a scenario describes comparing your security metrics against other organizations in your industry, the answer is benchmarking; if it describes comparing your controls against a chosen framework to build a remediation roadmap, the answer is gap analysis.
+
+=== LESSON L141 | Penetration Testing (OBJ. 5.5) | PDF page 154 ===
+[Key Takeaways]
+- A penetration test (pen test) is an authorized simulated cyberattack against a system, network, application, or organization, performed to evaluate how effective the security controls are. The key word is authorized: the tester does what a real attacker does but with written permission, a defined scope, and the goal of helping the organization.
+- The goals of a penetration test fall into five categories: identifying real exploitable vulnerabilities (not just theoretical ones), validating that existing controls are effective, satisfying regulatory and contractual requirements such as PCI-DSS, training the defenders with a live controlled attack, and demonstrating risk to executives so they can make informed investment decisions.
+- The planning phase defines the scope (systems, IP ranges, domains, testing window, and exclusions) and the rules of engagement, which specify what testers may and may not do, such as whether social engineering, physical attacks, or denial-of-service techniques are permitted. Both parties sign authorization documents, often called a get-out-of-jail-free letter, which provides legal cover.
+- The execution phase begins with reconnaissance, then scanning and enumeration to map hosts and services, then exploitation to gain access, then post-exploitation including privilege escalation, lateral movement, and accessing sensitive data to demonstrate full impact. The tester keeps detailed notes, screenshots, and evidence throughout.
+- The reporting phase is arguably the most valuable, because the report is what the organization uses to fix what was found. A good report includes an executive summary for non-technical leadership, the methodology, the findings ranked by severity with evidence and remediation, and strategic recommendations; many engagements also include a debrief meeting.
+- A penetration test is not the same as a vulnerability assessment. A vulnerability assessment uses automated tools to find weaknesses but does not exploit them, while a pen test actively exploits vulnerabilities to demonstrate real-world impact. Organizations should perform both because they answer different questions.
+[Exam Tips]
+- The single most testable word for penetration testing is authorized. The signed authorization (get-out-of-jail-free letter) and the rules of engagement are critical because they provide the legal cover that separates a pen test from a crime.
+- Know the difference between a pen test and a vulnerability assessment: the vulnerability assessment finds and reports weaknesses with automated tools, while the pen test goes the extra step of actively exploiting them to prove real-world impact.
+
+=== LESSON L142 | Pen Test Methodologies (OBJ. 5.5) | PDF page 155 ===
+[Key Takeaways]
+- Penetration test methodologies are classified first by the testing environment and second by the testing approach. The environment is defined as known, unknown, or partially known based on how much information the testers are given.
+- The three environment types vary by the information provided to testers.
+  - A known environment test (formerly white box) gives testers complete information such as network diagrams, IP ranges, source code, configurations, and sometimes credentials, making it efficient and thorough but the least realistic.
+  - An unknown environment test (formerly black box) gives testers little or no information beyond a company name or domain, most closely simulating a real external attacker but being slower and more expensive.
+  - A partially known environment test (formerly gray box) gives some information such as IP ranges and a low-privileged account; it is the most common because it balances efficiency with realism and simulates an attacker with an existing foothold.
+- Choosing an environment type means balancing cost and time against realism. The unknown environment test is the most realistic but most expensive and time-consuming, while the known environment test is the least expensive and least time-consuming but least realistic.
+- The four testing approaches define how the engagement is run.
+  - Offensive testing (red teaming) actively attempts to break in using real attacker TTPs, often mapped to the MITRE ATT&CK framework so defenders can see which techniques succeeded.
+  - Defensive testing (blue teaming) evaluates how quickly and accurately the defenders detect, respond to, and stop simulated malicious activity using tools like the SIEM and EDR.
+  - Integrated testing (purple teaming) brings red and blue teams together so the red team executes a technique and immediately walks the blue team through it to build or tune detections; it is the fastest way to improve detection capability.
+  - Physical testing evaluates physical security through tailgating, piggybacking, lock picking, badge cloning, and social engineering to enter a facility and access ports, plant rogue devices, or photograph documents.
+- A comprehensive testing program combines these methodologies to deliver both value and realism, because each environment type and each approach reveals different weaknesses.
+[Exam Tips]
+- Memorize the modern environment terms and their old equivalents: known environment equals white box, unknown environment equals black box, and partially known environment equals gray box. Unknown is the most realistic but most expensive; known is the most efficient but least realistic.
+- Match team colors to roles: red team is offensive (attack), blue team is defensive (detect and respond), and purple team is integrated (red and blue working together to improve detections).
+
+=== LESSON L143 | Reconnaissance (OBJ. 5.5) | PDF page 157 ===
+[Key Takeaways]
+- Reconnaissance is the first phase of any penetration test and of any real cyberattack. It is the information-gathering phase where the tester learns everything possible about the target before attempting exploitation; the more known, the more targeted and effective later attacks become.
+- Information collected during reconnaissance can include IP addresses, domain names, subdomains, employee names and email addresses, technologies in use, software versions, organizational structure, business partners, and physical facility details.
+- Passive reconnaissance gathers information without ever directly interacting with the target's systems, usually by collecting open-source intelligence (OSINT). Because the tester never touches the target, passive reconnaissance is essentially undetectable.
+- Passive reconnaissance techniques and tools include WHOIS lookups for domain registration details, DNS records for infrastructure, Google dorking with advanced search operators, Shodan and Censys for indexing internet-facing devices, LinkedIn for harvesting employee data, Have I Been Pwned for exposed credentials, and the Wayback Machine for old versions of a website.
+- Active reconnaissance gathers information by directly interacting with the target's systems and is therefore detectable in logs and intrusion detection systems. The most common technique is network scanning with Nmap, which identifies live hosts, open ports, running services, and operating systems; other techniques include banner grabbing, web crawling and directory enumeration with Burp Suite or Gobuster, and vulnerability scanning with Nessus, OpenVAS, or Nuclei.
+- There is a legal line between the two. Passive reconnaissance using only publicly available information is generally legal even without permission (though web scraping must respect terms of service), while active reconnaissance sends traffic to the target and requires explicit authorization, since unauthorized scanning can violate laws like the U.S. Computer Fraud and Abuse Act.
+[Exam Tips]
+- The defining distinction is contact: passive reconnaissance never touches the target and is undetectable (WHOIS, Shodan, Google dorking, LinkedIn, Have I Been Pwned), while active reconnaissance directly probes the target and is detectable (Nmap scanning, banner grabbing, vulnerability scanning).
+- Remember that active reconnaissance requires explicit authorization because sending traffic to a system you do not own can violate computer fraud laws such as the Computer Fraud and Abuse Act.
+
+=== LESSON L144 | Frameworks and Standards (OBJ. 5.5) | PDF page 158 ===
+[Key Takeaways]
+- Frameworks and standards give auditors and organizations a shared definition of what good security looks like, moving the conversation from opinion to evidence. The five main ones to know are the NIST Cybersecurity Framework, ISO 27001, PCI-DSS, GDPR, and HIPAA.
+- The NIST Cybersecurity Framework (NIST CSF), published by NIST and updated to version 2.0 in February 2024, is organized around six core functions: govern, identify, protect, detect, respond, and recover. The govern function was added in version 2.0 to recognize cybersecurity as a board-level governance issue. It is flexible guidance rather than a mandatory checklist and can be mapped to control catalogs like NIST 800-53 or ISO 27002.
+- PCI-DSS, published by the PCI Security Standards Council, applies to any organization that stores, processes, or transmits cardholder data. The current version is PCI-DSS 4.0, effective in 2025, which added requirements for multifactor authentication, password length, e-commerce script integrity against Magecart-style attacks, and continuous control monitoring. It is detailed and prescriptive, and noncompliance can result in fines or loss of the ability to accept payment cards.
+- ISO 27001 is the international standard for information security management systems, published by ISO and IEC. The current ISO 27001:2022 reduced Annex A controls from 114 to 93, organized into four themes: organizational, people, physical, and technological. ISO 27001 certifies the management system itself rather than individual controls and requires an Information Security Management System, internal audits, and an external audit by an accredited certification body.
+- GDPR is the EU's data protection regulation, effective 2018, applying to any organization worldwide that processes the personal data of people in the EU. It requires data minimization, a lawful basis for processing, data subject rights, breach notification within 72 hours, and a Data Protection Officer in many cases. Fines can reach 22 million euros or 4% of global annual revenue, whichever is higher.
+- HIPAA is a U.S. law protecting the privacy and security of protected health information (PHI). It applies to covered entities (health plans, clearinghouses, most providers) and their business associates. Its Privacy Rule governs use and disclosure of PHI, while its Security Rule requires administrative, physical, and technical safeguards for electronic PHI, with enforcement by the HHS Office for Civil Rights.
+[Exam Tips]
+- Memorize the six NIST CSF 2.0 functions: govern, identify, protect, detect, respond, and recover. The govern function is the addition that distinguishes version 2.0 from the original.
+- Match each standard to its scope: PCI-DSS for cardholder data, HIPAA for protected health information, GDPR for EU residents' personal data (with 72-hour breach notification), and ISO 27001 as the international ISMS certification. Remember ISO 27001 certifies the management system, not individual controls.
+
+=== LESSON L145 | Functional and Behavioral Testing (OBJ. 5.5) | PDF page 159 ===
+[Key Takeaways]
+- Functional testing and behavioral testing evaluate a system from two angles. Functional testing asks whether the system performs its intended function correctly, while behavioral testing asks how the system behaves when real users interact with it, especially in unusual or unexpected ways. A thorough audit uses both.
+- Functional testing verifies that a system performs its intended functions according to a defined specification, checking each requirement one by one. It answers the binary question of whether the control works as designed; for example, if policy requires lockout after five failed logins, a functional test attempts six failed logins and verifies the account locks.
+- Common types of functional testing include unit testing (individual components in isolation), integration testing (multiple components working together), system testing (the entire system end to end), user acceptance testing (end users verifying business needs), and regression testing (re-running prior tests after a change to confirm nothing broke).
+- Behavioral testing evaluates how a system behaves in response to real user actions, including unusual or unexpected ones, and is concerned with edge cases, error handling, performance under load, and user experience. Types include usability testing, performance and load testing, stress testing, negative testing (deliberately supplying invalid inputs), and fuzz testing.
+- Fuzz testing is a special form of negative testing that automatically generates large numbers of malformed inputs and feeds them into a program to look for crashes or memory corruption indicating a security vulnerability. Behavioral testing is critical for security because attackers send malformed and unexpected input; for example, a crash on a single quote in a form field could reveal a SQL injection vulnerability.
+- The two techniques are complementary. A control can pass every functional test yet still fail in production when a real user does something unanticipated. Auditors typically start with functional testing to verify each control is configured correctly, then layer in behavioral testing to verify the controls hold up under realistic user behaviors and adversarial conditions.
+[Exam Tips]
+- Keep the questions straight: functional testing asks does it work as designed (verifying control configuration), while behavioral testing asks how does it hold up in the real world (finding unexpected weaknesses under real and adversarial use).
+- If a question describes feeding large numbers of automatically generated malformed inputs into a program to find crashes or vulnerabilities, the answer is fuzz testing, a form of negative behavioral testing.
+
+=== LESSON L146 | Section Review | PDF page 160 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

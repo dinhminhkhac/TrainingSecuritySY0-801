@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "chapter": "ch01",
+  "lessons": [
+    {
+      "lesson_id": "L001",
+      "summary_vi": [
+        "Security+ SY0-801 là chứng chỉ IT trung cấp và là chứng chỉ an ninh mạng cấp nhập môn.",
+        "CompTIA khuyến nghị có A+ và Network+ cùng 1–2 năm kinh nghiệm, nhưng đây không phải yêu cầu bắt buộc.",
+        "Đề thi gồm năm domain kiến thức.",
+        "Thi trong 90 phút, tối đa 90 câu, gồm trắc nghiệm, multiple-select và vài PBQ.",
+        "Thang điểm 100–900, cần ít nhất 750 điểm để đậu; voucher thi thường khoảng 450 đô la Mỹ."
+      ],
+      "summary_ja": [
+        "Security+ SY0-801は中級レベルのIT認定であり、入門レベルのサイバーセキュリティ認定です。",
+        "CompTIAはA+とNetwork+および1〜2年の実務経験を推奨していますが、必須ではありません。",
+        "試験は5つの知識ドメインで構成されます。",
+        "試験時間は90分、最大90問で、択一式、複数選択式、少数のPBQが出題されます。",
+        "スコアは100〜900点で、合格には750点以上が必要です。バウチャーは米国で通常約450ドルです。"
+      ],
+      "terms": [
+        {
+          "en": "performance-based questions",
+          "ja": "パフォーマンスベース問題（PBQ）",
+          "vi": "Câu hỏi thực hành mô phỏng (PBQ)",
+          "def_en": "Questions that simulate performing a job function in a simulated environment.",
+          "def_ja": "シミュレートされた環境で業務機能の実行を模擬する問題です。",
+          "def_vi": "Câu hỏi mô phỏng việc thực hiện một chức năng công việc trong môi trường giả lập.",
+          "source_quote": "a handful of performance-based questions (PBQs) that simulate performing a job function in a simulated environment"
+        },
+        {
+          "en": "exam voucher",
+          "ja": "試験バウチャー",
+          "vi": "Voucher thi",
+          "def_en": "Taking the exam requires purchasing one from CompTIA, which typically costs around 450 dollars in the United States.",
+          "def_ja": "受験にはCompTIAから購入する必要があり、米国では通常約450ドルです。",
+          "def_vi": "Cần mua từ CompTIA để dự thi; thường khoảng 450 đô la Mỹ tại Hoa Kỳ.",
+          "source_quote": "Taking the exam requires purchasing an exam voucher from CompTIA, which typically costs around 450 dollars in the United States."
+        },
+        {
+          "en": "assumed knowledge",
+          "ja": "前提知識",
+          "vi": "Kiến thức mặc định",
+          "def_en": "Knowledge from A+ and Network+ is treated as assumed knowledge for this exam.",
+          "def_ja": "A+とNetwork+の知識は、この試験では前提知識として扱われます。",
+          "def_vi": "Kiến thức từ A+ và Network+ được coi là đã biết sẵn khi thi.",
+          "source_quote": "Knowledge from A+ and Network+ is treated as assumed knowledge."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "validates",
+          "ipa": "/ˈvælɪˌdeɪts/",
+          "pos": "verb",
+          "vi": "xác nhận, chứng thực",
+          "ja": "（能力などを）証明する",
+          "source_quote": "an entry-level cybersecurity certification that validates your ability to assess an enterprise's security posture"
+        },
+        {
+          "word": "rule of thumb",
+          "ipa": "/ˌruːl əv ˈθʌm/",
+          "pos": "phrase",
+          "vi": "quy tắc kinh nghiệm",
+          "ja": "経験則",
+          "source_quote": "As a rule of thumb, answering about 80 percent of the questions correctly will earn a passing score."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A candidate wants to know the minimum result needed to pass the Security+ SY0-801 exam. Which statement is correct?",
+          "choices": [
+            "A score of at least 750 on a 100 to 900 point scale",
+            "A score of at least 750 on a 0 to 1000 point scale",
+            "A score of at least 800 on a 100 to 900 point scale",
+            "Answering every multiple-choice question correctly"
+          ],
+          "answer": [0],
+          "explain_vi": "Đề thi chấm theo thang 100–900 và cần tối thiểu 750 điểm để đậu.",
+          "choice_notes_vi": [
+            "Đúng: thang 100–900, cần ít nhất 750.",
+            "Sai: thang điểm không phải 0–1000.",
+            "Sai: ngưỡng đậu là 750, không phải 800.",
+            "Sai: không cần đúng tất cả câu."
+          ],
+          "source_quote": "The exam is scored on a 100 to 900 point scale, and you must score at least 750 to pass."
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO items that describe the exam structure on test day.",
+          "choices": [
+            "You have 90 minutes to answer up to 90 questions",
+            "The exam contains only fill-in-the-blank questions",
+            "The exam includes a handful of performance-based questions",
+            "The exam is limited to a single domain of knowledge"
+          ],
+          "answer": [0, 2],
+          "explain_vi": "Thi 90 phút, tối đa 90 câu, có một vài PBQ mô phỏng công việc.",
+          "choice_notes_vi": [
+            "Đúng: 90 phút, tối đa 90 câu.",
+            "Sai: chủ yếu là trắc nghiệm, không phải điền chỗ trống.",
+            "Đúng: có một vài PBQ.",
+            "Sai: đề thi gồm năm domain."
+          ],
+          "source_quote": "On test day you have 90 minutes to answer up to 90 questions, which are mostly multiple-choice with some multiple-select"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L002",
+      "summary_vi": [
+        "Security+ bao gồm lượng kiến thức lớn, tương đương khoảng 40 giờ học trên lớp.",
+        "Đây là chứng chỉ vendor-neutral, cấp nền tảng, khảo sát cả năm domain.",
+        "Chứng chỉ rộng một dặm nhưng sâu một inch: nhiều chủ đề nhưng không đi sâu.",
+        "Mức độ kiểm tra là nhận biết và suy luận, không phải thành thạo thực hành sâu.",
+        "Bước tiếp theo gồm CySA+ và PenTest+."
+      ],
+      "summary_ja": [
+        "Security+の学習範囲は広く、約40時間の講義に相当します。",
+        "ベンダーニュートラルな基礎レベルの認定で、5つのドメインすべてを扱います。",
+        "「広く浅い」認定で、多くのトピックを扱いますが深掘りはしません。",
+        "試験の深さは認識と推論であり、深い実践的習熟ではありません。",
+        "次のステップとしてCySA+やPenTest+があります。"
+      ],
+      "terms": [
+        {
+          "en": "vendor-neutral",
+          "ja": "ベンダーニュートラル",
+          "vi": "Trung lập với nhà cung cấp",
+          "def_en": "Security+ is a vendor-neutral, foundation-level introduction to cybersecurity that surveys all five domains.",
+          "def_ja": "Security+はベンダーニュートラルで基礎レベルのサイバーセキュリティ入門であり、5つのドメインを網羅します。",
+          "def_vi": "Security+ là phần giới thiệu nền tảng về an ninh mạng, không gắn với hãng nào, bao quát cả năm domain.",
+          "source_quote": "The Security+ is a vendor-neutral, foundation-level introduction to cybersecurity that surveys all five domains."
+        },
+        {
+          "en": "mile wide and an inch deep",
+          "ja": "広く浅い",
+          "vi": "Rộng nhưng nông",
+          "def_en": "The certification touches a very large number of topics without going deeply into any one of them.",
+          "def_ja": "非常に多くのトピックに触れますが、どれも深くは掘り下げません。",
+          "def_vi": "Chứng chỉ chạm đến rất nhiều chủ đề nhưng không đi sâu vào chủ đề nào.",
+          "source_quote": "The certification is intentionally a mile wide and an inch deep."
+        },
+        {
+          "en": "CySA+",
+          "ja": "CompTIA CySA+",
+          "vi": "Chứng chỉ CySA+ (nâng cao hơn)",
+          "def_en": "A follow-on certification that goes deeper into threat hunting and defensive security.",
+          "def_ja": "脅威ハンティングと防御的セキュリティをより深く扱う、次のステップの認定です。",
+          "def_vi": "Chứng chỉ tiếp theo đi sâu hơn về threat hunting và bảo mật phòng thủ.",
+          "source_quote": "follow-on certifications such as CompTIA CySA+ (deeper into threat hunting and defensive security)"
+        },
+        {
+          "en": "PenTest+",
+          "ja": "CompTIA PenTest+",
+          "vi": "Chứng chỉ PenTest+ (nâng cao hơn)",
+          "def_en": "A follow-on certification focused on hands-on penetration testing.",
+          "def_ja": "実践的なペネトレーションテストに焦点を当てた、次のステップの認定です。",
+          "def_vi": "Chứng chỉ tiếp theo tập trung vào kiểm thử xâm nhập thực hành.",
+          "source_quote": "PenTest+ (hands-on penetration testing)"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "substantial",
+          "ipa": "/səbˈstænʃəl/",
+          "pos": "adj",
+          "vi": "đáng kể, lớn",
+          "ja": "かなりの、相当な",
+          "source_quote": "The Security+ covers a substantial body of knowledge, equivalent to roughly 40 hours of classroom instruction"
+        },
+        {
+          "word": "intentionally",
+          "ipa": "/ɪnˈtɛnʃənəli/",
+          "pos": "adv",
+          "vi": "một cách có chủ ý",
+          "ja": "意図的に",
+          "source_quote": "The certification is intentionally a mile wide and an inch deep."
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A student worries that the Security+ exam will require deep forensic threat hunting on SIEM logs. According to the course, what is actually expected?",
+          "choices": [
+            "Line-by-line forensic threat hunting across thousands of logs",
+            "Building a full enterprise firewall rule set from scratch",
+            "Recognizing an attack, such as SQL injection or password spraying, from 5 to 10 log lines",
+            "Mastering every Nmap scan type and flag"
+          ],
+          "answer": [2],
+          "explain_vi": "Với SIEM, đề chỉ yêu cầu nhận ra loại tấn công từ 5–10 dòng log.",
+          "choice_notes_vi": [
+            "Sai: không yêu cầu forensic từng dòng.",
+            "Sai: chỉ cấu hình 3–5 rule đơn giản.",
+            "Đúng: nhận biết tấn công từ 5–10 dòng log.",
+            "Sai: chỉ cần biết Nmap là gì và dùng để làm gì."
+          ],
+          "source_quote": "you may be given 5 to 10 log lines and asked to recognize the attack"
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO follow-on certifications named as natural next steps after Security+.",
+          "choices": [
+            "CompTIA CySA+",
+            "CompTIA A+",
+            "CompTIA PenTest+",
+            "CompTIA Network+"
+          ],
+          "answer": [0, 2],
+          "explain_vi": "CySA+ và PenTest+ là các bước tiếp theo; A+ và Network+ là chứng chỉ nên có trước.",
+          "choice_notes_vi": [
+            "Đúng: đi sâu threat hunting và defensive security.",
+            "Sai: A+ là chứng chỉ nền tảng khuyến nghị trước.",
+            "Đúng: penetration testing thực hành.",
+            "Sai: Network+ là chứng chỉ khuyến nghị trước."
+          ],
+          "source_quote": "follow-on certifications such as CompTIA CySA+ (deeper into threat hunting and defensive security) and PenTest+ (hands-on penetration testing)"
+        }
+      ]
+    },
+    {
+      "lesson_id": "L003",
+      "summary_vi": [
+        "Không có câu hỏi đánh lừa; hãy đọc kỹ và trả lời đúng điều được hỏi.",
+        "Luôn có ít nhất một distractor trong bốn đáp án; loại nó đi sẽ tăng cơ hội đúng.",
+        "Luôn chọn câu trả lời BEST và dựa vào tài liệu khóa học, không dựa vào kinh nghiệm cá nhân.",
+        "Confidentiality gợi encryption, integrity gợi hashing, availability gợi redundancy và resiliency.",
+        "PBQ thường ở đầu bài; nếu tốn thời gian thì đánh dấu và làm sau."
+      ],
+      "summary_ja": [
+        "引っかけ問題はありません。質問を注意深く読み、実際に問われていることに答えます。",
+        "4つの選択肢のうち少なくとも1つは正解から遠ざけるためのディストラクタです。除外すると正答率が上がります。",
+        "常に「最も適切な」答えを選び、個人の職場経験ではなく教材に基づいて答えます。",
+        "機密性は暗号化、完全性はハッシュ、可用性は冗長性とレジリエンスを連想させます。",
+        "PBQは通常試験の冒頭にあり、時間がかかる場合はフラグを付けて後回しにします。"
+      ],
+      "terms": [
+        {
+          "en": "distractors",
+          "ja": "ディストラクタ（紛らわしい選択肢）",
+          "vi": "Đáp án gây nhiễu",
+          "def_en": "Answer choices written specifically to pull you away from the correct answer; there is almost always at least one among the four choices.",
+          "def_ja": "正解から遠ざけるために作られた選択肢で、4つのうち少なくとも1つはほぼ必ず含まれます。",
+          "def_vi": "Đáp án được viết để kéo bạn xa đáp án đúng; hầu như luôn có ít nhất một trong bốn lựa chọn.",
+          "source_quote": "There is almost always at least one of the four answer choices written specifically to pull you away from the correct answer"
+        },
+        {
+          "en": "performance-based questions",
+          "ja": "パフォーマンスベース問題（PBQ）",
+          "vi": "Câu hỏi thực hành mô phỏng (PBQ)",
+          "def_en": "Roughly three to five of these are expected, usually at the very beginning of the exam.",
+          "def_ja": "通常、試験の最初に3〜5問程度出題されます。",
+          "def_vi": "Dự kiến khoảng ba đến năm câu, thường ở ngay đầu bài thi.",
+          "source_quote": "Expect roughly three to five performance-based questions, usually at the very beginning of the exam."
+        },
+        {
+          "en": "prompt injection",
+          "ja": "プロンプトインジェクション",
+          "vi": "Tiêm lệnh vào prompt",
+          "def_en": "An AI topic whose concept you only need to recognize for the exam.",
+          "def_ja": "試験では概念を認識できれば十分なAI関連トピックです。",
+          "def_vi": "Chủ đề AI mà bạn chỉ cần nhận biết khái niệm cho kỳ thi.",
+          "source_quote": "for AI topics you only need to recognize concepts like prompt injection, model poisoning, and data leakage"
+        },
+        {
+          "en": "vendor-neutral",
+          "ja": "ベンダーニュートラル",
+          "vi": "Trung lập với nhà cung cấp",
+          "def_en": "Everything on the exam is vendor-neutral, so for tools you only need to know their purpose.",
+          "def_ja": "試験内容はすべてベンダーニュートラルなので、ツールは目的を知っていれば十分です。",
+          "def_vi": "Mọi thứ đều trung lập với hãng, nên với công cụ bạn chỉ cần biết mục đích.",
+          "source_quote": "Everything is vendor-neutral, so for tools you only need to know their purpose"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "red herrings",
+          "ipa": "/ˌrɛd ˈhɛrɪŋz/",
+          "pos": "noun",
+          "vi": "thông tin gây đánh lạc hướng",
+          "ja": "紛らわしい誤誘導",
+          "source_quote": "Watch for distractors or red herrings."
+        },
+        {
+          "word": "bank",
+          "ipa": "/bæŋk/",
+          "pos": "verb",
+          "vi": "\"tích lũy\" (điểm/câu chắc ăn) trước",
+          "ja": "（得点を）先に確保する",
+          "source_quote": "bank the fast multiple-choice questions first (often 20 to 30 seconds each)"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A candidate sees two answer choices that are both technically correct. What does the course advise?",
+          "choices": [
+            "Choose the one based on personal workplace experience",
+            "Choose the answer that is correct in the highest number of situations",
+            "Leave the question blank",
+            "Choose the longest answer"
+          ],
+          "answer": [1],
+          "explain_vi": "Hãy chọn đáp án BEST, tức đáp án đúng trong nhiều tình huống nhất.",
+          "choice_notes_vi": [
+            "Sai: phải dựa vào tài liệu khóa học, không dựa kinh nghiệm cá nhân.",
+            "Đúng: chọn đáp án đúng trong nhiều tình huống nhất.",
+            "Sai: không có hướng dẫn bỏ trống.",
+            "Sai: độ dài đáp án không phải tiêu chí."
+          ],
+          "source_quote": "when in doubt, choose the answer correct in the highest number of situations"
+        },
+        {
+          "type": "single",
+          "stem": "Which keyword trigger should a candidate associate with integrity?",
+          "choices": [
+            "Encryption",
+            "Redundancy",
+            "Resiliency",
+            "Hashing"
+          ],
+          "answer": [3],
+          "explain_vi": "Integrity gợi hashing; confidentiality gợi encryption; availability gợi redundancy và resiliency.",
+          "choice_notes_vi": [
+            "Sai: encryption gắn với confidentiality.",
+            "Sai: redundancy gắn với availability.",
+            "Sai: resiliency gắn với availability.",
+            "Đúng: integrity gợi hashing."
+          ],
+          "source_quote": "Integrity triggers hashing."
+        }
+      ]
+    },
+    {
+      "lesson_id": "L004",
+      "summary_vi": [
+        "60-Day Pass Guarantee chỉ dành cho học viên đăng ký trực tiếp tại diontraining.com.",
+        "Bảo đảm này chi trả voucher thi thay thế nếu thi trượt lần đầu.",
+        "Cần đáp ứng bốn yêu cầu: mua trực tiếp, xem 100% video, đạt ít nhất 85% mỗi bài thi thử, và thi trượt trong 60 ngày.",
+        "Điểm thi thử ổn định từ 85% trở lên cho thấy sẵn sàng cao.",
+        "Chỉ chi trả voucher thay thế và không áp dụng nếu trượt sau 60 ngày."
+      ],
+      "summary_ja": [
+        "60-Day Pass Guaranteeはdiontraining.comで直接受講登録した学習者のみが対象です。",
+        "初回で不合格の場合に、再受験用バウチャーの費用を補償します。",
+        "条件は4つ：直接購入、動画100%視聴、全模擬試験で各85%以上、60日以内の不合格です。",
+        "模擬試験で継続的に85%以上なら、本番への準備が十分であることを示します。",
+        "補償は再受験バウチャー費用のみで、60日経過後の不合格は対象外です。"
+      ],
+      "terms": [
+        {
+          "en": "60-Day Pass Guarantee",
+          "ja": "60日合格保証",
+          "vi": "Bảo đảm đậu trong 60 ngày",
+          "def_en": "A guarantee available exclusively to students who enrolled directly at diontraining.com; it covers the cost of a replacement exam voucher if a qualifying student does not pass on the first attempt.",
+          "def_ja": "diontraining.comで直接登録した受講者のみが対象で、初回不合格時に再受験バウチャー費用を補償します。",
+          "def_vi": "Bảo đảm chỉ dành cho học viên đăng ký trực tiếp tại diontraining.com; chi trả voucher thay thế nếu trượt lần đầu.",
+          "source_quote": "The 60-Day Pass Guarantee is available exclusively to students who enrolled in the course directly at diontraining.com"
+        },
+        {
+          "en": "practice exams",
+          "ja": "模擬試験",
+          "vi": "Bài thi thử",
+          "def_en": "To qualify, you must take all included practice exams and score at least 85 percent on each.",
+          "def_ja": "対象となるには、付属の模擬試験をすべて受け、それぞれ85%以上を取る必要があります。",
+          "def_vi": "Để đủ điều kiện, phải làm tất cả bài thi thử kèm theo và đạt ít nhất 85% mỗi bài.",
+          "source_quote": "Take all included practice exams and score at least 85 percent on each."
+        },
+        {
+          "en": "replacement voucher",
+          "ja": "再受験用バウチャー",
+          "vi": "Voucher thay thế",
+          "def_en": "The only thing the guarantee covers; it does not apply after the 60-day window has closed.",
+          "def_ja": "保証が補償する唯一のものであり、60日の期間が終了した後は適用されません。",
+          "def_vi": "Thứ duy nhất được bảo đảm chi trả; không áp dụng sau khi hết cửa sổ 60 ngày.",
+          "source_quote": "The guarantee covers only the cost of a replacement voucher"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "exclusively",
+          "ipa": "/ɪkˈskluːsɪvli/",
+          "pos": "adv",
+          "vi": "độc quyền, chỉ dành riêng",
+          "ja": "もっぱら、限定して",
+          "source_quote": "The 60-Day Pass Guarantee is available exclusively to students who enrolled in the course directly at diontraining.com"
+        },
+        {
+          "word": "benchmark",
+          "ipa": "/ˈbɛntʃˌmɑːrk/",
+          "pos": "noun",
+          "vi": "chuẩn tham chiếu",
+          "ja": "基準、ベンチマーク",
+          "source_quote": "the vast majority of students who reach that benchmark pass without needing the guarantee"
+        }
+      ],
+      "questions": [
+        {
+          "type": "single",
+          "stem": "A student failed the Security+ exam 75 days after enrolling. Does the 60-Day Pass Guarantee apply?",
+          "choices": [
+            "Yes, the guarantee has no time limit",
+            "Yes, but only if the student watched half the videos",
+            "No, because the guarantee does not apply to students who fail after the 60-day window has closed",
+            "No, because the guarantee never covers exam vouchers"
+          ],
+          "answer": [2],
+          "explain_vi": "Bảo đảm không áp dụng nếu trượt sau khi hết 60 ngày.",
+          "choice_notes_vi": [
+            "Sai: có giới hạn 60 ngày.",
+            "Sai: phải xem 100% video, không phải một nửa.",
+            "Đúng: trượt sau 60 ngày thì không được áp dụng.",
+            "Sai: bảo đảm chi trả voucher thay thế."
+          ],
+          "source_quote": "does not apply to students who fail after the 60-day window has closed"
+        },
+        {
+          "type": "multi",
+          "stem": "Select TWO requirements to qualify for the 60-Day Pass Guarantee.",
+          "choices": [
+            "Purchase the course directly from diontraining.com",
+            "Score at least 70 percent on one practice exam",
+            "Pass the exam on the first attempt",
+            "Complete one hundred percent of the course videos"
+          ],
+          "answer": [0, 3],
+          "explain_vi": "Phải mua trực tiếp và xem 100% video; thi thử cần ≥85% mỗi bài và phải thi trượt trong 60 ngày.",
+          "choice_notes_vi": [
+            "Đúng: mua trực tiếp từ diontraining.com.",
+            "Sai: cần ít nhất 85% trên mỗi bài thi thử.",
+            "Sai: bảo đảm dành cho người thi trượt.",
+            "Đúng: xem 100% video."
+          ],
+          "source_quote": "Complete one hundred percent of the course videos, watching every lesson all the way through."
+        }
+      ]
+    }
+  ]
+}

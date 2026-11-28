@@ -1,0 +1,180 @@
+CHAPTER ch11: Governance and Compliance
+
+=== LESSON L114 | Governance and Compliance (OBJ. 5.1) | PDF page 128 ===
+[Key Takeaways]
+- Governance is how an organization steers itself: the rules, roles, responsibilities, and decision-making processes leadership uses to direct the security program and keep it aligned with the business.
+- Compliance is the proof the organization is actually following its governance rules. Governance sets the direction; compliance shows the work done to achieve it.
+- Together they form GRC: governance, risk, and compliance. GRC produces the documents (artifacts) that operationalize security across the organization.
+- The five governance artifact types differ by force and purpose: guidelines say what is recommended, standards say what is required, procedures say exactly how to do something, plans say how to respond to major events, and policies say what the organization commits to.
+  - Guidelines = recommended
+  - Standards = required
+  - Procedures = step-by-step how-to
+  - Plans = response to major events
+  - Policies = organizational intent/commitment
+- This section maps to Domain 5: Objective 5.1 (explain the importance of GRC artifacts) and Objective 5.4 (summarize elements of effective security compliance).
+[Exam Tips]
+- GRC = Governance, Risk, and Compliance. Remember governance is the steering wheel (sets direction) and compliance is the GPS (proves you stayed on the right roads).
+- Know the artifact hierarchy by force: policy (intent) > standard (required) > procedure (exact steps) > guideline (recommended). Guidelines are advisory, standards are mandatory.
+
+=== LESSON L115 | Guidelines and Standards (OBJ. 5.1) | PDF page 129 ===
+[Key Takeaways]
+- The core distinction: guidelines are recommended (advisory, flexible, allow judgment) while standards are required (mandatory controls you must implement to comply with a policy, regulation, or contract).
+- There are four guideline types you must know.
+  - Benchmarks: published configuration baselines you measure systems against, e.g. CIS benchmarks for OSes, browsers, and cloud
+  - Advisories: published warnings about a specific threat/vulnerability/misconfiguration, e.g. CISA advisories
+  - Implementation guides: how-to documents for deploying a control or technology
+  - Reference architectures: recommended design patterns, e.g. NIST Zero Trust SP 800-207
+- There are five standard categories you must know.
+  - Baselines: minimum acceptable system configuration
+  - Password standards: length, complexity, history, age, reuse rules
+  - Physical security standards: badge readers, mantraps, surveillance, fencing, visitor escorts
+  - Request for Comments (RFCs): IETF technical standards defining protocols like TLS, HTTP, DNS
+  - Encryption standards: mandated algorithms, key lengths, and modes
+- CIS publishes the best-known benchmarks; CISA publishes advisories. NIST SP 800-207 is the Zero Trust reference architecture.
+- NIST SP 800-63B (2024) moved away from forced periodic password resets toward longer passphrases and screening against breached-password lists.
+- Encryption standards example: AES-256 for data at rest, TLS 1.2+ (1.3 preferred) in transit, SHA-256 or stronger for hashing. NIST post-quantum standards include Kyber (key encapsulation) and Dilithium (digital signatures).
+[Exam Tips]
+- Trigger words: guidelines = recommended/advisory/should; standards = required/mandatory/must. If a question asks what employees MUST do, the answer is a standard, not a guideline.
+- Match the source to the artifact: CIS = benchmarks, CISA = advisories, IETF = RFCs, NIST = reference architectures and encryption/password standards.
+
+=== LESSON L116 | Procedures and Plans (OBJ. 5.1) | PDF page 130 ===
+[Key Takeaways]
+- A procedure is a step-by-step set of instructions to perform a specific task in a repeatable way so any qualified person does it the same way every time. Procedures are for day-to-day operations.
+- Two procedure types you must know.
+  - Standard Operating Procedure (SOP): documented procedure for a routine business or technical task, e.g. employee onboarding steps
+  - Runbook: procedure focused on operational/technical response for systems and incidents; often automated (Ansible, Sentinel playbooks, AWS SSM documents)
+- A plan is a higher-level strategy document for how the organization responds to a significant event; it is not the moment-by-moment steps. Plans are for disruptive events.
+- Two plan types you must know.
+  - Business Continuity Plan (BCP): keeps critical BUSINESS functions running during a disruption; focus is the business, not the technology
+  - Disaster Recovery Plan (DRP): restores IT systems and data after a disaster; focus is the technology
+- BCP vs DRP: the BCP keeps the business running during a disruption; the DRP gets the technology back after a disaster.
+[Exam Tips]
+- BCP focuses on the BUSINESS (keep critical functions running, e.g. nurses charting on paper); DRP focuses on the TECHNOLOGY (restore systems, backups, failover). Do not confuse them.
+- SOP = routine/business task; runbook = technical/incident response task. Hierarchy reminder: policy says what, standard says how strictly, procedure says exact steps, plan says how to respond to major events.
+
+=== LESSON L117 | Security Policies (OBJ. 5.1) | PDF page 131 ===
+[Key Takeaways]
+- A policy is a high-level document stating the organization's intent, approved by senior leadership, applied broadly, and is the source from which all standards, procedures, and guidelines flow.
+- The five foundational security policies you must know.
+  - BYOD policy: whether/how personal devices may be used for work (OS minimums, MDM enrollment, encryption, screen locks)
+  - Acceptable Use Policy (AUP): what users may and may not do with company systems, networks, and accounts
+  - Clean desk policy: sensitive documents/media/passwords not left out when an employee steps away
+  - Information Security Policy (ISP): umbrella policy protecting confidentiality, integrity, and availability; references child policies
+  - Incident Response policy: how the org detects, contains, eradicates, recovers from, and learns from incidents
+- The information security policy is the umbrella document auditors usually ask for first; it references the other policies and standards as child policies.
+- The clean desk policy defends against shoulder surfing, social engineering, and physical theft; leaving a patient chart or customer statement visible can itself be a HIPAA or GLBA violation.
+- The signed AUP acknowledgement (often required on day one before workstation access) becomes the legal basis for future enforcement action.
+[Exam Tips]
+- Policy = high-level intent approved by senior leadership and the source for all standards/procedures/guidelines. If a question asks for the broadest, top-level document, the answer is a policy.
+- Match the scenario to the policy: personal phone for email = BYOD; what you can do on company systems = AUP; locking up sensitive papers = clean desk; CIA umbrella = ISP; handling a breach = incident response.
+- Exam fact: SEC rules effective end of 2023 require public companies to report material cybersecurity incidents on Form 8-K within four business days, which the incident response policy must address.
+
+=== LESSON L118 | Data and Privacy Policies (OBJ. 5.1) | PDF page 132 ===
+[Key Takeaways]
+- Data and privacy policies focus on the data itself, not the users or systems: how it is classified, retained, accessed, destroyed, how vulnerabilities are reported, and how privacy is protected.
+- The five data and privacy policies you must know.
+  - Data classification and retention: categories (public, internal, confidential, restricted) with handling rules and how long each is kept
+  - Access control: how identities/permissions/authorization are managed and reviewed (least privilege, separation of duties, recertification)
+  - Data disposal: secure destruction of data when no longer needed (digital and physical media)
+  - Vulnerability Disclosure Policy (VDP): how outside researchers safely report vulnerabilities
+  - Privacy policy: how the org collects, uses, shares, and protects personal data
+- Data retention is a legal and risk decision, not just storage: retaining data you no longer need is data that can still be stolen.
+- Data disposal methods include cryptographic erase, overwrite per NIST SP 800-88, and degaussing for magnetic media; for physical media, shredding, pulverizing, and incineration. SSDs cannot be reliably degaussed and need cryptographic erase or physical destruction.
+- A VDP gives researchers a contact, promises no legal action against good-faith research, and commits to fix timelines. CISA Binding Operational Directive 20-01 requires federal civilian agencies to have a public VDP; many companies publish one in a security.txt file.
+- Privacy policies are shaped by GDPR (effective 2018), CCPA, and its successor CPRA; by 2025 more than 20 US states had comprehensive privacy laws, so national companies write to the strictest state law.
+[Exam Tips]
+- Know the regulation acronyms: GDPR (EU, 2018), CCPA/CPRA (California). The privacy policy is the document linked at the bottom of websites.
+- SSD sanitization trap: SSDs cannot be degaussed reliably. Use cryptographic erase or physical destruction. NIST SP 800-88 governs media sanitization.
+- A VDP protects good-faith researchers from legal action and is the foundation under bug bounty programs; security.txt is where companies publish it.
+
+=== LESSON L119 | Compliance Training (OBJ. 5.4) | PDF page 133 ===
+[Key Takeaways]
+- Compliance training is mandatory training delivered to satisfy a law, regulation, or industry requirement. It differs from general security awareness training because it is tied to a legal obligation and completion must be provable.
+- The three compliance training topics you must know.
+  - Data handling training: identify, classify, store, transmit, dispose of data by sensitivity (PII, PHI, PCI DSS payment data)
+  - Anti-Money Laundering / Counter-Terrorism Financing (AML/CTF): recognize and report transactions disguising illegal funds or funding terrorism
+  - Anti-bribery training: do not offer/give/request/accept anything of value for an improper business advantage
+- Data handling training is mandated at HIPAA-covered organizations; inadequate workforce training is itself a HIPAA violation, and the Office for Civil Rights has fined organizations for it.
+- AML/CTF is driven by the Bank Secrecy Act and USA PATRIOT Act (US) and the Sixth Anti-Money Laundering Directive (EU); covers red flags like structuring and filing Suspicious Activity Reports (SARs).
+- Anti-bribery is driven by the US Foreign Corrupt Practices Act (FCPA) and the UK Bribery Act 2010. The UK Bribery Act also criminalizes private-to-private bribery and failing to prevent bribery, making training a legal defense.
+- Learning management systems (LMS) deliver, track, and report completion, producing audit-ready records of who took which training, when, and with what score; combined with annual refresh cycles this becomes regulator-accepted evidence of compliance.
+[Exam Tips]
+- Map laws to training: HIPAA/PCI DSS = data handling; Bank Secrecy Act + USA PATRIOT Act = AML/CTF; FCPA + UK Bribery Act 2010 = anti-bribery.
+- The proof matters as much as the training. Auditors ask first for completion records; the LMS report is the evidence. Inadequate training can itself be a compliance violation.
+
+=== LESSON L120 | Compliance Monitoring (OBJ. 5.4) | PDF page 134 ===
+[Key Takeaways]
+- Compliance monitoring is the continuous process of measuring, reviewing, and documenting whether the organization meets its obligations to laws, regulations, contracts, and internal policies, producing the evidence auditors and leadership need.
+- An attestation is a formal, signed statement by a responsible party that something is true; the signer puts their name and authority on the line that a control is in compliance.
+- An acknowledgement is a formal recognition by an individual that they have read, understood, and agreed to follow a policy or rule. It does not certify a system is true; it certifies a person was informed and accepts the obligation.
+- Attestations cover the SYSTEM; acknowledgements cover the PERSON. Examples: SOC 2 Type 2 report and SOX CEO/CFO sign-off are attestations; a signed AUP or training completion checkbox is an acknowledgement.
+- Under the Sarbanes-Oxley Act (SOX), the CEO and CFO must personally attest to the accuracy of financial statements and effectiveness of internal controls; false attestations bring personal civil and criminal liability.
+- Evidence is stored in GRC platforms (ServiceNow GRC, Archer, OneTrust). Continuous control monitoring (continuous compliance) automatically checks configs against standards and alerts on drift; humans then attest to accuracy.
+[Exam Tips]
+- Attestation vs acknowledgement: 'who said the controls are working?' = attestation (system); 'how do you know the user knew the rule?' = acknowledgement (person).
+- Exam fact: SOX requires CEO/CFO personal attestation to financial statements and internal controls. SOC 2 Type 2 is an attestation report covering control effectiveness over a period.
+
+=== LESSON L121 | Consequences of Non-Compliance (OBJ. 5.4) | PDF page 134 ===
+[Key Takeaways]
+- Non-compliance is not just an audit finding; it can cost millions or billions, end careers, and shut a business down.
+- The six categories of consequences you must know.
+  - Reputational damage: loss of trust from customers, investors, partners, public
+  - Financial penalties: direct monetary fines from regulators
+  - Legal action: civil suits, class actions, and criminal charges
+  - Contractual breach: violating a security/privacy commitment in a contract
+  - Sanctions: government restrictions/prohibitions against a company, country, or individual
+  - Loss of license: revocation of a government license required to operate
+- Financial penalty examples: Meta fined 1.2 billion euros (2023, GDPR, transferring EU data to US); FTC fined Facebook $5 billion (2019); Sephora $1.2 million CCPA settlement (2022).
+- Legal action can reach individuals: former Uber CSO Joe Sullivan was convicted in 2022 for covering up a 2016 breach. Personal criminal liability for security leaders is real.
+- Contractual breach: if a SaaS provider promises SOC 2 in its MSA and it lapses, the customer can terminate for cause, demand a refund, and pursue damages. HIPAA business associate agreements and GDPR data processing addendums work the same way.
+- Sanctions: the US Treasury's OFAC maintains sanctions lists; paying a ransomware demand to a sanctioned group can itself be an OFAC violation, even in good faith. Loss of license is the most severe consequence in regulated industries (banking, insurance, healthcare, money transmission).
+[Exam Tips]
+- Memorize the six consequences: reputational damage, financial penalties, legal action, contractual breach, sanctions, loss of license. A single major incident can trigger all six at once.
+- OFAC trap: paying ransomware to a sanctioned entity is an OFAC violation regardless of good-faith intent. Loss of license (revocation) is the most severe because it stops the business cold.
+
+=== LESSON L122 | Privacy Rights and Data Subjects (OBJ. 5.4) | PDF page 135 ===
+[Key Takeaways]
+- A data subject is the individual person whose personal data is collected, processed, or stored. Under GDPR, CCPA, and US state privacy laws, data subjects have specific enforceable rights organizations must honor.
+- The seven privacy concepts you must know.
+  - Right to be forgotten (right to erasure): request deletion when no lawful reason to keep data; GDPR Article 17
+  - Opt-in vs opt-out: opt-in requires positive action before use (GDPR for sensitive data); opt-out allows use unless the subject stops it (CCPA/CPRA for sale/sharing)
+  - Data correction (right to rectification): request inaccurate/incomplete data be corrected
+  - Processing restrictions: limit how data is used even if the org may keep it
+  - Processing prevention (right to object): object to specific processing like direct marketing and automated decisions/profiling (GDPR Article 22)
+  - Controller vs processor distinction
+  - Data ownership: who has legal rights and accountability for a dataset
+- Controller vs processor: the CONTROLLER decides why and how personal data is processed; the PROCESSOR processes it on the controller's behalf. A retailer running a loyalty program is the controller; its cloud host and analytics vendor are processors.
+- Under GDPR, controllers carry most of the legal obligation to data subjects, but processors can be held directly liable for security failures or for processing outside the controller's instructions. The relationship is governed by a written Data Processing Agreement (DPA).
+- Data ownership inside an org is formalized through data owners (senior leader accountable for a data category, approves classification/retention/access) and data stewards (day-to-day custodian managing quality, lineage, and access).
+- GDPR generally requires opt-in for sensitive processing; CCPA/CPRA are mostly opt-out for sale/sharing but require opt-in for sensitive data of consumers under 16.
+[Exam Tips]
+- Controller vs processor vs data subject: subject = the individual; controller = decides why/how (most liability); processor = acts on the controller's behalf. A DPA governs the controller-processor relationship.
+- Match rights to terms: right to be forgotten = erasure (GDPR Art. 17); rectification = correction; right to object = processing prevention (GDPR Art. 22, automated decisions). GDPR leans opt-in; CCPA/CPRA lean opt-out.
+
+=== LESSON L123 | Legal Compliance (OBJ. 5.4) | PDF page 136 ===
+[Key Takeaways]
+- Legal compliance is the obligation to follow laws and lawful directives from courts, prosecutors, and regulators. Unlike regulatory compliance (meeting a published rule), legal compliance often comes as a specific instruction for a specific case with a specific deadline.
+- A legal hold (litigation/preservation hold) is an instruction to preserve all data that may be relevant to a pending or anticipated legal matter; it suspends normal retention and destruction schedules for the affected data.
+- Failing to preserve evidence is spoliation. Courts can issue adverse inference instructions (jury assumes destroyed evidence was harmful), impose monetary sanctions, dismiss claims, or enter default judgment.
+- A legal order is a binding instruction compelling the organization to produce data or act.
+  - Subpoena: compels production of documents or testimony
+  - Search warrant: authorizes law enforcement to seize specific evidence
+  - Court order: can require almost any action a court may direct
+  - National Security Letter (NSL): FBI obtains certain records without a court order, often with a gag order
+  - Preservation request (18 USC 2703(f)): provider preserves records while legal process catches up
+  - International legal orders: US CLOUD Act (2018), EU e-evidence regulation
+- Data retention requirements mandate how long categories of data must be kept and are the opposite of the right to be forgotten.
+  - SOX: audit working papers 7 years
+  - HIPAA: medical records at least 6 years
+  - Bank Secrecy Act: certain records 5 years
+  - PCI DSS: audit logs at least 1 year, 3 months immediately accessible
+  - GDPR: do not keep personal data longer than necessary
+- A data retention policy must thread the needle: keep data long enough for retention laws, delete fast enough for privacy laws, suspend the schedule for legal holds, and be ready to produce records for legal orders.
+[Exam Tips]
+- Legal hold overrides normal deletion schedules; ignoring it is spoliation, which can trigger adverse inference instructions, sanctions, or default judgment. When a legal order arrives, you do not negotiate it: validate via counsel, preserve, and produce.
+- Memorize retention floors: SOX 7 years, HIPAA 6 years, Bank Secrecy Act 5 years, PCI DSS audit logs 1 year (3 months accessible). GDPR is the opposite, requiring data not be kept longer than necessary.
+
+=== LESSON L124 | Section Review | PDF page 138 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

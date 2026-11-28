@@ -1,0 +1,154 @@
+CHAPTER ch27: Incident Response
+
+=== LESSON L293 | Incident Response (OBJ. 4.7) | PDF page 294 ===
+[Key Takeaways]
+- Incident response (IR) is the structured, repeatable process an organization follows when something has gone wrong from a security perspective, such as a malware infection, ransomware, a stolen laptop, a phishing compromise, a data breach, an insider threat, or a cloud account takeover.
+- The goal of incident response is to detect what is happening as quickly as possible, limit the damage, return the business to normal operations, and learn enough from the event to prevent or more easily handle the next incident.
+- The Security+ exam organizes incident response into eight phases that align with objective 4.7 in Domain 4, Security Operations.
+  - Preparation: everything done before an incident, including building playbooks, training, tabletop exercises, assigning roles, and deploying tooling.
+  - Identification: the moment an event crosses the line and becomes an incident, triggered by detection, internal advisory, or external advisory.
+  - Threat hunting: the proactive search for attackers who evaded automated tools, occurring as part of the identification phase.
+  - Investigation: where digital forensics, chain of custody, e-discovery, and evidence preservation come into play.
+  - Containment: stopping the spread by quarantining and isolating affected systems.
+  - Eradication and recovery: removing the threat and rebuilding systems to a known-good state.
+  - Notification and reporting: communicating with stakeholders, customers, law enforcement, and regulatory bodies.
+  - Post-incident: lessons learned, root cause analysis, and the post-incident report fed back into preparation.
+- Each phase exists for a reason, has its own playbook, and builds on the work that came before it.
+- Incident response is never cut and dry because responders constantly balance the needs of the business, stopping the attacker, and protecting the data on affected systems, which requires both technical and professional expertise.
+[Exam Tips]
+- Memorize the eight incident response phases for objective 4.7 in order: preparation, identification, investigation, containment, eradication and recovery, notification and reporting, and post-incident, with threat hunting occurring during identification.
+- Preparation is the foundation; if you skip it, every other phase suffers. The best time to invest in preparation is before an attack, not during one.
+
+=== LESSON L294 | Preparation (OBJ. 4.7) | PDF page 295 ===
+[Key Takeaways]
+- Preparation is the phase that happens before any incident occurs, and it determines how well every other phase will go.
+- There are five activities performed during the preparation phase.
+  - Training: formal instruction that prepares responders, including technical training on SIEM, EDR, and forensics suites, plus procedural training on the organization's IR plan, and it extends to non-technical staff like help desk, legal, and executives.
+  - Testing: validating that the IR capability actually works, including exercising the communication tree, verifying backup restorations produce a working system, and confirming the out-of-band channel is reachable.
+  - Tabletop exercises: discussion-based walkthroughs where the team talks through a scenario with no real keyboard work, surfacing gaps in plans, decision authorities, and communication paths in a low-pressure environment.
+  - Playbooks: written, step-by-step procedures for handling a specific type of incident, increasingly automated through Security Orchestration, Automation, and Response (SOAR) platforms.
+  - Simulation: a hands-on exercise where the team actually uses tools and runs commands in a controlled environment, including penetration tests and red, purple, and live-fire drills.
+- An incident response team has three main roles.
+  - Incident commander: the single point of authority who runs the response, makes containment decisions, decides when to escalate, and owns communication with stakeholders; this person does not need to be the most technical in the room.
+  - Analysts: the hands-on responders, including SOC analysts, forensic analysts, malware reverse engineers, and threat hunters who pull logs, examine endpoints, capture memory, and identify indicators of compromise.
+  - Stakeholders: everyone outside the core technical team with a legitimate interest, including executive leadership, legal counsel, HR, public relations, the privacy officer, the CISO, and sometimes the board, who make business decisions and approve disclosures.
+- Organizations that recover fastest from major events are those that prepared in advance with playbooks, defined incident commanders, and proper communication plans, while those that improvise suffer the longest.
+[Exam Tips]
+- Know the five preparation activities (training, testing, tabletop exercises, playbooks, simulation) and the difference between a tabletop exercise (discussion-only, no systems touched) and a simulation (hands-on, tools and commands used).
+- Distinguish the three IR team roles: the incident commander runs and coordinates the response, analysts do the hands-on technical work, and stakeholders represent the broader business and make business and disclosure decisions.
+
+=== LESSON L295 | Identification (OBJ. 4.7) | PDF page 296 ===
+[Key Takeaways]
+- Identification is the deliberate act of recognizing that what you are seeing is a security incident, classifying its severity, and starting the formal incident response process; without it, the rest of the lifecycle never starts.
+- There are three sources of input that can trigger identification.
+  - Detection: the technical discovery of suspicious activity by monitoring tools such as a SIEM, EDR, IDS/IPS, DLP, cloud security posture management, and user and entity behavior analytics.
+  - Internal advisory: when one part of your own organization tells the security team something looks wrong, such as a help desk flooded with calls or a finance employee spotting an unauthorized wire transfer.
+  - External advisory: when a source outside the organization warns you, including vendor notifications, government agencies like CISA, the FBI, and the UK's NCSC, Information Sharing and Analysis Centers (ISACs), third-party researchers, bug bounty submitters, journalists, customers, and threat intelligence feeds.
+- Once a trigger occurs, the identification phase requires you to quickly categorize the event, determine its scope, and assign a severity.
+  - Categorization: placing the event into a known type such as malware, account compromise, denial of service, data exfiltration, or insider threat so the right playbook is selected.
+  - Scoping: determining how many systems, users, and how much data is involved.
+  - Severity: determining whether this is a low-priority event for business hours or a critical event justifying a 3 a.m. executive notification.
+- Not every alert becomes an incident; responsibly closing out a benign event or a false positive is still a successful identification because the analyst made a deliberate, documented decision rather than ignoring the alert.
+[Exam Tips]
+- The three identification trigger sources are detection (from your own monitoring tools), internal advisory (from people within your organization), and external advisory (from vendors, government agencies, ISACs, researchers, and threat intelligence feeds).
+- After identification, you should know what you are dealing with (category), how big it is (scope), and how urgent it is (severity). A vendor disclosing a malicious update to its customers is an external advisory.
+
+=== LESSON L296 | Threat Hunting (OBJ. 4.7) | PDF page 297 ===
+[Key Takeaways]
+- Threat hunting is the proactive search for malicious activity that has slipped past your automated defenses, where the hunter assumes an adversary is already inside the environment and goes looking for them rather than waiting for an alert.
+- Threat hunting flips the reactive posture of a security operations center, which watches dashboards and triages alerts; the hunter starts from the assumption that existing rules and signatures have already failed.
+- Threat hunting matters because modern attackers stay quiet by living off the land with legitimate tools like PowerShell, PsExec, and Windows Management Instrumentation, stealing valid credentials instead of dropping malware, and blending command-and-control traffic into normal cloud services; hunting shortens attacker dwell time.
+- Effective threat hunting is held up by two pillars.
+  - Hypothesis-driven investigation: a specific, testable statement about how an attacker might be operating, narrow enough to be checked against real data, which turns a vague concern into a structured search.
+  - Threat intelligence: the body of knowledge about who is attacking, their tactics, techniques, and procedures (TTPs), and indicators of compromise, often mapped against frameworks like MITRE ATT&CK.
+- Hunters work in the same data sources already collected, including the SIEM, EDR telemetry, network flow data, DNS logs, cloud audit logs, and identity provider logs, looking for new scheduled tasks, new local admin accounts, unexpected outbound connections, large data transfers, and unusual lateral movement.
+- The output of a hunt is either a new incident to respond to or a stronger detection program, such as discovering logging gaps or new detection rules; threat hunting is resource intensive and is sometimes outsourced to a managed detection and response (MDR) provider.
+[Exam Tips]
+- Threat hunting is proactive and assumes a breach has already occurred, while a SOC is reactive and waits for alerts. Its two pillars are hypothesis-driven investigation (focus) and threat intelligence (material).
+- Associate living off the land techniques (PowerShell, PsExec, WMI) and the use of stolen valid credentials with attackers evading signature-based detection, which is exactly what threat hunting is designed to catch.
+
+=== LESSON L297 | Investigation (OBJ. 4.7) | PDF page 298 ===
+[Key Takeaways]
+- Investigation is the phase where you figure out what actually happened, answering how the attacker got in, what they touched, what they took, whether they are still present, and when it all started.
+- There are four key terms for investigations.
+  - Digital forensics: the structured collection, analysis, and reporting of digital evidence in a way that is technically sound and legally defensible, requiring a bit-for-bit image, hashing to prove nothing changed, working from the copy, and documenting every step.
+  - Chain of custody: the documented trail proving who handled evidence, when, what they did with it, and how it was stored; any break can be used to challenge the evidence.
+  - E-discovery: the process of identifying, collecting, and producing electronically stored information in response to a legal request, covering a broader data set than typical forensics such as emails, chats, collaboration content, and cloud documents.
+  - Preservation: making sure potential evidence is not changed, overwritten, or destroyed, beginning the moment an incident is suspected, including memory captures before power-off, increased log retention, suspended cleanup jobs, and a legal hold.
+- Forensic analysis during an incident typically covers several layers, including disk forensics, memory forensics, network forensics, and increasingly cloud and software-as-a-service forensics.
+- The four concepts work together: digital forensics is the discipline, chain of custody is the paperwork that protects the evidence, e-discovery is the legal process that may consume the evidence, and preservation is the operational practice that makes the other three possible.
+- A common and expensive mistake is for an IT team to reimage an infected machine before forensics has captured anything, which destroys evidence needed to answer critical questions later.
+[Exam Tips]
+- Distinguish the four investigation terms: digital forensics (rigorous collection and analysis), chain of custody (documented trail keeping evidence trustworthy), e-discovery (legal process for producing ESI), and preservation (protecting evidence the moment an incident is suspected).
+- Preservation begins when an incident is suspected, not confirmed. Capture volatile memory before powering off, and never reimage a host before forensics has acquired its evidence.
+
+=== LESSON L298 | Containment (OBJ. 4.7) | PDF page 299 ===
+[Key Takeaways]
+- Containment is the phase where you stop the spread of an incident, putting up a wall around active attacker activity so the rest of the business can continue to operate.
+- There are two foundational containment techniques.
+  - Quarantine: moving something into a controlled holding state where it cannot harm the environment but is not destroyed, such as an EDR vaulting a suspicious file or a secure email gateway holding a suspicious message for analysis.
+  - Isolation: cutting a system off from the rest of the network so it cannot communicate, done by disconnecting a cable, disabling a switch port, moving the host to a quarantine VLAN, pushing a host firewall rule, or revoking a cloud workload's network access.
+- Beyond quarantine and isolation, containment includes disabling compromised user accounts, revoking session and refresh tokens, rotating exposed API keys, and blocking malicious IP addresses and domains at the firewall and DNS layer.
+- Containment is not purely technical; it is a negotiation between the security team and the business about when and how aggressively to contain, because pulling the wrong system offline can cause real operational harm.
+- The containment conversation must balance security urgency (delay gives the attacker more time), operational impact (aggressive containment can hurt the business), legal and regulatory pressure (sometimes mandating immediate isolation), and evidence preservation (pulling a plug too quickly destroys memory-resident artifacts).
+- Mature organizations use pre-authorized containment actions, defining in advance which actions any analyst can take immediately, which require the incident commander's approval, and which require executive sign-off.
+[Exam Tips]
+- Know the difference: quarantine holds a threat in a safe state for further analysis, while isolation cuts an affected system off from the network entirely.
+- Containment is as much a business decision as a technical one. Pre-authorized containment actions let analysts act fast on clear threats while routing high-impact decisions to those who own the risk.
+
+=== LESSON L299 | Eradication and Recovery (OBJ. 4.7) | PDF page 300 ===
+[Key Takeaways]
+- Eradication asks whether the threat is gone, and recovery asks whether the business is back and operating; you cannot meaningfully recover until you have eradicated, or you simply hand the attacker a fresh environment.
+- Eradication is the deliberate removal of every artifact the attacker introduced plus the closure of every pathway they used, addressing three main targets.
+  - Malware: removing every instance of malicious code, with the safest approach being to wipe and rebuild a seriously compromised host from a known-good image.
+  - Vulnerabilities: patching the specific exploited weakness, applying broader patches, hardening configurations, and tightening firewall and identity rules.
+  - Credentials: rotating every credential the attacker could have touched, including user and service account passwords, API keys, OAuth tokens, SSH keys, certificates, and cloud access keys; a deep Active Directory compromise often forces a full rotation of the krbtgt account, invalidating every Kerberos ticket in the domain.
+- Recovery is the work of restoring affected systems and services to a normal, secure state, including rebuilding hosts from clean images, restoring data from pre-compromise backups, validating integrity, returning systems to production with elevated monitoring, and confirming business processes work end to end.
+- Recovery feasibility depends on the backup program; immutable, segmented, and recently tested backups make recovery feasible, while backups on the attacker's network or encrypted by the same ransomware can make recovery impossible.
+- Whether to pay a ransomware demand carries major risks.
+  - No guarantee paying produces a working decryption key, as criminal decryptors are often buggy or partial.
+  - Paying does not eradicate the threat because attackers keep exfiltrated data and may extort a second time.
+  - Paying funds the criminal ecosystem and incentivizes more attacks.
+  - Payment may be illegal, particularly if the group is on a U.S. Office of Foreign Assets Control (OFAC) sanctions list.
+  - Insurance considerations, board approvals, and law enforcement coordination must all be factored in.
+- Mature organizations decide the ransom question in advance with legal counsel and executives rather than during an incident, predetermining their conditions, negotiators, and law enforcement contacts.
+[Exam Tips]
+- Eradication targets malware, vulnerabilities, and compromised credentials; recovery restores systems and the business to normal. The safest eradication for a seriously compromised host is to wipe and rebuild from a known-good image.
+- There is no guarantee that paying a ransom restores data, and payment may be illegal if the group is on an OFAC sanctions list. Always restore from clean, pre-compromise backups when possible.
+
+=== LESSON L300 | Notification and Reporting (OBJ. 4.7) | PDF page 301 ===
+[Key Takeaways]
+- Notification and reporting is the phase where the incident leaves the security team and becomes a conversation with the rest of the world; what you say, who you say it to, and when can have lasting consequences for trust, legal exposure, and regulatory standing.
+- There are four major audiences to consider.
+  - Stakeholders: executive leadership, the board, legal counsel, the CISO, the privacy officer, public relations, HR, and business partners, who need clear, frequent, honest updates, often via structured stand-ups and a daily written situation report.
+  - Customers: who need to know if their data was exposed and what to do, with communication that is accurate, timely, and useful, including what happened, what data was involved, what the organization is doing, and what the customer should do.
+  - Law enforcement: such as the FBI, Secret Service, and CISA in the U.S., or the National Crime Agency and Europol abroad, always coordinated through legal counsel and decided by executives.
+  - Mandatory regulatory and legal reporting: imposing specific notification obligations with specific timelines.
+- Modern regulations impose specific reporting timelines.
+  - GDPR requires notification to the lead supervisory authority within 72 hours of becoming aware of a personal data breach.
+  - HIPAA requires notification to affected individuals and HHS within 60 days for breaches of protected health information (PHI).
+  - SEC rules adopted in 2023 require public companies to disclose material cybersecurity incidents on Form 8-K within 4 business days of determining materiality.
+  - CIRCIA increasingly applies to U.S. critical infrastructure operators, PCI DSS imposes obligations on merchants, and state breach notification laws like California's add another layer.
+- Practical notification guidelines include never speculating publicly, coordinating every external communication through legal counsel and the communications team, and keeping internal stakeholder communication on the encrypted out-of-band channel established during preparation in case corporate email is compromised.
+[Exam Tips]
+- Memorize the key regulatory timelines: GDPR is 72 hours, the SEC Form 8-K disclosure is 4 business days after determining materiality, and HIPAA breach notification is within 60 days.
+- Never speculate publicly during an incident, coordinate all external communications through legal and PR, and use the encrypted out-of-band channel so a compromised email system does not leak your incident updates to the attacker.
+
+=== LESSON L301 | Post-Incident (OBJ. 4.7) | PDF page 303 ===
+[Key Takeaways]
+- Post-incident activity is the final phase that begins after the threat is eradicated, systems are recovered, and notifications are sent; the whole reason for a structured process is to end up better than where you started by feeding lessons back into the next preparation phase.
+- There are three main activities in the post-incident phase.
+  - Lessons learned: a structured, blameless, honest, and documented meeting (also called a hotwash or retrospective) ideally held within a week or two, identifying what went well, what went poorly, and what should change, with each finding becoming a concrete action item with an owner and due date.
+  - Root cause analysis (RCA): a structured investigation into why the incident happened, using techniques like the five whys to keep asking why until reaching an underlying cause that, if eliminated, would have prevented the incident.
+  - Post-incident report (PIR): the formal written record including an executive summary, timeline, attack and affected-asset description, response actions, findings, the RCA, action items and owners, business and financial impact, and notification activities.
+- A good root cause analysis documents multiple contributing factors, distinguishes technical from process-based causes, and resists stopping at human error, because the true root cause usually lives in the systems and processes that allowed a human error to become a full breach.
+- The post-incident report is written in two layers, with a non-technical executive summary for executives, the board, auditors, and regulators, and a technical deep dive in the body for future incident responders.
+- These activities are only useful if their action items are actually implemented; mature programs assign every action item to a named owner, track it on a roadmap, and verify in the next exercise or incident that it was implemented and caused improvement.
+[Exam Tips]
+- Know the three post-incident activities: the lessons learned session (blameless, captures what went well and poorly), the root cause analysis (digs to the underlying cause, often using the five whys), and the post-incident report (the formal documented record).
+- A lessons learned session must be blameless to improve the system rather than punish individuals, and a true root cause is usually a process or systems failure, not simply the human who clicked the link.
+
+=== LESSON L302 | Section Review | PDF page 304 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

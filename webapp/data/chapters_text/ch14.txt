@@ -1,0 +1,153 @@
+CHAPTER ch14: Resilience and Recovery
+
+=== LESSON L147 | Resilience and Recovery (OBJ. 3.4) | PDF page 161 ===
+[Key Takeaways]
+- Resilience is the ability of a system, application, or organization to keep operating or bounce back quickly when something bad happens, such as a hardware failure, power outage, ransomware attack, natural disaster, misconfiguration, or cloud provider outage.
+- Recovery is what you do after a disruption to bring systems and business processes back to normal. Resilience and recovery work hand in hand, because you should always assume something will eventually fail and have a plan to keep going when it does.
+- This section maps to Domain 3, Security Architecture, objective 3.4, which requires you to explain the importance of resilience and recovery in security architecture.
+- The section covers recovery sites (hot, warm, cold), platform diversity, redundancy strategies (load balancing, clustering, autoscaling, high availability, multicloud), storage redundancy (RAID 0, 1, 5, 6, 10), power redundancy (UPS, RPS, generator, surge protector), backup strategies (retention, immutability, scope, restoration testing), resilience testing, disaster recovery and business continuity, capacity planning, and recovery metrics.
+- The four most important recovery metrics covered are the recovery time objective (RTO), the recovery point objective (RPO), the mean time to repair (MTTR), and the mean time between failures (MTBF).
+[Exam Tips]
+- Know the distinction between resilience (keep operating or bounce back during a disruption) and recovery (restore systems to normal after the disruption). The exam expects you to assume failure is inevitable and to value having a plan in place.
+- Memorize the four recovery metrics by acronym (RTO, RPO, MTTR, MTBF), since they are heavily tested under objective 3.4.
+
+=== LESSON L148 | Recovery Sites (OBJ. 3.4) | PDF page 161 ===
+[Key Takeaways]
+- Recovery sites are alternate locations an organization can fail over to when a disaster takes out the primary site. The three main types are hot sites, warm sites, and cold sites.
+- A hot site is a fully equipped, fully operational facility that mirrors the primary site in real time with running servers, deployed applications, and continuously replicated data. It recovers within minutes but is the most expensive because you pay for two of everything.
+- A warm site is partially operational, with the building, power, network connectivity, and most hardware in place, but data is not always current and systems may not be fully configured. It takes hours to days to bring online and costs less than a hot site.
+- A cold site is the bare minimum, providing only a building, power, and basic environmental controls, with no servers or data ready. It can take weeks to bring online but is the least expensive option.
+- Choosing between hot, warm, and cold is a trade-off between cost and recovery time, and the right choice depends on your recovery time objective (RTO). A hot site costs the most and recovers fastest, a cold site costs the least and recovers slowest, and a warm site sits in the middle.
+- Environmental considerations apply to any recovery site. The biggest is geographic dispersion, which means placing the recovery site far enough from the primary that the same disaster cannot affect both.
+  - Local climate
+  - Reliable power availability
+  - Access to multiple internet service providers
+  - Seismic activity
+  - Local regulatory environment
+  - Data sovereignty laws if operating internationally
+- Cloud-based recovery sites can address many concerns automatically by deploying across multiple regions and availability zones. A virtual hot site has fully replicated, instantly accessible workloads, a virtual warm site has replicated data with workloads scaled up before use, and a virtual cold site has only data and configuration files with workloads activated after a disaster. The cloud is not immune to outages, so true geographic and provider dispersion still matters.
+[Exam Tips]
+- Match recovery time to site type: hot recovers in minutes (most expensive), warm in hours to days (moderate cost), cold in weeks (least expensive). The RTO drives which site you choose.
+- Geographic dispersion is the keyword for environmental considerations. A recovery site must have real operational separation from the primary so a single disaster, or an attack on the primary, cannot also take out the recovery site.
+
+=== LESSON L149 | Platform Diversity (OBJ. 3.4) | PDF page 163 ===
+[Key Takeaways]
+- Platform diversity is the practice of using multiple different technology platforms to avoid having all services depend on a single point of failure and to reduce supply chain risk. It means intentionally using more than one vendor platform, more than one type of hardware, and more than one virtualization technology.
+- Vendor platform diversity means using more than one software vendor or cloud provider for critical services, such as spreading workloads across AWS, Azure, and Google Cloud, or running a mix of Windows and Linux. This limits exposure when one provider has an outage or one operating system has a vulnerability, and it reduces supply chain risk.
+- Hardware diversity means using equipment from more than one manufacturer, such as mixing Cisco, Juniper, or Arista switches or Dell and HP servers. Because each vendor has its own firmware, driver bugs, and zero-days, a critical vulnerability or shortage affecting one vendor only exposes part of your network.
+- Virtualization diversity means using more than one hypervisor or container platform, such as VMware vSphere, Microsoft Hyper-V, and Kubernetes. A critical vulnerability in one hypervisor will not put every virtualized workload at risk, and it also reduces vendor lock-in.
+- The trade-off for all forms of platform diversity is increased operational complexity and cost, including more training, more contracts, more support relationships, more spare parts, and more patch testing. Most mature organizations apply diversity selectively where the business risk justifies the extra effort, such as for the most critical workloads, security tools, and cloud architecture.
+[Exam Tips]
+- Know the three categories of platform diversity: vendor platform diversity (software vendors or cloud providers), hardware diversity (equipment manufacturers), and virtualization diversity (hypervisors or container platforms).
+- The exam frames platform diversity as a defense against single points of failure and supply chain compromise. The recurring trade-off to recognize is resilience versus operational complexity and cost.
+
+=== LESSON L150 | Redundancy Strategies (OBJ. 3.4) | PDF page 164 ===
+[Key Takeaways]
+- Redundancy strategies are architectural techniques that distribute workloads and tolerate failures through duplication of critical components so services stay available. The five main strategies are load balancing, clustering, autoscaling, high availability, and multicloud systems.
+- Load balancing distributes incoming work across multiple servers so no single resource is overloaded. A load balancer sits in front of a server pool and chooses which server handles each request using an algorithm like round-robin, least connections, or weighted distribution, removing failed servers from rotation.
+- Clustering ties multiple servers together so they act as a single logical system that shares state and fails over. In an active-passive cluster one node works while the other waits to take over, and in an active-active cluster both nodes share the workload and pick up each other's traffic if one fails.
+- Autoscaling is the automatic addition or removal of compute resources in response to demand, based on thresholds like CPU above 70 percent or response time above 200 milliseconds. It is mostly used in cloud environments such as AWS Auto Scaling, Azure VM Scale Sets, and Kubernetes Horizontal Pod Autoscaler.
+- High availability is the broad design goal of minimizing downtime, measured in nines. It emerges from combining all the other redundancy strategies rather than from any single solution.
+  - Three nines (99.9%) is about 8.7 hours of downtime per year
+  - Four nines (99.99%) is about 52 minutes of downtime per year
+  - Five nines (99.999%), the gold standard, is about 5 minutes of downtime per year
+- A multicloud system spreads workloads across more than one cloud service provider so an outage at any one provider does not take down the entire business, and it helps avoid vendor lock-in. The trade-off is added complexity in identity, networking, monitoring, and cost tracking.
+[Exam Tips]
+- Distinguish load balancing from clustering: load balancing distributes traffic across servers that operate independently, while clustering coordinates servers that share state and fail over to each other. Most modern architectures combine both.
+- Memorize the availability nines: three nines is about 8.7 hours/year, four nines is about 52 minutes/year, and five nines is about 5 minutes/year of downtime.
+
+=== LESSON L151 | Storage Redundancy (OBJ. 3.4) | PDF page 165 ===
+[Key Takeaways]
+- RAID stands for Redundant Array of Independent Disks and combines multiple physical drives into a single logical volume seen by the operating system as one volume. Depending on the level, RAID provides better performance, better fault tolerance, or both, using mirroring, striping, and parity.
+- RAID 0 uses striping with no parity and provides no redundancy at all, so losing one drive loses the entire array. It boosts performance through parallel reads and writes, requires at least two drives, and is appropriate where data is reproducible and speed matters more than safety. The keyword is striping.
+- RAID 1 uses mirroring, writing every block identically to two drives at the same time, giving excellent fault tolerance since one surviving drive holds a complete copy. It requires exactly two drives and yields only the capacity of one. The keyword is mirroring.
+- RAID 5 uses striping with parity, distributing data and parity across all drives, and requires at least three drives. It survives a single drive failure by reconstructing data from parity and rebuilds automatically when the failed drive is replaced, but rebuilds can take many hours on large drives. The key phrase is striping with parity.
+- RAID 6 uses striping with double parity and requires at least four drives, surviving the simultaneous failure of two drives. It loses the capacity of two drives to parity and has slightly slower writes, and it has become the standard for large arrays because of long rebuild times. The key phrase is striping with double parity.
+- RAID 10 (RAID 1+0) is a striped set of mirrored sets, first mirroring drives in pairs as RAID 1 and then striping across those pairs as RAID 0. It requires at least four drives and an even count, gives both speed and fault tolerance, and can survive multiple drive failures as long as both drives in the same mirrored pair are not lost. The cost is that only half of raw capacity is usable.
+- RAID is not a backup. It protects against drive failures but not against accidental deletion, malware, or site-level disasters, because deletions and ransomware encryption are mirrored and striped across every drive. Real backups are still required in addition to RAID.
+[Exam Tips]
+- Lock in the keywords: RAID 0 = striping (no redundancy), RAID 1 = mirroring, RAID 5 = striping with parity (survives one failure), RAID 6 = striping with double parity (survives two failures), RAID 10 = striped set of mirrored sets.
+- Know the minimum drive counts: RAID 0 needs two, RAID 1 needs exactly two, RAID 5 needs three, RAID 6 needs four, and RAID 10 needs at least four (even count).
+- A common trap is treating RAID as a backup. RAID provides fault tolerance against drive failure only; it does not protect against deletion, ransomware, or disasters, so it never replaces real backups.
+
+=== LESSON L152 | Power Redundancy (OBJ. 3.4) | PDF page 166 ===
+[Key Takeaways]
+- Power redundancy guards against power that can surge, sag, drop out, or disappear entirely. The four components you need to know are the uninterruptible power supply (UPS), the redundant power supply (RPS), the power generator, and the surge protector.
+- A UPS is a battery-backed device that conditions power and provides instant emergency power when the main source fails. It is not designed for hours of runtime, typically providing 5 to 30 minutes, enough to ride out a brief blip or gracefully shut down, or to bridge the gap until a generator takes over.
+- A redundant power supply (RPS) is a second power supply unit inside the same server or device, where either unit can carry the full load so the device keeps running if one fails. For the redundancy to be meaningful, the two supplies should be on separate circuits, ideally backed by separate UPS units and separate utility feeds.
+- A power generator converts mechanical energy from a diesel, propane, or natural gas engine into electrical energy to keep a data center running during long outages lasting hours, days, or weeks. It typically takes about 30 to 60 seconds to start and take over the load after the UPS handles the immediate gap, and it can run as long as fuel is available.
+- A surge protector is the simplest power device, protecting equipment from brief voltage spikes (from lightning, transformer failure, or power restoration) by using components such as metal oxide varistors to absorb or divert excess voltage to ground. It has no battery, so it cannot keep equipment running through an outage, and a plain power strip offers no protection at all.
+- A well-designed data center layers all four components: surge protection and line conditioning handle noise and spikes, redundant power supplies on separate circuits provide device-level failover, UPS units provide instant battery power during an outage, and a generator provides long-term power for extended outages.
+[Exam Tips]
+- Do not confuse a UPS, a surge protector, and a power strip. A UPS has a battery and keeps equipment running through an outage, a surge protector only absorbs voltage spikes when wall power is present, and a power strip provides no protection at all.
+- Remember the timing roles: a UPS provides short-term battery power (about 5 to 30 minutes) to bridge until a generator starts (about 30 to 60 seconds), and the generator provides long-term power for extended outages.
+
+=== LESSON L153 | Backup Strategies (OBJ. 3.4) | PDF page 167 ===
+[Key Takeaways]
+- A backup is a duplicate copy of data kept somewhere safe that you can restore from if the primary is lost, corrupted, or held for ransom. A backup strategy has four key dimensions: retention, immutability, scope, and restoration testing.
+- Retention is how long you keep backups before they are deleted or overwritten, driven by regulations, contracts, and risk tolerance. A common pattern is the grandfather-father-son scheme, keeping daily backups for a short window, weekly for a longer window, and monthly or yearly for an even longer window.
+- An immutable backup cannot be modified or deleted once written, even by an administrator, until a defined retention period expires. Immutability is critical against ransomware groups that target backup infrastructure, and it is provided by technologies like AWS S3 Object Lock, Azure Blob immutable storage, and write-once-read-many appliances.
+- Scope is how much data you copy when a backup runs, with three types based on scope.
+  - A full backup copies all selected data every time, restoring quickly but taking the longest to run and using the most storage
+  - An incremental backup copies only data changed since the most recent backup of any kind, running fast and small, but restoring requires the last full plus every incremental in order
+  - A differential backup copies all data changed since the last full backup, growing larger over time, but restoring requires only the most recent full plus the most recent differential
+- Restoration testing is the regular, deliberate exercise of pulling data from a backup, restoring it to a real or test system, and verifying the data is intact and usable. It should run on a schedule such as monthly or quarterly and cover a representative sample, because tapes fail, cloud accounts get misconfigured, and software can silently produce corrupted files. A backup that has not been tested is just a hope.
+- The modern best practice is the 3-2-1 rule: keep at least 3 copies of data, on 2 different media types, with at least 1 copy stored offsite. The 3-2-1-1-0 variation adds 1 immutable copy and 0 errors during restoration testing to directly address the ransomware threat and the verification gap.
+[Exam Tips]
+- Know the restore trade-offs by scope: full plus incremental optimizes for fast backups but slower restores (last full plus all incrementals), while full plus differential optimizes for faster restores (last full plus the most recent differential).
+- Memorize the 3-2-1 rule (3 copies, 2 media types, 1 offsite) and the 3-2-1-1-0 extension (plus 1 immutable copy and 0 errors during restoration testing). Immutability is the keyword defense against ransomware targeting backups.
+
+=== LESSON L154 | Resilience Testing (OBJ. 3.4) | PDF page 168 ===
+[Key Takeaways]
+- Resilience testing is the practice of intentionally exercising systems, procedures, and people to confirm they can withstand and recover from disruptive events. The three primary methods are failover testing, simulation, and parallel processing, each offering a different level of realism, cost, and risk.
+- A failover test is a controlled, deliberate exercise where you actually shift operations from a primary system to a backup to prove the failover works. It commonly uncovers issues like a misdirected DNS record, a missing firewall rule, or drifted configuration, and because it carries real risk it is scheduled during low-traffic windows with rollback plans ready.
+- A simulation creates a realistic representation of a disaster scenario without disrupting production, and comes in two forms.
+  - Tabletop simulations gather stakeholders to talk through a facilitated scenario; they are inexpensive, low risk, and good for testing the human side such as communication paths, decision authority, and order of actions
+  - Technical simulations spin up a virtualized or sandboxed copy of the environment to run an attack or failure scenario, letting a red team act while the blue team practices detection and response without touching production
+- Parallel processing runs a primary and a secondary system at the same time on the same workload to verify the secondary produces the same results. The primary's output is what users see while the secondary's output is captured and compared, and it is most often used during major migrations. The trade-off is the cost of running two complete environments at once.
+- Resilience testing is an ongoing program, not a one-and-done activity. Tabletops should occur at least annually (and after major changes), failover tests at least once a year for any system with a DR plan, and parallel processing around any significant migration, with a lessons-learned session after every test to update the plan.
+[Exam Tips]
+- Distinguish the three methods: failover testing actually cuts over to the backup (highest realism and risk), simulation models a scenario without disrupting production (lowest risk), and parallel processing runs primary and secondary together to validate the secondary, mainly during migrations.
+- Remember the two simulation flavors. Tabletop exercises test the human and decision-making side, while technical simulations test detection and response in a sandboxed copy of the environment.
+
+=== LESSON L155 | Disaster Recovery and Business Continuity (OBJ. 3.4) | PDF page 169 ===
+[Key Takeaways]
+- Disaster recovery (DR) is the set of technical processes used to restore IT systems and data after a major disruption, while business continuity (BC) is the broader set of processes to keep the critical functions of the entire business running during a disruption. The simple distinction is that business continuity keeps the business running and disaster recovery gets the technology back online.
+- Disaster recovery is considered a subset of the larger business continuity plan. A disaster recovery plan (DRP) defines a recovery sequence based on system criticality, identifies recovery sites, lists backups to restore from, and assigns responsibilities; it is heavily technical and owned by IT and security teams.
+- A business continuity plan (BCP) looks beyond technology to keep the business running, covering physical workspaces, communications, supply chain, finance, customer service, and people, in addition to IT. It answers questions like how employees work if the office is destroyed or how the organization serves customers when systems are offline.
+- Business continuity is owned by senior leadership (the C-suite, board, and senior managers), who define critical business functions, acceptable downtime, and overall risk tolerance. They appoint a business continuity coordinator leading a committee with representatives from IT, legal, security, communications, finance, and operations to keep both plans current and tested.
+- Disaster recovery is the technical responsibility of IT and security teams, but they execute under priorities set by the business continuity committee. If the committee designates the customer-facing web application as highest priority, the DR plan recovers it first before less critical systems.
+- Both plans must be defined, documented, tested regularly through failover tests, simulations, and tabletop exercises, reviewed at least annually, and updated after significant changes such as a merger, major migration, or relocation. Both must also address third-party dependencies like cloud providers, SaaS vendors, and managed service providers.
+[Exam Tips]
+- Know the core distinction the exam tests: disaster recovery is the technical recovery of IT systems and data, while business continuity keeps the whole business operating. DR is a subset of BC, owned by IT but executed under priorities set by senior leadership.
+- Remember the ownership split. Business continuity is owned by senior leadership who set priorities and acceptable downtime, and disaster recovery is owned and executed by IT and security teams.
+
+=== LESSON L156 | Capacity Planning (OBJ. 3.4) | PDF page 170 ===
+[Key Takeaways]
+- Capacity planning is the process of determining the resources an organization will need to meet expected demand in a cost-effective and timely way. It prevents being under-provisioned (causing performance problems, lost customers, and missed revenue) and being over-provisioned (wasting money and tying up capital).
+- Compute capacity is the processing power available to run workloads, including CPU cores, memory, and the number and size of servers, virtual machines, or containers. Cloud autoscaling and utility billing make this easier, but careful forecasting is still needed because runaway autoscaling can produce huge bills, and on-premises hardware must be bought or leased months ahead.
+- Storage capacity is how much data you can hold across primary, secondary, archival, and backup storage. It has a security dimension, because running out of space can cause backup jobs to fail, log files to be truncated, and security tools to silently stop working, and multiple breaches have been worsened by undersized log storage overwriting needed evidence.
+- Network capacity is the bandwidth, throughput, and connection counts the network can handle. The early COVID-19 pandemic in March 2020 was a real capacity event, when many organizations discovered their VPN concentrators, internet links, and identity systems were sized for roughly 30 percent of staff working remotely rather than 100 percent.
+- Personnel capacity is about people, including how many you have, their skills, and whether the projected workload can actually be delivered. It includes succession planning, training and certification budgets, and contractor or vendor capacity, with a good rule of thumb being at least two people who can perform any critical role to avoid a single point of failure.
+- Capacity planning is tightly connected to resilience and recovery, so the plan must provision for peak load while also handling a failure. If the design assumes losing one of three regions and still serving all customers, the remaining two regions must be provisioned for full load, not two-thirds. It is a continuous process, not a one-time activity.
+[Exam Tips]
+- Know the four dimensions of capacity planning: compute, storage, network, and personnel. The goal is to avoid both under-provisioning (users and revenue suffer) and over-provisioning (budget suffers).
+- Capacity planning must account for resilience. Provision for peak load during a failure, not just normal peak load, so surviving regions or systems can carry the full demand.
+
+=== LESSON L157 | Recovery Metrics (OBJ. 3.4) | PDF page 171 ===
+[Key Takeaways]
+- The four key recovery metrics are the recovery time objective (RTO), the recovery point objective (RPO), the mean time to repair (MTTR), and the mean time between failures (MTBF). RTO and RPO are targets you set, while MTTR and MTBF are measurements describing how systems are actually performing.
+- The recovery time objective (RTO) is the maximum time a business function can be unavailable before the impact is unacceptable, answering how fast you must recover. It is set by the business, not IT, and the shorter the RTO, the more expensive the recovery architecture must be to meet it.
+- The recovery point objective (RPO) is the maximum amount of data the organization can afford to lose, measured in time, answering how much data you are willing to lose. It is set by the business per system; a five-minute RPO requires continuous replication, while a 24-hour RPO can be met with a nightly backup.
+- The mean time to repair (MTTR) is the average time it actually takes to repair a failed system or component and return it to service, computed by averaging repair times across many incidents. For example, 30 total repair hours across 10 incidents equals an MTTR of 3 hours, and your MTTR must be lower than your RTO to consistently meet that target.
+- The mean time between failures (MTBF) is the average time between failures of a system or component and is a measure of reliability, where a higher number means a more reliable component. A published MTBF of 1.5 million hours describes the average gap across a large fleet, not the lifespan of any single unit, and is used to estimate expected failures and plan spares and RAID configurations.
+- MTTR and MTBF together calculate availability using the formula MTBF divided by the sum of MTBF plus MTTR. For example, an MTBF of 999 hours and an MTTR of 1 hour gives 999/1000, or 99.9% availability, which improves by increasing MTBF (more reliable components) or decreasing MTTR (faster response).
+[Exam Tips]
+- Keep RTO and RPO straight: RTO is about time to recovery (how long you can be down) and RPO is about acceptable data loss (how far back you may have to roll data). Both are business-set targets.
+- Distinguish targets from measurements. RTO and RPO are objectives you set, while MTTR and MTBF are measured performance. MTTR should be lower than RTO, and your backup or replication frequency should be tighter than your RPO.
+- Memorize the availability formula: availability = MTBF / (MTBF + MTTR). A higher MTBF or lower MTTR raises availability.
+
+=== LESSON L158 | Section Review | PDF page 172 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+

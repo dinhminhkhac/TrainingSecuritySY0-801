@@ -1,0 +1,108 @@
+CHAPTER ch10: Third-Party Vendor Risks
+
+=== LESSON L106 | Third-Party Vendor Risks (OBJ. 5.3) | PDF page 121 ===
+[Key Takeaways]
+- Third-party vendor risks are the security, operational, financial, and compliance challenges an organization inherits when it brings external companies into its environment. Every vendor relationship expands the attack surface.
+- Most major recent breaches began with a trusted vendor, not inside the victim's own organization, including SolarWinds Orion (2020), the MOVEit Transfer zero-day exploited by Cl0p (2023), and the Snowflake customer account compromises (2024).
+- This section maps to Domain 5: Security Program Management and Oversight, Objective 5.3, which requires you to explain the assessment and management processes associated with third-party risk.
+- The section follows the full vendor lifecycle: vendor selection, service-level agreements, agreement types, vendor monitoring, limitations and constraints, and rules of engagement.
+- Vendor selection covers procurement vocabulary (RFP, RFI, RFQ, EOI), due diligence (the background check before signing), and conflict of interest (when personal or financial relationships taint selection).
+[Exam Tips]
+- Know the seven agreement acronyms you will be tested on across this section: SLA (service-level agreement), MOU (memorandum of understanding), MOA (memorandum of agreement), MSA (master services agreement), SOW (statement of work), NDA (non-disclosure agreement), and BPA (business partnership agreement).
+  - SLA - service-level agreement
+  - MOU - memorandum of understanding
+  - MOA - memorandum of agreement
+  - MSA - master services agreement
+  - SOW - statement of work
+  - NDA - non-disclosure agreement
+  - BPA - business partnership agreement
+
+=== LESSON L107 | Vendor Selection (OBJ. 5.3) | PDF page 122 ===
+[Key Takeaways]
+- Vendor selection is the structured process an organization uses to evaluate, compare, and choose an outside provider. The chosen vendor effectively becomes part of your security perimeter, so the process must be deliberate, documented, and defensible.
+- A request for proposal (RFP) is the most detailed procurement document; the buyer describes the problem and asks vendors to submit a complete proposed solution, approach, team, timeline, and cost. Used for complex purchases where vendors compete on solution quality, not just price.
+- A request for information (RFI) is used in the research phase to gather general capability data and learn the market; it is exploratory, not competitive. A request for quote (RFQ) is used when you already know exactly what you want and only need pricing, common for commodity items.
+- An expression of interest (EOI) is an early, informal invitation asking vendors to indicate whether they want to compete; it is the first filter used to build a short list for the later RFP or RFQ process.
+- Due diligence is the deep background investigation performed on each candidate before signing, covering financial health, ownership, litigation history, security certifications (SOC 2, ISO 27001), breach history, subcontractors, and regulatory environment.
+- A conflict of interest exists when someone involved in choosing the vendor has a personal or financial relationship that could improperly influence the decision. It is managed with written disclosure statements and recusal of anyone with a disclosed conflict (e.g., the cancelled JEDI contract in 2019).
+[Exam Tips]
+- Match the procurement document to the scenario by intent: RFP asks for full solutions to a complex problem, RFI asks for general capability information during research, RFQ asks for pricing on a known specification, and EOI is the early short-listing invitation.
+  - RFP - full solution to a complex problem
+  - RFI - general capability data, research phase
+  - RFQ - pricing on a known specification
+  - EOI - early invitation to build a short list
+- If a question describes verifying a vendor's certifications, finances, or breach history before signing, the answer is due diligence. If it describes a procurement officer related to a winning bidder, the answer is conflict of interest.
+
+=== LESSON L108 | Service-Level Agreements (OBJ. 5.3) | PDF page 123 ===
+[Key Takeaways]
+- A service-level agreement (SLA) is a formal, written commitment between a service provider and a customer that defines the level of service the customer can expect. It turns vague promises into specific, measurable, contractually enforceable numbers with defined remedies.
+- A well-written SLA identifies the parties, describes the services, defines the metrics measured, lays out reporting cadence, defines remedies for failure (service credits, fee reductions, or termination), and defines exclusions like scheduled maintenance or force majeure.
+- A service-level objective (SLO) is the specific, measurable target inside the SLA. The SLA is the document; the SLOs are the bullet points inside it.
+  - Availability SLO - e.g., 99.9% (three nines, ~43 min/month), 99.99% (four nines, ~4 min/month), 99.999% (five nines, ~26 sec/month)
+  - Response time SLO - how fast the vendor acknowledges a ticket
+  - Resolution time SLO - how fast the vendor actually fixes the problem
+  - Performance SLO - speed/throughput, e.g., max 50 ms latency
+  - Security SLO - e.g., 72-hour breach notification, patch within 15 days
+- An SLA is only as good as the monitoring behind it. If you cannot independently measure uptime, you are trusting the vendor to grade their own homework, which is why mature organizations perform their own service-level monitoring and reconcile it against vendor reports.
+[Exam Tips]
+- Remember the distinction: the SLA is the contract/document, and the SLO is the specific measurable target inside it (such as 99.9% uptime, a 15-minute response time, or a 72-hour breach notification window).
+
+=== LESSON L109 | Agreement Types (OBJ. 5.3) | PDF page 123 ===
+[Key Takeaways]
+- A memorandum of understanding (MOU) is a written declaration of mutual intent between parties. It is generally NOT legally binding; it is the documented version of a handshake recording that parties intend to work toward a common goal.
+- A memorandum of agreement (MOA) is the more formal cousin of the MOU. It still describes a cooperative relationship but spells out specific roles, responsibilities, and obligations, making it closer to a contract. The MOU says "we will work together"; the MOA says "exactly how."
+- A non-disclosure agreement (NDA) is a legally binding contract requiring parties to keep certain information confidential. It is typically signed first, before sensitive conversations. NDAs can be mutual (both sides) or one-way (only the receiving party is bound).
+- A master services agreement (MSA) is the long-term framework contract that governs an ongoing relationship, defining broad rules like payment terms, IP ownership, liability limits, indemnification, dispute resolution, and termination. Signed once at the start and sits under every project that follows.
+- A statement of work (SOW) defines a specific project executed under the MSA, listing deliverables, timeline, milestones, acceptance criteria, staffing, and price for that one engagement. One MSA is typically paired with many SOWs.
+- Typical onboarding order: sign an NDA to talk freely, negotiate, sometimes capture intent with an MOU or MOA, sign an MSA for the long-term framework, then a SOW per project, with an SLA running in parallel to define performance standards.
+[Exam Tips]
+- Memorize the agreement acronyms and their distinctions for scenario questions.
+  - MOU - declaration of mutual intent, generally non-binding
+  - MOA - formal, spells out specific roles and responsibilities
+  - NDA - legally binding promise of confidentiality
+  - MSA - long-term framework governing the overall relationship
+  - SOW - project-specific deliverables, timeline, and price under the MSA
+  - SLA - defines performance standards/level of service
+- Key traps: MOU is non-binding while MOA and NDA are more formal/binding; the MSA is the umbrella framework while the SOW is the individual project under it. If a scenario asks which document defines deliverables and price for one project, the answer is the SOW.
+
+=== LESSON L110 | Vendor Monitoring (OBJ. 5.3) | PDF page 124 ===
+[Key Takeaways]
+- Vendor monitoring is the ongoing oversight of vendors after the contract is signed. Signing is the starting line, not the finish line, because vendors get acquired, cut staff, add subcontractors, and suffer breaches over time (e.g., SolarWinds 2020, Kaseya 2021, Okta 2022-2023).
+- The right to audit is a contract clause giving your organization the legal authority to inspect the vendor's environment, controls, and records. Without it, the vendor can refuse to let you look; the clause alone tends to keep vendors honest.
+- Service-level monitoring is the ongoing, independent measurement of vendor performance against the SLOs in the SLA, reconciled against the vendor's own reports so you can claim service credits and ask harder questions when targets are missed.
+- A vendor registry is a centralized inventory of every third party, recording the internal relationship owner, data touched, systems connected, applicable regulations, contract/SLA expirations, last assessment date and result, and a risk rating. You cannot defend what you do not know exists.
+- A vendor assessment is the periodic re-evaluation of a vendor's security and risk posture, often using questionnaires like the SIG (Standardized Information Gathering) or CAIQ (Consensus Assessment Initiative Questionnaire). High-risk vendors are assessed more frequently.
+- Compliance attestation is a formal statement, signed by a senior officer or independent auditor, that the vendor meets a specific standard (SOC 2 Type 2, ISO 27001, PCI DSS, HIPAA, FedRAMP). Penetration testing provides adversarial proof that controls actually hold up under attack.
+[Exam Tips]
+- If a scenario asks what gives you the legal authority to inspect a vendor's records and environment, the answer is the right-to-audit clause, which must be negotiated into the contract before signing.
+- Distinguish the oversight tools: service-level monitoring measures performance against the SLA, the vendor registry is the master inventory, vendor assessments are periodic re-evaluations, compliance attestations are signed third-party proofs (SOC 2, ISO 27001), and penetration testing is adversarial validation.
+
+=== LESSON L111 | Limitations and Constraints (OBJ. 5.3) | PDF page 125 ===
+[Key Takeaways]
+- Staffing limitations and resource availability cap what both sides can actually deliver. A small team cannot assess hundreds of vendors, and a vendor may lack the bandwidth, hardware, licenses, or personnel to deliver 24/7 monitoring even if they promise it.
+- Environment refers to where and how the vendor operates (technical, physical, and operational), which shapes which threats are realistic and which controls are appropriate, e.g., legacy on-premise versus cloud-native architecture.
+- Legal and regulatory factors mean a vendor processing regulated data on your behalf inherits a portion of those obligations (HIPAA, PCI DSS, GDPR, NERC CIP). The contract must make this explicit and the vendor's controls must meet the requirements.
+- Geography is where the vendor and data physically live; jurisdiction is which government's laws apply. They often diverge, e.g., data in Dublin still subject to US law, or a home country compelling handover of encryption keys (the Schrems II decision invalidated Privacy Shield).
+- Financial and ROI considerations ask whether the security benefit exceeds the cost and whether switching costs more than staying; ROI is about total cost of ownership, not just the sticker price.
+- Vendor lock-in is when the cost, time, and operational pain of switching are so high you are effectively trapped, weakening your negotiating position. Mitigate with portable architectures, open standards, multi-cloud designs, contractual exit clauses, and data portability requirements.
+- Assurance mechanisms are the tools used to manage these constraints: right-to-audit clauses, third-party attestations (SOC 2 Type 2, ISO 27001), independent penetration tests, source-code escrow, cybersecurity insurance, and contractual indemnification.
+[Exam Tips]
+- Distinguish geography (where data physically lives) from jurisdiction (whose laws govern it); a question describing data stored in one country but governed by another country's laws is testing this difference.
+- If a scenario describes being trapped with a provider because migration is too costly, the answer is vendor lock-in. Source-code escrow is the assurance mechanism that protects a customer if a vendor goes out of business.
+
+=== LESSON L112 | Rules of Engagement (OBJ. 5.3) | PDF page 126 ===
+[Key Takeaways]
+- Rules of engagement (ROE) are a written set of ground rules defining exactly what a vendor is allowed to do, what they are not allowed to do, when, and how they must communicate. The term comes from the military and is most associated with penetration testing but applies to any vendor activity.
+- Permitted activities define what the vendor may do (e.g., vulnerability scanning, exploitation, approved social engineering) and, just as importantly, what is forbidden (destructive DoS, data destruction, attacking other tenants, or anything outside the test window).
+- Scope boundaries are the lines around the engagement defined by IP ranges, URLs, hostnames, applications, business units, and time windows. They prevent an assessment of one system from spilling into unauthorized systems like an HR database or another tenant's environment.
+- Methodologies define how the work is done, referencing standards like PTES, the OWASP Web Security Testing Guide, or NIST SP 800-115, and whether the test is unknown, partially known, or known environment, announced or unannounced, manual or automated.
+- Reporting requirements define how, when, and to whom the vendor communicates: status cadence, channels, final report format, escalation paths for high-severity findings, and secure handling of collected data. Critical findings should trigger an immediate stop and notification, not a wait for the final report.
+- A strong ROE also names points of contact on both sides, defines start and end times, includes a signed authorization ("get-out-of-jail-free") letter from an authorized executive, addresses data retention/destruction, and references the underlying NDA and MSA.
+[Exam Tips]
+- Rules of engagement are most commonly tested in the penetration testing context. Match the four components: permitted activities (what is/is not allowed), scope boundaries (which systems and time windows), methodologies (standards and techniques), and reporting requirements (how and when findings are communicated).
+- The authorization or "get-out-of-jail-free" letter, signed by an authorized executive, is what legally permits the testing activity and protects the tester. Expect a question on why it is required before any engagement begins.
+
+=== LESSON L113 | Section Review | PDF page 127 ===
+What are the most important things you learned in this section?
+What concept or principle(s) are you unsure of?
+
