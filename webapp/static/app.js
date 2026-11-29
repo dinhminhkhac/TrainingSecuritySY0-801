@@ -820,7 +820,7 @@ routes.settings = async () => {
       row(t("Giao diện"), theme),
       row(t("Ngày thi dự kiến"), date),
       row(t("Giọng đọc tiếng Anh"), voice, " ", h("button", { class: "btn sm", onclick: () => TTS.say("Confidentiality, integrity, and availability.") }, t("Thử giọng")),
-        h("div", { class: "muted small" }, t("Chỉ liệt kê giọng có sẵn trên Windows (chạy offline). Nếu danh sách trống: Settings → Time & language → Speech → thêm giọng English."))),
+        h("div", { class: "muted small" }, t("Chỉ liệt kê giọng có sẵn trên máy (chạy offline). Nếu danh sách trống — Windows: Settings → Time & language → Speech → thêm giọng English. macOS: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → tải giọng English."))),
       row(t("Tốc độ đọc"), rate, " ", rateLbl),
       row(t("Số thẻ flashcard mới mỗi lần"), daily),
       row(t("Sao lưu dữ liệu học"), h("a", { class: "btn", href: "/api/backup" }, t("Tải bản sao lưu (.sqlite)")), h("div", { class: "muted small" }, t("Bản sao cũng được giữ trong thư mục webapp/backups."))),

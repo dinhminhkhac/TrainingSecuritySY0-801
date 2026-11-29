@@ -189,6 +189,25 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(s, 200)
 
 
+class SearchFallbackTest(unittest.TestCase):
+    """Older SQLite (e.g. some macOS Python builds) has no FTS5 trigram -> LIKE fallback must still work."""
+
+    def test_fallback_search(self):
+        os.environ["STUDYHUB_NO_FTS"] = "1"
+        try:
+            idx = server.SearchIndex()
+        finally:
+            del os.environ["STUDYHUB_NO_FTS"]
+        self.assertFalse(idx.fts)
+        for q in ("phishing", "SIEM", "AI", "機密性"):
+            res = idx.search(q)
+            self.assertTrue(res, q)
+            self.assertTrue(any("[[" in r["snippet"] or q.lower() in r["title"].lower() for r in res), q)
+
+    def test_fts_used_when_available(self):
+        self.assertTrue(server.SearchIndex().fts)
+
+
 class TranslationCheckTest(unittest.TestCase):
     EN = "Four nines, 99.99 percent, allows about 52.6 minutes of downtime per year under the SLA."
 

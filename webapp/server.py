@@ -117,8 +117,17 @@ class SearchIndex:
     def __init__(self):
         self.con = sqlite3.connect(":memory:", check_same_thread=False)
         self.lock = threading.Lock()
-        self.con.execute("CREATE VIRTUAL TABLE idx USING fts5(kind UNINDEXED, ref UNINDEXED, title, body, "
-                         "tokenize='trigram')")
+        # FTS5 'trigram' needs SQLite >= 3.34 (older Python builds on macOS may lack it) -> plain table + LIKE fallback
+        self.fts = False
+        if not os.environ.get("STUDYHUB_NO_FTS"):
+            try:
+                self.con.execute("CREATE VIRTUAL TABLE idx USING fts5(kind UNINDEXED, ref UNINDEXED, title, body, "
+                                 "tokenize='trigram')")
+                self.fts = True
+            except sqlite3.OperationalError:
+                pass
+        if not self.fts:
+            self.con.execute("CREATE TABLE idx(kind TEXT, ref TEXT, title TEXT, body TEXT)")
         self.build()
 
     def build(self):
@@ -162,16 +171,25 @@ class SearchIndex:
         if not q:
             return []
         with self.lock:
-            if len(q) >= 3:
+            if self.fts and len(q) >= 3:
                 phrase = '"' + q.replace('"', '""') + '"'
                 cur = self.con.execute(
                     "SELECT kind, ref, title, snippet(idx, 3, '[[', ']]', ' … ', 18) FROM idx WHERE idx MATCH ? "
                     "ORDER BY bm25(idx, 0, 0, 10.0, 1.0) LIMIT ?", (phrase, limit))
-            else:  # trigram needs >=3 chars; fall back to LIKE for short (e.g. 2-letter acronyms, JP words)
-                like = "%" + q.replace("%", "").replace("_", "") + "%"
-                cur = self.con.execute("SELECT kind, ref, title, substr(body, 1, 160) FROM idx "
-                                       "WHERE title LIKE ? OR body LIKE ? LIMIT ?", (like, like, limit))
-            return [{"kind": k, "ref": r, "title": t, "snippet": s} for k, r, t, s in cur.fetchall()]
+                return [{"kind": k, "ref": r, "title": t, "snippet": s} for k, r, t, s in cur.fetchall()]
+            # short query (trigram needs >= 3 chars) or no FTS5: LIKE scan, title matches first
+            like = "%" + q.replace("%", "").replace("_", "") + "%"
+            cur = self.con.execute("SELECT kind, ref, title, body FROM idx WHERE title LIKE ? OR body LIKE ? "
+                                   "ORDER BY (title LIKE ?) DESC LIMIT ?", (like, like, like, limit))
+            return [{"kind": k, "ref": r, "title": t, "snippet": self._snippet(b, q)} for k, r, t, b in cur.fetchall()]
+
+    @staticmethod
+    def _snippet(body, q, width=70):
+        pos = body.lower().find(q.lower())
+        if pos < 0:
+            return body[:160]
+        a, b = max(0, pos - width), min(len(body), pos + len(q) + width)
+        return ("… " if a else "") + body[a:pos] + "[[" + body[pos:pos + len(q)] + "]]" + body[pos + len(q):b] + (" …" if b < len(body) else "")
 
 
 # ---------------- HTTP ----------------

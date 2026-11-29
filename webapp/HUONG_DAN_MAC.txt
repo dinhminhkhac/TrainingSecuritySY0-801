@@ -1,0 +1,44 @@
+SECURITY+ STUDY HUB — HƯỚNG DẪN TRÊN MACBOOK
+==============================================
+
+CÀI ĐẶT LẦN ĐẦU (chỉ làm 1 lần)
+  1. Copy file SecurityPlus_Mac.zip sang Mac (USB, AirDrop, OneDrive…).
+  2. Bấm đúp file zip để giải nén → được thư mục "SecurityPlus".
+     Nên chuyển thư mục này vào nơi cố định, ví dụ: Documents.
+  3. Mở thư mục SecurityPlus → webapp.
+  4. LẦN ĐẦU: chuột phải (hoặc Control + bấm) vào Start.command → chọn "Open"
+     → hộp thoại hỏi thì bấm "Open" lần nữa.
+     (macOS chặn file lấy từ nơi khác; chỉ cần làm vậy ở lần đầu.)
+  5. Nếu Mac chưa có Python 3: app sẽ báo và mở trang python.org.
+     Tải bản "macOS 64-bit universal installer", cài đặt (Continue → Install),
+     rồi làm lại bước 4.
+     (macOS cũng có thể tự hỏi cài "Command Line Tools" — bấm Install cũng được.)
+
+MỖI LẦN HỌC
+  - Bấm đúp Start.command → cửa sổ Terminal hiện ra, trình duyệt tự mở
+    http://127.0.0.1:8000
+  - Học xong: đóng cửa sổ Terminal (nếu hỏi "Terminate?" thì bấm Terminate).
+  - Mẹo: kéo Start.command vào Dock (bên phải vạch ngăn) để mở nhanh.
+
+CHUYỂN TIẾN ĐỘ HỌC TỪ PC WINDOWS SANG MAC
+  1. Trên PC: mở app → Cài đặt → "Tải bản sao lưu (.sqlite)".
+  2. Copy file .sqlite vừa tải sang Mac.
+  3. Trên Mac: mở app → Cài đặt → Khôi phục → chọn file → bấm "Khôi phục".
+  Từ đó MacBook là máy chính. Nếu sau này học lại trên PC, làm ngược lại.
+
+GIỌNG ĐỌC TIẾNG ANH (nút 🔊)
+  System Settings → Accessibility → Spoken Content → System voice
+  → Manage Voices… → English → tải 1 giọng (ví dụ Samantha, Alex).
+  Sau đó vào app → Cài đặt → chọn giọng → "Thử giọng".
+
+LỖI THƯỜNG GẶP
+  - "Start.command cannot be opened because it is from an unidentified developer"
+    → làm theo bước 4 (chuột phải → Open).
+  - "Permission denied" / bấm đúp mà không chạy:
+    mở Terminal, gõ:  chmod +x  (có dấu cách) rồi kéo file Start.command vào cửa sổ
+    Terminal, nhấn Enter. Sau đó bấm đúp lại.
+  - Trình duyệt báo không kết nối được: cửa sổ Terminal đã bị đóng → bấm Start.command lại.
+
+DỮ LIỆU
+  - Tiến độ học, ghi chú, flashcard: SecurityPlus/webapp/data/study.sqlite (chỉ trên máy này).
+  - App không cần Internet, chỉ máy này truy cập được (127.0.0.1).
