@@ -117,7 +117,8 @@ class ServerTest(unittest.TestCase):
         return r.status, r.getheader("Content-Type"), data
 
     def test_static_and_data(self):
-        for p in ("/", "/static/app.js", "/static/style.css", "/data/source.json", "/api/state", "/data/content/ch02.json"):
+        for p in ("/", "/static/app.js", "/static/i18n.js", "/static/style.css", "/data/source.json", "/api/state",
+                  "/data/content/ch02.json", "/data/translations/ch02.json"):
             s, _, _ = self.req("GET", p)
             self.assertEqual(s, 200, p)
 
@@ -186,6 +187,33 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(s, 400)
         s, _, _ = self.req("POST", "/api/restore", body=data, headers={"Content-Type": "application/octet-stream"})
         self.assertEqual(s, 200)
+
+
+class TranslationCheckTest(unittest.TestCase):
+    EN = "Four nines, 99.99 percent, allows about 52.6 minutes of downtime per year under the SLA."
+
+    def setUp(self):
+        import translate_tool
+        self.T = translate_tool
+
+    def test_good_line(self):
+        ja = "フォーナイン（99.99パーセント）では、SLAの下で年間約52.6分のダウンタイムが許容されます。"
+        vi = "Bốn số chín, 99,99 phần trăm, cho phép khoảng 52,6 phút ngừng hoạt động mỗi năm theo SLA."
+        self.assertEqual(self.T.check_line(self.EN, ja, vi), [])
+
+    def test_lost_number_and_acronym(self):
+        ja = "フォーナインでは、年間約52分のダウンタイムが許容されます。"
+        vi = "Bốn số chín cho phép khoảng 52,6 phút ngừng hoạt động mỗi năm theo SLA."
+        errs = " ".join(self.T.check_line(self.EN, ja, vi))
+        self.assertIn("ja lost numbers", errs)
+        self.assertIn("ja lost terms ['SLA']", errs)
+        self.assertIn("vi lost numbers", errs)
+
+    def test_not_japanese_and_missing(self):
+        errs = self.T.check_line(self.EN, self.EN, "")
+        self.assertIn("vi missing", errs)
+        errs = self.T.check_line(self.EN, self.EN, self.EN)
+        self.assertTrue(any("no Japanese" in e for e in errs))
 
 
 if __name__ == "__main__":

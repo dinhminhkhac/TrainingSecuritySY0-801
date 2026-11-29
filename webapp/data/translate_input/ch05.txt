@@ -1,0 +1,107 @@
+CHAPTER ch05: Social Engineering
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L049 | Social Engineering (OBJ. 2.5) ===
+   (Key Takeaways)
+[L049#1] Social engineering is a manipulative strategy where an attacker exploits human psychology, rather than technical vulnerabilities, to gain unauthorized access to systems, data, or physical spaces.
+[L049#2] Because these attacks target the human element, no software patch or hardware device can fully eliminate them; the single best defense is a well-trained, skeptical workforce that recognizes the attacks and knows how to respond.
+[L049#3] Social engineering attacks work by exploiting predictable motivational triggers, including authority, urgency, scarcity, social proof, fear, and familiarity.
+[L049#4] Impersonation is pretending to be another person, role, or trusted entity, while pretexting is the fabricated backstory that makes the impersonation believable; the two are tested together.
+[L049#5]   Phishing uses fraudulent email or digital communication, with targeted variants spear phishing (aimed at a specific individual or organization) and whaling (aimed at executives and senior leadership).
+[L049#6]   Smartphone-based phishing includes smishing (SMS text), vishing (voice calls/voicemail), and quishing (malicious QR codes).
+[L049#7] A deepfake is AI-generated synthetic audio, video, or images used to impersonate a trusted individual for fraud or manipulation, meaning seeing or hearing someone is no longer proof of identity.
+[L049#8] Physical social engineering attacks include tailgating and piggybacking, which involve following an authorized person through a controlled entry point, and shoulder surfing, which involves observing a screen, keyboard, or device to capture sensitive information.
+   (Exam Tips)
+[L049#10] All social engineering content falls under Objective 2.5: 'Given a scenario, analyze indicators of malicious activity.' Expect scenario questions that ask you to identify which specific attack or trigger is being described.
+[L049#11] Remember that social engineering targets people, not technology, so the best answer to defending against it is almost always user awareness training and verification, not a technical control.
+
+=== L050 | Motivational Triggers (OBJ. 2.5) ===
+   (Key Takeaways)
+[L050#1] Social engineers exploit six predictable psychological triggers to manipulate targets into compliance: authority, urgency, scarcity, social proof, fear, and familiarity.
+[L050#2] Authority leverages perceived power, so attackers pretending to be a CEO, IT director, auditor, or federal agent are obeyed without question; the IRS scam is a common example, though the IRS never calls and only sends physical mail notices.
+[L050#3] Urgency uses time pressure to bypass critical thinking, pushing a target to act before they can reason, such as an email warning an account will be suspended within 60 minutes unless the password is verified now.
+[L050#4] Scarcity creates pressure based on limited availability, such as a limited-time offer or a giveaway with only a few spots left, making the victim fear missing out and click before verifying.
+[L050#5] Social proof exploits the tendency to follow the behavior of others, using fake reviews, fake follower counts, and viral-looking posts; fake likes and shares on a cryptocurrency giveaway scam are a modern example.
+[L050#6] Fear weaponizes the threat of consequences through ransomware notes, fake virus scanners, sextortion emails, and fake law enforcement warnings; the attacker usually has nothing but the fear alone drives payment.
+[L050#7] Familiarity (also called likability) builds rapport so the target wants to help, since people trust and assist those they know or like; attackers are deliberately warm, friendly, and engaging.
+   (Exam Tips)
+[L050#9] The six triggers are not used in isolation; the most effective attacks stack two or three at once. The IRS scam combines authority and fear, and a whaling attack might combine authority, urgency, and familiarity.
+[L050#10] On scenario questions, match the described pressure to the right trigger: time pressure is urgency, limited availability is scarcity, 'everyone else is doing it' is social proof, and perceived power is authority.
+
+=== L051 | Impersonation (OBJ. 2.5) ===
+   (Key Takeaways)
+[L051#1] Impersonation is when an attacker pretends to be another person, role, or trusted entity in order to gain access or extract information, exploiting our tendency to trust people who appear to belong or claim a familiar role.
+[L051#2] Pretexting is the invented backstory or scenario an attacker creates to make their impersonation believable; impersonation is the costume and pretexting is the script, and the two almost always work together.
+[L051#3] A good pretext does three things: it explains who the attacker is, why they are reaching out right now, and why the target should help; the more specific and plausible these are, the more effective the attack.
+[L051#4] Skilled social engineers research targets in advance using LinkedIn, company websites, job postings, and news articles so they can name real employees, reference real projects, and use correct vendor names.
+[L051#5] Impersonation can occur over any channel: by phone (posing as a vendor or coworker), by email (spoofing the sender or using a lookalike domain), or in person (wearing a uniform to be escorted into a secure area).
+[L051#6] Defenses are a culture of verification (confirm unusual requests through a separate trusted channel before acting), clear information disclosure policies (limiting what may be shared by phone or email), and ongoing security awareness training.
+   (Exam Tips)
+[L051#8] Distinguish the terms: impersonation is the identity the attacker claims, and pretexting is the fabricated story that makes that identity convincing. Expect them tested together in scenario questions.
+[L051#9] When a scenario describes an urgent request from a supposed executive, the best response is out-of-band verification, such as hanging up and calling back using a number from the company directory.
+
+=== L052 | Phishing (OBJ. 2.5) ===
+   (Key Takeaways)
+[L052#1] Phishing is fraudulent email or digital communication designed to trick targets into revealing sensitive information, clicking malicious links, or opening weaponized attachments, and is the initial access vector in roughly one-third of all confirmed data breaches per the Verizon DBIR.
+[L052#2] Bulk phishing (also called commodity phishing) casts a wide net, sending huge volumes of generic emails impersonating trusted brands like Microsoft, Google, Amazon, FedEx, or a bank, relying on urgency or fear to drive clicks.
+[L052#3] Spear phishing is a targeted variant personalized to a specific individual or organization, often a smaller list of 10 to 100 people, referencing real coworkers, projects, or vendors, which makes it harder to spot and far more successful.
+[L052#4] Whaling is a form of spear phishing that targets high-profile individuals such as executives, board members, and senior leadership; it requires more research but offers an enormous payoff because executives can approve large wire transfers and access strategic information.
+[L052#5] Business Email Compromise (BEC) is when an attacker spoofs or takes over a real executive's email account to send instructions to employees, vendors, or customers; the FBI reports BEC has cost organizations more than 50 billion dollars worldwide through 2025.
+[L052#6] Defenses include a modern email security gateway, enforced multi-factor authentication, DMARC/DKIM/SPF on the email domain to prevent spoofing, regular phishing simulations with awareness training, and an easy one-button reporting process.
+   (Exam Tips)
+[L052#8] Know the hierarchy: phishing is broad and untargeted, spear phishing is personalized to a specific individual or organization, and whaling is spear phishing aimed specifically at executives and senior leadership.
+[L052#9] The wider the net, the lower the success rate but lower per-target effort; the narrower the target, the higher the effort and the higher the payoff. Use this trade-off to pick the right term in a scenario.
+[L052#10] DMARC, DKIM, and SPF are the email authentication controls that make it harder for attackers to spoof your sender domain; expect them as the best answer for anti-spoofing.
+
+=== L053 | Phishing with Smartphones (OBJ. 2.5) ===
+   (Key Takeaways)
+[L053#1] Smartphones are attractive phishing targets because they are always on, always carried, and their small screens make warning signs harder to spot than on a workstation; the three variants are smishing, vishing, and quishing.
+[L053#2] Smishing is phishing delivered through SMS text messages, luring victims to click a malicious link or call a fraudulent number; it is effective because people trust texts more than email and phones lack the security gateways used on desktop email. The package delivery scam is a common example.
+[L053#3] Vishing is voice phishing conducted over phone calls or voicemails, often using a spoofed caller ID; the live human voice carries authority and emotional pressure, and a common scenario is an attacker posing as a bank fraud agent to harvest a one-time passcode the victim reads aloud.
+[L053#4] Quishing is phishing that uses malicious QR codes to redirect victims to attacker-controlled sites and has exploded in popularity since 2023.
+[L053#5] Quishing bypasses email security gateways because the malicious URL is embedded inside an image the gateway cannot read; the email passes through, and the user scans the code on a personal phone outside corporate controls. Fake MFA-enrollment emails, parking violations, restaurant menus, and charging-station codes are common lures.
+[L053#6] Defenses use a layered approach: train users to be skeptical of texts, calls, and QR codes; never trust caller ID alone since spoofing is trivial; verify a QR code's destination URL before scanning; use mobile device management on company phones; and enforce phishing-resistant MFA such as FIDO2 hardware keys.
+   (Exam Tips)
+[L053#8] Match the delivery channel to the term: SMS text is smishing, a phone call or voicemail is vishing, and a QR code is quishing.
+[L053#9] Remember that quishing's key advantage is evading email security gateways because the URL is hidden inside an image, and that caller ID can always be spoofed, so it is never proof of identity.
+
+=== L054 | Deepfake (OBJ. 2.5) ===
+   (Key Takeaways)
+[L054#1] A deepfake is AI-generated synthetic audio, video, or images used to impersonate a trusted individual for fraud or manipulation; the name combines deep learning (the AI technique) with the word fake.
+[L054#2] Deepfakes are produced by training a machine learning model on real photos, videos, or audio of the target, then generating new content where the target appears to say or do things they never did, sometimes reacting in real time.
+[L054#3] There are three flavors: audio deepfakes (voice cloning), video deepfakes (a face speaking and reacting in real time), and image deepfakes (static synthetic photos); audio deepfakes are especially dangerous because as little as 30 seconds of source audio can produce a convincing voice clone.
+[L054#4] Deepfakes have voided the old advice to verify identity by calling or video-chatting someone, since seeing or hearing a person is no longer proof you are talking to them. Real-world cases include a roughly 25 million dollar Hong Kong loss from a fully deepfaked video conference and a 243,000 dollar loss from a cloned CEO voice; grandparent scams now use cloned grandchild voices.
+[L054#5] The best defenses are procedural rather than technological: out-of-band verification for high-value requests like wire transfers, credential resets, and access changes.
+[L054#6] Additional defenses include challenge-response procedures using shared secret phrases or rotating code words, employee training with real examples and tabletop exercises, treating deepfake detection tools as one layer in defense-in-depth, and reducing public exposure of executive audio and video used as source material.
+   (Exam Tips)
+[L054#8] If a scenario describes a video call or phone call that turns out to be fake, the answer is a deepfake, and the correct defense is procedural: out-of-band verification or a challenge-response code phrase, not a detection tool alone.
+[L054#9] Deepfake detection tools should be treated as one layer in a defense-in-depth strategy, never as a silver bullet; the human voice and face are no longer reliable proof of identity.
+
+=== L055 | Tailgating and Piggybacking (OBJ. 2.5) ===
+   (Key Takeaways)
+[L055#1] Tailgating is gaining unauthorized physical access by following an authorized person through a controlled entry point without that person's knowledge or consent; the attacker times their approach to slip through the door before it closes.
+[L055#2] Piggybacking is the closely related variant where the authorized person knowingly holds the door open for the attacker; the only difference between the two is whether the employee was aware they let the attacker in.
+[L055#3] Tailgating works best in busy environments like a crowded morning lobby or poorly designed slow-closing automated doors, and attackers dress to blend in with the local employee population to avoid suspicion.
+[L055#4] Piggybacking exploits the human instinct to be polite and helpful, typically using a delivery pretext where an attacker with hands full of boxes asks an employee to badge them in, making refusal feel rude.
+[L055#5] Once inside, an attacker can plug a rogue device into a network port, drop malicious USB drives on desks, photograph documents, install a hardware keylogger, or steal laptops; a publicized physical pen test gained access to over 80 percent of target buildings just by tailgating or piggybacking.
+[L055#6] Defenses are layered: access control vestibules (mantraps) that interlock two doors so only one person passes at a time, turnstiles or full-height gates that force individual authentication, training to challenge unfamiliar people, visible ID badges for everyone, cameras with guards at entry points, and an 'every badge, every time' culture.
+   (Exam Tips)
+[L055#8] The key distinction tested is intent: tailgating means the authorized employee is unaware the attacker followed them in, while piggybacking means the employee knowingly held the door open.
+[L055#9] An access control vestibule (mantrap) is the best physical control specifically called out for preventing tailgating, because the second door will not open until the first has closed, allowing only one person through at a time.
+
+=== L056 | Shoulder Surfing (OBJ. 2.5) ===
+   (Key Takeaways)
+[L056#1] Shoulder surfing is the act of observing a target's screen, keyboard, or device to capture credentials, PINs, or other sensitive information, and requires no technical skill from the attacker.
+[L056#2] Classic in-person shoulder surfing happens in public spaces like coffee shops, airport gates, trains, ATMs, point-of-sale terminals, and gas station card readers, where someone nearby watches you type a password or enter a PIN.
+[L056#3] Workplace shoulder surfing occurs in open-floor-plan or cubicle offices where a coworker, contractor, cleaner, or visitor glances at a monitor showing customer records, payroll, or strategic plans; it is an underestimated insider threat.
+[L056#4] Long-distance shoulder surfing uses high-powered telephoto lenses to read a screen from across the street, slow-motion smartphone video to capture a PIN sequence from twenty or thirty feet away, or compromised CCTV cameras to watch credential entry from anywhere in the world.
+[L056#5] Privacy filters are a primary defense: a thin polarizing film over a screen that narrows the viewing angle so anyone looking from the side sees only black, defeating the most common form of the attack inexpensively.
+[L056#6] Additional defenses include situational awareness training, shielded keypads or PIN pad shrouds, a clean desk policy, device hardening such as masked passwords and auto-lock timers that lock the screen after 30 to 60 seconds, and multi-factor authentication so a captured password alone is useless.
+   (Exam Tips)
+[L056#8] If a scenario describes a privacy filter or screen polarizing film, it is defending against shoulder surfing; this is the most commonly cited control for that attack.
+[L056#9] Multi-factor authentication is the backstop control, because even if a password is captured by shoulder surfing, the attacker still cannot log in without the second factor.
+
+=== L057 | Section Review ===
+[L057#0] What are the most important things you learned in this section?
+[L057#1] What concept or principle(s) are you unsure of?
+

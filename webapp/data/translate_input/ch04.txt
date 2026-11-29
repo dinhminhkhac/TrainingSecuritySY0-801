@@ -1,0 +1,237 @@
+CHAPTER ch04: Threat Vectors
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L033 | Threat Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L033#1] A threat vector is the means or pathway by which an attacker delivers a malicious payload, gains unauthorized access, or carries out an unwanted action against a system, network, or person. Examples include email, USB thumb drives, QR codes, and Bluetooth.
+[L033#2] Threat vectors are grouped into categories because each category has its own indicators of compromise and its own defensive controls; recognizing the category lets you predict the appropriate mitigation.
+[L033#3] This section maps to Domain 2 (Threats, Vulnerabilities, and Attacks), Objective 2.3, which requires you to describe threat vectors and sources.
+[L033#4] The threat vector categories covered are message-based, image-based, attachment-based, browser-based, network-based, remote access, endpoint-based, supply chain, external media, human-based, IoT, OT, physical, and signal-based.
+[L033#5]   Message-based: email, SMS, RCS, instant messaging, and collaboration tools like Slack, Teams, and Zoom chat.
+[L033#6]   Image-based: QR codes, embedded malicious content in image files, and fake CAPTCHA challenges.
+[L033#7]   Attachment-based: embedded Office macros, weaponized RTF files, and malicious PDF files.
+[L033#8]   Browser-based: malicious extensions, JavaScript attacks, password manager compromises, stolen cookies, and hijacked session tokens.
+[L033#9]   Network-based: infrastructure devices, virtualized devices, and stolen session keys.
+[L033#10]   Remote access: Remote Desktop Protocol, Virtual Network Computing (VNC), and virtual private networks.
+[L033#11]   Endpoint-based: mobile devices, workstations, servers, tablets, trusted devices, built-in tools, and living-off-the-land tools.
+[L033#12]   Supply chain: third-party providers, managed service providers, logistic providers, and SaaS providers.
+[L033#13]   External media: malicious USB drives and other removable media.
+[L033#14]   Human-based: impersonation, contractors, visitors, biometric attacks, and watering hole attacks.
+[L033#15]   IoT: smart cameras, sensors, and printers.
+[L033#16]   OT: industrial control systems and SCADA.
+[L033#17]   Physical: locks, doors, access vestibules, and access passes.
+[L033#18]   Signal-based: Bluetooth, radio frequency, and near-field communications.
+[L033#19] For each category, focus on three questions: how the attacker gets the payload in, what the attacker wants to do once inside, and what control belongs in front of that vector to prevent its exploitation.
+   (Exam Tips)
+[L033#21] On the exam, read a scenario and first classify the threat vector category (for example, message-based, supply chain, or signal-based), then select the control that matches that category.
+[L033#22] Memorize which specific technologies belong to each category, since questions often hinge on correctly placing an example such as a QR code (image-based) or a USB drive (external media) into its category.
+
+=== L034 | Message-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L034#1] Message-based vectors deliver attacks through messaging channels and are the most common entry point into modern organizations; the majority of breaches still begin with a phishing email or social engineering message reaching a human.
+[L034#2] There are five main message-based vectors: email, SMS, RCS, instant messaging, and collaboration tools.
+[L034#3]   Email is the original phishing channel and carries business email compromise (BEC), where an attacker takes over a real inbox to send fake invoices, and credential phishing kits that clone Microsoft 365 or Google Workspace login pages.
+[L034#4]   SMS phishing is called smishing; commonly spoofed senders include Amazon, the IRS, USPS, FedEx, UPS, and toll road systems. SMS is dangerous because small screens hide sender and URL details and SMS lacks email-grade spam filtering.
+[L034#5]   RCS is the modern successor to SMS, used on Android for years and added by Apple in iOS 18 in 2024. It supports images, branded sender logos, and inline buttons that let attackers build convincing fakes such as a verified-looking badge with a Pay Now button.
+[L034#6]   Instant messaging includes WhatsApp, Telegram, Signal, and Discord, which bypass corporate email security. The Lazarus Group uses fake-recruiter lures that move conversations to WhatsApp to deliver malicious files.
+[L034#7]   Collaboration tools include Microsoft Teams, Slack, Zoom, and Google Chat. Midnight Blizzard ran Teams phishing by renaming a compromised tenant to look like IT support and prompting MFA approvals.
+[L034#8] Users trust chat and collaboration platforms and click malicious links inside them more readily than the same links in email because they assume the platform is safe.
+[L034#9] Email defenses include SPF, DKIM, and DMARC for sender authentication, secure email gateways, and attachment sandboxing; SMS and RCS rely on user awareness training and carrier-level filtering.
+[L034#10] For instant messaging and collaboration tools, restrict who can message users from outside the tenant, block external file sharing where possible, and enable phishing-aware reporting buttons.
+   (Exam Tips)
+[L034#12] A scenario describing a phishing message, a malicious chat link, or a smishing text points to a message-based threat vector.
+[L034#13] Match the keyword to the term: smishing is SMS phishing, business email compromise is takeover of a legitimate inbox to send fraudulent invoices, and SPF, DKIM, and DMARC are the email sender authentication controls.
+
+=== L035 | Image-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L035#1] Image-based vectors use images as a delivery mechanism because they bypass many controls applied to text; a QR code on a physical flyer, for example, never passes through an email security gateway.
+[L035#2] There are three image-based vector types: QR codes, embedded content inside images, and CAPTCHA-based attacks.
+[L035#3]   A QR code is a two-dimensional barcode that encodes a URL; QR phishing is called quishing. Because the URL sits in an image, email gateways cannot inspect it, and the scan often loads on a personal phone lacking enterprise security agents.
+[L035#4]   Embedded content uses steganography to hide malicious code in pixel data or exploits image-rendering library vulnerabilities, such as Apple ImageIO bugs, which can achieve remote code execution merely from previewing an image with no click required.
+[L035#5]   CAPTCHA-based attacks include fake CAPTCHA pages hiding phishing kits and the ClickFix scam, which instructs the user to press Windows+R, then Ctrl+V, then Enter, running a malicious PowerShell command the page silently placed on the clipboard.
+[L035#6] The ClickFix or fake CAPTCHA technique is used to deploy information stealers like Lumma Stealer and remote access trojans against thousands of users monthly.
+[L035#7] Defenses for QR codes include training users to treat them as suspiciously as email links and using mobile threat defense that decodes and inspects QR contents before opening.
+[L035#8] For embedded content, keep operating systems and image-rendering libraries patched and detonate attachments in a sandbox; for CAPTCHA attacks, train users never to run keyboard shortcuts or paste commands at a website's request and use EDR to flag suspicious PowerShell chains.
+   (Exam Tips)
+[L035#10] A scenario involving a scanned QR code, a poisoned image attachment, or a fake human-verification challenge is an image-based vector.
+[L035#11] Know that quishing is QR-code phishing and that the ClickFix scam tricks users into pasting and running attacker PowerShell through fake human-verification prompts.
+
+=== L036 | Attachment-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L036#1] Attachment-based vectors carry the malicious payload inside a file attached to an email, chat message, or download, disguised as routine business files like invoices, resumes, or contracts.
+[L036#2] The three attachment types to know are embedded macros, Rich Text Format (RTF) documents, and Portable Document Format (PDF) files.
+[L036#3]   A macro is code, usually Visual Basic for Applications, inside an Office document that runs when the user clicks Enable Content; it carried Emotet, TrickBot, and Dridex. Microsoft began blocking internet-sourced macros by default in 2022, pushing attackers to hide documents in password-protected ZIPs, ISO files, or OneNote to bypass the Mark of the Web.
+[L036#4]   RTF is a Microsoft format that can embed objects and exploit Office parsing bugs; CVE-2017-11882 (Equation Editor) has been exploited for years, and APT28 and APT40 used RTF exploit builders like RoyalRoad against diplomatic and military targets.
+[L036#5]   PDFs become vectors three ways: an embedded link to a phishing site disguised as DocuSign or Adobe Sign, an embedded malicious JavaScript payload, or an exploit of the PDF reader itself such as the 2024 Foxit Reader vulnerabilities. PDFs are also used to carry QR codes as images.
+[L036#6] Defenses include a secure email gateway that detonates attachments in a sandbox and inspects their behavior, and blocking internet-sourced macros via Microsoft Group Policy.
+[L036#7] Strip risky file types like RTF, ISO, and password-protected archives at the gateway when business needs allow, keep Office, PDF readers, and operating systems patched since most exploits target known bugs, and train users to verify the sender before enabling content.
+   (Exam Tips)
+[L036#9] A scenario where a user receives a file, opens it, and is compromised indicates an attachment-based vector; the three key examples are macros, RTF files, and PDFs.
+[L036#10] Remember macros require the user to click Enable Content, and that blocking macros from internet-sourced documents via Group Policy is the primary macro control.
+
+=== L037 | Browser-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L037#1] The browser is the most-used application on most workstations and a massive attack surface because email, banking, line-of-business apps, and SaaS all run inside it.
+[L037#2] There are five browser-based vectors: extensions, JavaScript, password managers, cookies, and session tokens.
+[L037#3]   Extensions often request broad permissions to read and change all site data, letting a malicious one steal credentials, hijack sessions, or inject cryptominers; legitimate extensions can also be hijacked through the official update channel, as in the late-2024 Cyberhaven compromise.
+[L037#4]   JavaScript delivers drive-by downloads, cross-site scripting, browser-in-the-browser phishing, and web skimming (Magecart) that injects code into checkout pages to steal card numbers, as seen with British Airways and Ticketmaster.
+[L037#5]   Password managers can become a vector because compromising one yields every stored credential; the 2022 LastPass breach exfiltrated encrypted vaults, and infostealers like RedLine, Raccoon, and Lumma dump browser-saved credentials.
+[L037#6]   Cookies hold authentication state, so a stolen cookie can be as good as a password and lets an attacker bypass MFA by importing it; infostealers target cookie databases, as in the 2024 Snowflake-related breaches.
+[L037#7]   Session tokens are cryptographic credentials issued to a logged-in user (OAuth, OpenID Connect, SAML assertions); stealing one bypasses both the password and MFA, a technique central to the Midnight Blizzard attacks.
+[L037#8] Token theft is now a top identity threat, prompting Microsoft, Okta, and Google to roll out token binding and continuous access evaluation.
+[L037#9] Defenses include extension allowlisting via enterprise browser management, review of third-party JavaScript, enterprise password managers with strong master-password and breach detection, short cookie lifetimes with HttpOnly and Secure flags, and token binding tied to the originating device.
+[L037#10] A Content Security Policy and Subresource Integrity for third-party scripts help defend specifically against malicious JavaScript and web skimming.
+   (Exam Tips)
+[L037#12] A scenario about a malicious plug-in, a script-based exploit, a stolen vault, a hijacked cookie, or a reused session token is a browser-based vector.
+[L037#13] Remember that stealing a session token or an authentication cookie bypasses MFA because the attacker reuses an already-authenticated session rather than logging in fresh.
+
+=== L038 | Network-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L038#1] Network-based vectors target the underlying infrastructure; compromising one switch, router, or firewall can give an attacker visibility into or control over the traffic of hundreds or thousands of users.
+[L038#2] The three network-based subtypes are infrastructure devices, virtualized devices, and session keys.
+[L038#3]   Infrastructure devices include routers, switches, firewalls, load balancers, wireless controllers, and VPN concentrators; nation-state actors like Volt Typhoon and Salt Typhoon have lived inside Cisco, Fortinet, and Ivanti devices, with Salt Typhoon breaching US telecom providers. They are exposed because they often run end-of-life firmware and are not covered by EDR.
+[L038#4]   Virtualized devices include virtual machines, virtual switches, virtual firewalls, hypervisors, and container hosts; the 2023 ESXiArgs campaign exploited CVE-2021-21974 to encrypt VMs directly on unpatched VMware ESXi hosts, and Akira and Black Basta deployed rogue VMs to evade endpoint detection.
+[L038#5]   A session key is a cryptographic key established to encrypt a conversation, used by TLS, IPsec, SSH, and Kerberos; stealing one decrypts confidential traffic. Attackers extract Kerberos krbtgt keys to forge Golden Tickets, and the 2020 SolarWinds compromise involved stolen SAML signing keys to forge tokens.
+[L038#6] Forward secrecy in modern TLS matters because it prevents captured traffic from being decrypted later even if the key is obtained afterward.
+[L038#7] Defend infrastructure devices with dedicated admin networks, MFA on all device logins, prompt patching of edge appliances, and continuous configuration monitoring.
+[L038#8] Defend virtualized devices by patching hypervisors aggressively, isolating management interfaces from production traffic, and monitoring for unauthorized VM creation; protect session keys with hardware security modules, regular rotation of high-value keys like krbtgt, and detection of unusual ticket-granting activity.
+   (Exam Tips)
+[L038#10] A scenario about a vulnerable router, a compromised hypervisor, or stolen cryptographic keys is a network-based vector.
+[L038#11] Associate extraction of the Kerberos krbtgt key with Golden Ticket forgery and stolen SAML signing keys with forged federated tokens; these are classic session-key attacks.
+
+=== L039 | Remote Access Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L039#1] Remote access vectors are technologies that give an outsider a way into the enterprise network; weak credentials, missing patches, or misconfiguration let attackers walk in through the front door.
+[L039#2] The three remote access technologies to know are Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and virtual private networks (VPNs).
+[L039#3]   RDP provides a full graphical Windows session and is consistently a top initial access vector for ransomware; attackers find exposed RDP with Shodan or Censys and run credential stuffing. The BlueKeep vulnerability, CVE-2019-0708, allowed unauthenticated remote code execution against vulnerable RDP servers.
+[L039#4]   VNC is a cross-platform remote desktop protocol for Windows, Mac, and Linux; older versions often have weak or no default authentication, and tens of thousands of internet-exposed VNC instances run with no password, including industrial control systems.
+[L039#5]   VPNs encrypt traffic between a remote endpoint and the corporate network; appliance vulnerabilities in Pulse Secure, Fortinet FortiOS, Ivanti Connect Secure, Cisco AnyConnect, Citrix NetScaler, and SonicWall have been exploited at scale. Ivanti CVE-2023-46805 and CVE-2024-21887 were exploited before patches existed.
+[L039#6] Core defenses for the category: never expose remote access services to the internet without modern authentication, require MFA on every remote access path, and patch remote access infrastructure aggressively since these are top targets.
+[L039#7] Monitor for unusual login locations, impossible travel, and credential stuffing, and consider zero trust network access, which authenticates users to specific applications rather than to the entire network.
+[L039#8] RDP-specific defenses include never exposing RDP directly to the internet, requiring MFA, using a Remote Desktop Gateway, and restricting access by IP address.
+   (Exam Tips)
+[L039#10] A scenario where an attacker logs in from outside the network using a remote management protocol or a VPN appliance is a remote access vector.
+[L039#11] Zero trust network access is the best-answer modernization for legacy VPNs because it grants access to specific applications instead of the whole network after a single login.
+
+=== L040 | Endpoint-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L040#1] An endpoint is any device at the edge of the network that interacts with users or other systems; it is the first thing attackers touch after a phishing click or stolen credential, then they pivot, escalate, and move laterally.
+[L040#2] There are seven endpoint-based vectors: mobile devices, workstations, servers, tablets, trusted devices, built-in tools, and living-off-the-land tools.
+[L040#3]   Mobile devices can be compromised by spyware like Pegasus and Predator or by zero-click exploits, and they carry corporate email and credentials while mixing personal and work use.
+[L040#4]   Workstations (Windows, macOS, Linux laptops and desktops) are the most common endpoint for ransomware, infostealers, and remote access trojans, giving attackers a beachhead inside the network.
+[L040#5]   Servers host applications and data; the 2023 MOVEit Transfer exploitation by Cl0p hit more than 2,700 organizations through a single SQL injection bug.
+[L040#6]   Tablets blur the line between mobile and workstation, often run business apps and store credentials, but frequently lack the EDR coverage of a Windows laptop.
+[L040#7]   A trusted device is registered to a user's identity with relaxed authentication; enrolling an attacker-controlled device as trusted bypasses conditional access, as Midnight Blizzard did for persistence.
+[L040#8]   Built-in tools are the operating system's own toolset, such as PowerShell, Windows Management Instrumentation, scheduled tasks, and PsExec, which are signed and trusted and blend into normal admin activity.
+[L040#9]   Living-off-the-land tools (LOLBins or LOLBAS) abuse signed Microsoft binaries like certutil to download payloads, bitsadmin, mshta, regsvr32 to bypass allowlisting, and rundll32 to load DLLs; APT29 and APT41 are known for this tradecraft.
+[L040#10] Living-off-the-land techniques evade legacy antivirus because the abused binaries are digitally signed by the operating system vendor and not flagged as malicious.
+[L040#11] Defenses include EDR across every endpoint type, mobile device management to enforce baselines and revoke trust, application allowlisting to limit which binaries run, and PowerShell constrained language mode with script block logging.
+[L040#12] Monitor for suspicious use of built-in tools, such as certutil downloading from external URLs or rundll32 loading unusual DLLs.
+   (Exam Tips)
+[L040#14] A scenario about a compromised laptop, a misregistered device, or an attacker using PowerShell or certutil is an endpoint-based vector.
+[L040#15] Living-off-the-land (LOLBins) is the keyword for abusing legitimate signed binaries to evade detection; recognize certutil, regsvr32, rundll32, mshta, and bitsadmin as examples.
+
+=== L041 | Supply Chain Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L041#1] A supply chain attack compromises a trusted third party as a way into the real target, exploiting the trusted relationship rather than attacking the target directly.
+[L041#2] The four supply chain subtypes are third-party providers, managed service providers (MSPs), logistic providers, and SaaS providers.
+[L041#3]   Third-party providers are any vendor, contractor, integrator, or supplier with access; the 2013 Target breach began with phishing of an HVAC vendor and led to theft of over forty million customers' credit cards.
+[L041#4]   MSPs manage IT, security, or cloud services, so compromising one reaches dozens or hundreds of downstream customers. The 2021 Kaseya VSA attack by REvil pushed ransomware to roughly 1,500 customers; the 2020 SolarWinds Orion attack inserted the SUNBURST backdoor into an update installed by 18,000 customers; the 2023 3CX attack used a poisoned update.
+[L041#5]   Logistic providers handle shipping and delivery; the 2017 NotPetya attack spread from Ukrainian accounting software M.E.Doc and caused roughly 300 million dollars in damage to Maersk alone.
+[L041#6]   SaaS providers run shared cloud applications, so a breach exposes every customer at once. The 2023 MOVEit exploitation hit 2,700-plus organizations; the 2024 Snowflake-related breaches resulted from customers lacking MFA and infostealer-harvested credentials, not a Snowflake compromise.
+[L041#7] CISA and the NSA have repeatedly warned that MSPs and software vendors are top-tier supply chain targets for nation-state and organized crime actors.
+[L041#8] Defenses center on a third-party risk management program: inventory every vendor with access, tier them by risk, require contractual security controls and right-to-audit clauses, and monitor supplier breach notifications.
+[L041#9] For software supply chains, demand a software bill of materials, validate update integrity, and segment vendor management tools; for SaaS, enforce MFA on every tenant, log privileged actions, and use cloud security posture management.
+   (Exam Tips)
+[L041#11] A scenario about a compromised vendor, a poisoned software update, an MSP breach, or a SaaS-driven exposure is a supply chain vector.
+[L041#12] SolarWinds (SUNBURST), Kaseya, and 3CX are the canonical poisoned-update supply chain examples; associate a software bill of materials (SBOM) with software supply chain defense.
+
+=== L042 | External Media Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L042#1] External media vectors center on malicious USB devices, though the concepts apply to any removable media; the USB port has been an attack vector since the early 2000s and remains common because ports are everywhere and human curiosity persists.
+[L042#2] The main forms are classic malware-on-USB, BadUSB and HID-spoofing devices, USB drop attacks, malicious USB chargers and juice jacking, and data exfiltration via removable media.
+[L042#3]   Classic malware-on-USB stores malicious files that run when opened or via auto-run; Stuxnet (2010) crossed an air gap at Iran's Natanz facility on a USB drive, and in 2022 the FBI warned that FIN7 mailed USB drives disguised as gifts from Amazon and HHS.
+[L042#4]   BadUSB and HID-spoofing devices present as a keyboard (Human Interface Device) and type commands at superhuman speed to open PowerShell and download a payload; tools like the Hak5 Rubber Ducky, Bash Bunny, and OMG cable cost under a hundred dollars.
+[L042#5]   USB drop attacks (baiting) leave a labeled drive in a parking lot or lobby; University of Illinois research showed nearly half of dropped drives get plugged in.
+[L042#6]   Juice jacking modifies a public USB charging port to deliver malware or exfiltrate data; the FBI and FCC have warned about it, and a USB data blocker or charging from a wall outlet is the defense.
+[L042#7]   Data exfiltration via removable media turns a legitimate USB drive into a leak channel; Edward Snowden loaded gigabytes onto removable media to remove it from an NSA facility, and data loss prevention tools defend against this.
+[L042#8] A BadUSB device is dangerous specifically because the operating system recognizes it as a trusted keyboard rather than as storage, so it injects keystrokes without triggering storage-based controls.
+[L042#9] Defenses include disabling unneeded USB ports, using endpoint protection with device control to allow only approved hardware IDs, blocking automatic execution of removable media, and using DLP to restrict what can be copied.
+[L042#10] Train users never to plug in a USB device they did not personally purchase or receive from a trusted source, and physically lock or fill ports in highly sensitive environments.
+   (Exam Tips)
+[L042#12] A scenario where a user plugs in a found USB stick, receives a strange package containing a flash drive, or charges a phone at a public kiosk is an external media vector.
+[L042#13] Juice jacking is the keyword for malicious public charging ports (defense: USB data blocker), and BadUSB is the device that masquerades as a keyboard (HID) to inject keystrokes.
+
+=== L043 | Human-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L043#1] Human-based vectors exploit people rather than technology; humans are consistently the weakest link, and even strong technical controls fail when a person is convinced to click, open a door, share a password, or trust a stranger.
+[L043#2] The five human-based vectors are impersonation, contractor, visitor, biometric, and watering hole.
+[L043#3]   Impersonation is pretending to be a trusted person to make a victim act; the 2023 MGM Resorts breach started with Scattered Spider phoning the IT help desk posing as a real employee found via LinkedIn, gaining domain admin within hours.
+[L043#4]   Contractor vectors exploit legitimate access held by non-employees with weaker controls; defenses include strict offboarding, separate contractor identities, just-in-time access, and monitoring contractors at the same level as employees.
+[L043#5]   Visitor vectors exploit people entering the facility through tailgating (following an authorized employee through a badge door) or posing as delivery drivers or interviewees; defenses require signing in, escorting, visible visitor badges, and supervision.
+[L043#6]   Biometric vectors spoof or steal fingerprints, faces, or voices, such as lifting a fingerprint onto a silicone mold or AI voice cloning to authorize a wire transfer; a biometric can never be reset, which makes its theft especially dangerous.
+[L043#7]   Watering hole attacks compromise a website the target group is known to visit and wait for victims to come to them, as in the 2024 compromise of a regional accounting software vendor's site that harvested finance employees' credentials.
+[L043#8] Defenses are part technical and part procedural: strong identity verification with callback procedures at the help desk defeats impersonation, robust contractor onboarding and offboarding limits contractor risk, and a real visitor management program with escorted access defeats most visitor exploitation.
+[L043#9] Pair biometric authentication with a knowledge or device factor to reduce single-factor biometric spoofing, and use website monitoring plus modern web filtering to blunt watering hole attacks.
+   (Exam Tips)
+[L043#11] A scenario where an attacker pretends to be someone, abuses a contractor relationship, walks through a door behind an employee, spoofs a fingerprint or voice, or compromises a niche website is a human-based vector.
+[L043#12] Distinguish a watering hole attack (compromising a site the victims already trust and visit) from direct phishing; the keyword is a trusted, frequently visited website used to ambush a specific target group.
+
+=== L044 | IoT Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L044#1] IoT is the catch-all term for connected devices that are not traditional computers, such as cameras, sensors, printers, and smart appliances; they are attractive targets because they are cheap, under-patched, and barely monitored, often running default credentials and old protocols.
+[L044#2] The three IoT vector types are cameras, sensors, and printers.
+[L044#3]   IP cameras and DVRs are deployed by the millions; the 2016 Mirai botnet was built primarily from cameras and DVRs using default admin/admin credentials and took down Dyn DNS, and the 2022 Verkada breach exposed roughly 150,000 cameras via a single shared super-admin credential.
+[L044#4]   Sensors measure physical conditions and often communicate over weakly secured protocols like MQTT or CoAP without authentication or encryption, allowing attackers to read or spoof data and pivot to sensitive systems; Volt Typhoon pre-positioned inside US critical infrastructure sensor networks.
+[L044#5]   Printers store cached print jobs, hold scan-to-email or scan-to-folder credentials, and run full network stacks; many are internet-reachable, and vendors like HP, Lexmark, and Xerox have patched critical vulnerabilities including PrintNightmare-related issues.
+[L044#6] Compromised IoT devices serve as persistent footholds and pivot points and can be used for DDoS, surveillance, or credential harvesting.
+[L044#7] Defenses are consistent across the categories: never deploy a device with default credentials, segment IoT onto its own VLAN so one compromise does not reach corporate servers, and patch on a real schedule using vendor firmware updates.
+[L044#8] Monitor IoT traffic for anomalies such as a camera making outbound connections to unfamiliar destinations, and choose vendors that provide security updates throughout the device lifecycle.
+   (Exam Tips)
+[L044#10] A scenario about a compromised IP camera, a building automation sensor, or an exploited printer is an IoT vector.
+[L044#11] The two highest-yield IoT defenses to recognize are changing default credentials and network segmentation onto a dedicated IoT VLAN; the Mirai botnet is the classic default-credential example.
+
+=== L045 | OT Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L045#1] Operational technology (OT) is its own vector category because the consequences are uniquely severe; an OT failure can lose lives, pollute water, or disrupt power for an entire region, unlike an IT failure that causes data loss or downtime.
+[L045#2] OT is made up of industrial control systems (ICS) and Supervisory Control and Data Acquisition (SCADA) systems that run power plants, water treatment, pipelines, and factory floors.
+[L045#3]   ICS is the hardware and software that monitor and control industrial processes, including programmable logic controllers (PLCs), distributed control systems, and human-machine interfaces; Stuxnet targeted Siemens S7-300 PLCs at Natanz and destroyed roughly a thousand centrifuges while reporting normal readings.
+[L045#4]   SCADA refers to higher-level systems that monitor and supervise underlying ICS components across a wide area; the 2021 Oldsmar, Florida incident involved remote access to a TeamViewer-connected SCADA system and an attempt to raise sodium hydroxide a hundredfold before an operator reverted it.
+[L045#5] OT environments have unique challenges that turn ordinary issues into vectors: devices run ten to thirty years on unsupported operating systems like Windows XP or NT, cannot easily be patched without recertification, and use protocols like Modbus, DNP3, and PROFINET that often lack authentication entirely.
+[L045#6] Increasing connectivity for remote monitoring has eroded the isolation OT was designed for, making OT networks reachable from corporate IT, the cloud, and sometimes the internet; Volt Typhoon pre-positioned in US water, energy, and transportation OT, and in 2024 Iranian actors compromised internet-exposed Unitronics PLCs at US water utilities via default credentials.
+[L045#7] Defenses require a different mindset: segment OT from IT with firewalls and screened subnets, allowlist engineering workstations, monitor with passive intrusion detection built for industrial protocols, replace legacy default credentials, disable internet-exposed remote access, keep offline PLC backups, and rehearse incident response that includes safe physical shutdown and recovery.
+   (Exam Tips)
+[L045#9] A scenario about a power grid attack, a water utility intrusion, a manufacturing PLC compromise, or a pipeline disruption is an OT threat vector.
+[L045#10] Remember ICS components (PLCs, DCS, HMIs) versus SCADA (the wide-area supervisory layer), and that industrial protocols like Modbus and DNP3 were designed without authentication for isolated networks.
+
+=== L046 | Physical Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L046#1] Physical vectors are the bridge between the physical and digital worlds; every system sits in a building behind physical controls, and a successful physical breach often makes a digital breach trivial.
+[L046#2] The three common physical vectors are lock and key, access vestibule, and access passes.
+[L046#3]   Mechanical locks can be defeated by lock picking, shimming, bumping, impressioning, or key cloning; researchers 3D-printed working TSA master keys from a photograph, and key control failures occur when a contractor keeps a key. Defenses include high-quality locks, strong key control, restricted keyways, and rekeying after loss or turnover.
+[L046#4]   An access vestibule (formerly a mantrap) is a two-door enclosure that locks the first door before the second opens to defeat tailgating; it can be bypassed by forcing doors, social engineering, or using a side door or loading dock, so defenses require strong door hardware and anti-tailgating sensors that detect a second person.
+[L046#5]   Access passes include badges, smart cards, and proximity tokens; legacy HID 125 kHz Prox cards can be cloned in seconds with a Proxmark, RFID skimmers read badges from feet away, and the Flipper Zero can clone certain cards. Defenses include cloning-resistant credentials like HID iCLASS SE or Seos, badge plus PIN or biometric, and prompt revocation of lost or terminated-employee badges.
+[L046#6] Tailgating is following an authorized person through a controlled door, while piggybacking refers to an employee being socially engineered into holding the door open for a stranger; both defeat door-based access controls.
+[L046#7] Broad defenses use defense in depth: strong perimeter controls, layered locks and cameras, separation of public and restricted areas, escorted visitor procedures, and physical security awareness training, combined with network access control on every wall jack so an intruder who plugs in a laptop is not automatically granted network access.
+   (Exam Tips)
+[L046#9] A scenario about a picked lock, a tailgated entry, a cloned proximity card, or a Flipper Zero attacking a badge reader is a physical vector.
+[L046#10] An access vestibule (mantrap) is the best-answer control against tailgating, and network access control on wall jacks prevents an intruder's plugged-in device from joining the corporate network.
+
+=== L047 | Signal-based Vectors (OBJ. 2.3) ===
+   (Key Takeaways)
+[L047#1] Signal-based vectors are the wireless paths an attacker uses to reach a device or network without plugging in a cable; tools like the Flipper Zero and HackRF have dramatically lowered the bar for attackers.
+[L047#2] The three signal-based vectors are Bluetooth, radio frequency (RF), and near-field communications (NFC).
+[L047#3]   Bluetooth is a short-range protocol for headsets, keyboards, smart locks, and more; an attacker who manipulates pairing can intercept, inject, or take over a device. BlueBorne (2017) allowed takeover with no user interaction, KNOB weakens Bluetooth Classic encryption, and BlueDucky exploits CVE-2023-45866 to inject keystrokes into unpatched devices without a pairing prompt.
+[L047#4]   RF is the broader wireless category including Wi-Fi, Zigbee, Z-Wave, LoRa, cellular, satellite, and proprietary protocols; attacks include eavesdropping, jamming, replay, and rolling-code defeats using tools like the Flipper Zero, HackRF One, and YARD Stick One. GPS spoofing has misled drones and ships, and the 2022 Viasat KA-SAT attack disrupted satellite internet across Europe.
+[L047#5]   NFC is an extremely short-range protocol (about 1-2 inches) behind contactless payments, transit cards, and access badges; NFC relay attacks extend the effective range, as in the 2023 NGate campaign that relayed contactless cards through Android malware to distant point-of-sale terminals.
+[L047#6] Bluetooth defenses include keeping operating systems and firmware patched, disabling Bluetooth when not needed, and avoiding pairing in public places.
+[L047#7] RF defenses use protocols with strong authentication and replay protection such as rolling-code or challenge-response designs, plus RF detection systems in sensitive facilities; NFC defenses rely on cryptographic transaction tokens, mobile wallets requiring biometric confirmation, and badge systems using strong mutual authentication.
+[L047#8] Basic physical protections apply across signal-based vectors, including a Faraday pouch for car keys to defeat key fob relay attacks and an RFID-blocking sleeve for badges and credit cards to defeat skimming.
+   (Exam Tips)
+[L047#10] A scenario involving a Bluetooth-paired peripheral, a cloned key fob, an RF jamming attack, or a contactless payment relay is a signal-based vector.
+[L047#11] Match the range to the technology: NFC is the shortest range (1-2 inches) and is defended by relay-resistant cryptographic tokens, while a Faraday pouch defeats RF key fob relay attacks.
+
+=== L048 | Section Review ===
+[L048#0] What are the most important things you learned in this section?
+[L048#1] What concept or principle(s) are you unsure of?
+

@@ -1,0 +1,720 @@
+{
+ "chapter": "ch18",
+ "lessons": [
+  {
+   "lesson_id": "L192",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脆弱性とは、システム内に存在する、脅威アクターが悪用しうるあらゆる弱点・欠陥・ギャップのことです。脆弱性は、ハードウェア、ソフトウェア、設定、プロセス、人、あるいはシステムが依存するプロトコルに存在し得ます。",
+     "vi": "Lỗ hổng bảo mật (vulnerability) là bất kỳ điểm yếu, sai sót hoặc khoảng hở nào trong hệ thống mà tác nhân đe dọa có thể khai thác. Lỗ hổng có thể tồn tại trong phần cứng, phần mềm, cấu hình, quy trình, con người, hoặc các giao thức mà hệ thống phụ thuộc vào."
+    },
+    {
+     "i": 2,
+     "ja": "脆弱性が現実の侵害になるのは、脅威アクターがそれを実際に機能するエクスプロイトと組み合わせたときだけです。防御側の役割は、先に弱点を見つけ、ビジネス上の状況に基づいて修正・緩和、またはリスクを受容することです。",
+     "vi": "Một lỗ hổng chỉ trở thành vụ xâm phạm thực tế khi tác nhân đe dọa kết hợp nó với một exploit hoạt động được. Nhiệm vụ của bên phòng thủ là tìm ra điểm yếu trước, rồi sửa, giảm thiểu hoặc chấp nhận rủi ro dựa trên bối cảnh kinh doanh."
+    },
+    {
+     "i": 3,
+     "ja": "Objective 2.4 では、脆弱性の種類と攻撃対象領域（attack surface）を説明できることが求められ、Domain 2: Threats, Vulnerabilities, and Attacks に属します。",
+     "vi": "Objective 2.4 yêu cầu bạn giải thích các loại lỗ hổng và bề mặt tấn công (attack surface), thuộc Domain 2: Threats, Vulnerabilities, and Attacks."
+    },
+    {
+     "i": 4,
+     "ja": "脆弱性は、このセクションで扱う主要なカテゴリに分類され、それぞれが異なる攻撃対象領域を表します。",
+     "vi": "Các lỗ hổng được chia thành những danh mục chính được đề cập trong phần này, mỗi danh mục đại diện cho một bề mặt tấn công riêng biệt."
+    },
+    {
+     "i": 5,
+     "ja": "  レガシーシステムとローグシステム",
+     "vi": "  Hệ thống legacy (cũ) và rogue (trái phép)"
+    },
+    {
+     "i": 6,
+     "ja": "  設定の脆弱性",
+     "vi": "  Lỗ hổng cấu hình"
+    },
+    {
+     "i": 7,
+     "ja": "  アプリケーションの脆弱性",
+     "vi": "  Lỗ hổng ứng dụng"
+    },
+    {
+     "i": 8,
+     "ja": "  コードの脆弱性",
+     "vi": "  Lỗ hổng mã nguồn"
+    },
+    {
+     "i": 9,
+     "ja": "  オペレーティングシステムと仮想化の脆弱性",
+     "vi": "  Lỗ hổng hệ điều hành và ảo hóa"
+    },
+    {
+     "i": 10,
+     "ja": "  暗号の脆弱性",
+     "vi": "  Lỗ hổng mật mã"
+    },
+    {
+     "i": 11,
+     "ja": "  ゼロデイ脆弱性",
+     "vi": "  Lỗ hổng zero-day"
+    },
+    {
+     "i": 12,
+     "ja": "  認証情報とIDプロバイダーの脆弱性",
+     "vi": "  Lỗ hổng thông tin xác thực và nhà cung cấp danh tính (identity provider)"
+    },
+    {
+     "i": 13,
+     "ja": "  ワイヤレスの脆弱性",
+     "vi": "  Lỗ hổng không dây"
+    },
+    {
+     "i": 14,
+     "ja": "  モバイルの脆弱性",
+     "vi": "  Lỗ hổng thiết bị di động"
+    },
+    {
+     "i": 15,
+     "ja": "  大規模言語モデル（LLM）の脆弱性",
+     "vi": "  Lỗ hổng mô hình ngôn ngữ lớn (LLM)"
+    },
+    {
+     "i": 17,
+     "ja": "脆弱性は弱点であり、エクスプロイトはそれを突く手法であることを覚えておきましょう。この2つの用語は別物であり、セットで頻繁に出題されます。",
+     "vi": "Hãy nhớ rằng lỗ hổng là một điểm yếu, còn exploit là kỹ thuật tận dụng điểm yếu đó; hai thuật ngữ này khác nhau và thường được hỏi cùng nhau."
+    },
+    {
+     "i": 18,
+     "ja": "Objective 2.4 は脆弱性の種類と攻撃対象領域を特定・分類することに関するものなので、記述された弱点を正しいカテゴリに対応付けられるようにしておきましょう。",
+     "vi": "Objective 2.4 nói về việc xác định và phân loại các loại lỗ hổng và bề mặt tấn công, vì vậy hãy biết ghép một điểm yếu được mô tả với đúng danh mục của nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L193",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "レガシーシステムとローグシステムとは、サポート終了で古すぎる、管理されていない、あるいは承認されたことがないといった理由で、適切なITライフサイクル管理の外にあるデバイスやソフトウェアです。これらは攻撃者に悪用される死角を生み出します。",
+     "vi": "Hệ thống legacy và rogue là các thiết bị và phần mềm nằm ngoài quản lý vòng đời IT đúng đắn, vì quá cũ để được hỗ trợ, không được quản lý hoặc chưa bao giờ được cấp phép. Chúng tạo ra các điểm mù mà kẻ tấn công khai thác."
+    },
+    {
+     "i": 2,
+     "ja": "知っておくべきレガシーシステムとローグシステムのカテゴリは6つあります。",
+     "vi": "Có sáu loại hệ thống legacy và rogue cần biết."
+    },
+    {
+     "i": 3,
+     "ja": "  サポート終了製品（Unsupported products）：ベンダーがサポートを終了したハードウェアまたはソフトウェアで、セキュリティパッチ、バグ修正、技術サポートが提供されなくなります（例：Windows Server 2012/2012 R2 は 2023年10月にサポート終了）。",
+     "vi": "  Sản phẩm không còn được hỗ trợ (Unsupported products): phần cứng hoặc phần mềm mà nhà cung cấp đã ngừng hỗ trợ, nên không còn bản vá bảo mật, sửa lỗi hay hỗ trợ kỹ thuật (ví dụ: Windows Server 2012/2012 R2 hết hỗ trợ vào tháng 10 năm 2023)."
+    },
+    {
+     "i": 4,
+     "ja": "  パッチ未適用システム（Unpatched systems）：ベンダーのサポートは続いているものの、提供されているパッチが適用されておらず、修正可能な既知の欠陥が露出したままの状態です。",
+     "vi": "  Hệ thống chưa vá (Unpatched systems): vẫn được nhà cung cấp hỗ trợ, nhưng các bản vá có sẵn chưa được áp dụng, khiến một lỗi đã biết và có thể sửa được vẫn bị phơi bày."
+    },
+    {
+     "i": 5,
+     "ja": "  陳腐化したシステム（Obsolete systems）：まだ動作していても、機能的により新しい代替品に置き換えられており、最新のセキュリティツールや暗号化を実行できないことがよくあります。",
+     "vi": "  Hệ thống lỗi thời (Obsolete systems): về mặt chức năng đã được thay thế bằng giải pháp mới hơn dù vẫn còn hoạt động, và thường không thể chạy các công cụ bảo mật hiện đại hay mã hóa."
+    },
+    {
+     "i": 6,
+     "ja": "  管理対象外システム（Unmanaged systems）：ネットワークに接続されているものの、パッチ管理、EDR、脆弱性スキャンに登録されておらず、セキュリティチームから見えない状態です。",
+     "vi": "  Hệ thống không được quản lý (Unmanaged systems): được kết nối vào mạng nhưng chưa đăng ký vào quản lý bản vá, EDR hoặc quét lỗ hổng, nên đội bảo mật không nhìn thấy."
+    },
+    {
+     "i": 7,
+     "ja": "  ローグデバイス（Rogue devices）：許可なくネットワークに接続されたハードウェアで、通常のオンボーディング統制を回避しています。",
+     "vi": "  Thiết bị rogue (Rogue devices): phần cứng được kết nối vào mạng mà không có sự cho phép, bỏ qua các biện pháp kiểm soát onboarding thông thường."
+    },
+    {
+     "i": 8,
+     "ja": "  シャドーIT（Shadow IT）：IT部門の認識や承認なしに業務で使用されるテクノロジー、ソフトウェア、クラウドサービスで、DLP、アクセスレビュー、ベースライン、オフボーディングを回避します。",
+     "vi": "  Shadow IT: công nghệ, phần mềm hoặc dịch vụ đám mây được dùng cho công việc mà bộ phận IT không biết hoặc không phê duyệt, bỏ qua DLP, rà soát quyền truy cập, baseline và offboarding."
+    },
+    {
+     "i": 9,
+     "ja": "パッチ未適用システムがサポート終了システムと異なるのは、修正は存在するのにインストールされていない点です。MOVEit Transfer の侵害（2023年）と Ivanti Connect Secure の脆弱性（2024年）では、公開されたパッチを迅速に適用しなかったために組織が侵害されました。",
+     "vi": "Hệ thống chưa vá khác với hệ thống không còn được hỗ trợ ở chỗ bản sửa lỗi đã tồn tại nhưng chưa được cài đặt. Vụ xâm phạm MOVEit Transfer (2023) và các lỗ hổng Ivanti Connect Secure (2024) cho thấy các tổ chức bị tấn công vì không áp dụng nhanh các bản vá đã phát hành."
+    },
+    {
+     "i": 10,
+     "ja": "緩和策には、正確な資産インベントリの維持、不正なデバイスをブロックするネットワークアクセス制御の導入、ローグデバイスの検出の実施、承認手順が簡単なシャドーITポリシーの明確な設定、およびネットワークセグメンテーションによるレガシーシステムの隔離（影響範囲の限定）があります。",
+     "vi": "Các biện pháp giảm thiểu gồm duy trì kho tài sản chính xác, triển khai kiểm soát truy cập mạng (network access control) để chặn thiết bị trái phép, thực hiện phát hiện thiết bị rogue, đặt chính sách shadow IT rõ ràng với quy trình phê duyệt dễ dàng, và cô lập hệ thống legacy bằng phân đoạn mạng để hạn chế phạm vi ảnh hưởng (blast radius)."
+    },
+    {
+     "i": 12,
+     "ja": "6つのカテゴリの正確な違いを理解しておきましょう。Unsupported はベンダーがもうパッチを提供しないこと、unpatched はパッチはあるが適用されていないこと、obsolete は機能的に置き換えられたこと、unmanaged はエンタープライズツールの管理下にないことを意味します。",
+     "vi": "Hãy nắm rõ sự khác biệt chính xác giữa sáu loại. Unsupported nghĩa là nhà cung cấp không còn phát hành bản vá, còn unpatched nghĩa là bản vá có sẵn nhưng chưa được áp dụng; obsolete nghĩa là đã được thay thế về mặt chức năng; unmanaged nghĩa là không nằm dưới các công cụ doanh nghiệp."
+    },
+    {
+     "i": 13,
+     "ja": "従業員がIT部門の承認なしにクラウドやSaaSツールを使用している場面が出題された場合の答えはシャドーITです。許可されていないデバイスがネットワークに物理的に接続された場合はローグデバイスです。",
+     "vi": "Nếu câu hỏi mô tả nhân viên dùng công cụ đám mây hoặc SaaS mà không có sự phê duyệt của IT, đáp án là shadow IT; một thiết bị trái phép được cắm vật lý vào mạng là rogue device."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L194",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "設定の脆弱性は、基盤となるコードの欠陥ではなく、システムのセットアップや展開の方法に起因します。通常は人為的ミスやデフォルト設定のままにすることで生じるため、非常に予防しやすいものでもあります。",
+     "vi": "Lỗ hổng cấu hình xuất phát từ cách hệ thống được thiết lập và triển khai, chứ không phải từ lỗi trong mã nguồn bên dưới. Chúng thường do lỗi của con người hoặc để nguyên cài đặt mặc định, điều này cũng khiến chúng rất dễ phòng ngừa."
+    },
+    {
+     "i": 2,
+     "ja": "設定の脆弱性には4つのカテゴリがあります。",
+     "vi": "Có bốn loại lỗ hổng cấu hình."
+    },
+    {
+     "i": 3,
+     "ja": "  オープンポートとサービス：ネットワークに公開されたオープンポートはすべて侵入口になり得ます（例：ポート 3389 で開放されたままのリモートデスクトッププロトコル（RDP））。",
+     "vi": "  Cổng và dịch vụ đang mở: mỗi cổng mở và lộ ra mạng đều là một điểm xâm nhập tiềm năng, chẳng hạn Remote Desktop Protocol (RDP) bị để mở trên cổng 3389."
+    },
+    {
+     "i": 4,
+     "ja": "  設定ミス（Misconfiguration）：セキュリティ上最適に調整されていないあらゆる設定。デフォルトの認証情報、過度に許可的な共有、弱い暗号化設定、不要な管理者権限、本番環境で有効のままのデバッグモードなどを含みます。",
+     "vi": "  Cấu hình sai (Misconfiguration): bất kỳ thiết lập nào chưa được tinh chỉnh tối ưu về bảo mật, bao gồm thông tin xác thực mặc định, thư mục chia sẻ quá dễ dãi, cài đặt mã hóa yếu, quyền quản trị không cần thiết và chế độ debug còn bật trong môi trường production."
+    },
+    {
+     "i": 5,
+     "ja": "  公開リポジトリの露出：開発者が API キー、接続文字列、AWS 認証情報などのシークレットを誤ってコミットしてしまう公開コードリポジトリ（GitHub、GitLab、Bitbucket）。",
+     "vi": "  Kho mã công khai bị lộ: các kho mã công khai (GitHub, GitLab, Bitbucket) nơi nhà phát triển vô tình commit các bí mật như API key, chuỗi kết nối và thông tin xác thực AWS."
+    },
+    {
+     "i": 6,
+     "ja": "  公開オブジェクトストレージの露出：誤って一般公開されたままになっているクラウドストレージバケット（Amazon S3、Azure Blob Storage、Google Cloud Storage）。",
+     "vi": "  Object storage công khai bị lộ: các bucket lưu trữ đám mây (Amazon S3, Azure Blob Storage, Google Cloud Storage) vô tình bị để công khai."
+    },
+    {
+     "i": 7,
+     "ja": "Capital One の侵害（2019年）は、AWS 上の Web アプリケーションファイアウォールの設定ミスが原因で、1億件を超える顧客レコードが露出したもので、小さな設定ミスが甚大な結果をもたらし得ることを示しています。",
+     "vi": "Vụ xâm phạm Capital One (2019) do tường lửa ứng dụng web (web application firewall) trên AWS bị cấu hình sai, làm lộ hơn 100 triệu bản ghi khách hàng, minh họa việc một lỗi cấu hình nhỏ có thể gây hậu quả rất lớn."
+    },
+    {
+     "i": 8,
+     "ja": "シークレットが公開リポジトリにコミットされたら、自動化されたボットが数分以内にそれをスクレイピングしたと想定しなければならないため、露出したシークレットはすべて直ちにローテーションする必要があります。",
+     "vi": "Một khi bí mật đã được commit lên kho công khai, bạn phải giả định rằng các bot tự động đã thu thập nó trong vòng vài phút, vì vậy mọi bí mật bị lộ phải được xoay vòng (rotate) ngay lập tức."
+    },
+    {
+     "i": 9,
+     "ja": "緩和策には、セキュアなベースライン構成の確立、Ansible や Puppet などのツールや infrastructure as code による適用の自動化、定期的な構成監査と脆弱性スキャンの実施、シークレットスキャンとクラウドセキュリティ態勢管理（CSPM）のパイプラインへの統合、そして安全な設定に関する担当者のトレーニングがあります。",
+     "vi": "Các biện pháp giảm thiểu gồm thiết lập cấu hình baseline an toàn, tự động hóa việc thực thi bằng các công cụ như Ansible hoặc Puppet hay infrastructure as code, chạy kiểm toán cấu hình và quét lỗ hổng định kỳ, tích hợp quét bí mật (secrets scanning) và quản lý tư thế bảo mật đám mây (cloud security posture management) vào pipeline, và đào tạo nhân viên về cấu hình an toàn."
+    },
+    {
+     "i": 11,
+     "ja": "設定の脆弱性はソフトウェア自体の欠陥ではなく、展開時の選択の結果です。これが試験におけるコードの脆弱性との重要な違いです。",
+     "vi": "Lỗ hổng cấu hình không phải là lỗi của chính phần mềm; chúng là kết quả của các lựa chọn khi triển khai, đây là điểm khác biệt then chốt so với lỗ hổng mã nguồn trong kỳ thi."
+    },
+    {
+     "i": 12,
+     "ja": "デフォルトのユーザー名とパスワード、不要なオープンポート、公開された S3 バケット、公開リポジトリ内のシークレットは、いずれも典型的な設定ミスの要因です。対策はセキュアなベースライン、デフォルトでプライベートなストレージ、継続的な態勢管理です。",
+     "vi": "Tên người dùng và mật khẩu mặc định, cổng mở không cần thiết, S3 bucket công khai và bí mật trong kho công khai đều là các nguyên nhân cấu hình sai kinh điển; cách khắc phục là baseline an toàn, lưu trữ mặc định ở chế độ riêng tư và quản lý tư thế bảo mật liên tục."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L195",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アプリケーションの脆弱性とは、アプリケーションがデータを処理する方法、並行処理を扱う方法、外部からの入力や更新を信頼する方法における弱点です。主な2つのタイプは、競合状態（race condition）と悪意のあるアップデート攻撃です。",
+     "vi": "Lỗ hổng ứng dụng là các điểm yếu trong cách ứng dụng xử lý dữ liệu, xử lý các thao tác đồng thời, hoặc tin tưởng đầu vào và bản cập nhật từ bên ngoài. Hai loại chính là race condition và tấn công cập nhật độc hại."
+    },
+    {
+     "i": 2,
+     "ja": "競合状態（race condition）は、操作の結果がイベントの正確なタイミングや順序に依存する場合に発生し、攻撃者はリソースがチェックされてから使用されるまでの間隙を悪用できます。",
+     "vi": "Race condition xảy ra khi kết quả của một thao tác phụ thuộc vào thời điểm hoặc thứ tự chính xác của các sự kiện, cho phép kẻ tấn công khai thác khoảng hở giữa lúc tài nguyên được kiểm tra và lúc nó được sử dụng."
+    },
+    {
+     "i": 3,
+     "ja": "  Time-of-check（TOC）は、アプリケーションがリソースの状態を確認する瞬間です（例：アカウントに十分な資金があるかを確認する）。",
+     "vi": "  Time-of-check (TOC) là thời điểm ứng dụng xác minh trạng thái của một tài nguyên, chẳng hạn kiểm tra xem tài khoản có đủ tiền hay không."
+    },
+    {
+     "i": 4,
+     "ja": "  Time-of-use（TOU）は、アプリケーションが実際にそのリソースを使用する瞬間です（例：送金を実行する）。",
+     "vi": "  Time-of-use (TOU) là thời điểm ứng dụng thực sự sử dụng tài nguyên đó, chẳng hạn thực hiện chuyển tiền."
+    },
+    {
+     "i": 5,
+     "ja": "TOC と TOU の間の時間枠にトランザクションを割り込ませることで、攻撃者はアプリケーションに古い状態に基づいて動作させることができます。この手法は口座の資金を引き出したり、ファイル権限を回避したりするのに使われてきました。Dirty COW という Linux カーネルの脆弱性は、コピーオンライトの競合状態を悪用して権限昇格を行いました。",
+     "vi": "Bằng cách chèn một giao dịch vào khoảng thời gian giữa TOC và TOU, kẻ tấn công có thể khiến ứng dụng hành động dựa trên trạng thái đã lỗi thời; kỹ thuật này đã được dùng để rút sạch tài khoản và vượt qua quyền truy cập tệp. Lỗ hổng nhân Linux Dirty COW đã khai thác một race condition copy-on-write để leo thang đặc quyền."
+    },
+    {
+     "i": 6,
+     "ja": "競合状態は、リソースがチェックされた時点から使用される時点までロックする、mutex、セマフォ、アトミック操作などの適切な同期制御で防止し、コードレビューと並行処理テストで補強します。",
+     "vi": "Race condition được ngăn chặn bằng các cơ chế đồng bộ hóa phù hợp như mutex, semaphore và thao tác nguyên tử (atomic) khóa tài nguyên từ lúc nó được kiểm tra cho đến lúc nó được sử dụng, được hỗ trợ bởi việc rà soát mã và kiểm thử đồng thời (concurrency testing)."
+    },
+    {
+     "i": 7,
+     "ja": "悪意のあるアップデート攻撃とは、脅威アクターが正規のソフトウェア更新チャネルを侵害し、アップデートをインストールするすべての人にマルウェアを配布する攻撃で、ユーザーが更新メカニズムに寄せる信頼を悪用します。SolarWinds Orion の侵害（Sunburst バックドア、APT29、2020年12月）は約18,000の組織に影響を与え、3CX（2023年）と XZ Utils（2024年）のインシデントも同様です。",
+     "vi": "Tấn công cập nhật độc hại là khi tác nhân đe dọa xâm phạm kênh cập nhật phần mềm hợp pháp để phát tán mã độc tới tất cả những ai cài bản cập nhật, lợi dụng sự tin tưởng của người dùng vào cơ chế cập nhật. Vụ xâm phạm SolarWinds Orion (backdoor Sunburst, APT29, tháng 12 năm 2020) ảnh hưởng đến khoảng 18,000 tổ chức; các sự cố 3CX (2023) và XZ Utils (2024) cũng tương tự."
+    },
+    {
+     "i": 8,
+     "ja": "悪意のあるアップデートへの防御策には、すべてのアップデートのデジタル署名の検証、ソフトウェア部品表（SBOM）の追跡、アップデート後の異常な挙動を監視する EDR の導入、本番環境に適用する前のテスト環境でのアップデートの段階的展開があります。",
+     "vi": "Các biện pháp phòng thủ trước cập nhật độc hại gồm xác minh chữ ký số trên mọi bản cập nhật, theo dõi bằng software bill of materials (SBOM), triển khai EDR để theo dõi hành vi bất thường sau cập nhật, và thử nghiệm cập nhật trong môi trường test trước khi đưa vào production."
+    },
+    {
+     "i": 10,
+     "ja": "TOC（time-of-check）と TOU（time-of-use）を暗記しましょう。リソースのチェックと使用の間隙を突くエクスプロイトを描写したシナリオは競合状態であり、TOCTOU の欠陥とも呼ばれます。",
+     "vi": "Hãy ghi nhớ TOC (time-of-check) và TOU (time-of-use); một kịch bản mô tả exploit nhắm vào khoảng hở giữa việc kiểm tra và sử dụng tài nguyên là race condition, còn gọi là lỗ hổng TOCTOU."
+    },
+    {
+     "i": 11,
+     "ja": "SolarWinds/Sunburst は、悪意のあるアップデート（サプライチェーン）攻撃の代表例です。防御のキーワードは、アップデートのデジタル署名の検証です。",
+     "vi": "SolarWinds/Sunburst là ví dụ điển hình của tấn công cập nhật độc hại (chuỗi cung ứng); từ khóa phòng thủ là xác minh chữ ký số trên các bản cập nhật."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L196",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "コードの脆弱性は、開発者が書いたソースコード自体の欠陥であり、設定を変更しても修正できず、コードを編集して再デプロイすることで修正する必要があります。2つのカテゴリは、ハードコードされたシークレットと安全でない例外処理です。",
+     "vi": "Lỗ hổng mã nguồn là các lỗi trong chính mã nguồn do nhà phát triển viết, không thể sửa bằng cách đổi cài đặt; chúng phải được sửa bằng cách chỉnh sửa và triển khai lại mã. Hai loại là bí mật bị hardcode và xử lý ngoại lệ không an toàn."
+    },
+    {
+     "i": 2,
+     "ja": "ハードコードされたシークレットとは、パスワード、API キー、暗号鍵、OAuth トークン、データベース接続文字列、証明書、SSH 鍵など、機密性の高い認証情報がソースコードに直接書き込まれたものです。開発者はテスト中にこれらを追加し、コードをプッシュする前に削除し忘れることがよくあります。",
+     "vi": "Bí mật bị hardcode là bất kỳ thông tin xác thực nhạy cảm nào được ghi trực tiếp vào mã nguồn, gồm mật khẩu, API key, khóa mã hóa, token OAuth, chuỗi kết nối cơ sở dữ liệu, chứng chỉ và khóa SSH. Nhà phát triển thường thêm chúng trong lúc kiểm thử rồi quên xóa trước khi đẩy mã lên."
+    },
+    {
+     "i": 3,
+     "ja": "シークレットがソースコードに含まれていると、そのコードにアクセスできる人は誰でもそれを読むことができ、公開リポジトリであればインターネット全体が読めます。Toyota の侵害（2022年）は、公開 GitHub リポジトリに投稿されたアクセスキーが約5年間放置されていたもので、Uber の侵害（2022年）にもハードコードされた認証情報が一部関与していました。",
+     "vi": "Một khi bí mật nằm trong mã nguồn, bất kỳ ai có quyền truy cập mã đó đều đọc được; ở kho công khai thì cả Internet đều đọc được. Vụ xâm phạm Toyota (2022) liên quan đến một access key được đăng lên kho GitHub công khai và tồn tại gần 5 năm, còn vụ xâm phạm Uber (2022) một phần liên quan đến thông tin xác thực bị hardcode."
+    },
+    {
+     "i": 4,
+     "ja": "ハードコードされたシークレットは、HashiCorp Vault、AWS Secrets Manager、Azure Key Vault などの専用のシークレット管理ソリューションを実行時に参照することに加え、コミット前スキャンと CI でのシークレットスキャンによって緩和します。コード内で見つかったシークレットはすべて侵害されたものと見なし、直ちにローテーションしなければなりません。",
+     "vi": "Bí mật bị hardcode được giảm thiểu bằng giải pháp quản lý bí mật chuyên dụng như HashiCorp Vault, AWS Secrets Manager hoặc Azure Key Vault được tham chiếu lúc chạy, cộng với quét bí mật trước khi commit và trong CI. Mọi bí mật tìm thấy trong mã phải được coi là đã bị xâm phạm và được xoay vòng ngay lập tức."
+    },
+    {
+     "i": 5,
+     "ja": "安全でない例外処理とは、アプリケーションがエラーを適切に処理しないか、情報を漏えいさせたりアプリケーションを不安定にしたりする方法で処理することを意味します。",
+     "vi": "Xử lý ngoại lệ không an toàn nghĩa là ứng dụng hoặc không xử lý lỗi đúng cách, hoặc xử lý theo cách làm rò rỉ thông tin hay làm ứng dụng mất ổn định."
+    },
+    {
+     "i": 6,
+     "ja": "  ユーザーに返される詳細すぎるエラーメッセージが、スタックトレース、データベースクエリ、内部ファイルパス、設定の詳細を露出させる。",
+     "vi": "  Thông báo lỗi quá chi tiết trả về cho người dùng làm lộ stack trace, truy vấn cơ sở dữ liệu, đường dẫn tệp nội bộ và chi tiết cấu hình."
+    },
+    {
+     "i": 7,
+     "ja": "  例外が黙って握りつぶされ、重大な問題が起きたことが隠される。",
+     "vi": "  Ngoại lệ bị nuốt im lặng, che giấu việc có sự cố nghiêm trọng đã xảy ra."
+    },
+    {
+     "i": 8,
+     "ja": "  フェイルオープンの動作。セキュリティチェックでの例外が、アクセスを拒否するのではなく許可する結果になる。",
+     "vi": "  Hành vi fail-open, trong đó một ngoại lệ trong kiểm tra bảo mật mặc định cấp quyền truy cập thay vì từ chối."
+    },
+    {
+     "i": 9,
+     "ja": "安全でない例外処理の緩和策には、適切な層で例外を捕捉すること、完全な詳細は内部でログに記録しつつクライアントには一般的なメッセージのみを返すこと、そして予期しない事態が起きたときにアクセスが拒否されるよう、セキュリティ上重要なコードパスをデフォルトでフェイルクローズにすることがあります。",
+     "vi": "Các biện pháp giảm thiểu cho xử lý ngoại lệ không an toàn gồm bắt ngoại lệ ở tầng thích hợp, ghi đầy đủ chi tiết nội bộ nhưng chỉ trả về thông báo chung cho client, và làm cho các đường mã quan trọng về bảo mật mặc định là fail closed để quyền truy cập bị từ chối khi có bất kỳ điều gì bất ngờ xảy ra."
+    },
+    {
+     "i": 11,
+     "ja": "スタックトレースや完全な SQL クエリを漏えいさせる詳細なエラーメッセージは、安全でない例外処理の典型的な特徴であり、しばしば SQL インジェクションに直結します。セキュリティチェックはフェイルオープンではなくフェイルクローズにすべきです。",
+     "vi": "Thông báo lỗi chi tiết làm rò rỉ stack trace hoặc toàn bộ truy vấn SQL là dấu hiệu đặc trưng của xử lý ngoại lệ không an toàn và thường dẫn trực tiếp đến SQL injection; kiểm tra bảo mật nên fail closed, không phải fail open."
+    },
+    {
+     "i": 12,
+     "ja": "ソースコード内のどこかで見つかったシークレットは、他の誰にも見られていないと思われる場合でも、侵害されたものとして扱い、直ちにローテーションしなければなりません。",
+     "vi": "Một bí mật tìm thấy ở bất kỳ đâu trong mã nguồn phải được coi là đã bị xâm phạm và được xoay vòng ngay lập tức, ngay cả khi bạn tin rằng chưa ai khác nhìn thấy nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L197",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "オペレーティングシステムとハイパーバイザーは、その上で動作するすべてのものの基盤に位置するため、この層の欠陥は上位のすべてのアプリケーションに影響を及ぼし得ます。",
+     "vi": "Hệ điều hành (OS) và hypervisor nằm ở nền tảng của mọi thứ chạy trên chúng, vì vậy một lỗi ở tầng này có thể ảnh hưởng đến mọi ứng dụng phía trên."
+    },
+    {
+     "i": 2,
+     "ja": "OSベースの脆弱性は、通常、カーネルの欠陥と権限昇格経路です。",
+     "vi": "Lỗ hổng dựa trên OS (hệ điều hành) thường là lỗi nhân (kernel) và các đường leo thang đặc quyền."
+    },
+    {
+     "i": 3,
+     "ja": "  カーネルの欠陥とは、OSの中核部分にあるバグです。カーネルは最高の権限で動作するため、そこで実行されたコードはシステム全体を掌握します（例：2021年の PrintNightmare、2022年に公開された Linux の pwnkit/polkit の欠陥）。",
+     "vi": "  Lỗi kernel là một bug nằm ở lõi của OS (hệ điều hành); vì kernel chạy với đặc quyền cao nhất, mã được thực thi ở đó chiếm quyền toàn bộ hệ thống (ví dụ: PrintNightmare năm 2021, lỗi pwnkit/polkit của Linux được công bố năm 2022)."
+    },
+    {
+     "i": 4,
+     "ja": "  権限昇格経路とは、攻撃者が低権限のアカウントから、管理者、SYSTEM、root などのより高い権限へ移行するために使う一連の手順で、OSの欠陥と設定ミスを組み合わせることが多いです。",
+     "vi": "  Đường leo thang đặc quyền là chuỗi bước kẻ tấn công dùng để chuyển từ tài khoản đặc quyền thấp lên tài khoản cao hơn như administrator, SYSTEM hoặc root, thường kết hợp một lỗi OS với một cấu hình sai."
+    },
+    {
+     "i": 5,
+     "ja": "仮想化により、1台の物理サーバーで、それぞれが独自のOSを持つ複数の仮想マシンを実行できます。ハイパーバイザーはVMを作成し、それらの間の分離を強制します。クラウドやデータセンターは仮想化に大きく依存しているため、この層の欠陥は不釣り合いに大きな影響を及ぼします。",
+     "vi": "Ảo hóa cho phép một máy chủ vật lý chạy nhiều máy ảo, mỗi máy có OS (hệ điều hành) riêng, trong khi hypervisor tạo ra các VM và thực thi sự cô lập giữa chúng. Vì đám mây và trung tâm dữ liệu phụ thuộc nhiều vào ảo hóa, các lỗi ở đây có tác động rất lớn."
+    },
+    {
+     "i": 6,
+     "ja": "主な仮想化の脆弱性は、VMエスケープ、ハイパーバイザーの欠陥、共有リソース攻撃です。",
+     "vi": "Các lỗ hổng ảo hóa chính là VM escape, lỗi hypervisor và tấn công tài nguyên dùng chung."
+    },
+    {
+     "i": 7,
+     "ja": "  VMエスケープ：攻撃者がゲストVMから脱出して、同じホスト上のハイパーバイザーや他のVMに到達することで、別々のクラウドテナント間の分離を破る可能性があります（例：2015年の Venom、VMware ESXi の use-after-free である CVE-2024-22252）。",
+     "vi": "  VM escape: kẻ tấn công thoát khỏi VM khách (guest) để tiếp cận hypervisor hoặc các VM khác trên cùng máy chủ, có khả năng phá vỡ sự cô lập giữa các tenant đám mây khác nhau (ví dụ: Venom năm 2015, lỗi use-after-free CVE-2024-22252 trong VMware ESXi)."
+    },
+    {
+     "i": 8,
+     "ja": "  ハイパーバイザーの欠陥：ハイパーバイザーソフトウェア自体（VMware ESXi、Hyper-V、KVM、Xen）の脆弱性。Akira や Black Basta などのランサムウェアグループは、ホスト上のすべてのVMを一度に暗号化するために ESXi を標的にしました。",
+     "vi": "  Lỗi hypervisor: các lỗ hổng trong chính phần mềm hypervisor (VMware ESXi, Hyper-V, KVM, Xen); các nhóm ransomware như Akira và Black Basta đã nhắm vào ESXi để mã hóa tất cả VM trên một máy chủ cùng lúc."
+    },
+    {
+     "i": 9,
+     "ja": "  共有リソース攻撃：Spectre、Meltdown、L1 Terminal Fault、Downfall（2023年）などのサイドチャネル攻撃は、共有されたCPUキャッシュとメモリを通じてVM間でデータを漏えいさせます。",
+     "vi": "  Tấn công tài nguyên dùng chung: các tấn công kênh kề (side-channel) như Spectre, Meltdown, L1 Terminal Fault và Downfall (2023) làm rò rỉ dữ liệu giữa các VM thông qua bộ nhớ đệm CPU và bộ nhớ dùng chung."
+    },
+    {
+     "i": 10,
+     "ja": "緩和策には、OSとハイパーバイザーの両方への積極的なパッチ適用、ベースラインのハードニング、EDR、アプリケーションのアローリスト化、最小権限、ハイパーバイザー管理アクセスの制限、管理ネットワークのセグメンテーション、CPUマイクロコード更新の適用、そして機密度の高いワークロードと低いワークロードを同じホスト上で混在させないことがあります。",
+     "vi": "Các biện pháp giảm thiểu gồm vá lỗi tích cực cho cả OS và hypervisor, củng cố (hardening) baseline, EDR, danh sách cho phép ứng dụng (application allow-listing), đặc quyền tối thiểu, hạn chế quyền truy cập quản trị hypervisor, phân đoạn mạng quản trị, áp dụng bản cập nhật microcode CPU, và tránh trộn lẫn các workload có độ nhạy cao và thấp trên cùng một máy chủ."
+    },
+    {
+     "i": 12,
+     "ja": "VMエスケープは、仮想化の概念の中で最も出題されるものです。攻撃者がゲストVMから脱出してハイパーバイザーや他のテナントに到達することを指します。サイドチャネル攻撃（Spectre、Meltdown）は、共有ハードウェアを悪用する共有リソース攻撃です。",
+     "vi": "VM escape là khái niệm ảo hóa được hỏi nhiều nhất: kẻ tấn công thoát khỏi VM khách để tiếp cận hypervisor hoặc các tenant khác. Tấn công kênh kề (Spectre, Meltdown) là tấn công tài nguyên dùng chung khai thác phần cứng dùng chung."
+    },
+    {
+     "i": 13,
+     "ja": "低権限のユーザーが管理者、SYSTEM、root のアクセス権を得るシナリオは権限昇格であり、カーネルの欠陥と設定ミスを組み合わせることが多いです。",
+     "vi": "Một kịch bản mô tả người dùng đặc quyền thấp giành được quyền administrator, SYSTEM hoặc root là leo thang đặc quyền, thường kết hợp lỗi kernel với cấu hình sai."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L198",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "暗号の脆弱性とは、機密性、完全性、認証を提供するために使われるアルゴリズム、鍵長、実装、プロトコルの弱点です。たった1つの誤りがシステム全体を崩壊させ得ます。カテゴリは4つあります：弱いアルゴリズム、小さい鍵長、不適切な実装、破られたプロトコル。",
+     "vi": "Lỗ hổng mật mã là các điểm yếu trong thuật toán, kích thước khóa, cách triển khai hoặc giao thức dùng để đảm bảo tính bảo mật, toàn vẹn và xác thực. Chỉ một chi tiết sai cũng có thể làm sụp đổ cả hệ thống. Có bốn loại: thuật toán yếu, kích thước khóa nhỏ, triển khai không đúng và giao thức bị phá vỡ."
+    },
+    {
+     "i": 2,
+     "ja": "弱いアルゴリズムは、数学的に破られているか、実用的な攻撃が存在します。DES は 56ビットの鍵を使い、現代のコンピューターは数分でブルートフォースできます。Triple DES（3DES）でさえ 2024年に NIST によって新規用途での使用が禁止されました。後継は 128ビット以上の鍵を持つ AES です。MD5（128ビットのダイジェスト）と SHA-1 は衝突攻撃によって破られており、SHA-256、SHA-384、SHA-512 を使用します。",
+     "vi": "Thuật toán yếu là những thuật toán đã bị phá vỡ về mặt toán học hoặc có các cuộc tấn công thực tế nhắm vào chúng. DES dùng khóa 56-bit mà máy tính hiện đại brute force trong vài phút, và ngay cả Triple DES (3DES) cũng bị NIST không cho phép dùng cho ứng dụng mới vào năm 2024; thay thế là AES với khóa 128-bit trở lên. MD5 (digest 128-bit) và SHA-1 bị phá bằng tấn công va chạm (collision); hãy dùng SHA-256, SHA-384 hoặc SHA-512."
+    },
+    {
+     "i": 3,
+     "ja": "鍵長が小さいと、強力なアルゴリズムであっても、攻撃者はあらゆる可能な鍵をブルートフォースできます。AES では少なくとも 128ビット（256ビット推奨）、RSA では少なくとも 2048ビット（3072 または 4096 を推奨）の鍵を使用し、楕円曲線の選択肢としては P-256 や Curve25519 があります。NIST は 2024年に最初の3つのポスト量子アルゴリズムを標準化しました。",
+     "vi": "Kích thước khóa nhỏ cho phép kẻ tấn công brute force mọi khóa có thể có ngay cả khi thuật toán mạnh. Dùng khóa ít nhất 128-bit (ưu tiên 256-bit) cho AES, ít nhất 2048-bit (khuyến nghị 3072 hoặc 4096) cho RSA, và các lựa chọn đường cong elliptic như P-256 hoặc Curve25519; NIST đã chuẩn hóa ba thuật toán hậu lượng tử (post-quantum) đầu tiên vào năm 2024."
+    },
+    {
+     "i": 4,
+     "ja": "不適切な実装は、予測可能な乱数生成器、再利用された初期化ベクトル、タイミングや電力のサイドチャネル、安全でない ECB モードなどによって、強力な暗号を無効にしてしまうことがあります。OpenSSL の Heartbleed により、攻撃者は秘密鍵を含むサーバーメモリを最大 64 KB 読み取ることができました。",
+     "vi": "Triển khai không đúng có thể làm vô hiệu mật mã mạnh thông qua bộ sinh số ngẫu nhiên có thể đoán trước, vector khởi tạo (initialization vector) bị dùng lại, kênh kề về thời gian hoặc điện năng, hoặc chế độ ECB không an toàn. Heartbleed trong OpenSSL cho phép kẻ tấn công đọc tới 64 KB bộ nhớ máy chủ, bao gồm cả khóa riêng."
+    },
+    {
+     "i": 5,
+     "ja": "破られたプロトコルは、基盤となるアルゴリズムが健全であっても失敗し得ます。SSL 2.0 と 3.0 は非推奨であり（POODLE は SSL 3.0 を攻撃しました）、TLS 1.0 と 1.1 は 2021年に IETF によって非推奨とされ、TLS 1.2 と 1.3 のみが残りました。WEP は数分でクラックでき、WPA3 が現在のワイヤレスのゴールドスタンダードです。",
+     "vi": "Giao thức bị phá vỡ có thể thất bại ngay cả khi các thuật toán bên dưới vẫn an toàn. SSL 2.0 và 3.0 đã bị loại bỏ (POODLE tấn công SSL 3.0), TLS 1.0 và 1.1 bị IETF ngừng khuyến nghị vào năm 2021 chỉ còn TLS 1.2 và 1.3, WEP có thể bị bẻ trong vài phút, và WPA3 hiện là tiêu chuẩn vàng cho mạng không dây."
+    },
+    {
+     "i": 6,
+     "ja": "緩和策には、アルゴリズムと鍵長に関する最新の NIST および業界のガイダンスに従うこと、暗号アジリティを計画すること、独自の暗号を書く代わりに検証済みライブラリを使用すること、最小プロトコルバージョンを強制すること、非推奨アルゴリズムを定期的にスキャンすることがあります。",
+     "vi": "Các biện pháp giảm thiểu gồm tuân theo hướng dẫn hiện hành của NIST và ngành về thuật toán và kích thước khóa, lập kế hoạch cho tính linh hoạt mật mã (cryptographic agility), dùng thư viện đã được kiểm chứng thay vì tự viết mật mã, áp dụng phiên bản giao thức tối thiểu, và quét định kỳ các thuật toán đã bị loại bỏ."
+    },
+    {
+     "i": 8,
+     "ja": "弱い・強いのペアを完璧に覚えましょう：DES/3DES は AES に、MD5/SHA-1 は SHA-256/384/512 に、SSL と TLS 1.0/1.1 は TLS 1.2/1.3 に、WEP/WPA は WPA3 に置き換えられています。",
+     "vi": "Hãy thuộc lòng các cặp yếu-mạnh: DES/3DES được thay bằng AES, MD5/SHA-1 được thay bằng SHA-256/384/512, SSL và TLS 1.0/1.1 được thay bằng TLS 1.2/1.3, và WEP/WPA được thay bằng WPA3."
+    },
+    {
+     "i": 9,
+     "ja": "暗号はすべての層が強固であって初めて機能するため、弱いアルゴリズム、短い鍵、不適切な実装、破られたプロトコルのいずれか1つの弱点だけで、チェーン全体を侵害するのに十分です。",
+     "vi": "Mật mã chỉ hoạt động khi mọi tầng đều mạnh, vì vậy chỉ một điểm yếu duy nhất, dù là thuật toán yếu, khóa ngắn, triển khai kém hay giao thức bị phá vỡ, cũng đủ để làm xâm phạm cả chuỗi."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L199",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ゼロデイ脆弱性とは、ベンダーに知られておらず、悪用されている時点でパッチが存在しないソフトウェアまたはハードウェアの欠陥です。この名前は、開発者が修正に使える日数がゼロ日であったことに由来します。",
+     "vi": "Lỗ hổng zero-day là một lỗi trong phần mềm hoặc phần cứng mà nhà cung cấp không biết và chưa có bản vá tại thời điểm nó bị khai thác. Cái tên phản ánh việc nhà phát triển có zero ngày để sửa nó."
+    },
+    {
+     "i": 2,
+     "ja": "ゼロデイという用語は3通りの意味で使われ、文脈によって意味が決まります。",
+     "vi": "Thuật ngữ zero-day được dùng theo ba cách, và ngữ cảnh quyết định ý nghĩa."
+    },
+    {
+     "i": 3,
+     "ja": "  ゼロデイ脆弱性は、欠陥そのものです。",
+     "vi": "  Lỗ hổng zero-day là chính lỗi đó."
+    },
+    {
+     "i": 4,
+     "ja": "  ゼロデイエクスプロイトは、その欠陥を突く、実際に機能するコードまたは手法です。",
+     "vi": "  Exploit zero-day là mã hoặc kỹ thuật hoạt động được tận dụng lỗi đó."
+    },
+    {
+     "i": 5,
+     "ja": "  ゼロデイ攻撃は、攻撃者が実際の標的に対してエクスプロイトを使用する実際のインシデントです。",
+     "vi": "  Tấn công zero-day là sự cố thực tế trong đó kẻ tấn công dùng exploit nhắm vào một mục tiêu thật."
+    },
+    {
+     "i": 6,
+     "ja": "ゼロデイが特に危険なのは3つの理由からです。パッチがないため、完全に更新されたシステムでも脆弱であること、通常シグネチャがないため、シグネチャベースの防御では見逃されること、そしてベンダーやコミュニティの認知がないため、公開された緩和ガイダンスが存在しないことです。",
+     "vi": "Zero-day đặc biệt nguy hiểm vì ba lý do: không có bản vá nên ngay cả hệ thống được cập nhật đầy đủ vẫn dễ bị tấn công; thường không có signature nên các biện pháp phòng thủ dựa trên signature bỏ sót; và không có sự nhận biết từ nhà cung cấp hay cộng đồng nên không có hướng dẫn giảm thiểu công khai."
+    },
+    {
+     "i": 7,
+     "ja": "ゼロデイは開発に費用がかかり、通常は価値の高い標的のために温存されます。主な買い手は、国家主体、高度なランサムウェア集団、商用スパイウェアベンダーです。Zerodium のようなブローカーは、iOS、Android、Chrome、WhatsApp に対するエクスプロイトに数百万ドルを提示したことがあります。",
+     "vi": "Zero-day tốn kém để phát triển và thường được dành cho các mục tiêu giá trị cao, với các tác nhân quốc gia, nhóm ransomware tiên tiến và nhà cung cấp spyware thương mại là những người mua chính. Các nhà môi giới như Zerodium đã chào giá hàng triệu đô la cho exploit nhắm vào iOS, Android, Chrome và WhatsApp."
+    },
+    {
+     "i": 8,
+     "ja": "最近の主要なゼロデイには、Log4Shell（2021年12月、Apache Log4j の CVSS 10）、Ivanti Connect Secure の脆弱性（2024年）、Cl0p に悪用された MOVEit Transfer のゼロデイ（2023年）があります。Volt Typhoon と Salt Typhoon（中国が背後にいるとされる）は、米国の重要インフラと通信事業者への戦略的な事前配置のためにゼロデイを使用しました。",
+     "vi": "Các zero-day lớn gần đây gồm Log4Shell (tháng 12 năm 2021, CVSS 10 trong Apache Log4j), các lỗ hổng Ivanti Connect Secure (2024), và zero-day MOVEit Transfer bị Cl0p khai thác (2023). Volt Typhoon và Salt Typhoon (được quy cho Trung Quốc) đã dùng zero-day để bố trí sẵn có chiến lược (pre-positioning) trong hạ tầng trọng yếu và các nhà mạng viễn thông của Hoa Kỳ."
+    },
+    {
+     "i": 9,
+     "ja": "ゼロデイにはパッチを適用できないため、防御は多層的で振る舞いベースの統制に依存します：多層防御、EDR と NDR、振る舞いベースの分析、アプリケーションのアローリスト化、最小権限、ネットワークセグメンテーション、脅威インテリジェンス。",
+     "vi": "Vì không thể vá zero-day, phòng thủ dựa vào các biện pháp kiểm soát nhiều lớp và dựa trên hành vi: phòng thủ chiều sâu (defense in depth), EDR và NDR, phân tích dựa trên hành vi, danh sách cho phép ứng dụng, đặc quyền tối thiểu, phân đoạn mạng và threat intelligence."
+    },
+    {
+     "i": 11,
+     "ja": "ゼロデイは、ベンダーに知られておらず、悪用時点でパッチがないことで定義されます。重要な落とし穴は、シグネチャベースやパッチベースの防御では阻止できないことで、正解は振る舞いベースと多層防御を強調するものになります。",
+     "vi": "Zero-day được định nghĩa bởi việc nhà cung cấp không biết và chưa có bản vá tại thời điểm bị khai thác; cái bẫy chính là các biện pháp phòng thủ dựa trên signature và bản vá không thể ngăn chặn nó, nên đáp án đúng nhấn mạnh phòng thủ dựa trên hành vi và nhiều lớp."
+    },
+    {
+     "i": 12,
+     "ja": "問題が用語に左右される場合は、ゼロデイ脆弱性（欠陥）、ゼロデイエクスプロイト（手法）、ゼロデイ攻撃（インシデント）を区別しましょう。",
+     "vi": "Hãy phân biệt zero-day vulnerability (lỗi), zero-day exploit (kỹ thuật) và zero-day attack (sự cố) khi câu hỏi xoay quanh thuật ngữ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L200",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "IDは新しい境界線となっているため、認証情報が古くなったり、IDシステムに欠陥があったりすると、攻撃者は侵入する代わりに、有効な認証情報で単にログインします。",
+     "vi": "Danh tính đã trở thành vành đai mới, vì vậy khi thông tin xác thực trở nên lỗi thời hoặc hệ thống danh tính có lỗi, kẻ tấn công chỉ đơn giản đăng nhập bằng một thông tin xác thực hợp lệ thay vì đột nhập."
+    },
+    {
+     "i": 2,
+     "ja": "管理されていない認証情報（unmanaged credential）は、IDガバナンスの下で追跡、ローテーション、監視されていません。一方、古い認証情報（stale credential）は更新されないまま長期間存在しており、元従業員、過去の請負業者、放置されたサービスアカウント、廃止されたアプリケーションに属していることがよくあります。2024年の Snowflake 関連のインシデントでは、MFA のないテナントで盗まれた有効な認証情報が悪用され、AT&T や Ticketmaster などのブランドからデータが持ち出されました。",
+     "vi": "Thông tin xác thực không được quản lý (unmanaged credential) không được theo dõi, xoay vòng hay giám sát trong quản trị danh tính, còn thông tin xác thực lỗi thời (stale credential) đã tồn tại quá lâu mà không được cập nhật, thường thuộc về nhân viên cũ, nhà thầu cũ, tài khoản dịch vụ bị bỏ quên hoặc ứng dụng đã ngừng dùng. Các sự cố liên quan đến Snowflake năm 2024 đã lạm dụng thông tin xác thực hợp lệ bị đánh cắp trên các tenant không có MFA để đánh cắp dữ liệu từ các thương hiệu như AT&T và Ticketmaster."
+    },
+    {
+     "i": 3,
+     "ja": "サービスアカウント、API キー、パーソナルアクセストークン、OAuth リフレッシュトークン、SSH 鍵は、強力な権限を持ち、ほとんどローテーションされず、所有者がいないことも多いため、古い認証情報リスクの主要な原因です。",
+     "vi": "Tài khoản dịch vụ, API key, personal access token, OAuth refresh token và khóa SSH là nguồn chính của rủi ro thông tin xác thực lỗi thời vì chúng có đặc quyền mạnh, hiếm khi được xoay vòng và thường không có chủ sở hữu."
+    },
+    {
+     "i": 4,
+     "ja": "IDプロバイダー（IdP）はユーザーを認証し、他のアプリケーションが信頼するトークンやアサーションを発行します。例としては Microsoft Entra ID、Okta、Ping Identity、AWS IAM Identity Center があり、通常はシングルサインオン（SSO）のために SAML と、OpenID Connect を伴う OAuth 2.0 を使用します。IdP が侵害されると、それらのアプリケーションが信頼するすべてが侵害されます。",
+     "vi": "Nhà cung cấp danh tính (identity provider, IdP) xác thực người dùng và phát hành token hoặc assertion mà các ứng dụng khác tin cậy, chẳng hạn Microsoft Entra ID, Okta, Ping Identity và AWS IAM Identity Center, thường dùng SAML và OAuth 2.0 với OpenID Connect cho đăng nhập một lần (SSO). Xâm phạm IdP đồng nghĩa với xâm phạm mọi thứ mà các ứng dụng đó tin cậy."
+    },
+    {
+     "i": 5,
+     "ja": "IDプロバイダーの主な脆弱性には、SAML と OAuth の欠陥、フェデレーション信頼の弱点、SSO の侵害があります。",
+     "vi": "Các lỗ hổng chính của identity provider gồm lỗi SAML và OAuth, điểm yếu trong tin cậy liên kết (federation), và xâm phạm SSO."
+    },
+    {
+     "i": 6,
+     "ja": "  ゴールデン SAML 攻撃では、SAML 署名鍵を入手した攻撃者が、すべての依存アプリケーション（relying application）に正当に見えるアサーションを偽造できます。",
+     "vi": "  Tấn công golden SAML cho phép kẻ tấn công có khóa ký SAML giả mạo các assertion trông hợp lệ với mọi ứng dụng phụ thuộc (relying application)."
+    },
+    {
+     "i": 7,
+     "ja": "  OAuth の欠陥は、誤って設定されたリダイレクト URI を悪用したり、リフレッシュトークンを盗んだり、ユーザーをだまして悪意のあるアプリに長期間有効なアクセスを許可させたりします。",
+     "vi": "  Lỗi OAuth lạm dụng redirect URI cấu hình sai, đánh cắp refresh token, hoặc lừa người dùng cấp cho ứng dụng độc hại quyền truy cập dài hạn."
+    },
+    {
+     "i": 8,
+     "ja": "  フェデレーション信頼の弱点は、組織が強力な統制なしにパートナーの IdP を信頼する場合に生じ、パートナーが侵害されると攻撃者に信頼されたアクセスが与えられます。",
+     "vi": "  Điểm yếu trong tin cậy liên kết (federation) xảy ra khi một tổ chức tin tưởng IdP của đối tác mà không có biện pháp kiểm soát mạnh, nên khi đối tác bị xâm phạm, kẻ tấn công có được quyền truy cập được tin cậy."
+    },
+    {
+     "i": 9,
+     "ja": "  SSO の侵害は最悪のケースで、攻撃者が接続されたすべてのアプリケーションにピボットできるようになります（例：HAR ファイル内にセッショントークンが露出した、2023年の Okta サポートケース管理システムの侵害）。",
+     "vi": "  Xâm phạm SSO là trường hợp tồi tệ nhất, cho phép kẻ tấn công pivot sang mọi ứng dụng được kết nối (ví dụ: vụ xâm phạm hệ thống quản lý case hỗ trợ của Okta năm 2023 làm lộ session token trong các tệp HAR)."
+    },
+    {
+     "i": 10,
+     "ja": "緩和策には、すべての管理者アカウントでのフィッシング耐性のある MFA の強制、セッショントークンに対するデバイスバインディングと条件付きアクセス、インポッシブルトラベルの監視、HAR ファイルからのトークンの除去、フェデレーション信頼の見直し、SAML 署名鍵のローテーション、そしてアクセスレビューと即時のオフボーディングを伴う強力なIDガバナンスプログラムがあります。",
+     "vi": "Các biện pháp giảm thiểu gồm bắt buộc MFA chống phishing trên mọi tài khoản quản trị, device binding và truy cập có điều kiện (conditional access) cho session token, giám sát impossible travel, loại bỏ token khỏi các tệp HAR, rà soát các tin cậy federation, xoay vòng khóa ký SAML, và một chương trình quản trị danh tính mạnh với rà soát quyền truy cập và offboarding ngay lập tức."
+    },
+    {
+     "i": 12,
+     "ja": "古い認証情報や管理されていない認証情報、特にローテーションされていないサービスアカウントや退職した従業員のアクセスは、格好の標的です。緩和のキーワードは、IDガバナンス、アクセスレビュー、休眠アカウントの自動無効化、即時のオフボーディングです。",
+     "vi": "Thông tin xác thực lỗi thời và không được quản lý, đặc biệt là tài khoản dịch vụ không xoay vòng và quyền truy cập của nhân viên đã nghỉ, là mục tiêu hàng đầu; các từ khóa giảm thiểu là quản trị danh tính (identity governance), rà soát quyền truy cập, tự động vô hiệu hóa tài khoản không hoạt động và offboarding ngay lập tức."
+    },
+    {
+     "i": 13,
+     "ja": "IdP と SSO は信頼の中心に位置するため、1つの IdP の侵害（golden SAML、盗まれた OAuth/セッショントークン）が接続されたすべてのアプリケーションに波及します。フィッシング耐性のある MFA が最優先の防御です。",
+     "vi": "Vì IdP và SSO nằm ở trung tâm của sự tin cậy, một vụ xâm phạm IdP duy nhất (golden SAML, token OAuth/phiên bị đánh cắp) lan sang mọi ứng dụng được kết nối; MFA chống phishing là biện pháp phòng thủ hàng đầu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L201",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ワイヤレス信号は開放された空気中を伝わるため、適切なアンテナを持つ範囲内の誰でも傍受でき、多くのワイヤレスプロトコルはセキュリティが限定的な状態で設計されました。扱う技術は6つです：Wi-Fi、Bluetooth、Zigbee、Z-Wave、NFC、RFID。",
+     "vi": "Tín hiệu không dây truyền qua không khí mở, nên bất kỳ ai trong phạm vi với ăng-ten phù hợp đều có thể chặn bắt, và nhiều giao thức không dây được thiết kế với mức bảo mật hạn chế. Có sáu công nghệ được đề cập: Wi-Fi, Bluetooth, Zigbee, Z-Wave, NFC và RFID."
+    },
+    {
+     "i": 2,
+     "ja": "Wi-Fi の脆弱性には、弱い暗号化、ローグアクセスポイント、イービルツインがあります。WEP は完全に破られており数分でクラックでき、WPA2 は KRACK（2017年）に対して脆弱で、WPA3 でさえ Dragonblood の欠陥（2019年）がありました。ローグアクセスポイントはネットワーク上の無許可の AP であり、イービルツインは正規のネットワークを模倣して認証情報を収集します。WPA3、802.1X エンタープライズ認証、ワイヤレス侵入防止システムで防御します。",
+     "vi": "Lỗ hổng Wi-Fi gồm mã hóa yếu, rogue access point và evil twin. WEP bị phá hoàn toàn và có thể bẻ trong vài phút, WPA2 dễ bị KRACK (2017), và ngay cả WPA3 cũng có các lỗi Dragonblood (2019). Rogue access point là một AP trái phép trên mạng, còn evil twin giả mạo một mạng hợp pháp để thu thập thông tin xác thực. Phòng thủ bằng WPA3, xác thực doanh nghiệp 802.1X và hệ thống ngăn chặn xâm nhập không dây."
+    },
+    {
+     "i": 3,
+     "ja": "Bluetooth の脆弱性には、安全でないペアリングと盗聴に加え、bluejacking、bluesnarfing、bluebugging、BlueBorne、BLUFFS 攻撃（2023年）といった名前の付いた攻撃があります。使用しないときは Bluetooth をオフにし、デバイスを検出不可に設定し、信頼できるデバイスとのみペアリングし、信頼できない環境でのペアリングを避けます。",
+     "vi": "Lỗ hổng Bluetooth gồm ghép đôi không an toàn và nghe lén, cùng các tấn công có tên như bluejacking, bluesnarfing, bluebugging, BlueBorne và tấn công BLUFFS (2023). Hãy tắt Bluetooth khi không dùng, đặt thiết bị ở chế độ không thể phát hiện (non-discoverable), chỉ ghép đôi với thiết bị tin cậy, và tránh ghép đôi trong môi trường không đáng tin cậy."
+    },
+    {
+     "i": 4,
+     "ja": "Zigbee と Z-Wave は、IoT デバイス向けの低電力メッシュおよびホームオートメーションプロトコルです。Zigbee には鍵交換とリプレイ防御に欠陥があり、古い Z-Wave は弱い S0 フレームワークを使用していましたが、新しいデバイスはより強力な S2 フレームワークを使用しています。強力な暗号化を備えた最新のデバイスを使用し、IoT を別のネットワークにセグメント化し、ファームウェアの更新を適用することで緩和します。",
+     "vi": "Zigbee và Z-Wave là các giao thức mesh và tự động hóa gia đình công suất thấp cho thiết bị IoT. Zigbee có lỗi trong trao đổi khóa và bảo vệ chống replay, còn Z-Wave cũ dùng framework S0 yếu trong khi các thiết bị mới dùng framework S2 mạnh hơn. Giảm thiểu bằng cách dùng thiết bị hiện đại với mã hóa mạnh, phân đoạn IoT sang mạng riêng và áp dụng cập nhật firmware."
+    },
+    {
+     "i": 5,
+     "ja": "NFC は非常に短距離（数センチメートル）の技術で、非接触決済や ID カードに使用されます。スキミングや、2台のデバイスが実効範囲を拡張するリレー攻撃に対して脆弱です。シールド付きスリーブと、Apple Pay や Google Pay のようなトークナイゼーションを使用して、実際のカード番号を送信しないようにします。",
+     "vi": "NFC là công nghệ tầm rất ngắn (vài centimet) được dùng cho thanh toán không tiếp xúc và thẻ ID; nó dễ bị skimming và tấn công relay, trong đó hai thiết bị kéo dài phạm vi hiệu dụng. Hãy dùng bao che chắn và tokenization, như Apple Pay và Google Pay, để tránh gửi số thẻ thực."
+    },
+    {
+     "i": 6,
+     "ja": "RFID は在庫管理、入退室バッジ、パスポートに使用されます。多くの古いシステムは弱い暗号化または暗号化なしで、数フィート離れた場所からバッジを複製することができました。HID Seos や DESFire EV3 などの暗号化された認証情報技術、RFID 遮断スリーブ、バッジと PIN または生体認証の併用で緩和します。",
+     "vi": "RFID được dùng cho kiểm kê, thẻ ra vào và hộ chiếu; nhiều hệ thống cũ dùng mã hóa yếu hoặc không có mã hóa, cho phép sao chép thẻ từ khoảng cách vài feet. Giảm thiểu bằng các công nghệ thông tin xác thực được mã hóa như HID Seos hoặc DESFire EV3, bao chặn RFID, và kết hợp thẻ với PIN hoặc sinh trắc học."
+    },
+    {
+     "i": 8,
+     "ja": "Wi-Fi の暗号化の変遷を知っておきましょう：WEP と WPA は破られており、WPA2 は KRACK に対して脆弱で、WPA3 が現在の標準です。ローグアクセスポイント（無許可の AP）とイービルツイン（正規のネットワークになりすます AP）を区別しましょう。",
+     "vi": "Hãy biết tiến trình mã hóa của Wi-Fi: WEP và WPA đã bị phá, WPA2 dễ bị KRACK, và WPA3 là tiêu chuẩn hiện tại. Hãy phân biệt rogue access point (AP trái phép) với evil twin (AP giả mạo một mạng hợp pháp)."
+    },
+    {
+     "i": 9,
+     "ja": "各プロトコルを範囲とリスクに対応付けましょう：NFC は数センチメートルでリレー攻撃に直面し、RFID バッジは離れた場所から複製でき、Bluetooth 攻撃にはそれぞれ固有の名前があります（bluejacking、bluesnarfing、bluebugging、BlueBorne）。",
+     "vi": "Hãy ghép từng giao thức với phạm vi và rủi ro của nó: NFC có tầm vài centimet và đối mặt với tấn công relay, thẻ RFID có thể bị sao chép từ xa, và các tấn công Bluetooth có tên riêng biệt (bluejacking, bluesnarfing, bluebugging, BlueBorne)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L202",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "モバイルデバイスは業務の中心であり、メール、MFA のプロンプト、ドキュメント、クラウドアクセスを保持しているため、価値の高い標的です。主なモバイルの脆弱性は、BYOD のリスク、モバイルマルウェア、脱獄（jailbreak）またはルート化されたデバイス、サイドロードされたアプリです。",
+     "vi": "Thiết bị di động là trung tâm của công việc và chứa email, lời nhắc MFA, tài liệu và quyền truy cập đám mây, khiến chúng trở thành mục tiêu giá trị cao. Các lỗ hổng di động chính là rủi ro BYOD, mã độc di động, thiết bị bị jailbreak và root, và ứng dụng side-load."
+    },
+    {
+     "i": 2,
+     "ja": "BYOD（Bring Your Own Device）は、従業員が個人所有のデバイスを業務リソースに使用することを認めるものですが、組織はもはやデバイスを完全には管理できず、個人のアプリが企業データと共存し、オフボーディング時に企業データを削除するのが困難になります。モバイルデバイス管理（MDM）とモバイルアプリケーション管理（MAM）を組み合わせて、個人データとは独立して消去できる管理された業務コンテナを作成することで緩和します。",
+     "vi": "BYOD (Bring Your Own Device) cho phép nhân viên dùng thiết bị cá nhân cho tài nguyên công ty, nhưng tổ chức không còn kiểm soát hoàn toàn thiết bị, nên ứng dụng cá nhân nằm cạnh dữ liệu doanh nghiệp và việc xóa dữ liệu doanh nghiệp khi offboarding trở nên khó khăn. Giảm thiểu bằng quản lý thiết bị di động (MDM) cộng với quản lý ứng dụng di động (MAM) để tạo một container công việc được quản lý có thể xóa độc lập với dữ liệu cá nhân."
+    },
+    {
+     "i": 3,
+     "ja": "モバイルマルウェアには、バンキングトロイの木馬、スパイウェア、アドウェア、ランサムウェアがあります。Pegasus（NSO Group）と Predator（Intellexa）のスパイウェアはジャーナリストや政府関係者を標的にし、SharkBot、Anubis、Hook などの Android バンキングトロイの木馬は、偽のアプリやサイドロードされたアプリを通じて拡散します。モバイルマルウェアは、MFA のテキストメッセージの取得、キーストロークの記録、ファイルの持ち出し、カメラとマイクのオンにすることができます。",
+     "vi": "Mã độc di động gồm trojan ngân hàng, spyware, adware và ransomware. Spyware Pegasus (NSO Group) và Predator (Intellexa) nhắm vào nhà báo và quan chức, còn các trojan ngân hàng Android như SharkBot, Anubis và Hook lây lan qua ứng dụng giả mạo và ứng dụng side-load. Mã độc di động có thể bắt tin nhắn MFA, ghi lại thao tác gõ phím, đánh cắp tệp, và bật camera và micro."
+    },
+    {
+     "i": 4,
+     "ja": "脱獄（jailbreaking、iOS）とルート化（rooting、Android）は、メーカーが組み込んだセキュリティ制限を回避してOSへの管理者アクセスを得るもので、セキュリティ境界を剥ぎ取り、デバイスをマルウェアに対して無防備にします。脱獄またはルート化されたデバイスは機密性の高い業務には信頼できず、ほとんどの MDM ソリューションはそれらを検出してブロックできます。",
+     "vi": "Jailbreaking (iOS) và rooting (Android) bỏ qua các hạn chế bảo mật tích hợp của nhà sản xuất để giành quyền quản trị vào OS, gỡ bỏ các ranh giới bảo mật và khiến thiết bị dễ bị mã độc tấn công. Thiết bị bị jailbreak hoặc root không thể tin cậy cho công việc nhạy cảm, và hầu hết giải pháp MDM có thể phát hiện và chặn chúng."
+    },
+    {
+     "i": 5,
+     "ja": "サイドロードは、公式アプリストア以外からアプリをインストールすることで、ストアの審査プロセスを回避するため、そのアプリがマルウェアを含まない保証はありません。Android のバンキングトロイの木馬は、配送や銀行の通知を装ったフィッシングのテキストメッセージで、ユーザーをだましてサイドロードさせることがよくあります。MDM でサイドロードを無効にし、公式ストアのみを使用するようユーザーを教育し、モバイル脅威防御を使用することで緩和します。",
+     "vi": "Side-loading là cài ứng dụng từ bên ngoài cửa hàng ứng dụng chính thức, bỏ qua quy trình kiểm duyệt của cửa hàng nên không có gì đảm bảo ứng dụng không chứa mã độc. Các trojan ngân hàng Android thường lừa người dùng side-load qua tin nhắn phishing giả danh thông báo giao hàng hoặc ngân hàng. Giảm thiểu bằng cách vô hiệu hóa side-loading qua MDM, đào tạo người dùng chỉ dùng cửa hàng chính thức, và dùng mobile threat defense."
+    },
+    {
+     "i": 6,
+     "ja": "効果的なモバイルセキュリティプログラムは、構成ベースラインとリモートワイプのための MDM、モバイル脅威防御、デバイスの状態を確認する条件付きアクセス、必須のデバイス暗号化、自動パッチ適用の強制、強力な画面ロック、明確な利用規定ポリシーを組み合わせたものです。",
+     "vi": "Một chương trình bảo mật di động hiệu quả kết hợp MDM cho baseline cấu hình và xóa từ xa, mobile threat defense, truy cập có điều kiện kiểm tra tình trạng thiết bị (device posture), mã hóa thiết bị bắt buộc, thực thi vá tự động, khóa màn hình mạnh và chính sách sử dụng chấp nhận được rõ ràng."
+    },
+    {
+     "i": 8,
+     "ja": "用語をプラットフォームに対応付けましょう：脱獄（jailbreaking）は iOS、ルート化（rooting）は Android ですが、どちらもOS内蔵のセキュリティを回避するため、MDM によって企業アクセスからブロックされるべきです。",
+     "vi": "Hãy ghép thuật ngữ với nền tảng: jailbreaking là iOS còn rooting là Android, nhưng cả hai đều bỏ qua bảo mật tích hợp của OS và nên bị MDM chặn truy cập vào tài nguyên công ty."
+    },
+    {
+     "i": 9,
+     "ja": "サイドロードされたアプリは公式アプリストアの審査を回避し、マルウェア配布の主要な手法です。BYOD の緩和のキーワードは、消去可能な管理された業務コンテナを作成する MDM と MAM の組み合わせです。",
+     "vi": "Ứng dụng side-load bỏ qua kiểm duyệt của cửa hàng ứng dụng chính thức và là phương thức phát tán mã độc hàng đầu; từ khóa giảm thiểu BYOD là MDM kết hợp MAM để tạo một container công việc được quản lý có thể xóa."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L203",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "大規模言語モデル（LLM）は、ChatGPT、Claude、Gemini、Copilot などのツールの背後にある AI システムであり、チャットボット、生産性向上アシスタント、コードツールでの急速な採用により、新しく急速に進化する攻撃対象領域が生まれました。知っておくべき4つの概念は、トレーニングデータの露出、プロンプトインジェクションへの感受性、ハルシネーション、データ漏えいです。",
+     "vi": "Mô hình ngôn ngữ lớn (LLM) là các hệ thống AI đằng sau những công cụ như ChatGPT, Claude, Gemini và Copilot, và việc áp dụng nhanh chóng chúng trong chatbot, trợ lý năng suất và công cụ lập trình đã tạo ra một bề mặt tấn công mới và phát triển nhanh. Bốn khái niệm cần biết là lộ dữ liệu huấn luyện, dễ bị prompt injection, hallucination (ảo giác) và rò rỉ dữ liệu."
+    },
+    {
+     "i": 2,
+     "ja": "トレーニングデータの露出は、モデルが機密情報を誤って含む可能性のある大規模なデータセットで訓練されているために起こり、巧妙に作られたプロンプトによってその断片が引き出されることがあります。ChatGPT に対する抽出攻撃では、トレーニングデータが一字一句そのまま復元されており、機密データに対して適切なアクセス制御なしにモデルをファインチューニングする組織では、このリスクがさらに高まります。",
+     "vi": "Lộ dữ liệu huấn luyện xảy ra vì các mô hình được huấn luyện trên các tập dữ liệu khổng lồ có thể vô tình chứa thông tin nhạy cảm, và đôi khi các mảnh dữ liệu có thể bị gợi ra trở lại bằng các prompt được tạo khéo léo. Các cuộc tấn công trích xuất nhắm vào ChatGPT đã khôi phục nguyên văn dữ liệu huấn luyện, và rủi ro càng tăng với các tổ chức fine-tune mô hình trên dữ liệu mật mà không có kiểm soát truy cập phù hợp."
+    },
+    {
+     "i": 3,
+     "ja": "プロンプトインジェクションは、攻撃者が LLM の処理する入力に悪意のある指示を挿入して、本来の動作を上書きする攻撃です。ユーザーからの直接的なものと、Web ページやメールなど、モデルに要約を依頼したコンテンツを通じた間接的なものがあります。プロンプトインジェクションは、データベースに対する SQL インジェクションに相当するものであり、LLM アプリケーション向け OWASP Top Ten の筆頭項目です。",
+     "vi": "Prompt injection là tấn công trong đó đối thủ chèn các chỉ thị độc hại vào đầu vào mà LLM xử lý để ghi đè hành vi dự định. Nó có thể là trực tiếp từ người dùng hoặc gián tiếp qua nội dung mà mô hình được yêu cầu tóm tắt, chẳng hạn trang web hoặc email. Prompt injection đối với LLM giống như SQL injection đối với cơ sở dữ liệu và là mục đứng đầu trong OWASP Top Ten cho các ứng dụng LLM."
+    },
+    {
+     "i": 4,
+     "ja": "ハルシネーションとは、LLM が誤った、または捏造された情報を自信ありげに生成することです。攻撃者は、LLM がハルシネーションで生成する名前のドメインを登録し、悪意のあるパッケージを公開するため、モデルを盲目的に信頼する開発者がマルウェアをインストールしてしまいます。これは slopsquatting と呼ばれる、増大するサプライチェーンリスクです。",
+     "vi": "Hallucination là khi LLM tự tin tạo ra thông tin sai hoặc bịa đặt. Kẻ tấn công đăng ký tên miền và xuất bản các gói độc hại với những cái tên mà LLM hallucinate ra, nên các nhà phát triển tin mù quáng vào mô hình sẽ cài mã độc, một rủi ro chuỗi cung ứng ngày càng tăng gọi là slopsquatting."
+    },
+    {
+     "i": 5,
+     "ja": "データ漏えいとは、LLM の統合方法が原因で、機密情報が本来あるべきでない場所に流出することです。たとえば、従業員が機密データやソースコードを公開チャットボットに貼り付けたり、セッション分離の不備により社内アシスタントが他のユーザーのデータを別のユーザーに表示したりする場合です。",
+     "vi": "Rò rỉ dữ liệu là khi thông tin nhạy cảm đi đến nơi không nên đến do cách LLM được tích hợp, chẳng hạn nhân viên dán dữ liệu mật hoặc mã nguồn vào chatbot công khai, hoặc trợ lý nội bộ hiển thị dữ liệu của người dùng này cho người dùng khác do cô lập phiên kém."
+    },
+    {
+     "i": 6,
+     "ja": "緩和策には、LLM の入力を信頼できないものとして扱うこと、LLM の権限を可能な限り狭く保つこと、入力と出力をサニタイズ・フィルタリングすること、異常なプロンプトパターンを監視すること、公開ツールに貼り付けてはいけないものについてユーザーを教育すること、そして自社データでの学習を禁止する契約上の保護を備えたエンタープライズ向け AI 製品を選択することがあります。",
+     "vi": "Các biện pháp giảm thiểu gồm coi đầu vào LLM là không đáng tin cậy, giữ đặc quyền của LLM hẹp nhất có thể, làm sạch và lọc đầu vào cũng như đầu ra, giám sát các mẫu prompt bất thường, giáo dục người dùng về những gì không nên dán vào công cụ công khai, và chọn các sản phẩm AI doanh nghiệp có bảo vệ theo hợp đồng chống việc huấn luyện trên dữ liệu của bạn."
+    },
+    {
+     "i": 8,
+     "ja": "プロンプトインジェクションは、最も出題される LLM の脆弱性であり、SQL インジェクションに相当する LLM 版で、LLM アプリケーション向け OWASP Top Ten の首位です。防御は、すべての LLM 入力を信頼できないものとして扱い、最小権限を適用することです。",
+     "vi": "Prompt injection là lỗ hổng LLM được hỏi nhiều nhất và là phiên bản LLM của SQL injection, đứng đầu OWASP Top Ten cho các ứng dụng LLM; biện pháp phòng thủ là coi mọi đầu vào LLM là không đáng tin cậy và áp dụng đặc quyền tối thiểu."
+    },
+    {
+     "i": 9,
+     "ja": "4つの概念を区別しましょう：トレーニングデータの露出はモデルが学習したデータの漏えい、ハルシネーションは自信ありげな捏造（slopsquatting につながる）、データ漏えいは LLM がワークフローで使われる方法を通じて機密データが流出することです。",
+     "vi": "Hãy phân biệt bốn khái niệm: lộ dữ liệu huấn luyện làm rò rỉ dữ liệu mà mô hình đã học, hallucination là sự bịa đặt đầy tự tin (dẫn đến slopsquatting), và rò rỉ dữ liệu là dữ liệu nhạy cảm thoát ra qua cách LLM được dùng trong một quy trình làm việc."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L204",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Bạn đã học được những điều quan trọng nhất nào trong phần này?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則に自信がありませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

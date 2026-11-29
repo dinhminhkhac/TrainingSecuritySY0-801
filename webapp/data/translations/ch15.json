@@ -1,0 +1,620 @@
+{
+ "chapter": "ch15",
+ "lessons": [
+  {
+   "lesson_id": "L159",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティアーキテクチャとは、組織がシステム、ネットワーク、サービスを設計し、構造化し、配置する方法のことです。他のほぼすべてのセキュリティ対策は、その基盤となるアーキテクチャに依存しています。",
+     "vi": "Kiến trúc bảo mật (security architecture) là cách một tổ chức thiết kế, cấu trúc và sắp xếp các hệ thống, mạng và dịch vụ của mình. Hầu như mọi biện pháp kiểm soát bảo mật khác đều phụ thuộc vào kiến trúc nền tảng bên dưới."
+    },
+    {
+     "i": 2,
+     "ja": "Objective 3.1 では、さまざまなアーキテクチャモデルのセキュリティ上の影響を比較・対比することが求められます。各モデルが何であるか、どのような場合に一方を他方より選ぶべきか、そして各選択に伴うリスクを理解しておく必要があります。",
+     "vi": "Objective 3.1 yêu cầu bạn so sánh và đối chiếu các tác động về bảo mật của những mô hình kiến trúc khác nhau. Bạn phải biết mỗi mô hình là gì, khi nào nên chọn mô hình này thay vì mô hình khác, và những rủi ro đi kèm với từng lựa chọn."
+    },
+    {
+     "i": 3,
+     "ja": "本セクションでは、クラウドコンピューティングのサービスモデル（IaaS、PaaS、SaaS、サーバーレス）、マルチクラウド、オンプレミスのインフラストラクチャを扱い、プロバイダーから容量を借りる方法と、すべてを自社のハードウェアで運用する方法を対比します。",
+     "vi": "Phần này đề cập các mô hình dịch vụ điện toán đám mây (IaaS, PaaS, SaaS, serverless), multicloud và hạ tầng on-premises, đối chiếu việc thuê dung lượng từ nhà cung cấp với việc tự vận hành mọi thứ trên phần cứng của riêng mình."
+    },
+    {
+     "i": 4,
+     "ja": "また、4つのクラウド展開モデル（パブリック、プライベート、ハイブリッド、コミュニティ）、Infrastructure as Code、産業用制御システムとSCADAを含む運用技術（OT）、マイクロサービスとモノリシックアーキテクチャの比較、ネットワークセグメンテーションも扱います。",
+     "vi": "Phần này cũng đề cập bốn mô hình triển khai đám mây (public, private, hybrid, community), Infrastructure as Code, công nghệ vận hành (operational technology) gồm hệ thống điều khiển công nghiệp và SCADA, kiến trúc microservices so với monolithic, và phân đoạn mạng (network segmentation)."
+    },
+    {
+     "i": 5,
+     "ja": "アーキテクチャの選択は、可用性、レジリエンス、プロプライエタリ対オープンソース、ユーザビリティ、責任、コンピュート、電力要件、復旧の容易さなどの技術的考慮事項に照らして評価されます。",
+     "vi": "Các lựa chọn kiến trúc được đánh giá dựa trên các cân nhắc kỹ thuật như tính sẵn sàng, khả năng phục hồi (resilience), mã nguồn độc quyền so với mã nguồn mở, tính dễ sử dụng, trách nhiệm, năng lực tính toán (compute), yêu cầu về điện năng và mức độ dễ khôi phục."
+    },
+    {
+     "i": 6,
+     "ja": "アーキテクチャは純粋に技術的な決定であることはないため、データ主権、データ分類、コスト、所有権、環境要件、スケーラビリティ、リスクといったビジネス上の考慮事項も検討しなければなりません。",
+     "vi": "Kiến trúc không bao giờ là một quyết định thuần túy về kỹ thuật, nên cũng phải cân nhắc các yếu tố kinh doanh như chủ quyền dữ liệu, phân loại dữ liệu, chi phí, quyền sở hữu, yêu cầu môi trường, khả năng mở rộng và rủi ro."
+    },
+    {
+     "i": 8,
+     "ja": "Objective 3.1 は比較・対比型の目標です。ある状況を示してどのアーキテクチャモデルが最も適しているかを問うシナリオ問題が出題されるため、定義を暗記するだけでなく、各モデルを特徴づけるトレードオフに注目してください。",
+     "vi": "Objective 3.1 là mục tiêu dạng so sánh và đối chiếu. Hãy chờ đợi các câu hỏi tình huống mô tả một hoàn cảnh và hỏi mô hình kiến trúc nào phù hợp nhất, vì vậy hãy tập trung vào các đánh đổi đặc trưng của từng mô hình thay vì chỉ học thuộc định nghĩa."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L160",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "クラウドコンピューティングとは、AWS、Microsoft Azure、Google Cloudなどのプロバイダーから、サーバー、ストレージ、データベース、ネットワーク、ソフトウェアなどのコンピューティングサービスをインターネット経由で提供することです。容量を借り、公共料金のような料金体系で使った分だけ支払います。",
+     "vi": "Điện toán đám mây (cloud computing) là việc cung cấp các dịch vụ điện toán như máy chủ, lưu trữ, cơ sở dữ liệu, mạng và phần mềm qua internet từ một nhà cung cấp như AWS, Microsoft Azure hoặc Google Cloud. Bạn thuê dung lượng và chỉ trả tiền cho phần đã dùng theo cách tính giá giống như các dịch vụ tiện ích (điện, nước)."
+    },
+    {
+     "i": 2,
+     "ja": "クラウドは4つのサービスモデルに分けられ、リストを下に進むほど責任が顧客からプロバイダーへ移っていきます。",
+     "vi": "Đám mây được chia thành bốn mô hình dịch vụ, trong đó trách nhiệm chuyển dần từ khách hàng sang nhà cung cấp khi bạn đi xuống dưới danh sách."
+    },
+    {
+     "i": 3,
+     "ja": "Infrastructure as a Service（IaaS）は、未加工の仮想マシン、ストレージ、ネットワークを提供し、オペレーティングシステムから上のすべてを利用者が管理します。例はAmazon EC2です。柔軟性は最も高い一方、セキュリティ上の責任も最も大きくなります。",
+     "vi": "Infrastructure as a Service (IaaS) cung cấp máy ảo, lưu trữ và mạng ở dạng thô, và bạn quản lý mọi thứ từ hệ điều hành trở lên; ví dụ là Amazon EC2. Mô hình này linh hoạt nhất nhưng cũng đòi hỏi trách nhiệm bảo mật lớn nhất."
+    },
+    {
+     "i": 4,
+     "ja": "Platform as a Service（PaaS）は、プロバイダーがオペレーティングシステム、ミドルウェア、ランタイムを管理し、利用者はアプリケーションコードをデプロイします。例としてAWS Elastic BeanstalkやAzure App Serviceがあります。",
+     "vi": "Platform as a Service (PaaS) là mô hình mà nhà cung cấp quản lý hệ điều hành, middleware và runtime, còn bạn triển khai mã ứng dụng của mình; ví dụ gồm AWS Elastic Beanstalk và Azure App Service."
+    },
+    {
+     "i": 5,
+     "ja": "Software as a Service（SaaS）は、プロバイダーがアプリケーション全体を運用し、利用者はログインして使うだけです。例としてMicrosoft 365、Salesforce、Google Workspaceがあります。",
+     "vi": "Software as a Service (SaaS) là mô hình mà nhà cung cấp vận hành toàn bộ ứng dụng và bạn chỉ cần đăng nhập để sử dụng; ví dụ gồm Microsoft 365, Salesforce và Google Workspace."
+    },
+    {
+     "i": 6,
+     "ja": "サーバーレスコンピューティングは、アップロードした関数をイベントがトリガーしたときにオンデマンドで実行し、コードが実行されたミリ秒単位でのみ課金されます。例としてAWS Lambda、Azure Functions、Google Cloud Functionsがあります。",
+     "vi": "Serverless computing chạy các hàm (function) bạn tải lên theo yêu cầu khi có sự kiện kích hoạt, và chỉ tính phí theo số mili giây mà mã chạy; ví dụ gồm AWS Lambda, Azure Functions và Google Cloud Functions."
+    },
+    {
+     "i": 7,
+     "ja": "サーバーレスには、関数ロールの過剰な権限付与やイベントインジェクションといった固有のリスクがあります。誤って設定されたLambda実行ロールが、AWS環境内での横展開やデータの持ち出しに悪用された事例があります。",
+     "vi": "Serverless có những rủi ro riêng như vai trò (role) của hàm được cấp quyền quá rộng và event injection. Các Lambda execution role bị cấu hình sai đã bị lợi dụng để di chuyển ngang qua môi trường AWS và đánh cắp dữ liệu."
+    },
+    {
+     "i": 8,
+     "ja": "マルチクラウド戦略は、本番環境をAWSで運用しながら災害復旧をAzureに置くなど、意図的に2つ以上のクラウドプロバイダーを使うものです。単一プロバイダーの障害に対するレジリエンスが得られ、ベンダーロックインも回避できますが、各プラットフォームの制御やIDシステムをチームが習得しなければならないため、複雑さが増します。",
+     "vi": "Chiến lược multicloud là cố ý sử dụng hai nhà cung cấp đám mây trở lên, chẳng hạn chạy môi trường production trên AWS còn giữ phục hồi thảm họa (disaster recovery) trên Azure. Chiến lược này tạo khả năng chống chịu khi một nhà cung cấp gặp sự cố và tránh bị phụ thuộc nhà cung cấp (vendor lock-in), nhưng làm tăng độ phức tạp vì các nhóm phải học các cơ chế kiểm soát và hệ thống danh tính của từng nền tảng."
+    },
+    {
+     "i": 9,
+     "ja": "オンプレミスとは、自社の建物やデータセンター内でハードウェアを所有し運用することです。完全な制御が得られ、規制や主権の理由で求められる場合もありますが、初期の設備投資が大きく、スケーリングが遅く、スタックのすべての層に対して全責任を負います。",
+     "vi": "On-premises nghĩa là bạn sở hữu và vận hành phần cứng trong tòa nhà hoặc trung tâm dữ liệu của chính mình. Mô hình này cho quyền kiểm soát hoàn toàn, đôi khi bắt buộc vì lý do quy định hoặc chủ quyền dữ liệu, nhưng có chi phí vốn ban đầu cao, mở rộng chậm hơn và bạn chịu toàn bộ trách nhiệm ở mọi tầng của stack."
+    },
+    {
+     "i": 10,
+     "ja": "共有責任モデル（クラウドサービスプロバイダー（CSP）と顧客の間で義務を分担するクラウドセキュリティのフレームワーク）では、オンプレミスからIaaS、PaaS、SaaS、サーバーレスへと進むにつれて、より多くの責任がプロバイダーに移ります。データ、ID、設定に対する責任を手放すことは決してできません。",
+     "vi": "Theo mô hình trách nhiệm chia sẻ (shared responsibility model), khung bảo mật đám mây phân chia nghĩa vụ giữa Cloud Service Provider (CSP) và khách hàng, càng đi từ on-prem sang IaaS, PaaS, SaaS và serverless thì càng nhiều trách nhiệm chuyển sang nhà cung cấp. Bạn không bao giờ chuyển giao được trách nhiệm đối với dữ liệu, danh tính và cấu hình của mình."
+    },
+    {
+     "i": 11,
+     "ja": "誤って設定されたS3バケット、漏えいしたAPIキー、過剰な権限を持つIAMロールは、依然としてクラウド侵害の主要な原因であり、いずれも共有責任モデルにおける顧客側の責任に該当します。",
+     "vi": "Các S3 bucket cấu hình sai, API key bị rò rỉ và IAM role cấp quyền quá rộng vẫn là nguyên nhân hàng đầu gây ra các vụ xâm phạm trên đám mây, và tất cả đều thuộc phần trách nhiệm của khách hàng trong mô hình trách nhiệm chia sẻ."
+    },
+    {
+     "i": 13,
+     "ja": "サービスモデルは、オペレーティングシステムを誰が管理するかで覚えてください。IaaSでは利用者がOSにパッチを適用し、PaaSではプロバイダーがOSを管理するため利用者はコードをデプロイするだけで、SaaSではプロバイダーがアプリケーション全体を運用します。どのモデルであっても、顧客は常にデータ、ID、アクセスポリシーに対する責任を負います。",
+     "vi": "Hãy nhớ các mô hình dịch vụ theo việc ai quản lý hệ điều hành: ở IaaS bạn vá lỗi OS, ở PaaS nhà cung cấp quản lý OS nên bạn chỉ triển khai mã, ở SaaS nhà cung cấp vận hành toàn bộ ứng dụng. Dù ở mô hình nào, khách hàng luôn giữ trách nhiệm đối với dữ liệu, danh tính và chính sách truy cập."
+    },
+    {
+     "i": 14,
+     "ja": "設問が、誤って設定されたストレージバケット、漏えいしたキー、過剰な権限のIAMロールが原因のクラウド侵害を述べている場合、共有責任モデルでは答えはプロバイダーではなく顧客の責任を指します。",
+     "vi": "Nếu một câu hỏi mô tả vụ xâm phạm đám mây do storage bucket cấu hình sai, key bị lộ hoặc IAM role cấp quyền rộng, thì theo mô hình trách nhiệm chia sẻ, đáp án chỉ về trách nhiệm của khách hàng chứ không phải của nhà cung cấp."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L161",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "IaaSやSaaSなどのサービスモデルはプロバイダーが何を提供するかを表し、展開モデルは基盤となるインフラストラクチャを誰が所有し共有するかを表します。4つの展開モデルは、パブリック、プライベート、ハイブリッド、コミュニティクラウドです。",
+     "vi": "Các mô hình dịch vụ như IaaS và SaaS mô tả những gì nhà cung cấp mang lại cho bạn, còn các mô hình triển khai mô tả ai sở hữu và chia sẻ hạ tầng bên dưới. Bốn mô hình triển khai là public, private, hybrid và community cloud."
+    },
+    {
+     "i": 2,
+     "ja": "パブリッククラウドでは、インフラストラクチャは第三者のプロバイダーが所有し、テナントと呼ばれる多数の顧客で共有され、インターネット経由で従量課金でアクセスされます。利点は低コストと高いスケーラビリティであり、主な懸念は、サイドチャネル攻撃、ノイジーネイバー、プロバイダー側の設定ミスなどのマルチテナンシーのリスクです。",
+     "vi": "Trong public cloud, hạ tầng thuộc sở hữu của một nhà cung cấp bên thứ ba và được chia sẻ giữa nhiều khách hàng, gọi là tenant, truy cập qua internet với cách tính giá trả theo mức sử dụng. Ưu điểm là chi phí thấp và khả năng mở rộng cao; mối quan ngại chính là rủi ro đa người thuê (multi-tenancy) gồm tấn công kênh kề (side-channel), noisy neighbor và cấu hình sai phía nhà cung cấp."
+    },
+    {
+     "i": 3,
+     "ja": "プライベートクラウドでは、インフラストラクチャは単一の組織専用となり、ハードウェアを共有せずに自社内またはサードパーティによってホストされます。最も高い制御性とカスタマイズ性を備えているため、銀行、防衛、医療分野で一般的ですが、ハードウェア、ライセンス、人員の費用をすべて負担します。ツールにはVMware vSphere、OpenStack、Azure Stack Hubがあります。",
+     "vi": "Trong private cloud, hạ tầng được dành riêng cho một tổ chức duy nhất, được lưu trữ nội bộ hoặc bởi bên thứ ba mà không chia sẻ phần cứng. Mô hình này cho khả năng kiểm soát và tùy biến cao nhất nên phổ biến trong ngân hàng, quốc phòng và y tế, nhưng phải chịu toàn bộ chi phí phần cứng, giấy phép và nhân sự. Các công cụ gồm VMware vSphere, OpenStack và Azure Stack Hub."
+    },
+    {
+     "i": 4,
+     "ja": "ハイブリッドクラウドは、プライベートクラウドまたはオンプレミスのインフラストラクチャを1つ以上のパブリッククラウドと組み合わせ、データとアプリケーションがそれらの間を移動できるように接続したものです。典型的な用途は、機密性の高いワークロードをプライベートに保ち、伸縮性のある顧客向けワークロードをパブリッククラウドに置くことです。課題は、2つの環境とそれらの間の接続を保護する複雑さです。",
+     "vi": "Hybrid cloud kết hợp private cloud hoặc hạ tầng on-premises với một hoặc nhiều public cloud và kết nối chúng để dữ liệu và ứng dụng có thể di chuyển qua lại. Trường hợp sử dụng kinh điển là giữ các workload nhạy cảm ở private, còn đặt các workload co giãn, hướng tới khách hàng trên public cloud; thách thức là độ phức tạp của việc bảo mật hai môi trường cùng kết nối giữa chúng."
+    },
+    {
+     "i": 5,
+     "ja": "コミュニティクラウドは、同じ規制の枠組みや業界など、類似の要件を持つ複数の組織で共有されます。参加者はコストを分担しつつ共通のコンプライアンス要件を満たせますが、すべてのメンバーが他のすべてのメンバーのセキュリティ態勢に影響を与えるため、強力なガバナンスが必要です。",
+     "vi": "Community cloud được chia sẻ giữa nhiều tổ chức có yêu cầu tương tự, chẳng hạn cùng khung quy định hoặc cùng ngành. Mô hình này cho phép các bên tham gia chia sẻ chi phí trong khi vẫn đáp ứng các nhu cầu tuân thủ chung, nhưng đòi hỏi quản trị chặt chẽ vì mỗi thành viên đều ảnh hưởng đến tình trạng bảo mật của tất cả các thành viên còn lại."
+    },
+    {
+     "i": 6,
+     "ja": "データ主権が展開モデルの選択を左右します。GDPRやカナダのプライバシー法などにより、データを特定の国内にとどめなければならない場合、プライベートまたはコミュニティ展開、あるいはその国に物理的に所在するパブリッククラウドのリージョンを選ばざるを得なくなることがあります。",
+     "vi": "Chủ quyền dữ liệu quyết định việc chọn mô hình triển khai. Nếu dữ liệu phải ở trong một quốc gia cụ thể, chẳng hạn theo GDPR hoặc luật bảo mật của Canada, bạn có thể buộc phải dùng triển khai private hoặc community, hoặc một region public cloud đặt vật lý tại quốc gia đó."
+    },
+    {
+     "i": 8,
+     "ja": "キーワードをモデルに対応づけてください。完全な制御を持つ単一の組織はプライベート、従量課金の複数の無関係な顧客はパブリック、オンプレミスとクラウドを混在させてワークロードを行き来させるのはハイブリッド、共通のコンプライアンス要件を持つ複数の関連組織がインフラストラクチャを共有するのはコミュニティです。",
+     "vi": "Hãy ánh xạ từ khóa với mô hình: một tổ chức duy nhất với toàn quyền kiểm soát là private; nhiều khách hàng không liên quan với cách tính giá trả theo mức sử dụng là public; kết hợp on-prem với đám mây và di chuyển workload giữa chúng là hybrid; nhiều tổ chức có liên quan chia sẻ hạ tầng với nhu cầu tuân thủ chung là community."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L162",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "Infrastructure as Code（IaC）とは、仮想マシン、ネットワーク、ロードバランサー、ストレージ、ファイアウォールルールなどのインフラストラクチャを、手動によるコンソール操作ではなく、機械可読な定義ファイルを通じてプロビジョニングおよび管理する手法です。望ましい最終状態を記述し、ツールが現実をそれに一致させる宣言型コードを使用します。",
+     "vi": "Infrastructure as Code (IaC) là phương pháp cấp phát và quản lý hạ tầng như máy ảo, mạng, load balancer, lưu trữ và quy tắc firewall thông qua các tệp định nghĩa mà máy có thể đọc được, thay vì nhấp chuột thủ công trên console. Nó dùng mã khai báo (declarative), trong đó bạn mô tả trạng thái cuối mong muốn và công cụ làm cho thực tế khớp với trạng thái đó."
+    },
+    {
+     "i": 2,
+     "ja": "一般的なIaCツールには、HashiCorp Terraform、AWS CloudFormation、Azure Resource Managerテンプレート、Pulumi、Ansibleがあり、HashiCorp Configuration Language、YAML、JSONなどの言語を使用します。",
+     "vi": "Các công cụ IaC phổ biến gồm HashiCorp Terraform, AWS CloudFormation, mẫu Azure Resource Manager, Pulumi và Ansible, sử dụng các ngôn ngữ như HashiCorp Configuration Language, YAML hoặc JSON."
+    },
+    {
+     "i": 3,
+     "ja": "IaCには4つの主な利点があります。",
+     "vi": "IaC mang lại bốn lợi ích chính."
+    },
+    {
+     "i": 4,
+     "ja": "一貫性。同じコードで同一の開発・ステージング・本番環境を構築できるため、スノーフレークサーバーがなくなります。",
+     "vi": "Tính nhất quán, vì cùng một đoạn mã dựng nên các môi trường development, staging và production giống hệt nhau, loại bỏ các máy chủ snowflake."
+    },
+    {
+     "i": 5,
+     "ja": "バージョン管理。インフラストラクチャがGitにチェックインしてレビューできるコードになるため、誰がいつ何を変更したかの完全な監査証跡が得られます。",
+     "vi": "Quản lý phiên bản, vì hạ tầng là mã có thể được commit vào Git và được review, mang lại dấu vết kiểm toán đầy đủ về ai đã thay đổi gì và khi nào."
+    },
+    {
+     "i": 6,
+     "ja": "速度。単一のパイプラインを実行するだけで、チームがデータセンター全体分のリソースを立ち上げられます。",
+     "vi": "Tốc độ, vì một nhóm có thể dựng lên cả một trung tâm dữ liệu tài nguyên chỉ bằng cách chạy một pipeline."
+    },
+    {
+     "i": 7,
+     "ja": "再現性。障害が発生したリージョンを、1つのコマンドで別の場所に再デプロイできます。",
+     "vi": "Khả năng lặp lại, vì một region bị lỗi có thể được triển khai lại ở nơi khác chỉ bằng một lệnh."
+    },
+    {
+     "i": 8,
+     "ja": "IaCには、試験のために知っておくべき3つのセキュリティリスクがあります。",
+     "vi": "IaC đưa ra ba rủi ro bảo mật mà bạn phải biết cho kỳ thi."
+    },
+    {
+     "i": 9,
+     "ja": "テンプレートのセキュリティ：攻撃者がテンプレートを改ざんすると、ポート22を公開するルールや管理者IAMロールなどのバックドアを追加でき、パイプラインがそれを自動的にデプロイします。テンプレートにはコードレビュー、署名、プルリクエストの承認が必要です。",
+     "vi": "Bảo mật template: nếu kẻ tấn công sửa đổi template, chúng có thể thêm backdoor như quy tắc mở cổng 22 hoặc một admin IAM role, và pipeline sẽ tự động triển khai. Template cần được review mã, ký số và phê duyệt pull request."
+    },
+    {
+     "i": 10,
+     "ja": "シークレット管理：開発者が認証情報、APIキー、パスワードをテンプレートにハードコードし、それが公開リポジトリにプッシュされることがあります。AWSキーやデータベース認証情報を含む数万件ものTerraformステートファイルが、公開ストレージ上で見つかっています。HashiCorp Vault、AWS Secrets Manager、Azure Key Vaultなどのシークレットマネージャーを使用し、デプロイ時にシークレットを注入します。",
+     "vi": "Quản lý bí mật (secrets management): đôi khi lập trình viên hard-code thông tin xác thực, API key hoặc mật khẩu vào template rồi đẩy lên các repository công khai. Hàng chục nghìn tệp trạng thái Terraform chứa AWS key và thông tin xác thực cơ sở dữ liệu đã bị phát hiện trong kho lưu trữ công khai. Hãy dùng trình quản lý bí mật như HashiCorp Vault, AWS Secrets Manager hoặc Azure Key Vault và chèn bí mật vào lúc triển khai."
+    },
+    {
+     "i": 11,
+     "ja": "ドリフト検出：ドリフトは、稼働中の環境が変更されたのにコードが変更されない場合に発生します。たとえば、障害発生中にエンジニアが手動でセキュリティグループを開放した場合などです。次回のパイプライン実行で、その修正が元に戻されたり、悪意のある変更が覆い隠されたりする可能性があります。Terraform Cloud、AWS Config、driftctlなどのツールがドリフトを検出します。",
+     "vi": "Phát hiện drift: drift xảy ra khi môi trường đang chạy bị thay đổi nhưng mã thì không, chẳng hạn một kỹ sư mở security group thủ công trong lúc sự cố. Lần chạy pipeline tiếp theo có thể hoàn nguyên bản sửa đó hoặc che giấu một thay đổi độc hại. Các công cụ như Terraform Cloud, AWS Config và driftctl phát hiện drift."
+    },
+    {
+     "i": 12,
+     "ja": "関連する概念には、同じコードを何度実行しても1回実行した場合と同じ結果になる冪等性（idempotence）、構成要素を再利用するモジュール化されたテンプレート、暗号化されていないS3バケットなどの危険な構成をデプロイ前にブロックするOpen Policy AgentやHashiCorp Sentinelなどのツールによるポリシー・アズ・コードがあります。",
+     "vi": "Các khái niệm hỗ trợ gồm tính lũy đẳng (idempotence), nghĩa là chạy cùng một đoạn mã nhiều lần cho kết quả giống như chạy một lần; các template mô-đun tái sử dụng các khối xây dựng; và policy as code với các công cụ như Open Policy Agent hoặc HashiCorp Sentinel để chặn các cấu hình nguy hiểm như S3 bucket không mã hóa trước khi triển khai."
+    },
+    {
+     "i": 14,
+     "ja": "試験対策として、IaCの3つのセキュリティリスク、すなわちテンプレートのセキュリティ、シークレット管理、ドリフト検出を暗記してください。クラウド環境ではIaCパイプラインが「王国の鍵」となるため、本番システムとして扱ってください。",
+     "vi": "Với kỳ thi, hãy ghi nhớ ba rủi ro bảo mật của IaC: bảo mật template, quản lý bí mật và phát hiện drift. Hãy coi pipeline IaC như một hệ thống production, vì trong môi trường đám mây pipeline đó là chìa khóa của vương quốc (key to the kingdom)."
+    },
+    {
+     "i": 15,
+     "ja": "シナリオが、テンプレートにハードコードされた認証情報や公開リポジトリで見つかった認証情報を述べている場合、答えは専用のシークレットマネージャーを使用し、シークレットをコードに保存しないことです。",
+     "vi": "Nếu một tình huống mô tả thông tin xác thực bị hard-code trong template hoặc được tìm thấy trong repository công khai, đáp án là dùng một trình quản lý bí mật chuyên dụng và không bao giờ lưu bí mật trong mã."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L163",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "運用技術（OT）とは、物理世界の変化を検知または引き起こすハードウェアとソフトウェアであり、電力網、水処理、パイプライン、製造ライン、交通システムなどのプロセスを動かします。ITがデータを扱うのに対し、OTはバルブを開く、タービンを回すといった物理プロセスを扱います。",
+     "vi": "Operational technology (OT) là phần cứng và phần mềm phát hiện hoặc gây ra sự thay đổi trong thế giới vật lý, vận hành các quy trình như lưới điện, xử lý nước, đường ống dẫn, dây chuyền sản xuất và hệ thống giao thông. Trong khi IT quan tâm đến dữ liệu, OT quan tâm đến các quy trình vật lý như mở van hoặc quay tua-bin."
+    },
+    {
+     "i": 2,
+     "ja": "OTは通常の優先順位を逆転させます。ITの可用性、完全性、機密性という順序ではなく、制御システムの障害は人を傷つけ設備を破壊しうるため、OTでは安全性と可用性を最優先します。",
+     "vi": "OT đảo ngược thứ tự ưu tiên thông thường. Thay vì thứ tự của IT là tính sẵn sàng, toàn vẹn rồi bảo mật, OT ưu tiên an toàn và tính sẵn sàng trước, vì sự cố của hệ thống điều khiển có thể gây thương tích cho con người và phá hủy thiết bị."
+    },
+    {
+     "i": 3,
+     "ja": "4種類のOTシステムを知っておく必要があります。",
+     "vi": "Bạn phải biết bốn loại hệ thống OT."
+    },
+    {
+     "i": 4,
+     "ja": "ICS（産業用制御システム）は、産業プロセスを監視・制御するあらゆるコンピューターベースのシステムの総称です。",
+     "vi": "ICS (industrial control system, hệ thống điều khiển công nghiệp) là thuật ngữ bao quát cho mọi hệ thống dựa trên máy tính dùng để giám sát và điều khiển các quy trình công nghiệp."
+    },
+    {
+     "i": 5,
+     "ja": "SCADA（Supervisory Control and Data Acquisition）は、資産が広い地理的範囲に分散している場合に使われるICSで、遠隔のセンサーからテレメトリを収集し、遠隔地にコマンドを送り返します。",
+     "vi": "SCADA (Supervisory Control and Data Acquisition) là một loại ICS được dùng khi các tài sản phân tán trên một vùng địa lý rộng, thu thập dữ liệu đo từ xa (telemetry) từ các cảm biến ở xa và gửi lệnh trở lại các địa điểm từ xa."
+    },
+    {
+     "i": 6,
+     "ja": "PLC（プログラマブルロジックコントローラー）は、工場の現場で制御ロジックを実行する堅牢なコンピューターです。",
+     "vi": "PLC (programmable logic controller, bộ điều khiển logic lập trình được) là các máy tính bền bỉ thực thi logic điều khiển trên sàn nhà máy."
+    },
+    {
+     "i": 7,
+     "ja": "DCS（分散制御システム）は、製油所や発電所など単一の施設内に限定されたプロセスを制御します。",
+     "vi": "DCS (distributed control system, hệ thống điều khiển phân tán) điều khiển các quy trình giới hạn trong một cơ sở duy nhất như nhà máy lọc dầu hoặc nhà máy điện."
+    },
+    {
+     "i": 8,
+     "ja": "ほとんどのOTシステムは、サイバーセキュリティが問題になる前に設計されました。Windows XPのような古いオペレーティングシステムやパッチ未適用の組み込みファームウェアを実行していることが多く、ModbusやDNP3などの認証のない産業用プロトコルを使用し、20〜30年使われることもあります。コントローラーの再起動が広域停電を引き起こす可能性があるため、定期的なパッチ適用はできません。",
+     "vi": "Hầu hết hệ thống OT được thiết kế trước khi an ninh mạng trở thành mối quan tâm. Chúng thường chạy hệ điều hành lỗi thời như Windows XP hoặc firmware nhúng chưa được vá, dùng các giao thức công nghiệp không xác thực như Modbus và DNP3, và có thể được sử dụng từ hai mươi đến ba mươi năm. Chúng không thể được vá định kỳ vì việc khởi động lại một bộ điều khiển có thể gây ra sự cố mất dịch vụ trên diện rộng trong khu vực."
+    },
+    {
+     "i": 9,
+     "ja": "従来の防御策はエアギャップネットワークです。これは、インターネットや企業ITを含む他のすべてのネットワークから物理的に隔離され、そのギャップを橋渡しするケーブル、無線、共有ストレージが一切ないネットワークです。理論上、リモートの攻撃者はこのネットワークに到達できません。",
+     "vi": "Biện pháp phòng thủ truyền thống là mạng air-gapped, tức mạng được cách ly vật lý khỏi mọi mạng khác, kể cả internet và mạng IT doanh nghiệp, không có cáp, không dây hay bộ lưu trữ dùng chung nào bắc cầu qua khoảng cách đó. Về lý thuyết, điều này khiến mạng không thể bị kẻ tấn công từ xa tiếp cận."
+    },
+    {
+     "i": 10,
+     "ja": "真のエアギャップを維持するのは困難です。Stuxnetは2010年に感染したUSBドライブを介してエアギャップを越え、イランの核施設に侵入しました。2021年のColonial Pipelineのランサムウェアは燃料パイプラインの停止を引き起こし、2021年には攻撃者がOldsmarの浄水場の化学物質濃度を遠隔で改ざんし、中国のグループVolt Typhoonは米国の重要インフラのOTネットワーク内に事前に潜伏しました。",
+     "vi": "Khó duy trì một air gap thực sự. Stuxnet đã vượt qua air gap để xâm nhập các cơ sở hạt nhân của Iran qua ổ USB bị nhiễm vào năm 2010, ransomware tấn công Colonial Pipeline năm 2021 buộc một đường ống dẫn nhiên liệu phải ngừng hoạt động, một kẻ tấn công đã từ xa thay đổi mức hóa chất tại nhà máy nước Oldsmar năm 2021, và nhóm Volt Typhoon của Trung Quốc đã cài sẵn (pre-position) bên trong các mạng OT của cơ sở hạ tầng trọng yếu của Mỹ."
+    },
+    {
+     "i": 11,
+     "ja": "OTの防御策には、Purdue Modelを用いた強固なIT/OTネットワークセグメンテーション、厳格なリムーバブルメディア管理、リモートアクセス用のジャンプホスト、産業用プロトコルを理解するOT専用の監視、メンテナンスウィンドウ中の慎重なパッチ適用、パッチ適用できないデバイスを補完的統制の背後に隔離することが含まれます。",
+     "vi": "Các biện pháp phòng thủ OT gồm phân đoạn mạng IT/OT mạnh mẽ bằng Purdue Model, kiểm soát nghiêm ngặt phương tiện lưu trữ di động, jump host cho truy cập từ xa, giám sát chuyên cho OT có hiểu các giao thức công nghiệp, vá lỗi cẩn trọng trong các khung thời gian bảo trì, và cô lập các thiết bị không thể vá phía sau các biện pháp kiểm soát bù trừ (compensating controls)."
+    },
+    {
+     "i": 13,
+     "ja": "OTはCIAトライアドを逆転させることを覚えておいてください。物理プロセスのダウンタイムは人を傷つける可能性があるため、安全性と可用性が機密性より優先されます。設問がデータの秘匿性よりも稼働時間や安全性を強調している場合、それはOTまたはICS/SCADA環境を述べています。",
+     "vi": "Hãy nhớ rằng OT đảo ngược bộ ba CIA: an toàn và tính sẵn sàng đứng trước tính bảo mật, vì thời gian ngừng hoạt động của các quy trình vật lý có thể gây thương tích cho con người. Nếu một câu hỏi nhấn mạnh thời gian hoạt động hoặc an toàn hơn là bí mật dữ liệu, thì nó đang mô tả môi trường OT hoặc ICS/SCADA."
+    },
+    {
+     "i": 14,
+     "ja": "エアギャップは最も強力な隔離手段ですが、StuxnetのUSB経由の侵入が示すように絶対確実ではありません。リムーバブルメディア管理は、エアギャップ化されたOTネットワークにとって重要な補完的統制です。",
+     "vi": "Air gap là cách cách ly mạnh nhất nhưng không phải là hoàn hảo, như việc Stuxnet vượt qua bằng USB đã chứng minh. Kiểm soát phương tiện lưu trữ di động là một biện pháp kiểm soát bù trừ then chốt cho các mạng OT có air gap."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L164",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "モノリシックアーキテクチャでは、ユーザーインターフェース、ビジネスロジック、データアクセス層が単一のデプロイ可能な単位としてパッケージ化されます。1つの機能を更新するにはアプリケーション全体を再デプロイする必要があり、1回のクラッシュですべてが停止する可能性があります。モノリスは始めるのは簡単ですが、成長するにつれてスケールしにくく、変更にリスクが伴います。",
+     "vi": "Trong kiến trúc monolithic, giao diện người dùng, logic nghiệp vụ và tầng truy cập dữ liệu được đóng gói thành một đơn vị triển khai duy nhất. Cập nhật một tính năng đòi hỏi phải triển khai lại toàn bộ ứng dụng, và một sự cố sập có thể làm mọi thứ ngừng hoạt động. Monolith đơn giản khi bắt đầu nhưng khó mở rộng và rủi ro khi thay đổi khi nó lớn dần."
+    },
+    {
+     "i": 2,
+     "ja": "マイクロサービスアーキテクチャは、システムを多数の小さな独立したサービスに分割し、各サービスが認証、ショッピングカート、決済などの単一のビジネス機能を担当します。各サービスは独自のプロセスで実行され、独自のデータを所有し、RESTやgRPCなどの軽量なAPIを通じてネットワーク経由で通信します。",
+     "vi": "Kiến trúc microservices chia hệ thống thành nhiều dịch vụ nhỏ, độc lập, mỗi dịch vụ chịu trách nhiệm cho một năng lực nghiệp vụ duy nhất như xác thực, giỏ hàng hoặc thanh toán. Mỗi dịch vụ chạy trong tiến trình riêng, sở hữu dữ liệu riêng và giao tiếp qua mạng bằng các API nhẹ như REST hoặc gRPC."
+    },
+    {
+     "i": 3,
+     "ja": "マイクロサービスには4つの主な利点があります。",
+     "vi": "Microservices có bốn ưu điểm chính."
+    },
+    {
+     "i": 4,
+     "ja": "独立したスケーラビリティ。負荷のかかっているサービスだけを、他をスケールさせずにスケールできます。",
+     "vi": "Khả năng mở rộng độc lập, chỉ mở rộng dịch vụ đang chịu tải mà không phải mở rộng phần còn lại."
+    },
+    {
+     "i": 5,
+     "ja": "技術の柔軟性。各チームが独自の言語とデータベースを選択できます。",
+     "vi": "Tính linh hoạt về công nghệ, cho phép mỗi nhóm tự chọn ngôn ngữ và cơ sở dữ liệu của mình."
+    },
+    {
+     "i": 6,
+     "ja": "レジリエンス。1つのサービスが障害を起こしても、アプリケーションの残りが停止しません。",
+     "vi": "Khả năng phục hồi (resilience), vì một dịch vụ bị lỗi không làm phần còn lại của ứng dụng ngừng hoạt động."
+    },
+    {
+     "i": 7,
+     "ja": "より速いデプロイ。小規模なチームが、全員と調整することなく1日に何度もリリースできます。",
+     "vi": "Triển khai nhanh hơn, cho phép các nhóm nhỏ phát hành nhiều lần mỗi ngày mà không cần phối hợp với tất cả mọi người."
+    },
+    {
+     "i": 8,
+     "ja": "マイクロサービスには5つのセキュリティ上の課題があります。",
+     "vi": "Microservices đem lại năm thách thức về bảo mật."
+    },
+    {
+     "i": 9,
+     "ja": "攻撃対象領域が大幅に拡大し、1つか2つのポートではなく数百もの内部APIが公開されます。",
+     "vi": "Bề mặt tấn công lớn hơn nhiều, phơi bày hàng trăm API nội bộ thay vì chỉ một hoặc hai cổng."
+    },
+    {
+     "i": 10,
+     "ja": "サービス間の認証と認可。サービス間のすべての呼び出しは、通常は相互TLSや短命トークンで認証され、かつ認可されなければなりません。そうでないと、侵害されたサービスから攻撃者が自由に横展開できます。",
+     "vi": "Xác thực và phân quyền giữa các dịch vụ, trong đó mọi lời gọi giữa các dịch vụ phải được xác thực, thường bằng mutual TLS hoặc token có thời hạn ngắn, và được phân quyền, nếu không một dịch vụ bị xâm phạm sẽ cho phép kẻ tấn công di chuyển tự do."
+    },
+    {
+     "i": 11,
+     "ja": "監視とログ記録の複雑さの増大。トランザクションをサービス間で追跡するために、OpenTelemetry、Jaeger、AWS X-Rayなどの分散トレーシングツールが必要になります。",
+     "vi": "Độ phức tạp của việc giám sát và ghi log tăng lên, đòi hỏi các công cụ truy vết phân tán như OpenTelemetry, Jaeger hoặc AWS X-Ray để theo dõi một giao dịch xuyên qua các dịch vụ."
+    },
+    {
+     "i": 12,
+     "ja": "コンテナとオーケストレーションのリスク。脆弱なコンテナイメージ、誤って設定されたKubernetesロール、公開されたKubernetes APIがプラットフォームを侵害しうるためで、Dero cryptojackingやSCARLETEELキャンペーンで見られた通りです。",
+     "vi": "Rủi ro về container và điều phối (orchestration), vì một container image có lỗ hổng, một Kubernetes role cấu hình sai hoặc Kubernetes API bị phơi bày có thể làm xâm phạm nền tảng, như đã thấy trong các chiến dịch Dero cryptojacking và SCARLETEEL."
+    },
+    {
+     "i": 13,
+     "ja": "データ整合性の課題。各サービスが独自のデータベースを所有するため、設計の不十分なパターンではサービスの境界を越えて機密データが漏えいする可能性があります。",
+     "vi": "Thách thức về nhất quán dữ liệu, vì mỗi dịch vụ sở hữu cơ sở dữ liệu riêng và các mẫu thiết kế kém có thể làm rò rỉ dữ liệu nhạy cảm qua ranh giới giữa các dịch vụ."
+    },
+    {
+     "i": 14,
+     "ja": "マイクロサービスの防御策には、サービス間で相互TLSを強制するIstioやLinkerdなどのサービスメッシュ、north-southトラフィックを制御するAPIゲートウェイ、送信元に関係なくすべてのリクエストを認証・認可するゼロトラストの原則、きめ細かな認可のためのOpen Policy Agentなどのツールが含まれます。",
+     "vi": "Các biện pháp phòng thủ cho microservices gồm service mesh như Istio hoặc Linkerd để bắt buộc mutual TLS giữa các dịch vụ, API gateway để kiểm soát lưu lượng north-south, nguyên tắc zero-trust trong đó mọi yêu cầu đều được xác thực và phân quyền bất kể nguồn gốc, và các công cụ như Open Policy Agent để phân quyền chi tiết."
+    },
+    {
+     "i": 16,
+     "ja": "両者を対比してください。モノリスは1つのデプロイ可能な単位であり、マイクロサービスは多数の独立してデプロイ可能なサービスです。マイクロサービスは、スケーラビリティ、柔軟性、レジリエンスと引き換えに、より大きな攻撃対象領域と強力なサービス間認証の必要性を受け入れるものです。",
+     "vi": "Hãy đối chiếu hai loại: monolith là một đơn vị triển khai duy nhất, còn microservices là nhiều dịch vụ có thể triển khai độc lập. Microservices đánh đổi bề mặt tấn công lớn hơn và nhu cầu xác thực mạnh giữa các dịch vụ để lấy khả năng mở rộng, tính linh hoạt và khả năng phục hồi."
+    },
+    {
+     "i": 17,
+     "ja": "マイクロサービスはコンテナとKubernetesでデプロイされるため、コンテナイメージ、Kubernetesロール、オーケストレーション層の保護や、サービス間での相互TLSの強制が答えとなる設問が出題されると考えてください。",
+     "vi": "Vì microservices được triển khai bằng container và Kubernetes, hãy chờ các câu hỏi mà đáp án liên quan đến việc bảo mật container image, Kubernetes role và tầng điều phối, cùng với việc bắt buộc mutual TLS giữa các dịch vụ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L165",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ネットワークセグメンテーションは、ネットワークをより小さな隔離された部分に分割し、それらの間のトラフィックを制御、検査、制限できるようにします。フラットなネットワークでは、いずれか1台のデバイスが侵害されると攻撃者は他のすべてのシステムへ自由に移動でき、2013年のTargetの侵害がHVACベンダーからPOSシステムへと拡大したのはこのためです。",
+     "vi": "Network segmentation chia một mạng thành các phần nhỏ hơn, được cách ly, để lưu lượng giữa chúng có thể được kiểm soát, kiểm tra và giới hạn. Trên một mạng phẳng (flat network), chỉ cần xâm phạm một thiết bị bất kỳ là kẻ tấn công có thể di chuyển tự do tới mọi hệ thống khác, và đó là cách vụ xâm phạm Target năm 2013 lan từ một nhà cung cấp HVAC sang các hệ thống điểm bán hàng (point-of-sale)."
+    },
+    {
+     "i": 2,
+     "ja": "セグメンテーションは、侵害による被害を抑える最も効果的な対策の1つです。その目的は横方向の移動を遅らせるか止めることにあり、侵入した攻撃者を小さな箱の中に閉じ込めたままにするためです。",
+     "vi": "Phân đoạn là một trong những biện pháp kiểm soát hiệu quả nhất để hạn chế thiệt hại từ vụ xâm phạm, vì toàn bộ mục đích của nó là làm chậm hoặc chặn di chuyển ngang để kẻ tấn công đã xâm nhập bị mắc kẹt trong một chiếc hộp nhỏ."
+    },
+    {
+     "i": 3,
+     "ja": "論理的セグメンテーションは、ソフトウェアと設定を使って同じ物理ハードウェア上に別々のゾーンを作るもので、3つの中核技術があります。",
+     "vi": "Phân đoạn logic dùng phần mềm và cấu hình để tạo các vùng riêng biệt trên cùng phần cứng vật lý, với ba công nghệ cốt lõi."
+    },
+    {
+     "i": 4,
+     "ja": "VLANは、Ethernetフレーム内の802.1Qタグを使って、1台のスイッチ上に別々のブロードキャストドメインを作ります。これにより、異なるチームが同じスイッチを共有しながら、ルーターやファイアウォールが許可しない限り通信できないネットワークに属することができます。",
+     "vi": "VLAN dùng thẻ 802.1Q bên trong khung Ethernet để tạo các miền broadcast riêng biệt trên một switch duy nhất, nhờ đó các nhóm khác nhau có thể dùng chung một switch nhưng nằm trên các mạng không thể liên lạc với nhau trừ khi router hoặc firewall cho phép."
+    },
+    {
+     "i": 5,
+     "ja": "サブネットはIPネットワークの論理的な区分であり、ルーター、アクセス制御リスト、ファイアウォールによって、どのサブネット同士が通信できるかを制御できます。たとえば、アプリケーションサブネットからの接続のみを受け入れるデータベースサブネットなどです。",
+     "vi": "Subnet là các phân chia logic của một mạng IP, cho phép router, danh sách kiểm soát truy cập (ACL) và firewall kiểm soát subnet nào được giao tiếp với nhau, chẳng hạn một subnet cơ sở dữ liệu chỉ chấp nhận kết nối từ subnet ứng dụng."
+    },
+    {
+     "i": 6,
+     "ja": "セキュリティグループは、クラウド環境でワークロードにアタッチされるステートフルな仮想ファイアウォールで、ハイパーバイザーレベルでインバウンドとアウトバウンドのルールを適用します。強力なマイクロセグメンテーションのツールです。",
+     "vi": "Security group là các firewall ảo có trạng thái (stateful) gắn vào một workload trong môi trường đám mây, áp dụng các quy tắc inbound và outbound ở cấp hypervisor, và là một công cụ microsegmentation mạnh mẽ."
+    },
+    {
+     "i": 7,
+     "ja": "論理的セグメンテーションは柔軟で安価、かつ変更が容易ですが、完全に設定に依存するため、誤設定されたVLAN、アクセス制御リストの欠落、過剰に許可的なセキュリティグループによって境界が崩れる可能性があります。スイッチが堅牢化されていない場合、攻撃者はVLANホッピングを利用することもできます。",
+     "vi": "Phân đoạn logic linh hoạt, rẻ và dễ thay đổi, nhưng hoàn toàn phụ thuộc vào cấu hình, nên một VLAN cấu hình sai, thiếu danh sách kiểm soát truy cập (ACL) hoặc security group quá dễ dãi có thể làm sụp đổ ranh giới. Kẻ tấn công cũng có thể dùng VLAN hopping nếu switch không được gia cố."
+    },
+    {
+     "i": 8,
+     "ja": "物理的セグメンテーションは、共有インフラストラクチャのない完全に別個のハードウェア、ケーブル、スイッチ、ルーターを使用し、その最も極端な形がエアギャップです。悪用できるソフトウェア設定がないため大幅に強力で、SIPRNetやJWICSなどの政府の機密ネットワークやOTネットワークで使用されますが、欠点は高コストと柔軟性の欠如です。",
+     "vi": "Phân đoạn vật lý dùng phần cứng, cáp, switch và router hoàn toàn riêng biệt, không có hạ tầng dùng chung, và dạng cực đoan nhất của nó là air gap. Nó mạnh hơn đáng kể vì không có cấu hình phần mềm nào để khai thác, và được dùng cho các mạng mật của chính phủ như SIPRNet và JWICS cũng như cho mạng OT; nhược điểm là chi phí cao và thiếu linh hoạt."
+    },
+    {
+     "i": 9,
+     "ja": "マイクロセグメンテーションは、個々のワークロードの周囲に小さなファイアウォールを配置するもので、ソフトウェア定義ネットワーキングやVMware NSX、Illumio、クラウドネイティブのセキュリティグループなどのツールを使うことが多いです。ゼロトラストアーキテクチャの中核的な構成要素です。",
+     "vi": "Microsegmentation đặt một firewall nhỏ xung quanh từng workload riêng lẻ, thường dùng mạng định nghĩa bằng phần mềm (software-defined networking) và các công cụ như VMware NSX, Illumio hoặc security group gốc của đám mây. Đây là một khối xây dựng cốt lõi của kiến trúc zero-trust."
+    },
+    {
+     "i": 11,
+     "ja": "設問が侵害の封じ込めや横方向の移動の阻止について問うている場合、答えはネットワークセグメンテーションです。論理的セグメンテーション（VLAN、サブネット、セキュリティグループ）はハードウェアを共有し設定に依存し、物理的セグメンテーションは別個のハードウェアを使うためソフトウェアの脆弱性悪用では越えられません。最も強力な設計は、データの機密性に応じて両者を組み合わせたものです。",
+     "vi": "Nếu một câu hỏi hỏi cách ngăn chặn một vụ xâm phạm hoặc chặn di chuyển ngang, đáp án là network segmentation. Phân đoạn logic (VLAN, subnet, security group) dùng chung phần cứng và phụ thuộc vào cấu hình; phân đoạn vật lý dùng phần cứng riêng và không thể bị vượt qua bằng một khai thác phần mềm. Các thiết kế mạnh nhất kết hợp cả hai tùy theo mức độ nhạy cảm của dữ liệu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L166",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティアーキテクチャを選択する際には、8つの技術的考慮事項が適用されます。",
+     "vi": "Khi chọn một kiến trúc bảo mật, có tám cân nhắc kỹ thuật cần áp dụng."
+    },
+    {
+     "i": 2,
+     "ja": "可用性",
+     "vi": "Tính sẵn sàng (Availability)"
+    },
+    {
+     "i": 3,
+     "ja": "レジリエンス",
+     "vi": "Resilience"
+    },
+    {
+     "i": 4,
+     "ja": "プロプライエタリ対オープンソース",
+     "vi": "Độc quyền so với mã nguồn mở (Proprietary versus open source)"
+    },
+    {
+     "i": 5,
+     "ja": "ユーザビリティ",
+     "vi": "Usability"
+    },
+    {
+     "i": 6,
+     "ja": "責任（Responsibility）",
+     "vi": "Responsibility"
+    },
+    {
+     "i": 7,
+     "ja": "コンピュート",
+     "vi": "Compute"
+    },
+    {
+     "i": 8,
+     "ja": "電力要件",
+     "vi": "Yêu cầu về điện năng (Power requirements)"
+    },
+    {
+     "i": 9,
+     "ja": "復旧の容易さ",
+     "vi": "Mức độ dễ khôi phục (Ease of recovery)"
+    },
+    {
+     "i": 10,
+     "ja": "可用性とは、システムが稼働しアクセス可能である時間の割合であり、99.99パーセントの稼働率（年間約52分のダウンタイム）のようにサービスレベル契約（SLA）で定義されることが多いですが、まれに発生するプロバイダーの障害にも備える必要があります。レジリエンスとは、冗長性、複数のアベイラビリティゾーン、自動フェイルオーバー、グレースフルデグラデーションを用いて、障害を吸収し、多くは機能低下の状態で稼働を続ける能力です。",
+     "vi": "Tính sẵn sàng là tỷ lệ phần trăm thời gian hệ thống hoạt động và có thể truy cập, thường được định nghĩa trong thỏa thuận mức dịch vụ (SLA) như thời gian hoạt động 99.99 phần trăm (khoảng 52 phút ngừng hoạt động mỗi năm), nhưng bạn vẫn phải lên kế hoạch cho những sự cố hiếm hoi của nhà cung cấp. Khả năng phục hồi (resilience) là khả năng hấp thụ sự cố và tiếp tục hoạt động, thường ở trạng thái suy giảm, bằng cách dùng dự phòng, nhiều availability zone, failover tự động và suy giảm có kiểm soát (graceful degradation)."
+    },
+    {
+     "i": 11,
+     "ja": "プロプライエタリ技術は、ソースコード、パッチ適用、ライセンスを管理する単一のベンダーから提供され、信頼できるサポートが得られる一方、コードを検証できず、ベンダーのスケジュールに依存します。オープンソースでは、コードを自分で検査しパッチを当てられますが、コミュニティによる保守に依存するため、サプライチェーンのガバナンスは引き続き重要です。",
+     "vi": "Công nghệ độc quyền (proprietary) đến từ một nhà cung cấp duy nhất kiểm soát mã nguồn, việc vá lỗi và giấy phép, mang lại hỗ trợ đáng tin cậy nhưng không thể xác minh mã và phụ thuộc vào lịch trình của nhà cung cấp. Mã nguồn mở cho phép bạn tự kiểm tra và vá mã nhưng phụ thuộc vào việc bảo trì của cộng đồng, nên quản trị chuỗi cung ứng vẫn quan trọng."
+    },
+    {
+     "i": 12,
+     "ja": "ユーザビリティが重要なのは、あまりに煩わしい対策はユーザーをシャドーITに向かわせ、誰も使わない最も安全な設計は、人々が正しく従う、やや安全性の劣る設計より悪いからです。ユーザーと管理者の両方の日常的な使用体験を評価してください。",
+     "vi": "Tính dễ sử dụng quan trọng vì một biện pháp kiểm soát quá phiền phức sẽ đẩy người dùng sang shadow IT, và thiết kế an toàn nhất mà không ai dùng còn tệ hơn một thiết kế kém an toàn hơn đôi chút nhưng mọi người tuân theo đúng cách. Hãy đánh giá trải nghiệm hằng ngày của cả người dùng và quản trị viên."
+    },
+    {
+     "i": 13,
+     "ja": "責任はアーキテクチャによって移ります。オンプレミスでは、物理セキュリティからアプリケーションまでのすべてを自社チームが所有し、SaaSでは、データとIDを除くほぼすべてがプロバイダーのものです。契約する前に、どの責任を自分たちが負うのかを明確に理解しておく必要があります。",
+     "vi": "Trách nhiệm thay đổi theo kiến trúc: ở on-premises, nhóm của bạn sở hữu mọi thứ từ bảo mật vật lý đến ứng dụng, còn ở SaaS hầu hết mọi thứ ngoại trừ dữ liệu và danh tính thuộc về nhà cung cấp. Bạn phải hiểu rõ mình sở hữu những trách nhiệm nào trước khi đăng ký."
+    },
+    {
+     "i": 14,
+     "ja": "コンピュートとは、アーキテクチャが提供する処理能力（CPU、メモリ、そしてますますGPU）であり、AIトレーニングのようなコンピュート集約型のワークロードにはGPUインスタンスやHPCクラスターが必要になる場合があります。電力要件はしばしば見落とされますが、現代のコンピュート、特にAIは大量の電力と冷却を必要とし、多くの古いデータセンターは電力面で制約があります。",
+     "vi": "Compute là năng lực xử lý (CPU, bộ nhớ và ngày càng nhiều GPU) mà kiến trúc cung cấp, và các workload tốn nhiều tính toán như huấn luyện AI có thể cần instance GPU hoặc cụm HPC. Yêu cầu về điện năng thường bị bỏ qua, nhưng năng lực tính toán hiện đại, đặc biệt là AI, đòi hỏi lượng điện và làm mát lớn, và nhiều trung tâm dữ liệu cũ bị giới hạn về điện."
+    },
+    {
+     "i": 15,
+     "ja": "復旧の容易さとは、障害後にどれだけ迅速かつ確実にサービスを復元できるかです。自動バックアップ、イミュータブルインフラストラクチャ、テスト済みのランブックを備えたInfrastructure as Codeは数時間で再構築できますが、手作業で構築されたスノーフレークサーバーは数日から数週間かかるため、目標復旧時間、目標復旧時点、ダウンタイムのコストが復旧の自動化を方向づけるべきです。",
+     "vi": "Mức độ dễ khôi phục là tốc độ và độ tin cậy khi bạn khôi phục dịch vụ sau sự cố. Infrastructure as Code với sao lưu tự động, hạ tầng bất biến (immutable infrastructure) và runbook đã được kiểm thử có thể dựng lại trong vài giờ, trong khi các máy chủ snowflake dựng thủ công mất nhiều ngày hoặc nhiều tuần, nên mục tiêu thời gian khôi phục (RTO), mục tiêu điểm khôi phục (RPO) và chi phí ngừng hoạt động nên định hướng việc tự động hóa khôi phục."
+    },
+    {
+     "i": 17,
+     "ja": "8つの技術的考慮事項をすべて覚えてください。可用性、レジリエンス、プロプライエタリ対オープンソース、ユーザビリティ、責任、コンピュート、電力要件、復旧の容易さです。唯一最善のアーキテクチャというものはなく、シナリオにおけるワークロード、予算、脅威モデルに最も適したものがあるだけです。",
+     "vi": "Hãy nhớ đủ tám cân nhắc kỹ thuật: tính sẵn sàng, khả năng phục hồi, độc quyền so với mã nguồn mở, tính dễ sử dụng, trách nhiệm, năng lực tính toán, yêu cầu về điện năng và mức độ dễ khôi phục. Không có kiến trúc nào tốt nhất duy nhất, chỉ có kiến trúc tốt nhất cho workload, ngân sách và mô hình mối đe dọa trong tình huống đó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L167",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アーキテクチャの決定は、7つのビジネス上の考慮事項にも左右されます。",
+     "vi": "Các quyết định kiến trúc cũng được thúc đẩy bởi bảy cân nhắc kinh doanh."
+    },
+    {
+     "i": 2,
+     "ja": "データ主権",
+     "vi": "Chủ quyền dữ liệu (Data sovereignty)"
+    },
+    {
+     "i": 3,
+     "ja": "データ分類",
+     "vi": "Phân loại dữ liệu (Data classification)"
+    },
+    {
+     "i": 4,
+     "ja": "コスト",
+     "vi": "Cost"
+    },
+    {
+     "i": 5,
+     "ja": "所有権",
+     "vi": "Ownership"
+    },
+    {
+     "i": 6,
+     "ja": "環境面の考慮事項",
+     "vi": "Các cân nhắc về môi trường (Environmental considerations)"
+    },
+    {
+     "i": 7,
+     "ja": "スケーラビリティ",
+     "vi": "Scalability"
+    },
+    {
+     "i": 8,
+     "ja": "リスク",
+     "vi": "Risk"
+    },
+    {
+     "i": 9,
+     "ja": "データ主権とは、データはそれが物理的に保存されている国の法律の対象になるという原則であり、欧州の顧客にサービスを提供するには、GDPRに基づきデータをEUのデータセンター内に保持する必要がある場合があります。中国、ロシア、カナダにも同様のローカライゼーション法があり、これがプロバイダーがAWS FrankfurtやAzure Germanyなどのリージョンを提供している理由です。",
+     "vi": "Chủ quyền dữ liệu là nguyên tắc rằng dữ liệu chịu sự điều chỉnh của luật pháp quốc gia nơi nó được lưu trữ vật lý, nên việc phục vụ khách hàng châu Âu có thể đòi hỏi giữ dữ liệu trong các trung tâm dữ liệu EU theo GDPR. Các luật nội địa hóa tương tự ở Trung Quốc, Nga và Canada là lý do các nhà cung cấp đưa ra các region như AWS Frankfurt hoặc Azure Germany."
+    },
+    {
+     "i": 10,
+     "ja": "データ分類は、公開、社内、機密、制限付きなど、機密度に応じてデータにラベルを付けるもので、各レベルで異なるアーキテクチャ上の保護が求められます。公開資料はパブリッククラウドのCDN上に置けますが、トップシークレットのデータはエアギャップされた物理的に分離されたネットワーク上に置かなければなりません。",
+     "vi": "Phân loại dữ liệu gắn nhãn dữ liệu theo mức độ nhạy cảm, chẳng hạn công khai (public), nội bộ (internal), bí mật (confidential) và hạn chế (restricted), và mỗi mức đòi hỏi các biện pháp bảo vệ kiến trúc khác nhau. Tài liệu công khai có thể nằm trên CDN của public cloud, trong khi dữ liệu tối mật (top secret) phải nằm trên mạng air-gapped, được phân đoạn vật lý."
+    },
+    {
+     "i": 11,
+     "ja": "パブリッククラウドのコストは初期の設備投資を減らしますが、支出を継続的な運用費に移し、それがクラウド請求ショックにまで膨らむことがあります。一方、オンプレミスは巨額の初期投資を必要としますが、長期的なコストはより予測しやすくなります。判断にはシステムの寿命全体にわたる総所有コスト（TCO）を考慮すべきです。",
+     "vi": "Chi phí trên public cloud giảm chi tiêu vốn ban đầu nhưng chuyển chi tiêu sang chi phí vận hành liên tục, có thể phình to thành \"cloud bill shock\" (sốc hóa đơn đám mây), trong khi on-premises đòi hỏi khoản đầu tư ban đầu rất lớn nhưng chi phí dài hạn dễ dự đoán hơn. Các quyết định nên tính đến tổng chi phí sở hữu (TCO) trong suốt vòng đời của hệ thống."
+    },
+    {
+     "i": 12,
+     "ja": "所有権とは、データ、インフラストラクチャ、設定を法的に誰が所有するかということです。SaaSではプラットフォームはプロバイダーのものですが、データは通常利用者が所有し、コミュニティクラウドでは所有権は共有され、プライベートのオンプレミスではすべてを自社が所有します。所有権が明確であれば、バックアップ、インシデント対応、賠償責任の責任範囲が決まります。",
+     "vi": "Quyền sở hữu là việc ai sở hữu hợp pháp dữ liệu, hạ tầng và cấu hình: ở SaaS nhà cung cấp sở hữu nền tảng nhưng bạn thường sở hữu dữ liệu của mình, ở community cloud quyền sở hữu được chia sẻ, còn ở private on-premises bạn sở hữu mọi thứ. Quyền sở hữu rõ ràng quyết định trách nhiệm về sao lưu, ứng phó sự cố và trách nhiệm pháp lý."
+    },
+    {
+     "i": 13,
+     "ja": "環境面の考慮事項には、耐環境性ハードウェアが必要になりうる温度、湿度、粉塵、振動など、アーキテクチャが動作しなければならない物理的環境と、より広範な環境への影響の両方が含まれ、規制当局はデータセンターのエネルギー使用量と炭素排出量の開示を求めるようになっています。スケーラビリティとは需要に応じて拡大する能力であり、垂直スケーリングはCPUとRAMを追加して1台のシステムを大きくし、水平スケーリングはロードバランサーの背後にシステムを追加します。",
+     "vi": "Các cân nhắc về môi trường bao gồm cả môi trường vật lý mà kiến trúc phải hoạt động trong đó, như nhiệt độ, độ ẩm, bụi và rung động có thể đòi hỏi phần cứng chịu khắc nghiệt, lẫn tác động môi trường rộng hơn, khi các cơ quan quản lý nay yêu cầu công bố mức sử dụng năng lượng và lượng phát thải carbon của trung tâm dữ liệu. Khả năng mở rộng là khả năng tăng trưởng theo nhu cầu, trong đó mở rộng theo chiều dọc (vertical scaling) làm một hệ thống lớn hơn bằng cách thêm CPU và RAM, còn mở rộng theo chiều ngang (horizontal scaling) thêm nhiều hệ thống phía sau một load balancer."
+    },
+    {
+     "i": 14,
+     "ja": "リスクとは、あらゆるアーキテクチャの選択がリスクプロファイルを変えることを意味します。パブリッククラウドはプロバイダーの障害と共有テナントのリスクを加え、オンプレミスは物理的損傷とパッチ適用の遅れのリスクを加え、ハイブリッドは境界でのリスクを加えます。適切なアーキテクチャとは、その残存リスクをビジネスが受け入れられるものであり、だからこそNIST 800-37とISO 31000は明示的なリスクアセスメントを求めています。",
+     "vi": "Rủi ro nghĩa là mọi lựa chọn kiến trúc đều thay đổi hồ sơ rủi ro của bạn: public cloud thêm rủi ro sự cố nhà cung cấp và rủi ro đa người thuê dùng chung, on-premises thêm rủi ro hư hại vật lý và vá lỗi chậm hơn, còn hybrid thêm rủi ro tại ranh giới. Kiến trúc phù hợp là kiến trúc có rủi ro còn lại mà doanh nghiệp chấp nhận được, đó là lý do NIST 800-37 và ISO 31000 yêu cầu đánh giá rủi ro rõ ràng."
+    },
+    {
+     "i": 16,
+     "ja": "シナリオのキーワードを適切なビジネス上の考慮事項に対応づけてください。GDPR、国別、管轄はデータ主権を、トップシークレット、公開、機密はデータ分類を、予算、設備投資、運用費はコストを、成長、ピーク需要、季節性はスケーラビリティを指します。",
+     "vi": "Hãy ánh xạ từ khóa của tình huống với cân nhắc kinh doanh đúng: GDPR, theo từng quốc gia hoặc thẩm quyền pháp lý chỉ về chủ quyền dữ liệu; top secret, public hoặc confidential chỉ về phân loại dữ liệu; ngân sách, chi tiêu vốn hoặc chi phí vận hành chỉ về chi phí; tăng trưởng, nhu cầu cao điểm hoặc theo mùa chỉ về khả năng mở rộng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L168",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "理解に自信のない概念や原則は何ですか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

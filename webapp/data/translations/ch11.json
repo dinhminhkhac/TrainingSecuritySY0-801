@@ -1,0 +1,740 @@
+{
+ "chapter": "ch11",
+ "lessons": [
+  {
+   "lesson_id": "L114",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ガバナンスとは、組織が自らを舵取りする方法であり、リーダーシップがセキュリティプログラムを指揮し、事業との整合性を保つために用いるルール、役割、責任、意思決定プロセスのことです。",
+     "vi": "Governance (quản trị) là cách một tổ chức tự định hướng: các quy tắc, vai trò, trách nhiệm và quy trình ra quyết định mà ban lãnh đạo dùng để chỉ đạo chương trình bảo mật và giữ cho nó phù hợp với hoạt động kinh doanh."
+    },
+    {
+     "i": 2,
+     "ja": "コンプライアンスとは、組織がガバナンスのルールを実際に守っていることの証明です。ガバナンスが方向性を定め、コンプライアンスはそれを達成するために行った作業を示します。",
+     "vi": "Compliance (tuân thủ) là bằng chứng cho thấy tổ chức thực sự đang tuân theo các quy tắc quản trị của mình. Governance đặt ra hướng đi; compliance cho thấy công việc đã thực hiện để đạt được hướng đi đó."
+    },
+    {
+     "i": 3,
+     "ja": "両者を合わせたものがGRC（ガバナンス、リスク、コンプライアンス）です。GRCは、組織全体でセキュリティを実運用に落とし込む文書（成果物）を生み出します。",
+     "vi": "Cùng nhau, chúng tạo thành GRC: governance, risk và compliance (quản trị, rủi ro và tuân thủ). GRC tạo ra các tài liệu (artifact) giúp đưa bảo mật vào vận hành trên toàn tổ chức."
+    },
+    {
+     "i": 4,
+     "ja": "5種類のガバナンス成果物は、拘束力と目的によって異なります。ガイドラインは推奨される内容、標準は必須の内容、手順書は何かを行う正確な方法、計画は重大な事象への対応方法、ポリシーは組織が約束する内容を示します。",
+     "vi": "Năm loại artifact quản trị khác nhau về mức độ ràng buộc và mục đích: guideline (hướng dẫn) nêu điều được khuyến nghị, standard (tiêu chuẩn) nêu điều bắt buộc, procedure (quy trình) nêu chính xác cách thực hiện một việc, plan (kế hoạch) nêu cách ứng phó với các sự kiện lớn, và policy (chính sách) nêu những gì tổ chức cam kết."
+    },
+    {
+     "i": 5,
+     "ja": "ガイドライン = 推奨",
+     "vi": "Guideline = khuyến nghị"
+    },
+    {
+     "i": 6,
+     "ja": "標準 = 必須",
+     "vi": "Standard = bắt buộc"
+    },
+    {
+     "i": 7,
+     "ja": "手順書 = ステップごとの手順",
+     "vi": "Procedure = hướng dẫn từng bước"
+    },
+    {
+     "i": 8,
+     "ja": "計画 = 重大な事象への対応",
+     "vi": "Plan = ứng phó với các sự kiện lớn"
+    },
+    {
+     "i": 9,
+     "ja": "ポリシー = 組織の意図／コミットメント",
+     "vi": "Policy = ý định/cam kết của tổ chức"
+    },
+    {
+     "i": 10,
+     "ja": "このセクションは、ドメイン5の目標5.1（GRC成果物の重要性を説明する）と目標5.4（効果的なセキュリティコンプライアンスの要素を要約する）に対応しています。",
+     "vi": "Phần này tương ứng với Domain 5: Objective 5.1 (giải thích tầm quan trọng của các artifact GRC) và Objective 5.4 (tóm tắt các yếu tố của tuân thủ bảo mật hiệu quả)."
+    },
+    {
+     "i": 12,
+     "ja": "GRC = ガバナンス、リスク、コンプライアンスです。ガバナンスはハンドル（方向を決める）、コンプライアンスはGPS（正しい道を走ってきたことを証明する）と覚えましょう。",
+     "vi": "GRC = Governance, Risk và Compliance. Hãy nhớ governance là vô lăng (đặt hướng đi) còn compliance là GPS (chứng minh bạn đã đi đúng đường)."
+    },
+    {
+     "i": 13,
+     "ja": "拘束力による成果物の階層を覚えましょう。ポリシー（意図）＞標準（必須）＞手順書（正確なステップ）＞ガイドライン（推奨）です。ガイドラインは助言的なもので、標準は強制的なものです。",
+     "vi": "Hãy nắm thứ bậc artifact theo mức ràng buộc: policy (ý định) > standard (bắt buộc) > procedure (các bước chính xác) > guideline (khuyến nghị). Guideline mang tính tư vấn, standard mang tính bắt buộc."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L115",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "核心となる違いは次のとおりです。ガイドラインは推奨（助言的で柔軟、判断の余地がある）であり、標準は必須（ポリシー、規制、契約を遵守するために実装しなければならない必須の統制）です。",
+     "vi": "Điểm khác biệt cốt lõi: guideline là khuyến nghị (mang tính tư vấn, linh hoạt, cho phép phán đoán) còn standard là bắt buộc (các biện pháp kiểm soát bắt buộc phải triển khai để tuân thủ một chính sách, quy định hoặc hợp đồng)."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべきガイドラインの種類は4つあります。",
+     "vi": "Có bốn loại guideline bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "ベンチマーク：システムを測定する基準となる、公開された構成ベースライン。例：OS、ブラウザ、クラウド向けのCISベンチマーク",
+     "vi": "Benchmark: các baseline cấu hình được công bố để bạn đo hệ thống so với đó, ví dụ CIS benchmark cho hệ điều hành, trình duyệt và đám mây"
+    },
+    {
+     "i": 4,
+     "ja": "アドバイザリ：特定の脅威／脆弱性／設定ミスに関する公開された警告。例：CISAのアドバイザリ",
+     "vi": "Advisory (cảnh báo): cảnh báo được công bố về một mối đe dọa/lỗ hổng/cấu hình sai cụ thể, ví dụ các advisory của CISA"
+    },
+    {
+     "i": 5,
+     "ja": "実装ガイド：統制や技術を導入するための手順書",
+     "vi": "Implementation guide (hướng dẫn triển khai): tài liệu hướng dẫn cách triển khai một biện pháp kiểm soát hoặc công nghệ"
+    },
+    {
+     "i": 6,
+     "ja": "リファレンスアーキテクチャ：推奨される設計パターン。例：NIST ゼロトラスト SP 800-207",
+     "vi": "Reference architecture (kiến trúc tham chiếu): các mẫu thiết kế được khuyến nghị, ví dụ NIST Zero Trust SP 800-207"
+    },
+    {
+     "i": 7,
+     "ja": "覚えておくべき標準のカテゴリは5つあります。",
+     "vi": "Có năm loại standard bạn phải biết."
+    },
+    {
+     "i": 8,
+     "ja": "ベースライン：許容できる最低限のシステム構成",
+     "vi": "Baseline: cấu hình hệ thống tối thiểu chấp nhận được"
+    },
+    {
+     "i": 9,
+     "ja": "パスワード標準：長さ、複雑さ、履歴、有効期間、再利用のルール",
+     "vi": "Tiêu chuẩn mật khẩu: các quy tắc về độ dài, độ phức tạp, lịch sử, thời hạn, tái sử dụng"
+    },
+    {
+     "i": 10,
+     "ja": "物理セキュリティ標準：バッジリーダー、マントラップ、監視、フェンス、来訪者の付き添い",
+     "vi": "Tiêu chuẩn an ninh vật lý: đầu đọc thẻ, mantrap, giám sát, hàng rào, người đi kèm khách"
+    },
+    {
+     "i": 11,
+     "ja": "Request for Comments（RFC）：TLS、HTTP、DNSなどのプロトコルを定義する、IETFの技術標準",
+     "vi": "Request for Comments (RFC): các tiêu chuẩn kỹ thuật của IETF định nghĩa các giao thức như TLS, HTTP, DNS"
+    },
+    {
+     "i": 12,
+     "ja": "暗号化標準：義務づけられたアルゴリズム、鍵長、モード",
+     "vi": "Tiêu chuẩn mã hóa: các thuật toán, độ dài khóa và chế độ bắt buộc"
+    },
+    {
+     "i": 13,
+     "ja": "CISは最もよく知られたベンチマークを公開し、CISAはアドバイザリを公開します。NIST SP 800-207はゼロトラストのリファレンスアーキテクチャです。",
+     "vi": "CIS công bố các benchmark nổi tiếng nhất; CISA công bố các advisory. NIST SP 800-207 là kiến trúc tham chiếu Zero Trust."
+    },
+    {
+     "i": 14,
+     "ja": "NIST SP 800-63B（2024年）は、強制的な定期パスワードリセットから、より長いパスフレーズと漏えいパスワードリストとの照合へと方針を転換しました。",
+     "vi": "NIST SP 800-63B (2024) đã chuyển từ việc bắt buộc đặt lại mật khẩu định kỳ sang các cụm mật khẩu (passphrase) dài hơn và việc đối chiếu với danh sách mật khẩu bị lộ."
+    },
+    {
+     "i": 15,
+     "ja": "暗号化標準の例：保存データにはAES-256、通信中にはTLS 1.2以上（1.3が望ましい）、ハッシュにはSHA-256以上。NISTのポスト量子標準には、Kyber（鍵カプセル化）とDilithium（デジタル署名）があります。",
+     "vi": "Ví dụ tiêu chuẩn mã hóa: AES-256 cho dữ liệu lưu trữ, TLS 1.2+ (ưu tiên 1.3) khi truyền, SHA-256 hoặc mạnh hơn cho băm. Các tiêu chuẩn hậu lượng tử của NIST gồm Kyber (đóng gói khóa) và Dilithium (chữ ký số)."
+    },
+    {
+     "i": 17,
+     "ja": "キーワード：ガイドライン = 推奨／助言／should、標準 = 必須／強制／must。従業員が「MUST（しなければならない）」ことを問う問題の答えは、ガイドラインではなく標準です。",
+     "vi": "Từ khóa gợi ý: guideline = khuyến nghị/tư vấn/should; standard = bắt buộc/cưỡng chế/must. Nếu câu hỏi hỏi nhân viên PHẢI (MUST) làm gì, đáp án là standard, không phải guideline."
+    },
+    {
+     "i": 18,
+     "ja": "発行元と成果物を対応づけましょう。CIS = ベンチマーク、CISA = アドバイザリ、IETF = RFC、NIST = リファレンスアーキテクチャおよび暗号化／パスワード標準です。",
+     "vi": "Hãy ghép nguồn với artifact: CIS = benchmark, CISA = advisory, IETF = RFC, NIST = kiến trúc tham chiếu và tiêu chuẩn mã hóa/mật khẩu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L116",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "手順書（プロシージャ）は、特定の作業を再現可能な方法で実行するためのステップごとの指示であり、資格のある誰が行っても毎回同じ方法で実施できるようにするものです。手順書は日常業務のためのものです。",
+     "vi": "Procedure (quy trình) là tập hợp các hướng dẫn từng bước để thực hiện một nhiệm vụ cụ thể theo cách có thể lặp lại, để bất kỳ người đủ năng lực nào cũng làm giống nhau mỗi lần. Procedure dành cho hoạt động hằng ngày."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべき手順書の種類は2つあります。",
+     "vi": "Có hai loại procedure bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "標準作業手順書（SOP）：定型的な業務または技術的な作業を文書化した手順。例：従業員のオンボーディング手順",
+     "vi": "Standard Operating Procedure (SOP): quy trình được lập thành văn bản cho một nhiệm vụ nghiệp vụ hoặc kỹ thuật thường xuyên, ví dụ các bước onboarding nhân viên"
+    },
+    {
+     "i": 4,
+     "ja": "ランブック：システムとインシデントに対する運用／技術的な対応に重点を置いた手順。自動化されることが多い（Ansible、Sentinelのプレイブック、AWS SSMドキュメント）",
+     "vi": "Runbook: quy trình tập trung vào ứng phó vận hành/kỹ thuật cho hệ thống và sự cố; thường được tự động hóa (Ansible, Sentinel playbook, AWS SSM document)"
+    },
+    {
+     "i": 5,
+     "ja": "計画（プラン）は、重大な事象に組織がどう対応するかを示す、より上位の戦略文書であり、その場その場の手順ではありません。計画は業務を中断させる事象のためのものです。",
+     "vi": "Plan (kế hoạch) là tài liệu chiến lược cấp cao hơn về cách tổ chức ứng phó với một sự kiện nghiêm trọng; nó không phải là các bước từng khoảnh khắc. Plan dành cho các sự kiện gây gián đoạn."
+    },
+    {
+     "i": 6,
+     "ja": "覚えておくべき計画の種類は2つあります。",
+     "vi": "Có hai loại plan bạn phải biết."
+    },
+    {
+     "i": 7,
+     "ja": "事業継続計画（BCP）：中断中も重要な業務（BUSINESS）機能を稼働させ続ける。焦点はビジネスであり、技術ではない",
+     "vi": "Business Continuity Plan (BCP): giữ cho các chức năng KINH DOANH (BUSINESS) quan trọng tiếp tục hoạt động trong lúc gián đoạn; trọng tâm là kinh doanh, không phải công nghệ"
+    },
+    {
+     "i": 8,
+     "ja": "災害復旧計画（DRP）：災害後にITシステムとデータを復旧する。焦点は技術",
+     "vi": "Disaster Recovery Plan (DRP): khôi phục hệ thống CNTT (IT) và dữ liệu sau thảm họa; trọng tâm là công nghệ"
+    },
+    {
+     "i": 9,
+     "ja": "BCPとDRPの違い：BCPは中断中も事業を稼働させ続け、DRPは災害後に技術を復旧させます。",
+     "vi": "BCP so với DRP: BCP giữ cho doanh nghiệp tiếp tục chạy trong lúc gián đoạn; DRP đưa công nghệ trở lại sau thảm họa."
+    },
+    {
+     "i": 11,
+     "ja": "BCPの焦点はビジネス（BUSINESS、重要な機能を稼働させ続ける。例：看護師が紙でカルテを記録する）、DRPの焦点は技術（TECHNOLOGY、システム、バックアップ、フェイルオーバーの復旧）です。混同しないようにしましょう。",
+     "vi": "BCP tập trung vào KINH DOANH (BUSINESS, giữ các chức năng quan trọng hoạt động, ví dụ y tá ghi bệnh án trên giấy); DRP tập trung vào CÔNG NGHỆ (TECHNOLOGY, khôi phục hệ thống, bản sao lưu, failover). Đừng nhầm lẫn chúng."
+    },
+    {
+     "i": 12,
+     "ja": "SOP = 定型業務／ビジネス作業、ランブック = 技術／インシデント対応の作業です。階層の確認：ポリシーは「何を」、標準は「どの程度厳格に」、手順書は「正確なステップ」、計画は「重大な事象にどう対応するか」を示します。",
+     "vi": "SOP = nhiệm vụ thường xuyên/nghiệp vụ; runbook = nhiệm vụ kỹ thuật/ứng phó sự cố. Nhắc lại thứ bậc: policy nói cái gì, standard nói mức độ nghiêm ngặt, procedure nói các bước chính xác, plan nói cách ứng phó với các sự kiện lớn."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L117",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ポリシーは、組織の意図を述べる上位レベルの文書であり、経営層によって承認され、広く適用され、すべての標準、手順書、ガイドラインの源となるものです。",
+     "vi": "Policy (chính sách) là tài liệu cấp cao nêu ý định của tổ chức, được lãnh đạo cấp cao phê duyệt, áp dụng rộng rãi và là nguồn mà từ đó mọi standard, procedure và guideline được xây dựng."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべき5つの基本的なセキュリティポリシーがあります。",
+     "vi": "Có năm chính sách bảo mật nền tảng bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "BYODポリシー：私物デバイスを業務に使用してよいか、またその方法（OSの最低要件、MDMへの登録、暗号化、画面ロック）",
+     "vi": "Chính sách BYOD: có được dùng thiết bị cá nhân cho công việc hay không và cách thức (phiên bản OS tối thiểu, đăng ký MDM, mã hóa, khóa màn hình)"
+    },
+    {
+     "i": 4,
+     "ja": "利用規定（AUP：Acceptable Use Policy）：ユーザーが会社のシステム、ネットワーク、アカウントで行ってよいことと行ってはならないこと",
+     "vi": "Acceptable Use Policy (AUP – chính sách sử dụng chấp nhận được): người dùng được và không được làm gì với hệ thống, mạng và tài khoản của công ty"
+    },
+    {
+     "i": 5,
+     "ja": "クリーンデスクポリシー：従業員が席を離れる際に、機密文書、メディア、パスワードを放置しないこと",
+     "vi": "Chính sách clean desk (bàn làm việc sạch): tài liệu/phương tiện/mật khẩu nhạy cảm không được để lộ ra khi nhân viên rời chỗ"
+    },
+    {
+     "i": 6,
+     "ja": "情報セキュリティポリシー（ISP）：機密性、完全性、可用性を守る包括的なポリシー。下位のポリシーを参照する",
+     "vi": "Information Security Policy (ISP – chính sách an toàn thông tin): chính sách bao trùm bảo vệ tính bảo mật, toàn vẹn và sẵn sàng; tham chiếu các chính sách con"
+    },
+    {
+     "i": 7,
+     "ja": "インシデント対応ポリシー：組織がインシデントをどのように検知、封じ込め、根絶、復旧し、そこから学ぶか",
+     "vi": "Chính sách Incident Response: tổ chức phát hiện, ngăn chặn, loại bỏ, khôi phục và rút kinh nghiệm từ sự cố như thế nào"
+    },
+    {
+     "i": 8,
+     "ja": "情報セキュリティポリシーは、監査人が通常最初に求める包括的な文書であり、他のポリシーや標準を下位のポリシーとして参照します。",
+     "vi": "Chính sách an toàn thông tin là tài liệu bao trùm mà kiểm toán viên thường yêu cầu đầu tiên; nó tham chiếu các chính sách và tiêu chuẩn khác như các chính sách con."
+    },
+    {
+     "i": 9,
+     "ja": "クリーンデスクポリシーは、ショルダーサーフィン、ソーシャルエンジニアリング、物理的な盗難を防ぎます。患者のカルテや顧客の明細書が見える状態で放置されること自体が、HIPAAまたはGLBAの違反になり得ます。",
+     "vi": "Chính sách clean desk phòng chống shoulder surfing, social engineering và trộm cắp vật lý; để hồ sơ bệnh nhân hoặc bảng sao kê khách hàng hiển thị rõ có thể tự nó đã là vi phạm HIPAA hoặc GLBA."
+    },
+    {
+     "i": 10,
+     "ja": "署名済みのAUP確認書（多くの場合、ワークステーションへのアクセス前の初日に必須）は、将来の執行措置の法的根拠となります。",
+     "vi": "Bản xác nhận AUP có chữ ký (thường được yêu cầu ngay ngày đầu trước khi được truy cập máy trạm) trở thành cơ sở pháp lý cho các biện pháp xử lý sau này."
+    },
+    {
+     "i": 12,
+     "ja": "ポリシー = 経営層が承認した上位レベルの意図であり、すべての標準／手順書／ガイドラインの源です。最も広範な最上位の文書を問われたら、答えはポリシーです。",
+     "vi": "Policy = ý định cấp cao được lãnh đạo cấp cao phê duyệt và là nguồn của mọi standard/procedure/guideline. Nếu câu hỏi hỏi tài liệu rộng nhất, cấp cao nhất, đáp án là policy."
+    },
+    {
+     "i": 13,
+     "ja": "シナリオとポリシーを対応づけましょう。私用のスマートフォンでメールを使う = BYOD、会社のシステムで何ができるか = AUP、機密書類を施錠して保管する = クリーンデスク、CIAを包括する = ISP、侵害への対処 = インシデント対応です。",
+     "vi": "Hãy ghép tình huống với chính sách: dùng điện thoại cá nhân để đọc email = BYOD; những gì bạn được làm trên hệ thống công ty = AUP; khóa cất giấy tờ nhạy cảm = clean desk; bao trùm CIA = ISP; xử lý một vụ xâm phạm = incident response."
+    },
+    {
+     "i": 14,
+     "ja": "試験での事実：2023年末に発効したSEC規則により、上場企業は重大なサイバーセキュリティインシデントを4営業日以内にForm 8-Kで報告することが求められ、インシデント対応ポリシーはこれに対応していなければなりません。",
+     "vi": "Thông tin thi: các quy tắc của SEC có hiệu lực cuối năm 2023 yêu cầu các công ty niêm yết báo cáo các sự cố an ninh mạng trọng yếu trên Form 8-K trong vòng bốn ngày làm việc, và chính sách incident response phải đề cập điều này."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L118",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "データおよびプライバシーのポリシーは、ユーザーやシステムではなくデータそのものに焦点を当てます。データの分類、保持、アクセス、破棄の方法、脆弱性の報告方法、そしてプライバシーの保護方法です。",
+     "vi": "Các chính sách dữ liệu và quyền riêng tư tập trung vào bản thân dữ liệu, không phải người dùng hay hệ thống: dữ liệu được phân loại, lưu giữ, truy cập, hủy như thế nào, lỗ hổng được báo cáo ra sao và quyền riêng tư được bảo vệ thế nào."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべきデータおよびプライバシーのポリシーは5つあります。",
+     "vi": "Có năm chính sách dữ liệu và quyền riêng tư bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "データ分類と保持：カテゴリ（公開、社内、機密、制限）と、その取り扱いルール、およびそれぞれの保管期間",
+     "vi": "Phân loại và lưu giữ dữ liệu: các hạng mục (công khai, nội bộ, bí mật, hạn chế) cùng quy tắc xử lý và thời gian lưu giữ của từng loại"
+    },
+    {
+     "i": 4,
+     "ja": "アクセス制御：ID／権限／認可をどのように管理・レビューするか（最小権限、職務分掌、再認定）",
+     "vi": "Kiểm soát truy cập: cách quản lý và rà soát danh tính/quyền/ủy quyền (đặc quyền tối thiểu, phân tách nhiệm vụ, tái chứng nhận)"
+    },
+    {
+     "i": 5,
+     "ja": "データ廃棄：不要になったデータの安全な破棄（デジタルメディアと物理メディア）",
+     "vi": "Hủy dữ liệu: tiêu hủy an toàn dữ liệu khi không còn cần (phương tiện số và vật lý)"
+    },
+    {
+     "i": 6,
+     "ja": "脆弱性開示ポリシー（VDP）：外部の研究者が脆弱性を安全に報告する方法",
+     "vi": "Vulnerability Disclosure Policy (VDP – chính sách công bố lỗ hổng): cách các nhà nghiên cứu bên ngoài báo cáo lỗ hổng một cách an toàn"
+    },
+    {
+     "i": 7,
+     "ja": "プライバシーポリシー：組織が個人データをどのように収集、利用、共有、保護するか",
+     "vi": "Chính sách quyền riêng tư: tổ chức thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân như thế nào"
+    },
+    {
+     "i": 8,
+     "ja": "データ保持は単なる保管の問題ではなく、法的・リスク上の判断です。不要になったデータを保持し続けることは、盗まれる可能性のあるデータを抱え続けることです。",
+     "vi": "Việc lưu giữ dữ liệu là một quyết định pháp lý và rủi ro, không chỉ là chuyện lưu trữ: giữ dữ liệu bạn không còn cần nghĩa là dữ liệu đó vẫn có thể bị đánh cắp."
+    },
+    {
+     "i": 9,
+     "ja": "データ廃棄の方法には、暗号化消去、NIST SP 800-88に従った上書き、磁気メディア向けの消磁（デガウス）があり、物理メディアではシュレッディング、粉砕、焼却があります。SSDは確実に消磁できないため、暗号化消去または物理的破壊が必要です。",
+     "vi": "Các phương pháp hủy dữ liệu gồm xóa bằng mật mã (cryptographic erase), ghi đè theo NIST SP 800-88 và khử từ (degaussing) cho phương tiện từ; với phương tiện vật lý thì có cắt nhỏ, nghiền và thiêu hủy. SSD không thể khử từ một cách đáng tin cậy và cần cryptographic erase hoặc phá hủy vật lý."
+    },
+    {
+     "i": 10,
+     "ja": "VDPは、研究者に連絡先を提供し、善意の研究に対して法的措置を取らないことを約束し、修正の期限を明示します。CISAのBinding Operational Directive 20-01は、連邦の民間機関に公開VDPの整備を義務づけており、多くの企業がsecurity.txtファイルで公開しています。",
+     "vi": "VDP cung cấp cho nhà nghiên cứu một đầu mối liên hệ, hứa không khởi kiện đối với nghiên cứu thiện chí và cam kết về thời hạn khắc phục. CISA Binding Operational Directive 20-01 yêu cầu các cơ quan dân sự liên bang phải có VDP công khai; nhiều công ty công bố VDP trong tệp security.txt."
+    },
+    {
+     "i": 11,
+     "ja": "プライバシーポリシーは、GDPR（2018年施行）、CCPA、およびその後継であるCPRAによって形作られています。2025年までに20を超える米国の州が包括的なプライバシー法を制定したため、全国展開する企業は最も厳しい州法に合わせて作成します。",
+     "vi": "Các chính sách quyền riêng tư được định hình bởi GDPR (có hiệu lực 2018), CCPA và luật kế nhiệm CPRA; đến năm 2025 có hơn 20 bang của Hoa Kỳ đã có luật quyền riêng tư toàn diện, nên các công ty hoạt động toàn quốc soạn theo luật bang nghiêm ngặt nhất."
+    },
+    {
+     "i": 13,
+     "ja": "規制の略語を覚えましょう。GDPR（EU、2018年）、CCPA/CPRA（カリフォルニア州）です。プライバシーポリシーは、ウェブサイトの下部にリンクされている文書です。",
+     "vi": "Hãy nắm các từ viết tắt quy định: GDPR (EU, 2018), CCPA/CPRA (California). Chính sách quyền riêng tư là tài liệu được liên kết ở cuối các trang web."
+    },
+    {
+     "i": 14,
+     "ja": "SSDサニタイズの落とし穴：SSDは確実に消磁できません。暗号化消去または物理的破壊を使用してください。メディアのサニタイズはNIST SP 800-88が規定しています。",
+     "vi": "Bẫy về làm sạch SSD: SSD không thể khử từ một cách đáng tin cậy. Hãy dùng cryptographic erase hoặc phá hủy vật lý. NIST SP 800-88 điều chỉnh việc làm sạch phương tiện lưu trữ."
+    },
+    {
+     "i": 15,
+     "ja": "VDPは善意の研究者を法的措置から守るものであり、バグバウンティプログラムの基盤となります。security.txtは企業がそれを公開する場所です。",
+     "vi": "VDP bảo vệ các nhà nghiên cứu thiện chí khỏi hành động pháp lý và là nền tảng của các chương trình bug bounty; security.txt là nơi các công ty công bố nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L119",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "コンプライアンストレーニングは、法律、規制、業界要件を満たすために実施される必須のトレーニングです。法的義務に結びついており、受講完了を証明できなければならない点で、一般的なセキュリティ意識向上トレーニングとは異なります。",
+     "vi": "Compliance training (đào tạo tuân thủ) là đào tạo bắt buộc được thực hiện để đáp ứng luật, quy định hoặc yêu cầu của ngành. Nó khác với đào tạo nâng cao nhận thức bảo mật thông thường vì gắn với nghĩa vụ pháp lý và việc hoàn thành phải chứng minh được."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべきコンプライアンストレーニングのテーマは3つあります。",
+     "vi": "Có ba chủ đề đào tạo tuân thủ bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "データ取り扱いトレーニング：機微度に応じてデータ（PII、PHI、PCI DSSの決済データ）を識別、分類、保存、送信、廃棄する",
+     "vi": "Đào tạo xử lý dữ liệu: nhận diện, phân loại, lưu trữ, truyền và hủy dữ liệu theo mức độ nhạy cảm (PII, PHI, dữ liệu thanh toán PCI DSS)"
+    },
+    {
+     "i": 4,
+     "ja": "マネーロンダリング対策／テロ資金供与対策（AML/CTF）：違法資金を偽装する、またはテロ資金を供与する取引を認識し、報告する",
+     "vi": "Chống rửa tiền/Chống tài trợ khủng bố (AML/CTF): nhận biết và báo cáo các giao dịch che giấu nguồn tiền bất hợp pháp hoặc tài trợ khủng bố"
+    },
+    {
+     "i": 5,
+     "ja": "贈賄防止トレーニング：不正な事業上の利益を得るために、価値のあるものを提供、供与、要求、受領しない",
+     "vi": "Đào tạo chống hối lộ: không đưa, cho, yêu cầu hay nhận bất cứ thứ gì có giá trị để đạt lợi thế kinh doanh không chính đáng"
+    },
+    {
+     "i": 6,
+     "ja": "データ取り扱いトレーニングは、HIPAAの対象組織では義務づけられています。従業員への不十分なトレーニングはそれ自体がHIPAA違反であり、公民権局（Office for Civil Rights）はこれを理由に組織へ罰金を科したことがあります。",
+     "vi": "Đào tạo xử lý dữ liệu là bắt buộc tại các tổ chức thuộc diện HIPAA; đào tạo nhân sự không đầy đủ tự nó là vi phạm HIPAA, và Office for Civil Rights đã phạt các tổ chức vì điều này."
+    },
+    {
+     "i": 7,
+     "ja": "AML/CTFは、銀行秘密法（Bank Secrecy Act）と米国愛国者法（USA PATRIOT Act）（米国）、および第6次マネーロンダリング指令（EU）によって推進されています。ストラクチャリング（分割入金）などの危険信号や、不審活動報告書（SAR）の提出を扱います。",
+     "vi": "AML/CTF được thúc đẩy bởi Bank Secrecy Act và USA PATRIOT Act (Hoa Kỳ) cùng Sixth Anti-Money Laundering Directive (EU); bao gồm các dấu hiệu cảnh báo như structuring (chia nhỏ giao dịch) và việc nộp Suspicious Activity Report (SAR)."
+    },
+    {
+     "i": 8,
+     "ja": "贈賄防止は、米国の海外腐敗行為防止法（FCPA）と英国のBribery Act 2010によって推進されています。英国のBribery Actは、民間同士の贈賄や贈賄防止の不作為も犯罪としており、トレーニングは法的な防御手段になります。",
+     "vi": "Chống hối lộ được thúc đẩy bởi Foreign Corrupt Practices Act (FCPA) của Hoa Kỳ và UK Bribery Act 2010. UK Bribery Act cũng hình sự hóa hối lộ giữa các tư nhân và việc không ngăn chặn hối lộ, khiến đào tạo trở thành một biện pháp bào chữa hợp pháp."
+    },
+    {
+     "i": 9,
+     "ja": "学習管理システム（LMS）は、受講の配信、追跡、完了の報告を行い、誰がいつ、どのトレーニングを、どのスコアで受講したかについて、監査に対応できる記録を生成します。年次の再受講サイクルと組み合わせることで、規制当局に受け入れられるコンプライアンスの証拠となります。",
+     "vi": "Hệ thống quản lý học tập (LMS) cung cấp, theo dõi và báo cáo việc hoàn thành, tạo ra hồ sơ sẵn sàng cho kiểm toán về việc ai đã học khóa đào tạo nào, khi nào và với điểm số bao nhiêu; kết hợp với chu kỳ đào tạo lại hằng năm, đây trở thành bằng chứng tuân thủ được cơ quan quản lý chấp nhận."
+    },
+    {
+     "i": 11,
+     "ja": "法律と研修を対応づけましょう。HIPAA/PCI DSS = データ取り扱い、Bank Secrecy Act + USA PATRIOT Act = AML/CTF、FCPA + UK Bribery Act 2010 = 贈賄防止です。",
+     "vi": "Hãy ghép luật với đào tạo: HIPAA/PCI DSS = xử lý dữ liệu; Bank Secrecy Act + USA PATRIOT Act = AML/CTF; FCPA + UK Bribery Act 2010 = chống hối lộ."
+    },
+    {
+     "i": 12,
+     "ja": "トレーニングと同じくらい、証明が重要です。監査人はまず受講完了の記録を求め、LMSのレポートがその証拠となります。不十分なトレーニングは、それ自体がコンプライアンス違反になり得ます。",
+     "vi": "Bằng chứng quan trọng không kém bản thân việc đào tạo. Kiểm toán viên yêu cầu hồ sơ hoàn thành đầu tiên; báo cáo LMS là bằng chứng. Đào tạo không đầy đủ có thể tự nó là một vi phạm tuân thủ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L120",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "コンプライアンス監視とは、組織が法律、規制、契約、社内ポリシーに対する義務を果たしているかどうかを測定、確認、文書化する継続的なプロセスであり、監査人や経営層が必要とする証拠を生み出します。",
+     "vi": "Giám sát tuân thủ là quy trình liên tục đo lường, rà soát và lập tài liệu xem tổ chức có đáp ứng các nghĩa vụ đối với luật, quy định, hợp đồng và chính sách nội bộ hay không, tạo ra bằng chứng mà kiểm toán viên và lãnh đạo cần."
+    },
+    {
+     "i": 2,
+     "ja": "アテステーション（証明）とは、責任ある当事者が、あることが真実であると署名して行う正式な声明です。署名者は、統制が準拠していることについて、自らの名前と権限を懸けます。",
+     "vi": "Attestation (chứng thực) là tuyên bố chính thức, có chữ ký của một bên chịu trách nhiệm rằng điều gì đó là đúng; người ký đặt tên tuổi và thẩm quyền của mình để bảo đảm một biện pháp kiểm soát tuân thủ."
+    },
+    {
+     "i": 3,
+     "ja": "アクナレッジメント（確認・承諾）とは、個人が、ポリシーやルールを読み、理解し、遵守することに同意したことを正式に認めることです。システムが真実であることを証明するものではなく、本人が周知を受け、その義務を受け入れていることを証明するものです。",
+     "vi": "Acknowledgement (xác nhận) là sự thừa nhận chính thức của một cá nhân rằng họ đã đọc, hiểu và đồng ý tuân theo một chính sách hoặc quy tắc. Nó không chứng nhận một hệ thống là đúng; nó chứng nhận rằng một người đã được thông báo và chấp nhận nghĩa vụ."
+    },
+    {
+     "i": 4,
+     "ja": "アテステーションはシステム（SYSTEM）を対象とし、アクナレッジメントは人（PERSON）を対象とします。例：SOC 2 Type 2レポートやSOXにおけるCEO/CFOの署名はアテステーションであり、署名済みのAUPや研修完了のチェックボックスはアクナレッジメントです。",
+     "vi": "Attestation bao quát HỆ THỐNG (SYSTEM); acknowledgement bao quát CON NGƯỜI (PERSON). Ví dụ: báo cáo SOC 2 Type 2 và chữ ký của CEO/CFO theo SOX là attestation; AUP có chữ ký hoặc ô đánh dấu hoàn thành đào tạo là acknowledgement."
+    },
+    {
+     "i": 5,
+     "ja": "サーベンス・オクスリー法（SOX）の下では、CEOとCFOは財務諸表の正確性と内部統制の有効性を個人として証明（アテスト）しなければならず、虚偽の証明には個人の民事上および刑事上の責任が伴います。",
+     "vi": "Theo Sarbanes-Oxley Act (SOX), CEO và CFO phải đích thân chứng thực tính chính xác của báo cáo tài chính và hiệu quả của kiểm soát nội bộ; chứng thực sai sự thật dẫn đến trách nhiệm dân sự và hình sự cá nhân."
+    },
+    {
+     "i": 6,
+     "ja": "証拠は、GRCプラットフォーム（ServiceNow GRC、Archer、OneTrust）に保管されます。継続的統制モニタリング（継続的コンプライアンス）は、設定を標準と自動的に照合し、ドリフトがあればアラートを出します。その後、人が正確性を証明（アテスト）します。",
+     "vi": "Bằng chứng được lưu trong các nền tảng GRC (ServiceNow GRC, Archer, OneTrust). Giám sát kiểm soát liên tục (continuous compliance) tự động kiểm tra cấu hình so với tiêu chuẩn và cảnh báo khi có sai lệch (drift); sau đó con người chứng thực tính chính xác."
+    },
+    {
+     "i": 8,
+     "ja": "アテステーションとアクナレッジメントの違い：「統制が機能していると誰が言ったのか？」= アテステーション（システム）、「ユーザーがルールを知っていたとどうやってわかるのか？」= アクナレッジメント（人）です。",
+     "vi": "Attestation so với acknowledgement: 'ai nói các biện pháp kiểm soát đang hoạt động?' = attestation (hệ thống); 'làm sao bạn biết người dùng đã biết quy tắc?' = acknowledgement (con người)."
+    },
+    {
+     "i": 9,
+     "ja": "試験での事実：SOXは、CEO/CFOが財務諸表と内部統制について個人として証明（アテスト）することを求めています。SOC 2 Type 2は、一定期間にわたる統制の有効性を対象とするアテステーションレポートです。",
+     "vi": "Thông tin thi: SOX yêu cầu CEO/CFO đích thân chứng thực báo cáo tài chính và kiểm soát nội bộ. SOC 2 Type 2 là báo cáo attestation bao quát hiệu quả của các biện pháp kiểm soát trong một khoảng thời gian."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L121",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "コンプライアンス違反は単なる監査指摘にとどまりません。数百万ドルから数十億ドルの損失を招き、キャリアを終わらせ、事業を停止に追い込むこともあります。",
+     "vi": "Không tuân thủ không chỉ là một phát hiện kiểm toán; nó có thể tốn hàng triệu hoặc hàng tỷ đô la, chấm dứt sự nghiệp và đóng cửa một doanh nghiệp."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべき結果の分類は6つあります。",
+     "vi": "Có sáu loại hậu quả bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "評判の毀損：顧客、投資家、パートナー、一般社会からの信頼の喪失",
+     "vi": "Thiệt hại danh tiếng: mất niềm tin từ khách hàng, nhà đầu tư, đối tác và công chúng"
+    },
+    {
+     "i": 4,
+     "ja": "金銭的罰則：規制当局による直接的な罰金",
+     "vi": "Hình phạt tài chính: tiền phạt trực tiếp từ cơ quan quản lý"
+    },
+    {
+     "i": 5,
+     "ja": "法的措置：民事訴訟、集団訴訟、刑事訴追",
+     "vi": "Hành động pháp lý: kiện dân sự, kiện tập thể và truy tố hình sự"
+    },
+    {
+     "i": 6,
+     "ja": "契約違反：契約上のセキュリティ／プライバシーに関する約束に違反すること",
+     "vi": "Vi phạm hợp đồng: vi phạm cam kết về bảo mật/quyền riêng tư trong hợp đồng"
+    },
+    {
+     "i": 7,
+     "ja": "制裁：企業、国、個人に対する政府の制限／禁止措置",
+     "vi": "Sanction (chế tài/cấm vận): các hạn chế/cấm đoán của chính phủ đối với một công ty, quốc gia hoặc cá nhân"
+    },
+    {
+     "i": 8,
+     "ja": "ライセンスの喪失：事業運営に必要な政府の許認可の取消し",
+     "vi": "Mất giấy phép: thu hồi giấy phép của chính phủ cần thiết để hoạt động"
+    },
+    {
+     "i": 9,
+     "ja": "金銭的罰則の例：MetaにGDPR違反（EUのデータを米国へ移転）で12億ユーロの罰金（2023年）、FTCがFacebookに50億ドルの罰金（2019年）、SephoraがCCPAで120万ドルの和解（2022年）。",
+     "vi": "Ví dụ hình phạt tài chính: Meta bị phạt 1.2 tỷ euro (2023, GDPR, chuyển dữ liệu EU sang Hoa Kỳ); FTC phạt Facebook 5 tỷ đô la (2019); Sephora dàn xếp CCPA 1.2 triệu đô la (2022)."
+    },
+    {
+     "i": 10,
+     "ja": "法的措置は個人にも及び得ます。元Uber CSOのJoe Sullivanは、2016年の情報漏えいを隠蔽したとして2022年に有罪判決を受けました。セキュリティ責任者の個人的な刑事責任は現実のものです。",
+     "vi": "Hành động pháp lý có thể nhắm đến cá nhân: cựu CSO của Uber Joe Sullivan bị kết tội năm 2022 vì che giấu một vụ xâm phạm năm 2016. Trách nhiệm hình sự cá nhân của lãnh đạo bảo mật là có thật."
+    },
+    {
+     "i": 11,
+     "ja": "契約違反：SaaSプロバイダーがMSAでSOC 2を約束しながらそれが失効した場合、顧客は正当事由による解約、返金の要求、損害賠償の請求ができます。HIPAAのビジネスアソシエイト契約やGDPRのデータ処理補遺も同様に機能します。",
+     "vi": "Vi phạm hợp đồng: nếu nhà cung cấp SaaS hứa SOC 2 trong MSA và chứng nhận này hết hạn, khách hàng có thể chấm dứt hợp đồng có lý do, đòi hoàn tiền và yêu cầu bồi thường thiệt hại. Business associate agreement của HIPAA và data processing addendum của GDPR cũng hoạt động theo cách tương tự."
+    },
+    {
+     "i": 12,
+     "ja": "制裁：米国財務省のOFACは制裁リストを管理しており、制裁対象のグループにランサムウェアの身代金を支払うことは、たとえ善意であってもそれ自体がOFAC違反となり得ます。ライセンスの喪失は、規制産業（銀行、保険、医療、送金業）において最も深刻な結果です。",
+     "vi": "Sanction: OFAC của Bộ Tài chính Hoa Kỳ duy trì các danh sách trừng phạt; trả tiền chuộc ransomware cho một nhóm bị trừng phạt có thể tự nó là vi phạm OFAC, dù xuất phát từ thiện chí. Mất giấy phép là hậu quả nghiêm trọng nhất trong các ngành được quản lý (ngân hàng, bảo hiểm, y tế, chuyển tiền)."
+    },
+    {
+     "i": 14,
+     "ja": "6つの結果を暗記しましょう。評判の毀損、金銭的罰則、法的措置、契約違反、制裁、ライセンスの喪失です。1件の重大なインシデントが、この6つすべてを同時に引き起こすことがあります。",
+     "vi": "Hãy ghi nhớ sáu hậu quả: thiệt hại danh tiếng, hình phạt tài chính, hành động pháp lý, vi phạm hợp đồng, sanction, mất giấy phép. Một sự cố lớn duy nhất có thể kích hoạt cả sáu cùng lúc."
+    },
+    {
+     "i": 15,
+     "ja": "OFACの落とし穴：制裁対象の主体にランサムウェアの身代金を支払うことは、善意かどうかにかかわらずOFAC違反です。ライセンスの喪失（取消し）は事業を完全に止めてしまうため、最も深刻です。",
+     "vi": "Bẫy OFAC: trả tiền chuộc ransomware cho một đối tượng bị trừng phạt là vi phạm OFAC bất kể có thiện chí hay không. Mất giấy phép (bị thu hồi) là nghiêm trọng nhất vì nó làm doanh nghiệp dừng hoạt động hoàn toàn."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L122",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "データ主体（data subject）とは、その個人データが収集、処理、保存される個人のことです。GDPR、CCPA、米国の州プライバシー法の下で、データ主体には、組織が尊重しなければならない、強制力のある特定の権利があります。",
+     "vi": "Data subject (chủ thể dữ liệu) là cá nhân mà dữ liệu cá nhân của họ được thu thập, xử lý hoặc lưu trữ. Theo GDPR, CCPA và các luật quyền riêng tư của các bang Hoa Kỳ, chủ thể dữ liệu có những quyền cụ thể, có hiệu lực thi hành mà các tổ chức phải tôn trọng."
+    },
+    {
+     "i": 2,
+     "ja": "覚えておくべきプライバシーの概念は7つあります。",
+     "vi": "Có bảy khái niệm về quyền riêng tư bạn phải biết."
+    },
+    {
+     "i": 3,
+     "ja": "忘れられる権利（消去権）：データを保持する正当な理由がない場合に削除を請求できる。GDPR第17条",
+     "vi": "Quyền được lãng quên (quyền xóa dữ liệu): yêu cầu xóa khi không có lý do hợp pháp để giữ dữ liệu; GDPR Điều 17"
+    },
+    {
+     "i": 4,
+     "ja": "オプトインとオプトアウト：オプトインは利用前に積極的な行動を必要とする（機微データに関するGDPR）。オプトアウトは、本人が停止しない限り利用を認める（販売／共有に関するCCPA/CPRA）",
+     "vi": "Opt-in và opt-out: opt-in yêu cầu hành động chủ động trước khi sử dụng (GDPR đối với dữ liệu nhạy cảm); opt-out cho phép sử dụng trừ khi chủ thể dừng lại (CCPA/CPRA đối với việc bán/chia sẻ)"
+    },
+    {
+     "i": 5,
+     "ja": "データの訂正（訂正権）：不正確または不完全なデータの訂正を請求できる",
+     "vi": "Chỉnh sửa dữ liệu (quyền được chỉnh sửa): yêu cầu sửa dữ liệu không chính xác/không đầy đủ"
+    },
+    {
+     "i": 6,
+     "ja": "処理の制限：組織がデータを保持してよい場合でも、その利用方法を制限できる",
+     "vi": "Hạn chế xử lý: giới hạn cách dữ liệu được sử dụng ngay cả khi tổ chức được phép giữ nó"
+    },
+    {
+     "i": 7,
+     "ja": "処理の阻止（異議申立権）：ダイレクトマーケティングや自動化された意思決定／プロファイリング（GDPR第22条）などの特定の処理に異議を申し立てられる",
+     "vi": "Ngăn chặn xử lý (quyền phản đối): phản đối các hoạt động xử lý cụ thể như tiếp thị trực tiếp và các quyết định tự động/lập hồ sơ (profiling) (GDPR Điều 22)"
+    },
+    {
+     "i": 8,
+     "ja": "コントローラーとプロセッサーの区別",
+     "vi": "Phân biệt controller và processor"
+    },
+    {
+     "i": 9,
+     "ja": "データの所有権：データセットに対する法的権利と説明責任を誰が持つか",
+     "vi": "Quyền sở hữu dữ liệu: ai có quyền pháp lý và trách nhiệm giải trình đối với một tập dữ liệu"
+    },
+    {
+     "i": 10,
+     "ja": "コントローラーとプロセッサー：コントローラー（CONTROLLER）は個人データを処理する理由と方法を決定し、プロセッサー（PROCESSOR）はコントローラーに代わってそれを処理します。ポイントプログラムを運営する小売業者はコントローラーであり、そのクラウドホスティング事業者や分析ベンダーはプロセッサーです。",
+     "vi": "Controller và processor: CONTROLLER quyết định lý do và cách xử lý dữ liệu cá nhân; PROCESSOR xử lý dữ liệu thay mặt controller. Một nhà bán lẻ vận hành chương trình khách hàng thân thiết là controller; nhà cung cấp dịch vụ lưu trữ đám mây và nhà cung cấp phân tích của họ là processor."
+    },
+    {
+     "i": 11,
+     "ja": "GDPRの下では、データ主体に対する法的義務の大部分はコントローラーが負いますが、プロセッサーも、セキュリティ上の不備やコントローラーの指示外の処理について直接責任を問われ得ます。この関係は、書面によるデータ処理契約（DPA）によって規律されます。",
+     "vi": "Theo GDPR, controller gánh phần lớn nghĩa vụ pháp lý đối với chủ thể dữ liệu, nhưng processor có thể bị truy cứu trách nhiệm trực tiếp về các sai sót bảo mật hoặc việc xử lý ngoài chỉ dẫn của controller. Mối quan hệ này được điều chỉnh bởi Data Processing Agreement (DPA) bằng văn bản."
+    },
+    {
+     "i": 12,
+     "ja": "組織内のデータ所有権は、データオーナー（データのカテゴリに責任を負う上級リーダーで、分類／保持／アクセスを承認する）とデータスチュワード（品質、リネージ、アクセスを管理する日常的な管理者）を通じて正式化されます。",
+     "vi": "Quyền sở hữu dữ liệu trong tổ chức được chính thức hóa thông qua data owner (lãnh đạo cấp cao chịu trách nhiệm về một loại dữ liệu, phê duyệt phân loại/lưu giữ/truy cập) và data steward (người quản lý hằng ngày, phụ trách chất lượng, nguồn gốc dữ liệu (lineage) và truy cập)."
+    },
+    {
+     "i": 13,
+     "ja": "GDPRは一般に、機微な処理についてオプトインを求めます。CCPA/CPRAは、販売／共有については主にオプトアウトですが、16歳未満の消費者の機微データについてはオプトインを求めます。",
+     "vi": "GDPR nói chung yêu cầu opt-in đối với xử lý nhạy cảm; CCPA/CPRA chủ yếu là opt-out đối với việc bán/chia sẻ nhưng yêu cầu opt-in đối với dữ liệu nhạy cảm của người tiêu dùng dưới 16 tuổi."
+    },
+    {
+     "i": 15,
+     "ja": "コントローラー、プロセッサー、データ主体の違い：データ主体 = 個人、コントローラー = 理由／方法を決定する（責任が最も重い）、プロセッサー = コントローラーに代わって行動する。DPAがコントローラーとプロセッサーの関係を規律します。",
+     "vi": "Controller, processor và data subject: subject = cá nhân; controller = quyết định lý do/cách thức (chịu trách nhiệm nhiều nhất); processor = hành động thay mặt controller. DPA điều chỉnh mối quan hệ controller-processor."
+    },
+    {
+     "i": 16,
+     "ja": "権利と用語を対応づけましょう。忘れられる権利 = 消去（GDPR第17条）、訂正 = 修正、異議申立権 = 処理の阻止（GDPR第22条、自動化された意思決定）です。GDPRはオプトイン寄り、CCPA/CPRAはオプトアウト寄りです。",
+     "vi": "Hãy ghép quyền với thuật ngữ: quyền được lãng quên = xóa (GDPR Điều 17); chỉnh sửa = sửa đổi; quyền phản đối = ngăn chặn xử lý (GDPR Điều 22, quyết định tự động). GDPR nghiêng về opt-in; CCPA/CPRA nghiêng về opt-out."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L123",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "法的コンプライアンスとは、裁判所、検察、規制当局からの法律および適法な指示に従う義務です。規制コンプライアンス（公開されたルールを満たすこと）とは異なり、法的コンプライアンスは、特定の案件に対する特定の期限付きの具体的な指示として届くことがよくあります。",
+     "vi": "Tuân thủ pháp lý là nghĩa vụ tuân theo luật và các chỉ thị hợp pháp từ tòa án, công tố và cơ quan quản lý. Khác với tuân thủ quy định (đáp ứng một quy tắc đã công bố), tuân thủ pháp lý thường đến dưới dạng một chỉ thị cụ thể cho một vụ việc cụ thể với một thời hạn cụ thể."
+    },
+    {
+     "i": 2,
+     "ja": "リーガルホールド（訴訟／保全ホールド）とは、係争中または予想される法的案件に関連し得るすべてのデータを保全せよという指示であり、対象データについて通常の保持・破棄スケジュールを停止させます。",
+     "vi": "Legal hold (lệnh giữ/bảo toàn tài liệu liên quan đến kiện tụng) là chỉ thị bảo toàn mọi dữ liệu có thể liên quan đến một vụ việc pháp lý đang diễn ra hoặc được dự kiến; nó tạm dừng lịch lưu giữ và hủy thông thường đối với dữ liệu bị ảnh hưởng."
+    },
+    {
+     "i": 3,
+     "ja": "証拠を保全しないことは証拠隠滅（spoliation）です。裁判所は、不利益推認の指示（破棄された証拠は不利なものだったと陪審が推定する）を出したり、金銭的制裁を科したり、請求を却下したり、欠席判決を下したりすることができます。",
+     "vi": "Không bảo toàn chứng cứ là spoliation (hủy hoại chứng cứ). Tòa án có thể ban hành chỉ thị suy đoán bất lợi (adverse inference – bồi thẩm đoàn cho rằng chứng cứ bị hủy là bất lợi), áp dụng chế tài tiền tệ, bác yêu cầu khởi kiện hoặc tuyên án vắng mặt (default judgment)."
+    },
+    {
+     "i": 4,
+     "ja": "法的命令（リーガルオーダー）とは、組織にデータの提出や行為を強制する拘束力のある指示です。",
+     "vi": "Legal order (lệnh pháp lý) là chỉ thị có tính ràng buộc buộc tổ chức phải cung cấp dữ liệu hoặc thực hiện hành động."
+    },
+    {
+     "i": 5,
+     "ja": "召喚状（サピーナ）：文書の提出または証言を強制する",
+     "vi": "Subpoena (giấy triệu tập): buộc phải cung cấp tài liệu hoặc lời khai"
+    },
+    {
+     "i": 6,
+     "ja": "捜索令状：法執行機関が特定の証拠を押収することを認める",
+     "vi": "Search warrant (lệnh khám xét): cho phép cơ quan thực thi pháp luật thu giữ chứng cứ cụ thể"
+    },
+    {
+     "i": 7,
+     "ja": "裁判所命令：裁判所が指示し得るほぼあらゆる行為を要求できる",
+     "vi": "Court order (lệnh tòa án): có thể yêu cầu hầu như mọi hành động mà tòa án có thể chỉ đạo"
+    },
+    {
+     "i": 8,
+     "ja": "国家安全保障レター（NSL）：FBIが裁判所命令なしに特定の記録を取得する。多くの場合、守秘命令（gag order）を伴う",
+     "vi": "National Security Letter (NSL): FBI thu thập một số hồ sơ nhất định mà không cần lệnh tòa, thường kèm lệnh cấm tiết lộ (gag order)"
+    },
+    {
+     "i": 9,
+     "ja": "保全要請（18 USC 2703(f)）：法的手続が整うまでの間、プロバイダーが記録を保全する",
+     "vi": "Yêu cầu bảo toàn (18 USC 2703(f)): nhà cung cấp bảo toàn hồ sơ trong khi thủ tục pháp lý chưa hoàn tất"
+    },
+    {
+     "i": 10,
+     "ja": "国際的な法的命令：米国CLOUD Act（2018年）、EUのe-evidence規則",
+     "vi": "Lệnh pháp lý quốc tế: US CLOUD Act (2018), quy định e-evidence của EU"
+    },
+    {
+     "i": 11,
+     "ja": "データ保持要件は、各カテゴリのデータを何年保存しなければならないかを義務づけるものであり、忘れられる権利とは正反対です。",
+     "vi": "Yêu cầu lưu giữ dữ liệu quy định các loại dữ liệu phải được giữ trong bao lâu và đối lập với quyền được lãng quên."
+    },
+    {
+     "i": 12,
+     "ja": "SOX：監査の作業文書を7年",
+     "vi": "SOX: hồ sơ làm việc kiểm toán 7 năm"
+    },
+    {
+     "i": 13,
+     "ja": "HIPAA：診療記録を少なくとも6年",
+     "vi": "HIPAA: hồ sơ y tế ít nhất 6 năm"
+    },
+    {
+     "i": 14,
+     "ja": "Bank Secrecy Act：特定の記録を5年",
+     "vi": "Bank Secrecy Act: một số hồ sơ nhất định 5 năm"
+    },
+    {
+     "i": 15,
+     "ja": "PCI DSS：監査ログを少なくとも1年、うち3か月は即時に参照可能であること",
+     "vi": "PCI DSS: nhật ký kiểm toán ít nhất 1 năm, trong đó 3 tháng phải truy cập được ngay"
+    },
+    {
+     "i": 16,
+     "ja": "GDPR：個人データを必要以上に長く保持しないこと",
+     "vi": "GDPR: không giữ dữ liệu cá nhân lâu hơn mức cần thiết"
+    },
+    {
+     "i": 17,
+     "ja": "データ保持ポリシーは、綱渡りのようなバランスを取らなければなりません。保持に関する法律のために十分長く保持し、プライバシー法のために十分早く削除し、リーガルホールドのためにスケジュールを停止し、法的命令に応じて記録を提出できるよう備えておくことです。",
+     "vi": "Chính sách lưu giữ dữ liệu phải cân bằng tinh tế: giữ đủ lâu theo luật lưu giữ, xóa đủ nhanh theo luật quyền riêng tư, tạm dừng lịch khi có legal hold và sẵn sàng cung cấp hồ sơ theo các lệnh pháp lý."
+    },
+    {
+     "i": 19,
+     "ja": "リーガルホールドは通常の削除スケジュールに優先します。これを無視することは証拠隠滅（spoliation）であり、不利益推認の指示、制裁、欠席判決を招き得ます。法的命令が届いたら、交渉するのではなく、法務を通じて有効性を確認し、保全し、提出します。",
+     "vi": "Legal hold ghi đè lịch xóa thông thường; phớt lờ nó là spoliation, có thể dẫn đến chỉ thị suy đoán bất lợi, chế tài hoặc default judgment. Khi nhận được lệnh pháp lý, bạn không thương lượng: xác thực qua luật sư, bảo toàn và cung cấp."
+    },
+    {
+     "i": 20,
+     "ja": "保持期間の下限を暗記しましょう。SOX 7年、HIPAA 6年、Bank Secrecy Act 5年、PCI DSS監査ログ1年（うち3か月は参照可能）です。GDPRは逆で、データを必要以上に長く保持しないことを求めています。",
+     "vi": "Hãy ghi nhớ mức tối thiểu lưu giữ: SOX 7 năm, HIPAA 6 năm, Bank Secrecy Act 5 năm, nhật ký kiểm toán PCI DSS 1 năm (3 tháng truy cập được). GDPR thì ngược lại, yêu cầu không giữ dữ liệu lâu hơn mức cần thiết."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L124",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

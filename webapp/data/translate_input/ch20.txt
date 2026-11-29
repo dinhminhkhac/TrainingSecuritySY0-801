@@ -1,0 +1,135 @@
+CHAPTER ch20: Application Attacks
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L215 | Application Attacks (OBJ. 2.5) ===
+   (Key Takeaways)
+[L215#1] An application attack targets the logic, input handling, or credential mechanisms of an application rather than the network or operating system. The attacker feeds the application data, requests, or credentials in unanticipated ways, and the application does what the attacker asks.
+[L215#2] Application attacks matter because the application layer is where the business lives, where customers log in, money moves, and data is read. The 2023 MOVEit breach used SQL injection and Log4Shell in 2021 was an injection-style flaw that allowed remote code execution on millions of servers.
+[L215#3] The attacks covered in this section are SQL injection, command and code injection, cross-site scripting, buffer overflow, replay attacks, privilege escalation, forgery, directory traversal, password attacks, user enumeration, MFA bypass, and skimming.
+[L215#4] Privilege escalation has two forms: vertical (a normal user gains admin or root) and horizontal (a user accesses another user's resources at the same privilege level). Forgery includes CSRF and SSRF.
+   (Exam Tips)
+[L215#6] This section maps to objective 2.5, analyzing indicators of malicious activity, so focus on recognizing each attack's signature and indicators in scenario questions.
+
+=== L216 | SQL Injection (OBJ. 2.5) ===
+   (Key Takeaways)
+[L216#1] SQL injection (SQLi) exploits poor input handling so an attacker injects malicious SQL that the database executes, allowing them to read, modify, or delete data, dump credential tables, or take over the server. SQL supports SELECT, INSERT, UPDATE, and DELETE operations.
+[L216#2] The classic example types ' OR '1'='1 in the password field so the condition is always true and access is granted without a real password. Seeing something like an apostrophe and 1=1 in a log is a strong indicator of SQL injection.
+[L216#3] Error-based SQL injection submits broken statements that produce verbose error messages leaking the database type, table and column names, or data. It is fast, noisy, and requires the application to display detailed errors.
+[L216#4] Blind SQL injection works when no errors or output are visible. Boolean-based blind watches whether the page differs for true versus false conditions, and time-based blind tells the database to sleep if a condition is true and measures the response time.
+[L216#5] The 2023 MOVEit Transfer breach exploited by the Cl0p ransomware group was a SQL injection vulnerability used to steal data from thousands of organizations, and SQLi has been on the OWASP Top Ten for over twenty years.
+   (Exam Tips)
+[L216#7] If asked how to prevent SQL injection, the primary answer is always parameterized queries (prepared statements), where input is treated strictly as data and never as code. Supporting controls are input validation, a web application firewall, and least privilege on the database account.
+
+=== L217 | Command and Code Injection (OBJ. 2.5) ===
+   (Key Takeaways)
+[L217#1] All injection attacks share the same root cause: the application mixes untrusted user input directly into a command or query and executes it without validation. Beyond SQL injection, the variants to know are OS command injection, LDAP injection, and XML injection.
+[L217#2] OS command injection occurs when user input reaches a system shell through functions like exec, system, or popen, allowing input such as 8.8.8.8; cat /etc/passwd to run attacker commands. The defense is to never pass raw input to a shell, use safe library calls with separate arguments, and validate against an allow-list.
+[L217#3] LDAP injection manipulates directory queries (for example, injecting a wildcard or a logical operator that always evaluates true) to bypass authentication or dump users from Active Directory. Defenses are parameterized LDAP queries, escaping special characters, and strict input validation.
+[L217#4] XML injection includes XML External Entity (XXE) attacks, where an external entity reference points to a local file like file:///etc/passwd to steal files or perform SSRF, and the XML bomb (billion laughs attack), where nested entity references expand exponentially to crash the server. Defenses are disabling external entity processing and limiting entity expansion.
+[L217#5] Generic code injection treats attacker-supplied data as code, as in Log4Shell (2021) where Log4j evaluated a magic string, and Spring4Shell (2022) in the Spring Framework, both leading to arbitrary command execution.
+   (Exam Tips)
+[L217#7] The cross-cutting defense for all command and code injection is strict input validation, parameterized queries or safe library functions, and disabling dangerous parser features by default.
+
+=== L218 | Cross-Site Scripting (OBJ. 2.5) ===
+   (Key Takeaways)
+[L218#1] Cross-site scripting (XSS) injects malicious scripts, usually JavaScript, into a trusted web page so other users' browsers execute the attacker's code. The attacker is not running code on the server but getting victims' browsers to run it, which can steal cookies, log keystrokes, or capture credentials.
+[L218#2] Reflected XSS includes the script in a request (often a URL parameter) that the site immediately echoes back without sanitizing. It is a single round trip delivered through a poisoned link, often hidden with URL encoding such as %3C for the less-than sign.
+[L218#3] Stored (persistent) XSS saves the malicious script in the database (a comment, post, profile, or review) so every visitor who loads that page executes it. It is more dangerous than reflected XSS because no special link click is needed.
+[L218#4] DOM-based XSS happens entirely on the client side inside the victim's browser, where page JavaScript reads data from the URL or local storage and writes it into the page without sanitizing. No payload reaches the server, so server-side defenses like WAFs cannot see it.
+[L218#5] The 2018 British Airways breach, attributed to the Magecart group, used a stored XSS-style script injected into the checkout page to steal card details from hundreds of thousands of customers.
+   (Exam Tips)
+[L218#7] The single most important XSS defense is output encoding, supported by input validation, a content security policy (CSP), the HttpOnly and Secure flags on cookies, and modern frameworks like React, Angular, and Vue that encode output by default.
+
+=== L219 | Buffer Overflow (OBJ. 2.5) ===
+   (Key Takeaways)
+[L219#1] A buffer overflow writes more data to a memory buffer than it can hold, and the extra data overwrites adjacent memory. It is especially common in C and C++ because those languages do not automatically check buffer bounds, while Java, C#, Go, and Rust check automatically.
+[L219#2] A stack-based buffer overflow overwrites the function return address on the stack so that when the function returns the CPU jumps to attacker-controlled code, a technique called smashing the stack. A heap-based buffer overflow corrupts dynamically allocated memory and the pointers it contains.
+[L219#3] Once execution is redirected, the attacker points the CPU at shellcode, or uses return-oriented programming (ROP) to chain together small fragments of legitimate code already in memory.
+[L219#4] Real-world examples include Heartbleed (a related buffer over-read in OpenSSL) and EternalBlue, a buffer overflow in the Windows SMB protocol that powered WannaCry and NotPetya in 2017.
+   (Exam Tips)
+[L219#6] Defenses to know are safe coding (bounds checking and safe string functions), stack canaries (a random value between local variables and the return address that detects overwrites), data execution prevention (DEP/NX bit, marks memory non-executable), address space layout randomization (ASLR, randomizes memory locations), and timely patching.
+
+=== L220 | Replay Attacks (OBJ. 2.5) ===
+   (Key Takeaways)
+[L220#1] A replay attack captures legitimate authentication, session, or transaction data and re-sends it later to gain unauthorized access or repeat a transaction. The attacker does not need to crack passwords or break encryption, only capture and resend a valid message.
+[L220#2] Session replay captures a valid session token and replays it to impersonate an authenticated user, especially when cookies lack HttpOnly/Secure flags or never expire. Many session hijacking attacks are functionally session replays.
+[L220#3] Credential replay captures actual login credentials such as a username and hashed password or a Kerberos ticket. The pass-the-hash attack on Windows replays a stolen NTLM hash to authenticate to other machines without cracking the password.
+[L220#4] Wireless replay captured initialization vector traffic in WEP, which is why WEP was replaced by WPA2 and WPA3. Transaction replay re-sends a captured message like a money transfer multiple times if the server cannot detect duplicates.
+   (Exam Tips)
+[L220#6] Defenses are timestamps (Kerberos rejects messages outside a small window, which is why time sync within 5 minutes is critical), nonces (a number used once tracked by the server), short-lived session tokens with proper invalidation, MFA, and modern encrypted transport like TLS 1.3 and WPA3 that include built-in replay protection.
+
+=== L221 | Privilege Escalation (OBJ. 2.5) ===
+   (Key Takeaways)
+[L221#1] Privilege escalation is when an attacker gains permissions or access they were not authorized to have, almost always as a follow-on step after compromising a low-level account. It appears in nearly every breach.
+[L221#2] Vertical privilege escalation moves up the privilege ladder, such as a normal user gaining administrator, root, or domain admin. It is the most dangerous form because it gives the attacker the keys to the kingdom.
+[L221#3] Horizontal privilege escalation moves sideways to access another user's resources at the same privilege level, such as changing an account ID in a URL from 1234 to 5678 to view another user's data. This is often an insecure direct object reference (IDOR).
+[L221#4] Attackers escalate by exploiting unpatched OS vulnerabilities (local privilege escalation), misconfigurations (weak file permissions, overly permissive sudo, writable service executables), application flaws (broken access control), and harvested credentials using tools like Mimikatz, pass-the-hash, and golden tickets.
+[L221#5] During the 2022 Uber breach, the attacker used MFA fatigue to compromise a contractor, found hard-coded admin credentials in a PowerShell script, and escalated to administrator across the environment.
+   (Exam Tips)
+[L221#7] Defenses are least privilege, rapid patching (check CISA's known exploited vulnerabilities catalog), configuration hardening, proper authorization checks per object in applications, and monitoring for indicators like new privileged accounts or processes spawning under SYSTEM from a user context.
+
+=== L222 | Forgery (OBJ. 2.5) ===
+   (Key Takeaways)
+[L222#1] Forgery tricks a system into performing a request that the legitimate user or server never intended, abusing the trust the receiving system places in the source. The two attacks to know are cross-site request forgery (CSRF) and server-side request forgery (SSRF).
+[L222#2] CSRF tricks an authenticated user's browser into sending a request to a site where the user is logged in (for example, a hidden form submitting a money transfer). The browser automatically attaches the valid session cookie, so the site processes it. It only works for state-changing actions and is called a one-click or session-riding attack.
+[L222#3] CSRF defenses are anti-CSRF tokens (synchronizer tokens, a unique unpredictable token per form), the SameSite cookie attribute (Lax or Strict, now the default in modern browsers), and re-authentication or step-up MFA for sensitive actions.
+[L222#4] SSRF tricks a server into making attacker-controlled requests, often to internal resources or the cloud metadata service at 169.254.169.254 to steal temporary credentials. This was the pivot in the 2019 Capital One breach that exposed over 100 million records.
+[L222#5] SSRF defenses are strict URL allow-listing, denying requests to internal IP ranges and cloud metadata addresses, requiring AWS instance metadata service version 2 (which uses session tokens), and network segmentation.
+   (Exam Tips)
+[L222#7] Distinguish the two: CSRF abuses the trust a site has in the user's browser (forges a request from the user), while SSRF abuses the trust placed in a server (forges a request from the server, often to reach internal systems).
+
+=== L223 | Directory Traversal (OBJ. 2.5) ===
+   (Key Takeaways)
+[L223#1] A directory traversal (path traversal) attack manipulates a file path so the attacker accesses files outside the intended directory. The classic technique inserts ../ sequences to climb up the file system tree to read sensitive files like /etc/passwd, configuration files, or private keys.
+[L223#2] On Windows, attackers use backslashes and target files like the SAM database or web.config. On Linux, common targets include /etc/passwd, /etc/shadow, SSH private keys, and database config files.
+[L223#3] Attackers bypass weak filters with encoding tricks such as the URL-encoded %2E%2E%2F, double encoding, or repeated sequences when a filter only strips ../ once. This is why strict, well-tested input validation is required.
+[L223#4] When the application uses the supplied path to include a file as code, traversal becomes local file inclusion (LFI) or remote file inclusion (RFI), both direct paths to remote code execution.
+[L223#5] The 2023 GoAnywhere MFT vulnerability exploited by Cl0p was a path traversal-style flaw, and several firewall and VPN appliance vulnerabilities have been traversal bugs that exposed admin credentials.
+   (Exam Tips)
+[L223#7] Defenses are strict input validation (better yet, map a user identifier to a hard-coded allow-list of files), canonicalization (resolve to the absolute path after decoding and verify it stays inside the intended directory), least privilege on the web server account, chroot jails or containers, and a web application firewall.
+
+=== L224 | Password Attacks (OBJ. 2.5) ===
+   (Key Takeaways)
+[L224#1] Password attacks come in online flavors (sending login attempts to a live system) and offline flavors (cracking a stolen hash database on the attacker's own machine). The types to know are brute force, dictionary, hybrid, rainbow tables, password spraying, and credential stuffing.
+[L224#2] Brute force tries every possible password against one account and is computationally expensive, though offline GPUs can try billions of guesses per second against weak hashes like raw MD5 or unsalted SHA1. Longer passwords resist brute force, so length is directly proportional to strength.
+[L224#3] Dictionary attacks use wordlists of likely passwords such as rockyou.txt (14.3 million entries). Hybrid attacks mutate dictionary words with rules (Password1, P@ssword, password2026) using tools like hashcat.
+[L224#4] Rainbow tables are precomputed hash-to-plaintext lookup tables, devastating against unsalted hashes because one table cracks every account at once. The defense is salting (a unique random value per password) plus slow modern hashing algorithms like bcrypt, scrypt, and Argon2.
+[L224#5] Password spraying tries one or two common passwords against thousands of accounts to stay under lockout thresholds, and is a favorite of nation-state actors against cloud authentication without MFA. Credential stuffing replays leaked username and password combinations across other sites, betting on password reuse.
+   (Exam Tips)
+[L224#7] Account lockout (typically 3 to 5 attempts) is the primary defense against online brute force, though aggressive lockouts can be abused for denial of service. MFA defeats virtually every classic password attack on its own.
+[L224#8] Layer defenses: strong passphrases (15+ characters, NIST favors length and breach screening over forced rotation), account lockout, rate limiting and CAPTCHA, MFA, salted modern hashing, and SIEM monitoring for bursts of failed logins or impossible travel.
+
+=== L225 | User Enumeration (OBJ. 2.5) ===
+   (Key Takeaways)
+[L225#1] User enumeration is the technique used to discover which usernames are valid in a target system. It is a reconnaissance step that lets attackers focus password attacks only on real accounts, supercharging password spraying and credential stuffing.
+[L225#2] Enumeration through error messages works when a login form gives different responses for a wrong password (the password is incorrect) versus a non-existent user (that user does not exist). Password reset pages leak the same way.
+[L225#3] Enumeration through response timing infers valid usernames from timing differences, since the server may skip the password hashing step and respond faster when the username does not exist. Even a few hundred milliseconds is enough at scale.
+[L225#4] Enumeration through subtle response differences detects valid users from differences in response length, HTTP status, cookies, headers, or hidden fields, even when the visible message is identical. Registration pages that say a username is already taken also leak this.
+[L225#5] Beyond the login form, attackers harvest names from LinkedIn, GitHub, company sites, and breach databases, then convert them to likely usernames using the known email format, which is why some firms moved from firstname.lastname to formats like jdion4245.
+   (Exam Tips)
+[L225#7] The defensive principle is that every response must be identical regardless of whether the username is valid: generic error messages, constant-time response handling (such as always performing a dummy hash), rate limiting and CAPTCHA, monitoring for enumeration patterns, and MFA.
+
+=== L226 | MFA Bypass (OBJ. 2.5) ===
+   (Key Takeaways)
+[L226#1] MFA defeats most credential-based attacks, but it is not magic, and the bypass techniques to know are MFA fatigue (push bombing), SIM swapping, session hijacking, and MFA fallback abuse.
+[L226#2] MFA fatigue targets push-based MFA by repeatedly triggering approval prompts until the user taps approve out of frustration or confusion, sometimes paired with a fake IT call. This breached Uber in 2022. The defense is number matching, limiting prompts, biometric confirmation, and FIDO2 hardware keys.
+[L226#3] SIM swapping targets SMS-based MFA by convincing the carrier to port the victim's number to an attacker-controlled SIM, so all texts and calls including MFA codes go to the attacker. The defense is to move away from SMS to authenticator apps, hardware tokens, or push with number matching.
+[L226#4] Session hijacking (token theft or pass-the-cookie) steals an already-MFA'd session token so the attacker bypasses MFA entirely. Phishing kits like Evilginx act as transparent reverse proxies in front of the real login page to capture credentials and the session cookie. Defenses are phishing-resistant FIDO2/passkeys, conditional access, and short session lifetimes.
+[L226#5] MFA fallback abuse forces a weaker recovery path such as a backup phone, recovery code, security questions, or help desk reset. Scattered Spider used help desk social engineering in 2023 to reset MFA devices. The defense is to harden every fallback path and require strong identity verification for high-privilege resets.
+   (Exam Tips)
+[L226#7] The single most important defense is phishing-resistant MFA, meaning FIDO2 security keys or passkeys, which cryptographically bind the credential to the legitimate domain and cannot be relayed. Disable SMS as a primary factor and enable number matching on push notifications.
+
+=== L227 | Skimming (OBJ. 2.5) ===
+   (Key Takeaways)
+[L227#1] Skimming captures payment card data through a device or code placed at the point of entry, so the attacker can clone the card or sell the data. It crosses the physical and digital worlds. The variants are card reader skimmers, ATM skimmers, point-of-sale skimmers, and e-commerce skimmers.
+[L227#2] Card reader skimmers are hardware attached over a legitimate reader on a gas pump or kiosk, often with a pinhole camera or overlay keypad to capture the PIN, and many transmit data wirelessly over Bluetooth, Wi-Fi, or cellular.
+[L227#3] ATM skimmers include card-slot overlays, cameras, and fake keypads, plus advanced shimming (a thin device inside the chip slot) and deep-insert skimmers. POS skimmers can be hardware overlays or malware that reads card data from system memory, as in the 2013 Target breach that stole 40 million cards.
+[L227#4] E-commerce skimmers (digital skimming or Magecart-style attacks) inject malicious JavaScript into a checkout page to silently copy card data as the customer types. Magecart has hit British Airways, Ticketmaster, Newegg, and thousands of smaller stores continuously since 2018.
+   (Exam Tips)
+[L227#6] EMV chips defend card-present skimming by generating a unique cryptogram per transaction that cannot be reused, but they do not protect the magnetic stripe or card-not-present transactions, which is the gap Magecart exploits.
+[L227#7] Tokenization replaces the real card number (PAN) with a random token that has no value outside its specific device and merchant, protecting both card-present and card-not-present transactions. Layer EMV, tokenization, point-to-point encryption, PCI DSS compliance, tamper inspection, and content monitoring.
+
+=== L228 | Section Review ===
+[L228#0] What are the most important things you learned in this section?
+[L228#1] What concept or principle(s) are you unsure of?
+

@@ -1,0 +1,248 @@
+CHAPTER ch02: Fundamentals of Security
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L006 | Fundamentals of Security (OBJ. 1.1) ===
+   (Key Takeaways)
+[L006#1] Security and usability are always in tension. Tightening security too far pushes users to find workarounds, while loosening it too far lets attackers walk in, so security work is a constant balancing act.
+[L006#2] Information security is the practice of protecting data and information itself from unauthorized access, modification, disclosure, or destruction. It is about the data, not the hardware that holds it.
+[L006#3] Information systems security is the practice of protecting the systems that store, process, and transmit data, including servers, laptops, phones, network gear, and cloud workloads.
+[L006#4] Section 2 maps to objective 1.1, which requires you to explain security concepts and controls. It builds the foundation that every later topic in the course depends on.
+[L006#5] The core building blocks covered are threats and vulnerabilities (which combine into risk), the CIA triad, non-repudiation, the three A's of authentication, authorization, and accounting, the security models of defense in depth, least privilege, and Zero Trust, and the control categories and types.
+[L006#6]   CIA triad stands for confidentiality, integrity, and availability.
+[L006#7]   The three A's are authentication (who you are), authorization (what you can do), and accounting (what you actually did).
+[L006#8]   The four control categories are technical or logical, managerial or administrative, physical or environmental, and operational.
+[L006#9]   The seven control types are preventive, deterring, corrective, detective, compensating, mitigating, and directive.
+   (Exam Tips)
+[L006#11] Know the precise difference between information security and information systems security. If the question is about protecting the data, it is information security; if it is about protecting the device or system holding the data, it is information systems security.
+[L006#12] Memorize the lists this section introduces, especially the three CIA pillars, the three A's, the four control categories, and the seven control types, because the exam tests them directly.
+
+=== L007 | Threats and Vulnerabilities (OBJ. 1.1) ===
+   (Key Takeaways)
+[L007#1] A threat is anything or anyone with the potential to cause harm to a system. It is a possibility, not a guarantee, so something can be a threat even if it never causes damage.
+[L007#2]   Intentional threats are deliberate, such as a ransomware gang.
+[L007#3]   Unintentional threats are accidental, such as a tornado or natural disaster.
+[L007#4] A vulnerability is a weakness in a system, process, or person that a threat can exploit, such as a weak password, a missing patch, or an unlocked door. Unlike threats, vulnerabilities are usually within our control to fix or compensate for.
+[L007#5] Risk only exists where a threat and a vulnerability overlap. A risk is the calculated likelihood that a specific threat will exploit a specific vulnerability, combined with the impact if it does.
+[L007#6] Risk is expressed with the formula Risk equals Likelihood multiplied by Impact. The same vulnerability can carry very different risk depending on how exposed it is and how sensitive the affected data is.
+[L007#7] A threat with no matching vulnerability, or a vulnerability with no threat targeting it, produces very little risk, because risk lives only at the intersection of the two.
+[L007#8] There are four basic options for handling risk: mitigate it by adding controls, transfer it through insurance or outsourcing, avoid it by not engaging in the risky activity, or accept it when the cost of treatment exceeds the potential damage.
+[L007#9]   Mitigate: add controls to reduce likelihood or impact.
+[L007#10]   Transfer: shift the risk to another party, usually via cyber insurance or outsourcing.
+[L007#11]   Avoid: stop doing the risky activity entirely.
+[L007#12]   Accept: take on the risk when remediation costs more than the potential loss.
+   (Exam Tips)
+[L007#14] Do not confuse the terms. A vulnerability is a weakness, a threat is what can exploit that weakness, and risk is the combination of how likely the exploit is and how bad it would be.
+[L007#15] Memorize Risk equals Likelihood times Impact, and remember the four risk responses are mitigate, transfer, avoid, and accept.
+
+=== L008 | Confidentiality (OBJ. 1.1) ===
+   (Key Takeaways)
+[L008#1] Confidentiality is the protection of information from unauthorized access or disclosure. It means only the people, systems, or processes that are supposed to see data can actually see it, while still letting the right people work with it.
+[L008#2] Confidentiality matters for three main reasons: protecting personal privacy, maintaining a competitive business advantage, and complying with laws and regulations.
+[L008#3]   Personal privacy: individuals expect health, financial, and personal records to stay private.
+[L008#4]   Business advantage: proprietary data like designs, customer lists, and pricing must stay secret.
+[L008#5]   Regulatory compliance: laws such as HIPAA, PCI DSS, and GDPR mandate protecting specific data types.
+[L008#6] Encryption scrambles readable plaintext into unreadable ciphertext using a mathematical algorithm and a key, so intercepted data is useless without the correct key. It is the single most important tool for confidentiality and protects data both at rest and in transit.
+[L008#7] Confidentiality is achieved with five common methods: encryption, access controls, data masking, physical security, and training and awareness.
+[L008#8]   Encryption: converts plaintext to ciphertext requiring a key to read.
+[L008#9]   Access controls: rules and mechanisms (usernames, passwords, MFA, permission lists) that decide who can see what.
+[L008#10]   Data masking: replaces sensitive data with same-format characters that reveal nothing, like password dots or a card number shown as x's plus the last four digits.
+[L008#11]   Physical security: locks, badge readers, locked cabinets, and privacy screens that protect the objects holding data.
+[L008#12]   Training and awareness: security awareness training and phishing simulations that secure the human layer.
+   (Exam Tips)
+[L008#14] When you see confidentiality on the exam, think encryption first, as it is the most important tool for keeping data secret.
+[L008#15] Be able to match real protections to the correct method. Password dots and masked card numbers are data masking, and laptop privacy screens or locked server rooms are physical security.
+
+=== L009 | Integrity (OBJ. 1.1) ===
+   (Key Takeaways)
+[L009#1] Integrity means data has not been altered, tampered with, or destroyed by anyone unauthorized to make the change. When data has integrity, you can trust it is exactly as it was when created or last legitimately modified.
+[L009#2] In the integrity sense, accuracy means unchanged from the original form, not factually true. A file that contains a false statement still has integrity as long as no one tampered with it; unauthorized change is data corruption and a loss of integrity.
+[L009#3] Integrity matters for three main reasons: ensuring data accuracy, maintaining trust, and keeping systems operating correctly.
+[L009#4]   Data accuracy: data must remain unchanged from its original form.
+[L009#5]   Trust: users stop trusting a system entirely if they cannot trust the numbers it displays.
+[L009#6]   System operability: automated systems make critical decisions from data, so tampering can cause catastrophic outcomes.
+[L009#7] Integrity is maintained with five primary methods: hashing, digital signatures, checksums, access controls, and regular audits.
+[L009#8]   Hashing: a one-way function produces a fixed-length value; any change to the data changes the hash dramatically, as with SHA-256.
+[L009#9]   Digital signatures: combine hashing with asymmetric encryption, giving both integrity and proof of origin (non-repudiation).
+[L009#10]   Checksums: a simpler algorithm producing a smaller value, good for catching accidental corruption but not strong enough against a determined attacker.
+[L009#11]   Access controls: limit who can alter data using permissions, role-based access, and least privilege.
+[L009#12]   Regular audits: review logs, configuration changes, and access records to detect unauthorized modifications after the fact.
+[L009#13] A digital signature is created by hashing a message and encrypting that hash with the sender's private key. The recipient decrypts it with the sender's public key and compares hashes, proving both that the message was unchanged and that it came from the holder of the private key.
+   (Exam Tips)
+[L009#15] When you see integrity on the exam, immediately think hashing, the number one tool used to verify integrity.
+[L009#16] Distinguish hashes from checksums. Hashes are preferred for security, while checksums use a simpler algorithm and only catch accidental corruption.
+
+=== L010 | Availability (OBJ. 1.1) ===
+   (Key Takeaways)
+[L010#1] Availability means data, devices, networks, and resources are up, accessible, and working correctly when authorized users need them. Confidential and accurate data is still a security failure if users cannot reach it when needed.
+[L010#2] Availability is often measured in nines. Three nines (99.9 percent) allows about 8.76 hours of downtime per year, four nines (99.99 percent) allows about 52.6 minutes per year, and five nines (99.999 percent) is the gold standard at only about 5.26 minutes per year.
+[L010#3]   Three nines, 99.9 percent: about 8.76 hours of downtime per year.
+[L010#4]   Four nines, 99.99 percent: about 52.6 minutes of downtime per year.
+[L010#5]   Five nines, 99.999 percent: about 5.26 minutes of downtime per year.
+[L010#6] High availability matters for three main reasons: ensuring business continuity, maintaining customer trust, and protecting organizational reputation.
+[L010#7] Redundancy, meaning duplicate components ready to take over when a primary fails, is the single most important strategy for achieving availability. There are four major types to design into systems: server, data, network, and power redundancy.
+[L010#8]   Server redundancy: multiple servers behind load balancers with failover so another takes over if one fails.
+[L010#9]   Data redundancy: copies of data in multiple places using RAID, replicated databases, and backups, following the 3-2-1 backup rule of three copies on two media with one off-site.
+[L010#10]   Network redundancy: multiple data paths so traffic reroutes through a secondary circuit if the primary fails.
+[L010#11]   Power redundancy: backup power such as UPS units and generators, with data centers using at least N+1 redundancy.
+[L010#12] Two related concepts support availability. Fault tolerance is a system's ability to keep operating, often at reduced capacity, even when components fail. Resilience is the broader ability to recover quickly from disruption such as hardware failure, cyberattack, or natural disaster.
+[L010#13]   Fault tolerance: continued operation, possibly degraded, despite component failure.
+[L010#14]   Resilience: rapid recovery from any kind of disruption.
+   (Exam Tips)
+[L010#16] When you see availability on the exam, immediately think redundancy, the primary tool used to deliver it.
+[L010#17] Know the nines and their downtime figures, and distinguish fault tolerance (staying up during failure) from resilience (recovering quickly after disruption).
+
+=== L011 | Non-repudiation (OBJ. 1.1) ===
+   (Key Takeaways)
+[L011#1] Non-repudiation means having undeniable, verifiable proof that a specific person or system performed a specific action. It ensures a user cannot later deny taking part in a communication or completing a transaction because the proof is locked in.
+[L011#2] In the digital world, the primary mechanism for non-repudiation is the digital signature, created by hashing a message and encrypting that hash with the sender's private key. Because only the sender holds the private key, anyone who decrypts the signature with the matching public key has cryptographic proof of origin and that the message was not altered.
+[L011#3] Non-repudiation is important for three main reasons: confirming the authenticity of digital transactions, reinforcing integrity, and creating accountability.
+[L011#4]   Authenticity: proves who actually initiated a transaction, which ordinary unsigned email cannot.
+[L011#5]   Integrity reinforcement: the included hash means any tampering breaks signature verification.
+[L011#6]   Accountability: undeniable digital fingerprints make users behave more carefully because actions trace back to them.
+[L011#7] Beyond digital signatures, the other major mechanism for non-repudiation is a secure audit trail, a tamper-evident log of who logged in, what they accessed, and what they changed. Audit logs and digital signatures often work together to deliver non-repudiation across an enterprise.
+[L011#8] E-signature platforms like DocuSign and Adobe Acrobat Sign provide non-repudiation by binding a signature to a cryptographic hash of the document, timestamping it, and recording the IP address and authentication method, producing a certificate of completion that holds up in court.
+   (Exam Tips)
+[L011#10] When you see non-repudiation on the exam, immediately think digital signatures, the primary technical mechanism used to achieve it.
+[L011#11] Remember that a digital signature delivers both non-repudiation (proof of origin) and integrity, because it includes a hash of the original message.
+
+=== L012 | Authentication (OBJ. 1.1) ===
+   (Key Takeaways)
+[L012#1] Authentication is the process of verifying that a user, device, or system is who or what it claims to be. It is the first A in the AAA framework and must happen before anyone is allowed to do anything in the environment.
+[L012#2] There are five authentication factors: something you know, something you have, something you are, something you do, and somewhere you are.
+[L012#3]   Something you know (knowledge factor): a password, PIN, or security question answer; cheap to deploy but easy to steal through phishing or shoulder surfing.
+[L012#4]   Something you have (possession factor): a physical item like a smart card, YubiKey, or smartphone authenticator app that proves you possess the registered device.
+[L012#5]   Something you are (inherence or biometric factor): a unique biological trait such as a fingerprint, face, iris, or voice; convenient but cannot be changed if stolen.
+[L012#6]   Something you do (action factor): behavioral patterns such as a swipe pattern, typing rhythm, or custom gesture, based on behavior rather than biology.
+[L012#7]   Somewhere you are (location factor): authentication based on physical or network location.
+[L012#8] Multi-factor authentication combines factors from different categories to verify identity, which is far stronger than relying on a single factor such as a password alone.
+[L012#9] Biometrics carry a unique downside: if biometric data is stolen, you cannot change your face or fingerprint the way you can change a password.
+   (Exam Tips)
+[L012#11] Memorize the five factors and classify examples correctly. A password is something you know, a one-time code or authenticator app is something you have, a fingerprint or Face ID is something you are, a typing rhythm or gesture is something you do, and a location check is somewhere you are.
+[L012#12] Distinguish something you are (biometric, biology-based) from something you do (behavior-based), because they can look similar but are different factors.
+
+=== L013 | Authorization (OBJ. 1.1) ===
+   (Key Takeaways)
+[L013#1] Authorization is the process of determining what an authenticated user is allowed to do. It always happens after authentication; authentication asks who you are, while authorization asks what you are allowed to do.
+[L013#2] Authorization protects sensitive data, maintains system integrity, and creates a clean user experience by controlling exactly what each user can access and showing them only the tools they need.
+[L013#3]   Protect sensitive data: keep confidential information limited to those who genuinely need it.
+[L013#4]   Maintain system integrity: limit who can change configurations, code, or financial data, supporting segregation of duties.
+[L013#5]   Clean user experience: users see only the menus, files, and tools they need, reducing mistakes.
+[L013#6] There are five authorization models to know: role-based access control, rule-based access control, attribute-based access control, discretionary access control, and mandatory access control.
+[L013#7]   Role-based access control (RBAC): permissions assigned to roles, then users assigned to roles; most common in enterprises because it scales well.
+[L013#8]   Rule-based access control: access granted or denied by predefined rules such as time of day, source IP, or device type.
+[L013#9]   Attribute-based access control (ABAC): decisions based on attributes of user, resource, and environment, enabling fine-grained Zero Trust policies.
+[L013#10]   Discretionary access control (DAC): the resource owner decides who else can access it, like sharing a Google Doc.
+[L013#11]   Mandatory access control (MAC): the system enforces access using classification labels like Confidential, Secret, and Top Secret with matching clearances, common in government and military.
+[L013#12] Authorization failures are a leading cause of major breaches. The OWASP Top 10 has consistently ranked broken access control as the number one web application vulnerability.
+   (Exam Tips)
+[L013#14] Remember that authorization always follows authentication, and be able to match each access control model (RBAC, rule-based, ABAC, DAC, MAC) to its defining characteristic.
+[L013#15] Associate MAC with classification labels and clearances in government and military settings, and DAC with the resource owner granting access.
+
+=== L014 | Accounting (OBJ. 1.1) ===
+   (Key Takeaways)
+[L014#1] Accounting is the process of monitoring, logging, and tracking user and system activity so a verifiable record exists of what happened, who did it, and when. It is the third A in AAA, capturing what a user actually did.
+[L014#2] Accounting records every meaningful event in the environment, including logins and logoffs, file accesses, configuration changes, software installs, privilege escalations, failed login attempts, and policy violations.
+[L014#3] A solid accounting program supports five major outcomes: creating an audit trail, maintaining regulatory compliance, enabling forensic analysis, optimizing resource usage, and establishing user accountability.
+[L014#4]   Audit trail: a chronological, tamper-resistant, timestamped record attributed to specific users and protected from modification.
+[L014#5]   Regulatory compliance: frameworks such as HIPAA, PCI DSS, SOX, and GDPR require detailed activity logs to pass audits.
+[L014#6]   Forensic analysis: logs are the breadcrumbs investigators follow to find the point of compromise and what was accessed.
+[L014#7]   Resource optimization: usage data helps right-size allocations and spending.
+[L014#8]   User accountability: knowing actions are logged makes users behave more carefully and deters insider misuse.
+[L014#9] Several common tools capture accounting data: syslog servers, network analyzers, endpoint detection and response, and a SIEM.
+[L014#10]   Syslog servers: aggregate logs from devices, servers, and applications into a central repository.
+[L014#11]   Network analyzers (such as Wireshark and Zeek): capture packet-level activity on the wire.
+[L014#12]   Endpoint detection and response (EDR) tools (such as CrowdStrike Falcon and SentinelOne): record process activity, file changes, and command execution on hosts.
+[L014#13]   Security Information and Event Management (SIEM) (such as Splunk, Microsoft Sentinel, and Elastic Security): correlate events from across the environment in real time.
+[L014#14] Accounting feeds into security orchestration, automation, and response (SOAR) platforms, which take logs from a SIEM and automatically execute response playbooks such as disabling a compromised account or isolating an infected host. Collecting logs is not enough; they must be monitored and acted upon.
+   (Exam Tips)
+[L014#16] Remember the AAA breakdown: authentication is who you are, authorization is what you can do, and accounting is what you actually did.
+[L014#17] Know the tool roles: a SIEM correlates events across the environment, EDR records endpoint activity, syslog centralizes logs, and SOAR automates response playbooks.
+
+=== L015 | Defense in Depth (OBJ. 1.1) ===
+   (Key Takeaways)
+[L015#1] Defense in depth is a security strategy that uses multiple layers of overlapping controls, so that if any single control fails, others remain in place to stop or slow the attack. No single control should ever be relied on alone, because every control eventually fails, is bypassed, or is misconfigured.
+[L015#2] A layered enterprise architecture typically includes seven layers: perimeter, network, endpoint, application, data, identity and access, and human.
+[L015#3]   Perimeter layer: firewalls, intrusion prevention systems, web application firewalls, and DDoS protection to filter obvious bad traffic.
+[L015#4]   Network layer: segmentation with VLANs, microsegmentation, and internal firewalls to limit lateral movement.
+[L015#5]   Endpoint layer: antivirus, EDR, host-based firewalls, application allowlisting, and full disk encryption.
+[L015#6]   Application layer: secure coding, input validation, code reviews, dependency scanning, and aggressive patching.
+[L015#7]   Data layer: the last line of defense with encryption at rest, data loss prevention, rights management, and database activity monitoring.
+[L015#8]   Identity and access layer: strong authentication, MFA, least privilege, and conditional access weaving through every layer.
+[L015#9]   Human layer: security awareness training, phishing simulations, policies, and a reporting culture.
+[L015#10] Defense in depth is not the same as buying many security products. The point is to ensure no single point of failure can take down the security posture, combining technical, administrative, and physical controls that work together.
+[L015#11] In practice, an attack can be stopped because multiple different layers each get a chance to catch it; even if several layers fail, a later layer can still hold the line.
+   (Exam Tips)
+[L015#13] When you see defense in depth, think layered, overlapping controls where no single failure compromises the whole system, not just a pile of security tools.
+[L015#14] Be ready to recognize that a strong defense in depth strategy combines technical, administrative, and physical controls together rather than relying on one type.
+
+=== L016 | Least Privilege (OBJ. 1.1) ===
+   (Key Takeaways)
+[L016#1] Least privilege is the principle that every user, service account, and application should be granted only the minimum permissions necessary to perform required tasks, and no more. When an account is compromised, the damage is bounded by the privileges that account held.
+[L016#2] Least privilege is important for four main reasons: it limits the blast radius of a breach, reduces insider threat damage, shrinks the attack surface, and supports regulatory compliance.
+[L016#3]   Limit blast radius: restricts how much of the environment a compromised account can touch.
+[L016#4]   Reduce insider threats: an insider can only damage what they were already authorized to access, and anomalies are easier to spot.
+[L016#5]   Shrink attack surface: fewer granted privileges mean fewer attack paths like unneeded admin rights and orphaned accounts.
+[L016#6]   Regulatory compliance: frameworks such as NIST 800-53, ISO 27001, PCI DSS, and HIPAA require least privilege enforcement.
+[L016#7] Practical techniques to implement least privilege include role-based access control, just-in-time access, separation of duties, regular access reviews, and eliminating standing privilege.
+[L016#8]   Role-based access control (RBAC): define roles with just the needed permissions, then assign users to roles.
+[L016#9]   Just-in-time (JIT) access: grant elevated privileges only for the brief window needed, then automatically revoke them.
+[L016#10]   Separation of duties: split sensitive tasks across multiple people so no one person can complete a high-risk action alone.
+[L016#11]   Regular access reviews: periodic certification that users still need their access, to fight privilege creep.
+[L016#12]   Eliminating standing privilege: no account holds permanent admin rights, which combined with JIT is called zero standing privilege.
+[L016#13] Privilege creep is the gradual accumulation of permissions as people change roles, take on projects, and inherit access. Regular access reviews are the main defense against it.
+   (Exam Tips)
+[L016#15] Least privilege is an ongoing discipline, not a one-time configuration; expect questions on regular access reviews to combat privilege creep.
+[L016#16] Know the distinct techniques: JIT access grants elevated rights only temporarily, separation of duties splits high-risk tasks, and zero standing privilege means no permanent admin rights.
+
+=== L017 | Zero Trust (OBJ. 1.1) ===
+   (Key Takeaways)
+[L017#1] Zero Trust is a security model that assumes no user, device, or network connection should be trusted by default, whether inside or outside the traditional perimeter. Every access request must be authenticated, authorized, and continuously validated, captured by the mantra Never trust, always verify.
+[L017#2] Zero Trust replaces perimeter-based security, which treated everything inside the perimeter as trusted. That model broke down in today's deperimeterized environment of remote work, cloud applications, and data flowing across mobile devices and partner networks.
+[L017#3] A Zero Trust architecture is defined by key principles including adaptive identity, threat scope reduction, policy-driven access control, and secure zones.
+[L017#4]   Adaptive identity: evaluates many signals at every login, such as device health, location, time, behavior, and resource sensitivity.
+[L017#5]   Threat scope reduction: limits attacker movement through microsegmentation, workload isolation, and tightly scoped permissions.
+[L017#6]   Policy-driven access control: a policy engine evaluates rules in real time for every access decision.
+[L017#7]   Secure zones: tightly controlled, isolated areas holding the most sensitive data, requiring stricter authentication and authorization.
+[L017#8] Zero Trust is built around two logical planes. The control plane makes access decisions, and the data plane enforces them.
+[L017#9]   Control plane: contains the policy engine (the rulebook that decides allow, deny, or step-up authentication) and the policy administrator (which manages and distributes policies).
+[L017#10]   Data plane: contains the subject or system (the user, device, or application requesting access) and the policy enforcement point (PEP), where the decision is carried out, such as reverse proxies, secure web gateways, and identity-aware proxies.
+[L017#11] Major frameworks formalize Zero Trust, including NIST Special Publication 800-207 Zero Trust Architecture and the CISA Zero Trust Maturity Model, and US federal agencies are required to implement it under Executive Order 14028 signed in 2021.
+   (Exam Tips)
+[L017#13] Memorize the Zero Trust mantra Never trust, always verify, and that it replaces the older trust but verify, perimeter-based model for a deperimeterized world.
+[L017#14] Know the two planes and their components: the control plane holds the policy engine and policy administrator (decisions), while the data plane holds the subject and the policy enforcement point (enforcement).
+
+=== L018 | Control Categories (OBJ. 1.1) ===
+   (Key Takeaways)
+[L018#1] A security control is any safeguard or countermeasure put in place to reduce risk to an organization's information, systems, or assets, protecting the confidentiality, integrity, and availability of data and systems. Control categories group controls by how they are implemented.
+[L018#2] There are four security control categories: technical or logical, managerial or administrative, physical or environmental, and operational.
+[L018#3]   Technical or logical: implemented through hardware, software, and firmware that run automatically once configured, such as firewalls, EDR, encryption, MFA, access control lists, and SIEM.
+[L018#4]   Managerial or administrative: high-level governance written, approved, and enforced by management, such as risk assessments, security policies, business impact analyses, and adopting a framework.
+[L018#5]   Physical or environmental: protect tangible assets, such as locks, fences, guards, badge readers, biometric entry, mantraps, cameras, plus fire suppression, climate controls, and surge protectors.
+[L018#6]   Operational: implemented and executed by people day to day, such as backup procedures, patch management cycles, log review schedules, incident response, change management, and security awareness campaigns.
+[L018#7] Some controls can fit more than one category depending on how they are implemented. Security awareness training is operational as an ongoing process, but the policy requiring it is managerial; encryption is technical, but the standard specifying acceptable algorithms is managerial.
+[L018#8] Operational controls are how managerial decisions actually get carried out in practice. For example, management deciding to patch critical vulnerabilities within 14 days is managerial, while the operations team running the monthly patch cycle is the operational control.
+   (Exam Tips)
+[L018#10] When asked to classify a control by category, focus on how it is delivered or who or what enforces it, not just what it does.
+[L018#11] Remember the four categories and their enforcers: technical is hardware/software/firmware, managerial is leadership governance, physical protects buildings and equipment, and operational is day-to-day human processes.
+
+=== L019 | Control Types (OBJ. 1.1) ===
+   (Key Takeaways)
+[L019#1] Control types describe what a control is supposed to accomplish, while control categories describe how it is implemented. The same firewall is a technical control by category but a preventive control by type.
+[L019#2] There are seven security control types: preventive, deterring, corrective, detective, compensating, mitigating, and directive.
+[L019#3]   Preventive: proactive measures that block an incident before it occurs, such as firewalls, strong password policies, MFA, and full disk encryption.
+[L019#4]   Deterring (deterrent): discourage attackers from even attempting an attack, such as a Beware of Dog sign, a visible camera, a monitoring warning, or a uniformed guard.
+[L019#5]   Corrective: implemented after an incident to limit damage and restore a known-good state, such as restoring from backup, quarantining a file, or applying an emergency patch.
+[L019#6]   Detective: discover that something has happened and alert the right people, such as intrusion detection systems, log review, file integrity monitoring, and SIEM rules.
+[L019#7]   Compensating: provide an alternative when the ideal primary control cannot be implemented, such as isolating and putting a legacy system behind a VPN when it cannot support modern encryption.
+[L019#8]   Mitigating: reduce the severity or impact of an attack that succeeds, such as rate limiting, sandboxing, segmentation, and DDoS scrubbing.
+[L019#9]   Directive: use policies, procedures, and standards to direct human behavior, such as an acceptable use policy, password policy, or Authorized Personnel Only signage.
+[L019#10] The difference between compensating and mitigating controls matters: a compensating control substitutes for an ideal control you cannot deploy, while a mitigating control reduces the impact of attacks that may still occur.
+[L019#11] Most real-world controls play more than one type at once depending on how they are used. Antivirus is detective when scanning for known signatures, preventive when blocking an execution attempt, and corrective when quarantining and removing a malicious file.
+   (Exam Tips)
+[L019#13] Memorize the seven types and their roles: preventive blocks, deterring discourages, corrective fixes afterward, detective spots, compensating substitutes for an ideal control, mitigating reduces impact, and directive guides behavior through written rules.
+[L019#14] Watch for overlap questions and distinguish compensating (an alternative to an ideal control you cannot deploy) from mitigating (reduces impact when an attack succeeds). Consider the specific role the control plays in the scenario.
+
+=== L020 | Section Review ===
+[L020#0] What are the most important things you learned in this section?
+[L020#1] What concept or principle(s) are you unsure of?
+

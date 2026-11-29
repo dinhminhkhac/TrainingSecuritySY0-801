@@ -21,6 +21,7 @@ SRC_DIR = os.path.dirname(APP)
 DATA = os.path.join(APP, "data")
 STATIC = os.path.join(APP, "static")
 CONTENT = os.path.join(DATA, "content_valid")
+TRANSLATIONS = os.path.join(DATA, "translations_valid")
 DB_PATH = os.environ.get("STUDYHUB_DB", os.path.join(DATA, "study.sqlite"))
 BACKUP_DIR = os.path.join(APP, "backups")
 HOST = "127.0.0.1"
@@ -56,7 +57,7 @@ CREATE TABLE IF NOT EXISTS exams(id INTEGER PRIMARY KEY AUTOINCREMENT, started T
     total INTEGER NOT NULL, correct INTEGER NOT NULL, duration_sec INTEGER, detail TEXT);
 """
 EXPECTED_TABLES = {"lesson_progress", "bookmarks", "notes", "settings", "srs", "srs_log", "vocab_status", "attempts", "exams"}
-SETTING_KEYS = {"theme", "exam_date", "voice", "rate", "last_lesson", "daily_new"}
+SETTING_KEYS = {"theme", "exam_date", "voice", "rate", "last_lesson", "daily_new", "lang"}
 
 _db_lock = threading.Lock()
 
@@ -145,6 +146,13 @@ class SearchIndex:
                     for v in ls.get("vocab", []):
                         rows.append(("vocab", ls["lesson_id"], f"{v['word']} {v['ja']} {v['vi']}", v["source_quote"]))
                     rows.append(("summary", ls["lesson_id"], "", " ".join(ls.get("summary_vi", []) + ls.get("summary_ja", []))))
+        if os.path.isdir(TRANSLATIONS):
+            for fn in sorted(os.listdir(TRANSLATIONS)):
+                if re.fullmatch(r"ch\d\d\.json", fn):
+                    for ls in read_json(os.path.join(TRANSLATIONS, fn))["lessons"]:
+                        if ls["blocks"]:
+                            rows.append(("translation", ls["lesson_id"], "",
+                                         "\n".join(b["ja"] + "\n" + b["vi"] for b in ls["blocks"])))
         with self.lock:
             self.con.executemany("INSERT INTO idx VALUES (?,?,?,?)", rows)
         self.count = len(rows)
@@ -231,6 +239,10 @@ class Handler(BaseHTTPRequestHandler):
             if m:
                 f = os.path.join(CONTENT, m.group(1) + ".json")
                 return self._file(f) if os.path.isfile(f) else self._json({"lessons": [], "acronyms": []})
+            m = re.fullmatch(r"/data/translations/(ch\d\d)\.json", p)
+            if m:
+                f = os.path.join(TRANSLATIONS, m.group(1) + ".json")
+                return self._file(f) if os.path.isfile(f) else self._json({"lessons": []})
             m = re.fullmatch(r"/pdf/(dion|comptia)", p)
             if m:
                 return self._file(os.path.join(SRC_DIR, PDFS[m.group(1)]), "application/pdf")

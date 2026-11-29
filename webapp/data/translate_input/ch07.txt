@@ -1,0 +1,231 @@
+CHAPTER ch07: Data Protection
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L069 | Data Protection (OBJ. 3.3) ===
+   (Key Takeaways)
+[L069#1] Data protection is the discipline of safeguarding information from corruption, compromise, loss, and unauthorized disclosure throughout its entire life. Data is the most valuable asset most organizations own, and protecting it is a core responsibility of any cybersecurity program.
+[L069#2] Data types fall into technical structures, such as structured and unstructured data, and regulated categories that carry legal requirements.
+[L069#3]   Health data
+[L069#4]   Personal information
+[L069#5]   Financial data
+[L069#6]   Child or minor data
+[L069#7]   Intellectual property
+[L069#8]   Legal data
+[L069#9] Data classifications are labels applied based on sensitivity, and they drive the level of protection applied. Over-classifying and under-classifying both create problems.
+[L069#10]   Sensitive
+[L069#11]   Confidential
+[L069#12]   Public
+[L069#13]   Restricted
+[L069#14]   Critical
+[L069#15]   Secret
+[L069#16]   Top secret
+[L069#17] Security methods used to protect data include masking, tokenization, encryption, and hashing. Anonymization methods such as filtering, deidentification, obfuscation, and data transpose strip or scramble identifying elements so data stays useful without exposing the people behind it.
+[L069#18] Data exists in three states, and each requires a different blend of controls.
+[L069#19]   Data at rest
+[L069#20]   Data in use
+[L069#21]   Data in transit
+[L069#22] Privacy regulations define specific data protection roles, the data management life cycle moves data from creation through disposal, and data compliance covers the major regulatory frameworks.
+[L069#23]   HIPAA for healthcare
+[L069#24]   GDPR in the European Union
+[L069#25]   PCI-DSS for payment cards
+[L069#26]   GLBA for financial institutions
+[L069#27]   COPPA for children online
+   (Exam Tips)
+[L069#29] This entire section maps to Objective 3.3, Summarize concepts and strategies used to protect data. Expect questions on classification, who is responsible for data, where it lives, how it is secured, and which laws apply when it is mishandled.
+
+=== L070 | Data Types (OBJ. 3.3) ===
+   (Key Takeaways)
+[L070#1] Data types involve two ideas, the technical structure of the data and its regulatory category. A cybersecurity professional is expected to know both.
+[L070#2] Structured data is organized into a defined schema with predictable fields, rows, and columns, like a relational database table. It is easy to search, query, and protect with database encryption, column-level access control, and field-level masking because the system knows exactly where sensitive fields live.
+[L070#3] Unstructured data does not follow a predefined schema, such as Word documents, PDFs, emails, chat messages, voice recordings, video, and images. It is harder to protect because tools must parse the content to find sensitive information, and more than eighty percent of organizational data is unstructured, which is why data loss prevention tools and AI-powered classifiers are important.
+[L070#4] Regulated data types carry legal protection requirements and each maps to specific laws.
+[L070#5]   Health data (PHI), regulated by HIPAA
+[L070#6]   Personal information (PII), such as names, Social Security numbers, biometrics, and IP addresses under GDPR
+[L070#7]   Financial data, regulated by PCI-DSS and GLBA
+[L070#8]   Child or minor data, regulated by COPPA for children under 13
+[L070#9]   Intellectual property, including patents, trademarks, copyrights, trade secrets, and source code
+[L070#10]   Legal data, protected by attorney-client privilege and work-product doctrine
+[L070#11] Protected Health Information (PHI) is any information about a person's medical condition, treatments, prescriptions, healthcare billing, or insurance that can be tied to an individual. Personally Identifiable Information (PII) is any data that can identify a specific individual alone or combined with other information, and it is the foundation of nearly every privacy law.
+   (Exam Tips)
+[L070#13] Remember the two technical types are structured (lives in defined schemas like databases) and unstructured (free-form content like documents and emails). The six regulated categories to memorize are health, personal, financial, child or minor, intellectual property, and legal data.
+[L070#14] Match the regulated category to its law: PHI to HIPAA, cardholder data to PCI-DSS, financial institution data to GLBA, and children's data to COPPA.
+
+=== L071 | Data Classifications (OBJ. 3.3) ===
+   (Key Takeaways)
+[L071#1] A data classification is a label that tells everyone how valuable the data is and how aggressively it must be protected. There are seven classifications to know, with the first five typically used in commercial business and the last two used by government and military.
+[L071#2]   Public
+[L071#3]   Sensitive
+[L071#4]   Confidential
+[L071#5]   Restricted
+[L071#6]   Critical
+[L071#7]   Secret
+[L071#8]   Top secret
+[L071#9] The data owner picks the classification, not the IT team, because the owner understands the organizational value of the information. The IT team, known as the data custodian, only enforces whatever protection level the classification requires.
+[L071#10] The commercial classifications scale from public data, which is intentionally released and causes no harm if exposed, up through sensitive, confidential, restricted, and critical data, which would cause severe operational, financial, or reputational damage if lost.
+[L071#11]   Public is intentionally released with no access restrictions and needs integrity but not confidentiality controls
+[L071#12]   Sensitive would cause limited harm and is restricted on a need-to-know basis
+[L071#13]   Confidential business data would cause significant harm, such as trade secrets and source code
+[L071#14]   Restricted carries explicit legal or regulatory handling rules, like PCI-DSS, HIPAA, and GDPR data
+[L071#15]   Critical, such as encryption keys and master passwords, gets the strongest controls including hardware security modules and offline backups
+[L071#16] Government and military add three classified levels above public and sensitive, based on the level of damage to national security if disclosed.
+[L071#17]   Confidential could cause damage to national security
+[L071#18]   Secret could cause serious damage and requires a security clearance
+[L071#19]   Top secret could cause exceptionally grave damage and may include Sensitive Compartmented Information (SCI)
+[L071#20] Controls scale up as the classification gets higher. Classifying too low puts the organization at risk, while classifying too high wastes resources protecting trivial information and lets real secrets get lost in the noise.
+   (Exam Tips)
+[L071#22] Memorize the seven classifications: public, sensitive, confidential, restricted, critical, secret, and top secret. The data owner sets the classification based on value and sensitivity.
+[L071#23] Watch for confidential appearing in two contexts, a commercial business label and a separate, lower government or military classified level. Top secret may add SCI compartments requiring being read into a specific program.
+
+=== L072 | Masking and Tokenization (OBJ. 3.3) ===
+   (Key Takeaways)
+[L072#1] Masking and tokenization both reduce the risk of sensitive data exposure while keeping the data useful, but they work in different ways, so you must be able to differentiate them.
+[L072#2] Masking replaces some or all characters in a piece of sensitive data with placeholder characters like asterisks or Xs so the original value cannot be read, such as a receipt showing only the last four digits of a card number.
+[L072#3] Masking can be static or dynamic, and it is considered a one-way deidentification process because masked characters cannot be reversed back into the original value.
+[L072#4]   Static masking permanently stores the masked version in place of the real data, often when production data is copied into development or testing
+[L072#5]   Dynamic masking is applied on the fly at query or display time, so the database keeps the real value but unauthorized users see only the masked version
+[L072#6] Tokenization replaces a sensitive value with a non-sensitive substitute token that has no mathematical relationship to the original. The real data is stored in a separate, highly secured token vault, so stealing the token does not reveal the real data.
+[L072#7] Tokenization shrinks PCI-DSS scope because replacing real card data with tokens at the point of capture means the merchant's systems no longer hold cardholder data, taking most of the environment out of scope. Mobile payment systems like Apple Pay and Google Pay present a Device Account Number token instead of the real card number.
+[L072#8] The key difference is that masking destroys part of the value and is generally not recoverable from the masked version, while tokenization swaps the entire value for a meaningless substitute that is reversible if you have access to the vault. Masking is mainly about display, while tokenization is mainly about processing.
+   (Exam Tips)
+[L072#10] Masking is one-way and used for display, such as customer support screens, training environments, and printed documents. Tokenization is reversible through the token vault and used for processing, allowing systems to function without holding real data.
+[L072#11] If a question describes substituting a value with a meaningless token stored in a separate vault that can be reversed, the answer is tokenization, not masking or encryption.
+
+=== L073 | Encryption and Hashing (OBJ. 3.3) ===
+   (Key Takeaways)
+[L073#1] Encryption is a reversible mathematical transformation that turns readable plaintext into unreadable ciphertext using an algorithm and a key. It protects the confidentiality of data, and anyone with the right key can reverse the process to recover the original plaintext.
+[L073#2] Encryption algorithms group into two types.
+[L073#3]   Symmetric encryption uses the same key to encrypt and decrypt, includes AES, and is fast, making it ideal for encrypting large volumes of data like an entire storage device
+[L073#4]   Asymmetric encryption uses two different but mathematically related keys, includes RSA and ECC, and is slower but solves how two parties establish a secure channel without a previously shared secret
+[L073#5] Encryption appears throughout modern security, including full-disk encryption like BitLocker and FileVault, TLS for web traffic, and end-to-end encryption in messaging applications like Signal and WhatsApp.
+[L073#6] Hashing is a one-way mathematical function that takes any input of any size and produces a fixed-length output called a hash value, hash digest, or hash. There is no key to reverse a hash back into the original plaintext.
+[L073#7]   SHA-2 family, such as SHA-256, and the SHA-3 family are current secure choices
+[L073#8]   MD5 and SHA-1 are weak and should not be used for security, though they may persist in legacy systems for non-security uses like file deduplication
+[L073#9] Because hashing is one-way, it verifies integrity rather than confidentiality. Recomputing a file's hash confirms it was not modified, and changing even one bit completely changes the digest. Systems store a salted hash of a password rather than the password itself, then hash the entered value at login and compare.
+[L073#10] The big takeaway is that encryption is reversible and protects confidentiality, while hashing is one-way and protects integrity. Both are foundational building blocks, with tokenization vaults relying on encryption and digital signatures combining hashing with asymmetric encryption.
+   (Exam Tips)
+[L073#12] Encryption equals reversible plus confidentiality using AES, RSA, and ECC. Hashing equals one-way plus integrity using SHA-2 and SHA-3. Hashing cannot be reversed at all.
+[L073#13] If a question asks how to verify a file was not altered or how passwords should be stored, the answer is hashing. If it asks how to keep data unreadable to anyone without a key, the answer is encryption.
+
+=== L074 | Data States (OBJ. 3.3) ===
+   (Key Takeaways)
+[L074#1] Data moves through three states throughout its life, and each introduces different threats and requires different protections.
+[L074#2]   Data at rest
+[L074#3]   Data in transit (data in motion)
+[L074#4]   Data in use
+[L074#5] Data at rest is stored data that is not actively used or moved, such as files on a drive, database rows, backups, and cloud objects. It is a high-value target because attackers have time to find and exfiltrate it.
+[L074#6] The primary control for data at rest is encryption, supplemented by access controls, file integrity monitoring, and physical security.
+[L074#7]   Full-disk encryption like BitLocker and FileVault
+[L074#8]   File-level and folder-level encryption
+[L074#9]   Database encryption at the column, row, table, transparent data encryption, or field level
+[L074#10]   Cloud key management such as AWS KMS, Azure Key Vault, and Google Cloud KMS
+[L074#11] Data in transit is data moving between locations over wired, wireless, internet, or USB connections. The main threat is interception through sniffing, on-path attacks, or session hijacking, and it is protected with encryption protocols that wrap data in a secure tunnel.
+[L074#12]   TLS secures HTTPS web traffic
+[L074#13]   IPsec secures site-to-site and remote access VPNs
+[L074#14]   SSH secures remote administrative connections
+[L074#15]   SFTP and FTPS secure file transfers
+[L074#16] Data in use is data being processed or held in memory, and it is the hardest state to protect because the data must be readable for the system to operate on it. Traditional encryption alone does not solve this because the data must be decrypted to be processed.
+[L074#17]   Trusted execution environments like Intel SGX, AMD SEV, and ARM TrustZone create encrypted enclaves
+[L074#18]   Confidential computing such as AWS Nitro Enclaves brings enclaves to multi-tenant clouds
+[L074#19]   Homomorphic encryption allows operations directly on ciphertext but is slow and limited today
+[L074#20] No single state-based control is enough, so defense in depth is required across all three states, since valid stolen credentials can turn encrypted data at rest into data in use that is decrypted for the attacker on demand.
+   (Exam Tips)
+[L074#22] Match the state to its control: data at rest uses encryption and access controls, data in transit uses TLS, IPsec, SSH, SFTP, and FTPS, and data in use uses trusted execution environments, confidential computing, and homomorphic encryption.
+[L074#23] Data in use is the hardest state to protect because the data must be decrypted to be processed. Emerging answers like TEEs and homomorphic encryption target this state specifically.
+
+=== L075 | Anonymization Methods (OBJ. 3.3) ===
+   (Key Takeaways)
+[L075#1] Anonymization methods strip identifying information out of a dataset so it stays useful for analytics, machine learning, research, testing, and reporting without exposing the people behind it. There are four main methods.
+[L075#2]   Filtering
+[L075#3]   Deidentification
+[L075#4]   Obfuscation
+[L075#5]   Data transpose
+[L075#6] Filtering removes specific fields, columns, or records from a dataset before it is used or shared, such as dropping the Social Security number column before exporting to a marketing platform. It is fast and easy but works only if you can identify the sensitive fields up front and do not need them in the output.
+[L075#7] Deidentification removes or transforms personal identifiers so the dataset cannot be linked back to a specific individual, often combining several techniques. HIPAA's Safe Harbor method lists eighteen identifiers that must be removed, and deidentified data often falls outside the scope of certain privacy laws.
+[L075#8]   Masking replaces a value with a masked version, such as xxx-xx-1234
+[L075#9]   Generalization replaces a specific value with a less specific one, such as a birth date becoming just the year
+[L075#10]   Pseudonymization replaces direct identifiers with consistent pseudonyms so records correlate within the dataset but not back to a real person
+[L075#11] Obfuscation makes data unclear or unintelligible so unauthorized viewers cannot easily extract meaning, using techniques like character substitution, encoding, shuffling, and adding statistical noise (differential privacy). It does not necessarily provide the same protection as full encryption.
+[L075#12] Data transpose rearranges or restructures data so the relationship between fields and records is changed, such as swapping rows and columns or shuffling attributes so the dataset preserves statistical distribution but not specific individual records. It is most useful for aggregate analysis.
+[L075#13] These techniques are not mutually exclusive and are stronger when chained together. True anonymization is hard because combining deidentified data with public information and quasi-identifiers like ZIP code, gender, and birth date can re-identify individuals, which is why GDPR treats anonymous data as out of scope but pseudonymous data as still personal data.
+   (Exam Tips)
+[L075#15] Memorize the four methods and their distinctions: filtering removes fields or records, deidentification removes or transforms identifiers, obfuscation makes data unintelligible, and data transpose restructures the relationship between fields and records.
+[L075#16] Know that pseudonymous data is still personal data under GDPR and remains in scope, while truly anonymous data falls outside the regulation. Quasi-identifiers can re-identify people even after direct identifiers are removed.
+
+=== L076 | Data Protection Roles (OBJ. 3.3) ===
+   (Key Takeaways)
+[L076#1] Modern privacy regulations are specific about who is responsible for protected data. There are six data protection roles to know, some from internal practice and some from regulations like GDPR.
+[L076#2]   Data owner
+[L076#3]   Data custodian
+[L076#4]   Data steward
+[L076#5]   Data operator
+[L076#6]   Data controller
+[L076#7]   Data subprocessor
+[L076#8] The data owner is a senior business executive with ultimate accountability for a set of data assets, making strategic decisions about classification, protection level, access, and retention. For example, the CFO owns financial records and the head of HR owns employee data.
+[L076#9] The data custodian is the person or team handling day-to-day technical management of the systems where data is stored, such as system, database, and cloud administrators. Custodians implement controls like encryption, access controls, backups, and monitoring, but they do not decide classification or access.
+[L076#10] The data steward focuses on the quality, accuracy, and consistency of data and its metadata, ensuring data is labeled correctly and documented. The data operator performs specific operations on data under the direction of the controller, serving as the boots on the ground that makes the data flow happen.
+[L076#11] The data controller is the entity, defined by GDPR, that decides why personal data is collected and how it is processed, and it carries legal accountability that cannot be delegated. The controller obtains consent, responds to data subject requests, posts privacy notices, and reports breaches.
+[L076#12] The data subprocessor is a fourth party that a processor hires to help with processing, such as a cloud host used by a SaaS CRM. Under GDPR the controller must be notified of and sometimes approve every subprocessor, and protection obligations flow down through written Data Processing Agreements.
+   (Exam Tips)
+[L076#14] The data owner is always a senior business executive, never the IT department, because IT does not understand the business meaning of the data deeply enough to classify it correctly.
+[L076#15] The data controller's legal accountability can never be passed down to a processor or subprocessor. The controller can outsource the work but not the responsibility.
+
+=== L077 | Data Handling (OBJ. 3.3) ===
+   (Key Takeaways)
+[L077#1] Data handling covers the practical day-to-day controls that govern where data lives, how it is identified, and where it is allowed to travel, serving as the bridge between policy and practice. There are five concepts to know.
+[L077#2]   Endpoints
+[L077#3]   Marking and labeling
+[L077#4]   Geofencing
+[L077#5]   Data location
+[L077#6]   Data placement
+[L077#7] An endpoint is any device that creates, stores, processes, or transmits data, including laptops, desktops, smartphones, tablets, virtual desktops, and IoT devices. Endpoints are where most data leakage happens, controlled with endpoint DLP agents, full-disk encryption, mobile device management, removable media controls, and EDR platforms.
+[L077#8] Marking and labeling attaches a visible or machine-readable label that identifies a data's classification and handling rules. Visible markings include watermarks and banners, while machine-readable labels are metadata tags applied by tools like Microsoft Purview Information Protection that travel with the file and trigger automatic controls such as encryption or print restrictions.
+[L077#9] Geofencing uses geographic boundaries to control where data can be accessed from or stored.
+[L077#10]   Access-based geofencing only allows logins and connections from approved regions, cutting off attack traffic from other areas
+[L077#11]   Storage-based geofencing ensures data physically resides in approved regions to comply with data sovereignty laws, supported by regional storage controls and sovereign cloud regions
+[L077#12] Data location is the actual physical or logical location where data is stored, which matters because the laws of the country where the data resides typically apply. Storing EU citizens' data in a U.S. data center puts you in scope for both U.S. and EU laws, so you must know where primary copies, backups, and cached copies live.
+[L077#13] Data placement is the deliberate process of deciding where to put each piece of data based on sensitivity, performance, regulatory constraints, and cost. Highly sensitive data goes into heavily protected and monitored locations, while less sensitive data goes into cost-effective storage, which minimizes the attack surface for the most valuable data.
+   (Exam Tips)
+[L077#15] Distinguish data location (where data actually resides and the legal consequences that follow) from data placement (the deliberate strategy of choosing the most appropriate location for each class of data).
+[L077#16] Geofencing has two flavors to recognize: access-based (controlling where users connect from) and storage-based (controlling where data physically resides for data sovereignty).
+
+=== L078 | Data Management Life Cycle (OBJ. 3.3) ===
+   (Key Takeaways)
+[L078#1] The data management life cycle is the path every piece of data follows from creation to destruction, and each phase brings its own threats, controls, and obligations. There are five phases.
+[L078#2]   Creation
+[L078#3]   Management
+[L078#4]   Distribution
+[L078#5]   Retention
+[L078#6]   Disposal
+[L078#7] Creation, sometimes called collection, is where data first enters the organization. It is the most important phase because every later control depends on it, so data should be classified, labeled, encrypted if necessary, and tied to a data owner, with a lawful basis and privacy notice if collected from a person.
+[L078#8] Management, sometimes called use or maintenance, is where data is actively used inside the organization. This is where the bulk of access controls, encryption, monitoring, and integrity controls work, enforcing least privilege, logging access, and watching for anomalies.
+[L078#9] Distribution, sometimes called sharing, is when data leaves its primary location and travels elsewhere, often across trust boundaries, making it one of the most dangerous phases. Controls include encryption in transit with TLS or IPsec, secure transfer like SFTP or FTPS, DLP rules, and contractual protections like Data Processing Agreements and NDAs.
+[L078#10] Retention is keeping data for a defined period after active use but before destruction, driven by legal requirements and operational need. For example, the IRS requires most U.S. businesses to keep tax records at least three years and HIPAA requires certain documentation for six years, governed by a written retention policy mapping each data type to a period and a destruction trigger.
+[L078#11] Disposal, sometimes called destruction or deletion, permanently destroys data when no longer needed and must be auditable. Methods include cryptographic erasure, secure overwrite meeting NIST 800-88, and physical destruction such as shredding, degaussing, or incineration, with backups and replicas also captured and a log kept of what was destroyed, when, by whom, and how.
+   (Exam Tips)
+[L078#13] Memorize the five phases in order: creation, management, distribution, retention, and disposal. Creation is the most important to get right because all later controls depend on it.
+[L078#14] Disposal is more than hitting delete and must be verifiable and auditable. Cryptographic erasure destroys the encryption keys, and NIST 800-88 is the standard for secure media sanitization.
+
+=== L079 | Data Compliance (OBJ. 3.3) ===
+   (Key Takeaways)
+[L079#1] Data compliance standards are regulatory frameworks that tell organizations what they must and must not do with certain categories of data. Each is tied to a specific kind of information, has its own enforcement body, and carries its own penalties. The five main frameworks to know are HIPAA, GDPR, PCI-DSS, GLBA, and COPPA.
+[L079#2] HIPAA, the Health Insurance Portability and Accountability Act, was passed in 1996 and expanded by the HITECH Act in 2009. It regulates protected health information and applies to covered entities and business associates, enforced by the Department of Health and Human Services Office for Civil Rights with penalties up to 1.5 million dollars per violation category per year.
+[L079#3] GDPR, the General Data Protection Regulation, took effect in the EU in May 2018 and is the most far-reaching privacy law in the world, applying to any organization anywhere that processes the personal data of people in the EU.
+[L079#4]   Defines the data controller and data processor roles
+[L079#5]   Requires a lawful basis for processing
+[L079#6]   Gives data subjects rights to access, correction, deletion, and portability
+[L079#7]   Mandates breach notification within seventy-two hours
+[L079#8]   Authorizes fines up to 20 million euros or 4 percent of global annual revenue, whichever is greater
+[L079#9] PCI-DSS, the Payment Card Industry Data Security Standard, is a contractual standard, not a government law, imposed by the major card brands through the PCI Security Standards Council. It applies to any organization that stores, processes, or transmits cardholder data and lays out twelve high-level requirements, with version 4.0 fully enforced as of March 2025. Tokenization and end-to-end encryption shrink its scope.
+[L079#10] GLBA, the Gramm-Leach-Bliley Act, was passed in 1999 and regulates how financial institutions handle nonpublic personal information.
+[L079#11]   The Financial Privacy Rule requires privacy notices and opt-out rights
+[L079#12]   The Safeguards Rule requires written information security programs, designated officials, risk assessments, and monitoring
+[L079#13]   The Pretexting Provisions prohibit obtaining personal financial information through false pretenses
+[L079#14] COPPA, the Children's Online Privacy Protection Act, was passed in 1998 and is enforced by the FTC. It regulates online collection of personal information from children under 13 and requires verifiable parental consent, clear privacy notices, and a parent's right to review and delete the child's information. It is one of the most aggressively enforced U.S. privacy laws.
+   (Exam Tips)
+[L079#16] Memorize what each framework protects: HIPAA for U.S. health information, GDPR for EU personal data (the strictest law in the world), PCI-DSS for payment card data, GLBA for U.S. financial institutions' nonpublic personal information, and COPPA for children under 13.
+[L079#17] Remember PCI-DSS is a contractual industry standard rather than a government law, while HIPAA, GDPR, GLBA, and COPPA are laws or regulations. GDPR's 72-hour breach notification and fines up to 4 percent of global revenue are common exam facts.
+
+=== L080 | Section Review ===
+[L080#0] What are the most important things you learned in this section?
+[L080#1] What concept or principle(s) are you unsure of?
+

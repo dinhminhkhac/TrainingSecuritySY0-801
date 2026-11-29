@@ -1,0 +1,155 @@
+CHAPTER ch12: Asset and Change Management
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L125 | Asset and Change Management (OBJ. 4.2) ===
+   (Key Takeaways)
+[L125#1] Asset management is the systematic process of identifying, tracking, maintaining, and ultimately disposing of every hardware, software, and data asset an organization owns. If you do not know what you have, you cannot protect it.
+[L125#2] Change management is the structured approach to introducing modifications into the environment without breaking it; every change carries risk, and change management keeps that risk under control.
+[L125#3] The July 2024 CrowdStrike Falcon content update contained a logic flaw that took down approximately 8.5 million Windows machines worldwide and caused an estimated $10 billion in damages, making it the most expensive change management failure in computing history.
+[L125#4] This section maps to Domain 1 (objective 1.2, the impact of change management processes on security) and Domain 4 (objective 4.2, security implications of proper hardware, software, and data asset management).
+[L125#5] Proper impact analysis, staged rollouts, and backout planning could have prevented the CrowdStrike outcome.
+   (Exam Tips)
+[L125#7] Distinguish the two disciplines: asset management is about knowing and controlling what you own; change management is about safely modifying the environment. The exam pairs them but tests them under different objectives (4.2 vs 1.2).
+
+=== L126 | Asset Management Lifecycle (OBJ. 4.2) ===
+   (Key Takeaways)
+[L126#1] The asset management lifecycle has five phases that every asset moves through during its useful life.
+[L126#2]   Planning and scoping
+[L126#3]   Acquisition and procurement
+[L126#4]   Assignment and accounting
+[L126#5]   Monitoring and asset tracking
+[L126#6]   Disposal and decommissioning
+[L126#7] Planning and scoping defines the need, quantity, security requirements, regulatory requirements, and budget before any order is placed; skipping it leads to buying assets that do not meet security requirements.
+[L126#8] Acquisition and procurement is where money changes hands and where supply chain risk lives. The 2020 SolarWinds attack and 2024 XZ Utils backdoor both began here, so vendor vetting is a security control, not just a finance control.
+[L126#9] Assignment and accounting attaches an asset to an owner and records its details in inventory. This is where ghost assets (devices that exist physically but have no inventory record) get created, enabling undetected lateral movement.
+[L126#10] Monitoring and asset tracking is the longest, day-to-day phase, using tools like Microsoft Intune, Jamf, MDM solutions, CMDBs, and cloud tools (AWS Config, Azure Resource Graph) for continuous visibility.
+[L126#11] Disposal and decommissioning covers data sanitization, hardware destruction, inventory removal, license deactivation, and the certificate of destruction. Morgan Stanley was fined roughly $100 million total for failing to sanitize decommissioned drives holding 15 million customers' data.
+[L126#12] Security failures usually happen at the seams between phases: procured-but-never-assigned, monitored-but-never-reclassified, decommissioned-but-never-wiped.
+   (Exam Tips)
+[L126#14] Memorize the five lifecycle phases in order. The exam may ask which phase a described activity (e.g., vendor vetting, inventory recording, sanitization) belongs to.
+
+=== L127 | Asset Acquisition and Tracking (OBJ. 4.2) ===
+   (Key Takeaways)
+[L127#1] Acquisition is simply the act of obtaining a good or service; procurement is the broader structured process around it, including defining requirements, sourcing vendors, due diligence, contract negotiation, and executing the purchase.
+[L127#2] Procurement differs by asset type: hardware adds a hardware security review (firmware, supply chain provenance, TPM); software adds licensing model evaluation and an SBOM review; data adds a privacy review, data sharing agreement, and GDPR/CCPA compliance checks.
+[L127#3] Purchase mechanisms fall into three categories.
+[L127#4]   Company credit card for small, fast purchases with role-based limits
+[L127#5]   Individual purchases reimbursed via expense report, used in emergencies
+[L127#6]   Purchase orders (POs), formal finance-issued commitments with terms like NET 15/30/60
+[L127#7] Assignment attaches the asset to a person, team, or system; accounting records details such as asset tag, serial number, MAC address, IP, OS, installed software, classification, owner, and location. Without assignment, shared accountability becomes no accountability.
+[L127#8] Accounting includes classification by data sensitivity, which drives patch cadence, monitoring intensity, backup frequency, and access controls.
+[L127#9] Enumeration is systematically discovering every asset on the network using tools like Nmap, Tenable, Qualys, runZero, or Axonius; it catches shadow IT, a leading source of breaches. The 2023 Okta support breach traced to an unmanaged personal Google account on a company laptop.
+   (Exam Tips)
+[L127#11] Know the difference between acquisition (the act) and procurement (the process). Enumeration is the keyword for discovering assets and exposing shadow IT.
+
+=== L128 | Asset Disposal (OBJ. 4.2) ===
+   (Key Takeaways)
+[L128#1] The authoritative reference is NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization, which defines three levels of sanitization.
+[L128#2]   Clear: logical sanitization protecting against simple recovery
+[L128#3]   Purge: more aggressive, protecting against laboratory-grade recovery
+[L128#4]   Destroy: makes media physically unusable
+[L128#5] Five techniques are used to clear, purge, or destroy assets.
+[L128#6]   Data sanitization
+[L128#7]   Wiping
+[L128#8]   Degaussing
+[L128#9]   Physical destruction
+[L128#10]   Shredding
+[L128#11] Wiping overwrites data with random or fixed bit patterns. NIST 800-88 says a single verified pass is sufficient for modern magnetic drives; older DoD 5220.22-M used 3 or 7 passes and the Gutmann method 35. SSDs need cryptographic erase or ATA Secure Erase because wear leveling makes traditional wiping unreliable.
+[L128#12] Degaussing uses a strong magnetic field to scramble magnetic domains, destroying both data and drive function. It works only on magnetic media (hard drives, tape) and does nothing to SSDs, optical, or flash storage.
+[L128#13] Physical destruction (shredding, drilling, disintegrating, pulverizing, melting, incinerating) makes the device unusable and is the gold standard for high-classification data. For SSDs, shredding is the recommended method because functioning cells can survive drilling or smashing.
+[L128#14] A certificate of destruction (CoD) proves a specific asset (by serial number) was destroyed on a specific date, using a specific method, by a specific operator. It is required auditable evidence for HIPAA, PCI DSS, GDPR, and SOX; without it, you cannot prove proper disposal.
+   (Exam Tips)
+[L128#16] Memorize the three NIST 800-88 sanitization levels: clear, purge, destroy. Match the method to data classification and whether the device will be reused.
+[L128#17] Degaussing ONLY works on magnetic media; it does nothing to SSDs or flash. For SSDs, use cryptographic erase, ATA Secure Erase, or shredding. The certificate of destruction is the documented proof auditors require.
+
+=== L129 | Change Management Process (OBJ. 1.2) ===
+   (Key Takeaways)
+[L129#1] The change management process is the structured approach to review, approve, and track every modification to the environment, built on four core elements.
+[L129#2]   Change advisory board (CAB) and approval process
+[L129#3]   Ownership
+[L129#4]   Stakeholders
+[L129#5]   Standard operating procedures (SOPs)
+[L129#6] The change advisory board (CAB) is a cross-functional group that meets regularly to approve or reject changes (it does not implement them), evaluating business justification, technical details, impact analysis, test results, rollback plan, and implementation window.
+[L129#7] Changes are classified into three categories.
+[L129#8]   Standard: pre-approved, low-risk, repeatable changes following a runbook
+[L129#9]   Normal: non-routine changes requiring full CAB review
+[L129#10]   Emergency: urgent changes (e.g., active zero-day) handled by the Emergency CAB (ECAB) on short notice
+[L129#11] Every change must have a single owner (change requester/manager) responsible for driving it from proposal through testing, implementation, verification, and documentation, and accountable if it fails.
+[L129#12] Stakeholders are anyone affected by or interested in the change.
+[L129#13]   Technical stakeholders (engineers/admins)
+[L129#14]   Business stakeholders (those who depend on the system)
+[L129#15]   End user stakeholders (customers/employees)
+[L129#16]   Executive stakeholders (leadership)
+[L129#17] Standard operating procedures (SOPs) are documented step-by-step instructions that ensure consistency and enable standard pre-approved changes to proceed without re-review by the CAB.
+   (Exam Tips)
+[L129#19] Know CAB vs ECAB and the three change types (standard, normal, emergency). The CAB approves but does not implement changes.
+[L129#20] A change that exactly follows an established SOP can be treated as a standard, pre-approved change and does not require fresh CAB review each time.
+
+=== L130 | Impact Analysis (OBJ. 1.2) ===
+   (Key Takeaways)
+[L130#1] Impact analysis is the structured evaluation of how a proposed change will affect systems, data, users, processes, dependencies, and security posture, conducted (with test results) before the change is approved.
+[L130#2] A good impact analysis covers several dimensions.
+[L130#3]   Technical impact on systems, networks, applications, and data
+[L130#4]   Operational impact on day-to-day business processes
+[L130#5]   Security impact, including any temporary weakening of controls
+[L130#6]   Compliance impact on PCI DSS, HIPAA, SOC 2, etc.
+[L130#7]   Financial impact, including cost of the change, downtime, and failure
+[L130#8] Dependency mapping is critical because modern systems are deeply interconnected; tools like CMDBs, APM platforms (Datadog, Dynatrace), and service mesh observability help map dependencies before approval to predict cascading effects.
+[L130#9] Changes must be tested in controlled environments, typically progressing through development, QA, staging (mirrors production), and only then production; test results become the evidence brought to the CAB.
+[L130#10] Key change-management test types each filter a different class of issue.
+[L130#11]   Functional testing: the change does what it should
+[L130#12]   Regression testing: nothing previously working is broken
+[L130#13]   Performance testing: no degradation of response time or throughput
+[L130#14]   Security testing: no new vulnerabilities introduced
+[L130#15]   User acceptance testing (UAT): real users can complete tasks
+[L130#16] The CrowdStrike July 19, 2024 outage stemmed from insufficient impact analysis and testing: a malformed config was deployed simultaneously to all customers with no canary, no staged rollout, and no automated rollback, underestimating the blast radius.
+   (Exam Tips)
+[L130#18] Impact analysis answers 'what will break?' before approval; test results provide the empirical evidence. The CAB uses both artifacts to make an informed approval decision.
+[L130#19] Know the environment progression dev -> QA -> staging -> production, and remember regression testing verifies nothing previously working was broken.
+
+=== L131 | Deploying Changes (OBJ. 1.2) ===
+   (Key Takeaways)
+[L131#1] Deploying changes is the execution phase, reached after impact analysis, test results, CAB approval, stakeholder notification, and an open SOP. It relies on backout planning, fail forward strategies, maintenance windows, and managing downtime.
+[L131#2] A backout plan (rollback plan) is a documented procedure for reverting a failed change, including the precise reversal steps in order, the criteria to invoke it, the time budget, verification steps, and who is authorized to call the backout.
+[L131#3] Common backout mechanisms include restoring a snapshot/backup taken before the change, reverting a config from version control, redeploying the previous image, switching traffic via load balancer or feature flag, and reverting a database schema. IaC tools (Terraform, Ansible, Kubernetes) simplify this.
+[L131#4] Fail forward (roll forward) fixes a failed change by applying an additional corrective change instead of reverting; it is used in continuous deployment and when the original change cannot be cleanly reversed (e.g., a completed database migration). Plan for both backout and fail forward.
+[L131#5] A maintenance window is a pre-scheduled period for planned changes, typically during low-traffic hours and published in advance (e.g., Saturdays 1-5 AM). Emergency changes (active zero-days) can occur outside the normal window via the ECAB.
+[L131#6] Downtime is the period a service is unavailable; modern deployment patterns minimize it.
+[L131#7]   Rolling deployment: update a subset of servers at a time while others serve traffic
+[L131#8]   Blue-green deployment: stand up a new environment and switch all traffic with one flip
+[L131#9]   Canary release: route 1-5% of users to the new version, monitor, then increase gradually
+   (Exam Tips)
+[L131#11] The backout plan is the safety net to revert; fail forward applies a corrective change when rollback is not viable. Know both and when each applies.
+[L131#12] Distinguish rolling, blue-green, and canary deployments. The maintenance window is the pre-scheduled period that contains the impact of planned changes.
+
+=== L132 | Technical Implications (OBJ. 1.2) ===
+   (Key Takeaways)
+[L132#1] An allow list (formerly whitelist) explicitly permits entities to access a resource; a deny list (formerly blacklist) explicitly prohibits them. They appear in firewalls, WAFs, email gateways, application control, DNS filtering, and EDR; failing to update them after a change is a common silent failure.
+[L132#2] Restricted activities are operations flagged for their impact on health, security, or compliance (e.g., taking a domain controller offline, restarting a critical database, modifying a production firewall rule, touching PCI DSS systems). They require additional approvals, notifications, or safeguards.
+[L132#3] A service restart stops and starts a service but can drop connections, kick out sessions, invalidate cached state, and cause cascading failures. High-availability systems use rolling restarts (one instance at a time behind a load balancer); Kubernetes does this natively.
+[L132#4] An application restart is higher-level than a service restart, requiring all components (web, app, database, message queue, cache, background workers) to be restarted in the correct order with health checks; wrong ordering causes connection failures, data inconsistencies, or stuck queues.
+[L132#5] A legacy application is older software still in production because it works and replacing it is costly or risky (e.g., COBOL on mainframes). These are sensitive to changes because they are poorly documented and depend on specific old OS/library/protocol versions, so even a TLS upgrade can break them.
+[L132#6] Dependencies are relationships where a change to one system affects others. Mapping dependencies with CMDBs, APM platforms, and service mesh tools predicts blast radius. The 2021 Fastly outage showed how one customer config change triggered a latent bug that took down major global sites for about an hour.
+   (Exam Tips)
+[L132#8] Allow list = explicitly permitted (default deny); deny list = explicitly prohibited (default allow). After a change, both lists must be updated, and decommissioned systems must have stale entries removed.
+[L132#9] Legacy applications and unmapped dependencies are common change-related traps; identify them before the change and map dependencies to predict the blast radius.
+
+=== L133 | Documentation and Version Control (OBJ. 1.2) ===
+   (Key Takeaways)
+[L133#1] Documentation and version control form the closing phase of change management, covering three core areas.
+[L133#2]   Updating diagrams
+[L133#3]   Updating policies and procedures
+[L133#4]   Version control
+[L133#5] Network, data flow, system architecture, and application diagrams must be updated for any change that affects structure (new servers, segments, integrations, decommissioned systems). Diagrams-as-code tools (Mermaid, PlantUML, Diagrams.py) let diagram updates flow through the same review as the change, keeping them in sync.
+[L133#6] Policies are high-level rules of what the organization will and will not do; procedures are the step-by-step instructions. After a significant change, update, version-stamp, and republish any affected policy or SOP, and capture lessons learned for iterative process improvement.
+[L133#7] Version control tracks and manages changes to documents, configs, code, and infrastructure over time, recording who changed what, when, and ideally why. Git is dominant, powering GitHub, GitLab, Bitbucket, and Azure DevOps.
+[L133#8] Version control supports change management by providing complete history, a rollback mechanism, a code review workflow (pull/merge requests as change approval), collaboration, and the audit trail required by SOC 2, ISO 27001, and PCI DSS.
+[L133#9] Infrastructure as Code (Terraform, CloudFormation, Pulumi, Bicep) expresses the environment as code in Git, with every change going through pull request, testing, and approval. GitOps (Argo CD, Flux) treats Git as the single source of truth and reverts or flags drift from manual changes.
+   (Exam Tips)
+[L133#11] Version control provides the audit trail and rollback mechanism change management requires; pull/merge requests function as a form of change approval. Git is the dominant system.
+[L133#12] Out-of-date diagrams are worse than useless because they actively mislead; every structural change should trigger a diagram update.
+
+=== L134 | Section Review ===
+[L134#0] What are the most important things you learned in this section?
+[L134#1] What concept or principle(s) are you unsure of?
+

@@ -1,0 +1,955 @@
+{
+ "chapter": "ch08",
+ "lessons": [
+  {
+   "lesson_id": "L081",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "暗号技術（cryptography）とは、情報の本来の意味を、閲覧を許可されていない者から隠すために、符号を作成し解読する技術です。サイバーセキュリティで最も一般的な形態は暗号化で、通常の平文（plaintext）を、正しい鍵を持つ者だけが元に戻せる、判読不能な暗号文（ciphertext）に変換します。",
+     "vi": "Mật mã học (cryptography) là việc viết và giải mã để che giấu ý nghĩa thật của thông tin khỏi những người không được phép xem. Dạng phổ biến nhất trong an ninh mạng là mã hóa (encryption), chuyển văn bản gốc (plaintext) thành định dạng không đọc được gọi là bản mã (ciphertext), mà chỉ người giữ đúng khóa mới đảo ngược được."
+    },
+    {
+     "i": 2,
+     "ja": "暗号化は、データの3つの状態すべてを保護します：ドライブやクラウドに保存されている保存データ（data at rest）、ネットワーク上を移動している転送中のデータ（data in transit）、メモリ上で処理されている使用中のデータ（data in use）です。",
+     "vi": "Mã hóa bảo vệ dữ liệu ở cả ba trạng thái: dữ liệu lưu trữ (data at rest) trên ổ đĩa hoặc đám mây, dữ liệu đang truyền (data in transit) qua mạng, và dữ liệu đang sử dụng (data in use) được xử lý trong bộ nhớ."
+    },
+    {
+     "i": 3,
+     "ja": "暗号技術は、機密性、完全性、認証、否認防止という4つの中核的なセキュリティサービスを提供します。",
+     "vi": "Mật mã học cung cấp bốn dịch vụ bảo mật cốt lõi: tính bí mật, tính toàn vẹn, xác thực và chống chối bỏ (non-repudiation)."
+    },
+    {
+     "i": 4,
+     "ja": "あらゆる暗号システムの強度は、アルゴリズムの秘匿ではなく、鍵の秘匿から生まれます。AESやRSAのような現代のアルゴリズムは公開されており、査読を受け、実戦で検証されているため、データを守るのは鍵の保護です。",
+     "vi": "Sức mạnh của mọi hệ thống mật mã đến từ việc giữ bí mật khóa, không phải giữ bí mật thuật toán. Các thuật toán hiện đại như AES và RSA đều được công khai, được bình duyệt và đã được kiểm chứng thực tế, nên bảo vệ khóa mới là bảo vệ dữ liệu."
+    },
+    {
+     "i": 5,
+     "ja": "このセクションはドメイン1の目標1.3に対応し、適切な暗号ソリューションを使用することの重要性を説明できなければならないとしています。",
+     "vi": "Phần này tương ứng với Domain 1, objective 1.3, yêu cầu bạn phải giải thích được tầm quan trọng của việc sử dụng các giải pháp mật mã phù hợp."
+    },
+    {
+     "i": 6,
+     "ja": "注目すべき最近のテーマには、ポスト量子暗号の差し迫った脅威、TLS 1.0や1.1といった古いプロトコルの非推奨化、Let's Encryptのような無料の認証局の台頭があります。",
+     "vi": "Các chủ đề hiện đại cần chú ý gồm mối đe dọa đang đến gần của mật mã hậu lượng tử (post-quantum cryptography), việc ngừng khuyến nghị các giao thức cũ như TLS 1.0 và 1.1, và sự nổi lên của các tổ chức cấp chứng chỉ (CA) miễn phí như Let's Encrypt."
+    },
+    {
+     "i": 8,
+     "ja": "ケルクホフスの原則を覚えておきましょう：セキュリティは鍵の秘匿に依存し、アルゴリズムを秘密にすることには決して依存しません。「秘密の独自アルゴリズム」は強みではなく危険信号です。",
+     "vi": "Hãy nhớ nguyên tắc Kerckhoffs: bảo mật phụ thuộc vào việc giữ bí mật khóa, không bao giờ phụ thuộc vào việc giữ bí mật thuật toán. Một \"thuật toán độc quyền bí mật\" là dấu hiệu cảnh báo, không phải điểm mạnh."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L082",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "共通鍵暗号（symmetric encryption）は、暗号化と復号の両方に単一の共有鍵を使うため、共有鍵暗号や秘密鍵暗号とも呼ばれます。置換、転置、XOR演算を複数ラウンドにわたって用いて平文と鍵を混ぜ合わせます。AESは鍵サイズに応じて、128ビットの各ブロックに対して10、12、または14ラウンドを実行します。",
+     "vi": "Mã hóa đối xứng (symmetric encryption) dùng một khóa chung duy nhất cho cả mã hóa và giải mã, nên còn được gọi là mã hóa khóa chia sẻ hoặc khóa bí mật. Nó trộn văn bản gốc với khóa thông qua các phép thay thế, hoán vị và XOR qua nhiều vòng; AES thực hiện 10, 12 hoặc 14 vòng trên mỗi khối 128 bit tùy theo kích thước khóa."
+    },
+    {
+     "i": 2,
+     "ja": "共通鍵暗号の主な利点は速度で、公開鍵暗号より100〜1,000倍高速なことも多く、大量データの暗号化に最適です。主な欠点は、秘密鍵を安全に共有するという鍵配送問題で、ユーザーが増えるほど悪化します（5ユーザーなら5組のペアですが、全員が相互に通信するフルメッシュでは15個の鍵が必要です）。",
+     "vi": "Ưu điểm chính của mã hóa đối xứng là tốc độ, thường nhanh hơn mã hóa bất đối xứng từ 100 đến 1,000 lần, rất phù hợp để mã hóa dữ liệu khối lượng lớn. Nhược điểm chính là vấn đề phân phối khóa, tức việc chia sẻ khóa bí mật một cách an toàn, càng tệ hơn khi thêm người dùng (5 người dùng cần 5 cặp, nhưng full mesh giữa họ cần 15 khóa)."
+    },
+    {
+     "i": 3,
+     "ja": "公開鍵暗号（asymmetric encryption）は、自由に共有される公開鍵と秘密の秘密鍵という対になった鍵ペアを使うため、公開鍵暗号方式とも呼ばれます。一方の鍵で暗号化したものは、もう一方の鍵でしか復号できず、その関係は、一方向では容易だが逆算が現実的に不可能な落とし戸関数（trapdoor function）に依存しています。",
+     "vi": "Mã hóa bất đối xứng (asymmetric encryption) dùng một cặp khóa khớp nhau, gồm khóa công khai được chia sẻ tự do và khóa riêng bí mật, nên còn được gọi là mật mã khóa công khai. Thứ gì một khóa mã hóa thì chỉ khóa kia mới giải mã được, và mối liên kết này dựa trên hàm cửa sập (trapdoor function), dễ tính theo một chiều nhưng không khả thi để đảo ngược."
+    },
+    {
+     "i": 4,
+     "ja": "RSAの落とし戸は、非常に大きな2つの素数の積を素因数分解することの困難さです。ECCの落とし戸は、楕円曲線離散対数問題です。自由に共有される公開鍵から秘密鍵を現実的に導き出すことはできません。",
+     "vi": "Cửa sập của RSA là độ khó của việc phân tích tích của hai số nguyên tố rất lớn; cửa sập của ECC là bài toán logarit rời rạc trên đường cong elliptic. Trên thực tế không thể suy ra khóa riêng từ khóa công khai được chia sẻ tự do."
+    },
+    {
+     "i": 5,
+     "ja": "公開鍵暗号は鍵配送問題を解決し、否認防止を提供できますが、共通鍵暗号よりおよそ100〜1,000倍遅いため、単独で大量データに使われることはまれです。",
+     "vi": "Mã hóa bất đối xứng giải quyết vấn đề phân phối khóa và có thể cung cấp tính chống chối bỏ, nhưng chậm hơn mã hóa đối xứng khoảng 100 đến 1,000 lần, nên hiếm khi được dùng riêng cho dữ liệu khối lượng lớn."
+    },
+    {
+     "i": 6,
+     "ja": "実際のシステムの多くはハイブリッド方式を使います：公開鍵暗号で当事者を認証して小さな共通鍵のセッション鍵を交換し、その後、AESのような高速な共通鍵アルゴリズムで大量データを暗号化します。このパターンはHTTPS、IPsec VPN、暗号化メールに見られます。",
+     "vi": "Hầu hết hệ thống thực tế dùng cách tiếp cận lai (hybrid): mã hóa bất đối xứng xác thực các bên và trao đổi một khóa phiên đối xứng nhỏ, sau đó một thuật toán đối xứng nhanh như AES mã hóa dữ liệu khối lượng lớn. Mô hình này xuất hiện trong HTTPS, VPN IPsec và email mã hóa."
+    },
+    {
+     "i": 7,
+     "ja": "アルゴリズムは、データの処理方法によっても分類されます。ブロック暗号は固定サイズの塊（128ビットのブロックなど）を変換し、必要に応じて最後のブロックをパディングします。ストリーム暗号は鍵ストリームとのXORによって1ビットまたは1バイトずつ暗号化し、リアルタイムの音声や映像に適しています。ストリーム暗号はほぼ常に共通鍵方式です。",
+     "vi": "Thuật toán cũng được phân loại theo cách xử lý dữ liệu. Mã khối (block cipher) biến đổi các khối có kích thước cố định (như khối 128 bit) và đệm (pad) khối cuối khi cần, còn mã dòng (stream cipher) mã hóa từng bit hoặc byte một bằng cách XOR với một dòng khóa (keystream) và phù hợp với âm thanh, video thời gian thực. Mã dòng hầu như luôn là đối xứng."
+    },
+    {
+     "i": 9,
+     "ja": "問題が大量データの暗号化や速度について尋ねている場合、答えは共通鍵（AES）です。鍵交換、否認防止、鍵配送問題の解決について尋ねている場合、答えは公開鍵です。",
+     "vi": "Nếu câu hỏi nói về mã hóa dữ liệu khối lượng lớn hoặc tốc độ, đáp án hướng tới đối xứng (AES). Nếu hỏi về trao đổi khóa, chống chối bỏ hoặc giải quyết vấn đề phân phối khóa, đáp án hướng tới bất đối xứng."
+    },
+    {
+     "i": 10,
+     "ja": "機密性のシナリオでは、受信者の公開鍵で暗号化し、受信者の秘密鍵だけが読めるようにします。鍵を使う方向に十分注意してください。",
+     "vi": "Trong tình huống về tính bí mật, bạn mã hóa bằng khóa công khai của người nhận để chỉ khóa riêng của họ đọc được. Hãy chú ý kỹ chiều sử dụng khóa."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L083",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "AES（Advanced Encryption Standard）は、2000年代初頭にDESと3DESに取って代わった、事実上の現代共通鍵標準です。128ビット、192ビット、256ビットの鍵をサポートし、ブロックサイズは128ビット固定で、AES-NIによりハードウェアで高速化され、256ビット鍵サイズで米国の機密データに承認されています。",
+     "vi": "AES (Advanced Encryption Standard) là chuẩn đối xứng hiện đại trên thực tế, thay thế DES và 3DES vào đầu những năm 2000. Nó hỗ trợ khóa 128 bit, 192 bit và 256 bit với kích thước khối cố định 128 bit, được tăng tốc bằng phần cứng qua AES-NI, và được phê duyệt cho dữ liệu mật của Hoa Kỳ ở kích thước khóa 256 bit."
+    },
+    {
+     "i": 2,
+     "ja": "いくつかの共通鍵アルゴリズムは現在ではレガシーまたは非推奨であり、名前で認識できるようにしておく必要があります。",
+     "vi": "Một số thuật toán đối xứng hiện đã lỗi thời hoặc bị ngừng khuyến nghị và cần nhận biết qua tên."
+    },
+    {
+     "i": 3,
+     "ja": "DES：実効鍵長56ビットのブロック暗号。短時間で総当たり攻撃が可能なため、現在では破られたと見なされています。",
+     "vi": "DES: mã khối với khóa hiệu dụng 56 bit, nay được coi là đã bị phá vì có thể bị brute-force nhanh chóng."
+    },
+    {
+     "i": 4,
+     "ja": "3DES（Triple DES）：3つの鍵でDESを3回実行し、実効強度112ビットを実現します。2023年にNISTにより正式に非推奨となりました。",
+     "vi": "3DES (Triple DES): chạy DES ba lần với ba khóa cho độ mạnh hiệu dụng 112 bit; NIST chính thức ngừng khuyến nghị vào năm 2023."
+    },
+    {
+     "i": 5,
+     "ja": "Blowfish：Bruce Schneierによる高速で特許のないブロック暗号ですが、64ビットのブロックサイズは大規模なデータセットでは脆弱です。",
+     "vi": "Blowfish: mã khối nhanh, không bị cấp bằng sáng chế của Bruce Schneier, nhưng kích thước khối 64 bit yếu với các tập dữ liệu lớn."
+    },
+    {
+     "i": 6,
+     "ja": "Twofish：Schneierの後継で、128/192/256ビットの鍵をサポートします。AESの最終候補でしたが、広く採用されることはありませんでした。",
+     "vi": "Twofish: bản kế nhiệm của Schneier, hỗ trợ khóa 128/192/256 bit, là ứng viên vào chung kết AES nhưng chưa bao giờ được áp dụng rộng rãi."
+    },
+    {
+     "i": 7,
+     "ja": "RC4（Rivest Cipher 4）：WEPや初期のSSL/TLSで使われたストリーム暗号。現在は破られており、RFC 7465によりTLSでの使用が禁止されています。",
+     "vi": "RC4 (Rivest Cipher 4): mã dòng được dùng trong WEP và SSL/TLS thời kỳ đầu, nay đã bị phá và bị cấm trong TLS theo RFC 7465."
+    },
+    {
+     "i": 8,
+     "ja": "知っておくべき主な公開鍵アルゴリズムは、RSA、ECC、Diffie-Hellmanの3つです。大量データには遅すぎますが、鍵配送、デジタル署名、否認防止には不可欠です。",
+     "vi": "Ba thuật toán bất đối xứng chính cần biết là RSA, ECC và Diffie-Hellman. Chúng quá chậm cho dữ liệu khối lượng lớn nhưng thiết yếu cho phân phối khóa, chữ ký số và chống chối bỏ."
+    },
+    {
+     "i": 9,
+     "ja": "RSA（Rivest、Shamir、Adleman）は、大きな素数の素因数分解の困難さに基づく、最も広く導入されている公開鍵アルゴリズムです。1024ビットから4096ビットの鍵をサポートし、現代の最小値は2048ビットで、暗号化、鍵交換、デジタル署名に使用できます。",
+     "vi": "RSA (Rivest, Shamir, Adleman) là thuật toán bất đối xứng được triển khai rộng rãi nhất, dựa trên độ khó của việc phân tích các số nguyên tố lớn. Nó hỗ trợ khóa từ 1024 bit đến 4096 bit với 2048 bit là mức tối thiểu hiện đại, và có thể dùng cho mã hóa, trao đổi khóa và chữ ký số."
+    },
+    {
+     "i": 10,
+     "ja": "ECC（楕円曲線暗号）は、はるかに小さい鍵で同等のセキュリティを提供します（256ビットのECC鍵はおよそ3072ビットのRSA鍵に相当）。そのため、モバイル、IoT、スマートカードに最適です。",
+     "vi": "ECC (Elliptic Curve Cryptography) cung cấp mức bảo mật tương đương với khóa nhỏ hơn nhiều (khóa ECC 256 bit xấp xỉ khóa RSA 3072 bit), rất phù hợp cho thiết bị di động, IoT và thẻ thông minh."
+    },
+    {
+     "i": 11,
+     "ja": "ECDSA：ECCのデジタル署名アルゴリズムで、米国政府が署名に使用しています。",
+     "vi": "ECDSA: thuật toán chữ ký số của ECC, được chính phủ Hoa Kỳ dùng cho chữ ký của mình."
+    },
+    {
+     "i": 12,
+     "ja": "ECDH：Diffie-Hellman鍵交換のECC版です。",
+     "vi": "ECDH: phiên bản ECC của trao đổi khóa Diffie-Hellman."
+    },
+    {
+     "i": 13,
+     "ja": "ECDHE：セッションごとに新しい鍵を生成して前方秘匿性を実現する一時的（ephemeral）なECDHで、TLSハンドシェイクの現代的なデフォルトです。",
+     "vi": "ECDHE: ECDH tạm thời (ephemeral) tạo khóa mới cho mỗi phiên để đạt forward secrecy (bí mật chuyển tiếp), là mặc định hiện đại cho bắt tay TLS."
+    },
+    {
+     "i": 14,
+     "ja": "Diffie-Hellmanは鍵交換アルゴリズムであり、従来型の暗号ではありません。信頼できないネットワーク上で、鍵そのものを送信することなく、2者が共通の共通鍵に合意できるようにします。その一時的な派生方式であるDHEとECDHEは前方秘匿性を提供します。ElGamalはDiffie-Hellmanに基づく古い公開鍵アルゴリズムで、GPGで最もよく見られます。",
+     "vi": "Diffie-Hellman là thuật toán trao đổi khóa, không phải mật mã truyền thống; nó cho phép hai bên thống nhất một khóa đối xứng chung qua mạng không đáng tin cậy mà không cần truyền khóa. Các biến thể tạm thời của nó là DHE và ECDHE cung cấp forward secrecy. ElGamal là thuật toán bất đối xứng cũ hơn dựa trên Diffie-Hellman, thường thấy nhất trong GPG."
+    },
+    {
+     "i": 15,
+     "ja": "Shorのアルゴリズムを実行する大規模な量子コンピュータがRSA、ECC、Diffie-Hellman、ElGamalを破りうるため、ポスト量子暗号がNISTによって標準化されつつあります。ML-KEM、ML-DSA、SLH-DSAのような将来の格子ベースおよびハッシュベースのアルゴリズムが、いずれ現在の公開鍵アルゴリズムに取って代わります。",
+     "vi": "Mật mã hậu lượng tử đang được NIST chuẩn hóa vì một máy tính lượng tử lớn chạy thuật toán Shor có thể phá RSA, ECC, Diffie-Hellman và ElGamal. Các thuật toán dựa trên lưới (lattice) và băm trong tương lai như ML-KEM, ML-DSA và SLH-DSA cuối cùng sẽ thay thế các thuật toán bất đối xứng hiện nay."
+    },
+    {
+     "i": 17,
+     "ja": "実際にどの共通鍵アルゴリズムを使うべきかと問われた場合、答えはほぼ常にAES（128/192/256ビット）で、最大の鍵が最高のセキュリティを与えます。DES、3DES、Blowfish、Twofish、RC4はレガシーまたは非推奨の共通鍵アルゴリズムとして認識してください。",
+     "vi": "Khi được hỏi nên dùng thuật toán đối xứng nào trong thực tế, đáp án hầu như luôn là AES (128/192/256 bit), khóa lớn nhất cho mức bảo mật cao nhất. Hãy nhận biết DES, 3DES, Blowfish, Twofish và RC4 là các thuật toán đối xứng lỗi thời hoặc bị ngừng khuyến nghị."
+    },
+    {
+     "i": 18,
+     "ja": "一時的Diffie-Hellman（DHE/ECDHE）は前方秘匿性のキーワードです：長期の秘密鍵が後で盗まれても、過去のセッションは保護されたままです。",
+     "vi": "Diffie-Hellman tạm thời (DHE/ECDHE) là từ khóa của forward secrecy: ngay cả khi khóa riêng dài hạn bị đánh cắp sau này, các phiên trong quá khứ vẫn được bảo vệ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L084",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "暗号化レベルは暗号化の粒度を表し、どのレベルを選ぶかは、保護する範囲、性能コスト、アクセス制御に必要な粒度のバランスで決まります。暗号化は数学的な処理であるため、暗号化する量が多いほど性能への影響も大きくなります。",
+     "vi": "Các mức mã hóa (encryption levels) mô tả mức độ chi tiết của việc mã hóa, và việc chọn một mức là cân bằng giữa mức độ bảo vệ, chi phí hiệu năng và độ chi tiết cần có của kiểm soát truy cập. Mã hóa là một quá trình toán học, nên càng mã hóa nhiều thì hiệu năng càng giảm."
+    },
+    {
+     "i": 2,
+     "ja": "暗号化レベルは、大きい順に、フルディスク、パーティション、ボリューム、ファイル、データベース、レコードの6つがあります。",
+     "vi": "Có sáu mức mã hóa, từ lớn nhất đến nhỏ nhất: toàn bộ ổ đĩa (full disk), phân vùng (partition), volume, tệp (file), cơ sở dữ liệu (database) và bản ghi (record)."
+    },
+    {
+     "i": 3,
+     "ja": "フルディスク（FDE）：OS、アプリ、スワップを含む物理ドライブ上のすべてのビットを保護します。例はBitLocker、FileVault、LUKSです。",
+     "vi": "Full disk (FDE): bảo vệ mọi bit trên ổ đĩa vật lý gồm cả OS, ứng dụng và swap; ví dụ là BitLocker, FileVault và LUKS."
+    },
+    {
+     "i": 4,
+     "ja": "パーティション：特定のパーティションを暗号化し、他のパーティション（OSパーティションなど）は暗号化しないままにします。",
+     "vi": "Partition: mã hóa một phân vùng cụ thể và để các phân vùng khác (như phân vùng OS) không mã hóa."
+    },
+    {
+     "i": 5,
+     "ja": "ボリューム：複数のパーティションやディスクにまたがりうる論理コンテナを保護します。ツールにはVeraCryptとBitLockerがあります。",
+     "vi": "Volume: bảo vệ một vùng chứa logic có thể trải trên nhiều phân vùng hoặc ổ đĩa; các công cụ gồm VeraCrypt và BitLocker."
+    },
+    {
+     "i": 6,
+     "ja": "ファイル：個々のファイルを暗号化します。例はWindows EFSやOneDrive Personal Vaultです。",
+     "vi": "File: mã hóa từng tệp riêng lẻ, ví dụ Windows EFS hoặc OneDrive Personal Vault."
+    },
+    {
+     "i": 7,
+     "ja": "データベース：データベースファイル、テーブル、列、または行を暗号化します。多くの場合、SQL ServerやOracleの透過的データ暗号化（TDE）によって行われます。",
+     "vi": "Database: mã hóa tệp cơ sở dữ liệu, bảng, cột hoặc hàng, thường qua Transparent Data Encryption (TDE) trong SQL Server và Oracle."
+    },
+    {
+     "i": 8,
+     "ja": "レコード（フィールド/列レベル）：SSNやクレジットカードの列のような特定の機密フィールドを暗号化します。最も粒度の細かい選択肢です。",
+     "vi": "Record (mức trường/cột): mã hóa các trường nhạy cảm cụ thể như cột SSN hoặc thẻ tín dụng, là lựa chọn chi tiết nhất."
+    },
+    {
+     "i": 9,
+     "ja": "フルディスク暗号化は物理的な盗難から保護します。電源が切れた状態で盗まれたノートPCのデータは読み取れないためです。しかし、システムが起動してロック解除されると保護しなくなり、データはマルウェア、実行中のプロセス、内部脅威にさらされます。",
+     "vi": "Mã hóa toàn bộ ổ đĩa bảo vệ chống trộm cắp vật lý, vì dữ liệu của một laptop bị đánh cắp khi đã tắt nguồn không đọc được, nhưng nó ngừng bảo vệ khi hệ thống đã khởi động và mở khóa, khiến dữ liệu bị phơi bày trước mã độc, các tiến trình đang chạy và mối đe dọa nội bộ."
+    },
+    {
+     "i": 10,
+     "ja": "ファイルレベルの暗号化は、ユーザー単位・ファイル単位の粒度を提供しますが、ファイル名、サイズ、タイムスタンプなどのメタデータは見えたままであることが多く、ユーザーが誤って暗号化されていない場所にデータを保存してしまう可能性があります。",
+     "vi": "Mã hóa mức tệp cho độ chi tiết theo từng người dùng, từng tệp, nhưng siêu dữ liệu (metadata) như tên tệp, kích thước và dấu thời gian thường vẫn hiển thị, và người dùng có thể vô tình lưu dữ liệu vào nơi không mã hóa."
+    },
+    {
+     "i": 11,
+     "ja": "レコードレベルの暗号化では、データベース管理者でも鍵なしでは保護されたフィールドを読み取れませんが、多数の鍵の管理による運用の複雑さと、クエリごとの性能低下が加わります。データベースレベルの暗号化は、PCI DSS、HIPAA、GDPRで要求されることが多いです。",
+     "vi": "Với mã hóa mức bản ghi, ngay cả quản trị viên cơ sở dữ liệu cũng không đọc được các trường được bảo vệ nếu không có khóa, nhưng nó làm tăng độ phức tạp vận hành do phải quản lý nhiều khóa và giảm hiệu năng cho mỗi truy vấn. Mã hóa mức cơ sở dữ liệu thường được PCI DSS, HIPAA và GDPR yêu cầu."
+    },
+    {
+     "i": 12,
+     "ja": "組織が1つのレベルだけを選ぶことはまれです。典型的な企業では、ノートPCにフルディスク暗号化、顧客データベースにデータベースレベルの暗号化、PIIの列にレコードレベルの暗号化を重ねます。より深いレベルにするほど内部関係者への保護は向上しますが、管理のオーバーヘッドは増大します。",
+     "vi": "Các tổ chức hiếm khi chỉ chọn một mức; một doanh nghiệp điển hình xếp chồng mã hóa toàn bộ ổ đĩa trên laptop, mã hóa mức cơ sở dữ liệu trên cơ sở dữ liệu khách hàng, và mã hóa mức bản ghi trên các cột PII. Đi sâu hơn giúp bảo vệ tốt hơn trước người trong nội bộ nhưng đổi lại chi phí quản lý cao hơn."
+    },
+    {
+     "i": 14,
+     "ja": "フルディスク暗号化が保護するのは盗難に対する保存データのみで、稼働中のシステムや内部関係者がアクセスするシステムは保護しません。データベース管理者からの保護には、答えはレコード/フィールド/列レベルの暗号化です。",
+     "vi": "Mã hóa toàn bộ ổ đĩa chỉ bảo vệ dữ liệu lưu trữ trước hành vi trộm cắp, không bảo vệ hệ thống đang chạy hoặc bị người trong nội bộ truy cập. Để bảo vệ khỏi quản trị viên cơ sở dữ liệu, đáp án là mã hóa mức bản ghi/trường/cột."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L085",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ハッシュは一方向の数学関数で、任意のサイズの入力を受け取り、メッセージダイジェストと呼ばれる固定長の出力を生成します。現実的に元に戻すことはできず、入力のわずか1ビットを変えただけでもまったく異なるダイジェストになります。そのため、ハッシュは完全性の検証、パスワードの保存に使われ、デジタル署名とHMACの基盤にもなっています。",
+     "vi": "Hàm băm (hash) là một hàm toán học một chiều nhận đầu vào có kích thước bất kỳ và tạo ra đầu ra có độ dài cố định gọi là message digest. Nó không thể đảo ngược trên thực tế, và chỉ cần đổi một bit đầu vào cũng tạo ra digest hoàn toàn khác, nên băm được dùng để xác minh tính toàn vẹn, lưu mật khẩu, và là nền tảng của chữ ký số và HMAC."
+    },
+    {
+     "i": 2,
+     "ja": "知っておくべきハッシュアルゴリズムは、非推奨のものから現代の標準まで幅広くあります。",
+     "vi": "Các thuật toán băm cần biết trải từ các chuẩn đã bị ngừng khuyến nghị đến các chuẩn hiện đại."
+    },
+    {
+     "i": 3,
+     "ja": "MD5：128ビットのダイジェスト。衝突により2004年から破られています。セキュリティ目的ではないファイルのチェックサムとしてのみ安全です。",
+     "vi": "MD5: digest 128 bit, đã bị phá từ năm 2004 do xung đột; chỉ an toàn khi dùng làm checksum tệp không liên quan đến bảo mật."
+    },
+    {
+     "i": 4,
+     "ja": "SHA-1：160ビットのダイジェスト。Googleによる2017年のSHAttered衝突攻撃で破られ、現在はセキュリティ用途では非推奨です。",
+     "vi": "SHA-1: digest 160 bit, bị phá bởi cuộc tấn công xung đột SHAttered của Google năm 2017 và nay không còn được khuyến nghị cho bảo mật."
+    },
+    {
+     "i": 5,
+     "ja": "SHA-2ファミリー：SHA-224、SHA-256、SHA-384、SHA-512を含みます（ダイジェスト長は名前と一致します）。SHA-256は、TLS、コード署名、Bitcoinにおける現代の主力です。",
+     "vi": "Họ SHA-2: gồm SHA-224, SHA-256, SHA-384 và SHA-512 (độ dài digest khớp với tên); SHA-256 là công cụ chủ lực hiện đại cho TLS, ký mã (code signing) và Bitcoin."
+    },
+    {
+     "i": 6,
+     "ja": "SHA-3：NISTが2015年に選定したバックアップで、Keccakスポンジ構造を使い、SHA-2と同じダイジェストサイズを持ちます。",
+     "vi": "SHA-3: phương án dự phòng do NIST chọn năm 2015, dùng cấu trúc bọt biển (sponge) Keccak, với cùng kích thước digest như SHA-2."
+    },
+    {
+     "i": 7,
+     "ja": "RIPEMD：128/160/256/320ビットのバージョンがありますが、実際に使われたのはRIPEMD-160だけで、特にBitcoinアドレスで使われています。",
+     "vi": "RIPEMD: có các phiên bản 128/160/256/320 bit nhưng chỉ RIPEMD-160 được dùng thực tế, đáng chú ý trong địa chỉ Bitcoin."
+    },
+    {
+     "i": 8,
+     "ja": "HMAC：単独のハッシュではなく、SHA-256のようなハッシュと秘密鍵を組み合わせた構造（例：HMAC-SHA-256）で、完全性と認証の両方を提供します。",
+     "vi": "HMAC: không phải một hàm băm độc lập mà là cấu trúc kết hợp một hàm băm như SHA-256 với một khóa bí mật (ví dụ HMAC-SHA-256) để cung cấp cả tính toàn vẹn và xác thực."
+    },
+    {
+     "i": 9,
+     "ja": "衝突（collision）は、2つの異なる入力が同じハッシュダイジェストを生成するときに発生します。これがMD5とSHA-1をセキュリティ用途で破ったものです。",
+     "vi": "Xung đột (collision) xảy ra khi hai đầu vào khác nhau tạo ra cùng một hash digest; đây là điều đã phá MD5 và SHA-1 cho mục đích bảo mật."
+    },
+    {
+     "i": 10,
+     "ja": "ハッシュだけではパスワードを保護できません。攻撃者は一般的なパスワードのハッシュをレインボーテーブルに事前計算しておき、盗んだハッシュを即座に検索できるためです。",
+     "vi": "Chỉ băm thôi không bảo vệ được mật khẩu vì kẻ tấn công tính trước hash của các mật khẩu phổ biến vào một rainbow table và tra cứu ngay các hash bị đánh cắp."
+    },
+    {
+     "i": 11,
+     "ja": "ソルト（salt）は、パスワードごとに一意に生成されるランダムな値で、ハッシュ化の前にパスワードと組み合わされ、ハッシュと一緒に保存されます。一意のソルトにより、同一のパスワードでも異なるハッシュが生成され、事前計算されたレインボーテーブルは無効になります。",
+     "vi": "Salt là một giá trị ngẫu nhiên được tạo riêng cho từng mật khẩu và kết hợp với mật khẩu trước khi băm, rồi được lưu cùng hash. Salt duy nhất đảm bảo các mật khẩu giống hệt nhau tạo ra hash khác nhau và khiến các rainbow table tính trước trở nên vô dụng."
+    },
+    {
+     "i": 12,
+     "ja": "現代のシステムは、ソルトと、bcrypt、scrypt、Argon2、PBKDF2のような意図的に低速なパスワードハッシュ関数を組み合わせます。これらは多数の反復（場合によってはペッパーやワークファクターも）を使います。これは鍵ストレッチング（key stretching）と呼ばれ、ソルトと併用することで、パスワードデータベースが盗まれても耐えられるようになります。",
+     "vi": "Các hệ thống hiện đại kết hợp salt với các hàm băm mật khẩu cố ý chậm như bcrypt, scrypt, Argon2 và PBKDF2, vốn dùng nhiều vòng lặp (và đôi khi pepper hoặc work factor). Điều này gọi là key stretching (kéo giãn khóa), và khi kết hợp với salt, nó giúp cơ sở dữ liệu mật khẩu bị đánh cắp vẫn có thể chống chịu được."
+    },
+    {
+     "i": 14,
+     "ja": "MD5とSHA-1はセキュリティ用途では非推奨です。SHA-2（SHA-256）とSHA-3が現代の標準です。HMACは、完全性に加えて認証を提供するために秘密鍵を追加します。",
+     "vi": "MD5 và SHA-1 bị ngừng khuyến nghị cho bảo mật; SHA-2 (SHA-256) và SHA-3 là các chuẩn hiện đại. HMAC thêm một khóa bí mật để cung cấp xác thực bên cạnh tính toàn vẹn."
+    },
+    {
+     "i": 15,
+     "ja": "ソルトはレインボーテーブルを無効化し、鍵ストレッチング（bcrypt、Argon2、PBKDF2、scrypt）は総当たり攻撃を遅くします。これらが保存されたパスワードの保護に関するキーワードです。",
+     "vi": "Salt vô hiệu hóa rainbow table; key stretching (bcrypt, Argon2, PBKDF2, scrypt) làm chậm tấn công brute-force. Đây là các từ khóa về bảo vệ mật khẩu được lưu trữ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L086",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "公開鍵基盤（PKI）は、デジタル証明書とそれに関連する公開鍵・秘密鍵を作成、管理、配布、保管、失効させるために使われる、ハードウェア、ソフトウェア、ポリシー、手順、人からなるフレームワーク全体です。一度も会ったことのない2者が、互いを安全に識別し、プライベートな通信路を確立できるようにします。",
+     "vi": "Hạ tầng khóa công khai (Public Key Infrastructure, PKI) là toàn bộ khung gồm phần cứng, phần mềm, chính sách, quy trình và con người dùng để tạo, quản lý, phân phối, lưu trữ và thu hồi chứng chỉ số cùng các khóa công khai và khóa riêng liên quan. Nó cho phép hai bên chưa từng gặp nhau nhận diện nhau một cách an toàn và thiết lập một kênh riêng tư."
+    },
+    {
+     "i": 2,
+     "ja": "PKIは公開鍵暗号方式と同じではありません。公開鍵暗号方式はRSAやECCのような基盤となる数学とアルゴリズムであり、PKIは、本人性、信頼、侵害時の対応という運用上の問いに答える、より大きなエコシステムです。",
+     "vi": "PKI không giống mật mã khóa công khai. Mật mã khóa công khai là toán học và các thuật toán nền tảng như RSA và ECC, còn PKI là hệ sinh thái lớn hơn trả lời các câu hỏi vận hành về danh tính, sự tin cậy và ứng phó khi bị xâm phạm."
+    },
+    {
+     "i": 3,
+     "ja": "PKIの中心にあるのは公開鍵暗号の鍵ペアです：すべてのエンティティが、自由に共有される公開鍵と、厳重に保護された秘密鍵を所有します。PKIは、信頼できる第三者である認証局（CA）を使って、公開鍵とその真の所有者を結び付けるという信頼の問題を解決します。CAは発行するすべての公開鍵にデジタル署名します。",
+     "vi": "Cốt lõi của PKI là cặp khóa bất đối xứng: mỗi thực thể sở hữu một khóa công khai được chia sẻ tự do và một khóa riêng được bảo vệ cẩn thận. PKI giải quyết vấn đề tin cậy trong việc gắn khóa công khai với chủ sở hữu thật bằng một bên thứ ba đáng tin cậy là tổ chức cấp chứng chỉ (certificate authority, CA), tổ chức này ký số lên mọi khóa công khai mà nó cấp."
+    },
+    {
+     "i": 4,
+     "ja": "鍵のエスクロー（key escrow）とは、元の保有者がアクセスできなくなった場合にデータを復旧できるよう、暗号鍵のコピーを信頼できる第三者に保管しておく慣行で、事業継続と法的調査に不可欠です。",
+     "vi": "Ký quỹ khóa (key escrow) là việc lưu một bản sao khóa mã hóa với một bên thứ ba đáng tin cậy để có thể khôi phục dữ liệu nếu người giữ ban đầu mất quyền truy cập, rất cần thiết cho tính liên tục kinh doanh và điều tra pháp lý."
+    },
+    {
+     "i": 5,
+     "ja": "キーエスクロー自体が価値の高い標的になります。エスクローのデータベースが侵害されると、攻撃者は対象となるすべてのアカウントの鍵を入手できる可能性があるため、エスクローはHSM、複数人によるアクセス制御、詳細な監査で保護されます。",
+     "vi": "Bản thân key escrow trở thành mục tiêu giá trị cao; nếu cơ sở dữ liệu escrow bị xâm phạm, kẻ tấn công có thể lấy được khóa của mọi tài khoản được bao phủ, nên escrow được bảo vệ bằng HSM, kiểm soát truy cập nhiều người và kiểm toán chi tiết."
+    },
+    {
+     "i": 6,
+     "ja": "PKI全体としては、4つのセキュリティサービスを提供します：暗号化による機密性、ハッシュによる完全性、証明書の検証による認証、デジタル署名による否認防止です。",
+     "vi": "Nhìn tổng thể, PKI cung cấp bốn dịch vụ bảo mật: tính bí mật nhờ mã hóa, tính toàn vẹn nhờ băm, xác thực nhờ kiểm tra chứng chỉ, và chống chối bỏ nhờ chữ ký số."
+    },
+    {
+     "i": 7,
+     "ja": "実際のPKIは2つのカテゴリに分かれます：インターネットに公開されるサイト向けに、DigiCert、Sectigo、GlobalSign、Let's EncryptなどのパブリックなCAが運営するパブリックPKIと、企業が独自のルートCAと中間CAで社内運用するプライベートPKIです。",
+     "vi": "PKI trong thực tế chia thành hai loại: PKI công cộng do các CA công cộng như DigiCert, Sectigo, GlobalSign và Let's Encrypt vận hành cho các trang web hướng ra internet, và PKI riêng do doanh nghiệp tự vận hành nội bộ với CA gốc và CA trung gian của riêng mình."
+    },
+    {
+     "i": 9,
+     "ja": "PKI（人、ポリシー、ハードウェア、証明書からなるフレームワーク全体）と公開鍵暗号方式（数学とアルゴリズムのみ）を区別してください。試験ではこの違いがよく問われます。",
+     "vi": "Hãy phân biệt PKI (toàn bộ khung gồm con người, chính sách, phần cứng và chứng chỉ) với mật mã khóa công khai (chỉ là toán học/thuật toán). Đề thi thường kiểm tra sự khác biệt này."
+    },
+    {
+     "i": 10,
+     "ja": "キーエスクローは事業継続のために紛失した鍵の復旧を可能にしますが、厳重に保護しなければならない単一の価値の高い標的を生み出します。",
+     "vi": "Key escrow cho phép khôi phục khóa bị mất vì tính liên tục kinh doanh, nhưng tạo ra một mục tiêu giá trị cao duy nhất cần được bảo vệ nghiêm ngặt."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L087",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "認証局（CA）は、デジタル証明書を発行、管理、失効させる信頼できる第三者です。CAが証明書に署名するとき、公開鍵とその所有者であるエンティティの身元との結び付きを保証するため、CAを信頼する者は誰でも、そのCAが署名したあらゆる証明書を信頼できます。",
+     "vi": "Tổ chức cấp chứng chỉ (certificate authority, CA) là bên thứ ba đáng tin cậy cấp, quản lý và thu hồi chứng chỉ số. Khi CA ký một chứng chỉ, nó bảo chứng cho mối liên kết giữa khóa công khai và danh tính của thực thể sở hữu nó, nên bất kỳ ai tin tưởng CA đều có thể tin tưởng mọi chứng chỉ mà CA đó đã ký."
+    },
+    {
+     "i": 2,
+     "ja": "CAは証明書チェーン（certificate chain）と呼ばれる階層に編成されています。最上位にあるのは信頼の起点であるルートCAで、その証明書は自己署名されており、厳格な監査の後にMicrosoft、Apple、Google、Mozillaによってオペレーティングシステムやブラウザにプリインストールされます。",
+     "vi": "Các CA được tổ chức thành một cấu trúc phân cấp gọi là chuỗi chứng chỉ (certificate chain). Ở trên cùng là CA gốc (root CA), gốc của sự tin cậy, có chứng chỉ tự ký và được Microsoft, Apple, Google và Mozilla cài sẵn trong hệ điều hành và trình duyệt sau một cuộc kiểm toán nghiêm ngặt."
+    },
+    {
+     "i": 3,
+     "ja": "ルートの下には中間（下位）CAがあり、その証明書はルートによって署名され、サーバー、アカウント、デバイスにインストールされるエンドエンティティ証明書に署名します。ルートの秘密鍵は、強化されたエアギャップの施設内でオフラインに保管され、多くの場合は複数人の管理下にあるHSM内に置かれるため、侵害された中間CAはルートに触れることなく失効させることができます。",
+     "vi": "Bên dưới root là các CA trung gian (phụ), có chứng chỉ do root ký và chúng ký các chứng chỉ thực thể cuối được cài trên máy chủ, tài khoản và thiết bị. Khóa riêng của root được giữ ngoại tuyến trong một cơ sở được gia cố, cách ly vật lý (air-gapped), thường nằm trong HSM dưới sự kiểm soát của nhiều người, nên một CA trung gian bị xâm phạm có thể bị thu hồi mà không đụng đến root."
+    },
+    {
+     "i": 4,
+     "ja": "信頼の連鎖は、ブラウザがサーバー証明書とすべての中間証明書を受け取り、信頼されたルートに到達するまで各署名を検証しながら上へたどり、いずれかの署名が失敗した場合、または証明書が期限切れや失効している場合に接続を拒否することで機能します。",
+     "vi": "Chuỗi tin cậy hoạt động khi trình duyệt nhận chứng chỉ máy chủ cùng mọi chứng chỉ trung gian, đi ngược lên kiểm tra từng chữ ký cho đến khi tới một root đáng tin cậy, và từ chối kết nối nếu bất kỳ chữ ký nào thất bại hoặc bất kỳ chứng chỉ nào hết hạn hay bị thu hồi."
+    },
+    {
+     "i": 5,
+     "ja": "CAには2つのカテゴリがあります。",
+     "vi": "Có hai loại CA."
+    },
+    {
+     "i": 6,
+     "ja": "パブリックCA：DigiCert、Sectigo、GlobalSign、GoDaddy、および無料で自動化されたLet's Encrypt。ルートがプリインストールされているため自動的に信頼されます。外部向けサイトに使用されます。",
+     "vi": "CA công cộng: DigiCert, Sectigo, GlobalSign, GoDaddy và Let's Encrypt miễn phí, tự động; được tin cậy tự động vì root của chúng được cài sẵn; dùng cho các trang web hướng ra bên ngoài."
+    },
+    {
+     "i": 7,
+     "ja": "プライベート/社内CA：企業が運営する（例：Microsoft Active Directory証明書サービス）。社内サイト、スマートカード、コード署名、VPN、IoT向けで、プライベートルートはグループポリシーやMDMを通じて管理対象デバイスに配布されます。",
+     "vi": "CA riêng/nội bộ: do doanh nghiệp vận hành (ví dụ Microsoft Active Directory Certificate Services) cho các trang nội bộ, thẻ thông minh, ký mã, VPN và IoT, với root riêng được đẩy xuống các thiết bị được quản lý qua Group Policy hoặc MDM."
+    },
+    {
+     "i": 8,
+     "ja": "CAの侵害は壊滅的です。攻撃者があらゆるサイトに対して信頼される証明書を発行できるためです。2011年のDigiNotar侵害では、Google向けを含む500件を超える不正な証明書が発行され、DigiNotarは信頼ストアから削除され、数週間以内に破産しました。",
+     "vi": "Việc CA bị xâm phạm là thảm họa vì kẻ tấn công có thể cấp chứng chỉ đáng tin cậy cho bất kỳ trang web nào; vụ xâm phạm DigiNotar năm 2011 đã cấp hơn 500 chứng chỉ giả mạo, trong đó có một chứng chỉ cho Google, dẫn đến việc DigiNotar bị loại khỏi các kho tin cậy và phá sản trong vòng vài tuần."
+    },
+    {
+     "i": 9,
+     "ja": "証明書の透明性（Certificate Transparency）は、すべてのパブリックCAに対し、発行したすべての証明書を、公開された追記専用のログに記録することを求め、不正な証明書を発見できるようにします。最新のブラウザは、証明書を信頼する前にCTログへの記録の証拠を要求します。",
+     "vi": "Certificate Transparency yêu cầu mọi CA công cộng ghi lại mọi chứng chỉ mà nó cấp vào một nhật ký công khai, chỉ được thêm vào (append-only) để có thể phát hiện chứng chỉ giả; các trình duyệt hiện đại yêu cầu bằng chứng đã ghi vào nhật ký CT trước khi tin cậy một chứng chỉ."
+    },
+    {
+     "i": 11,
+     "ja": "ルートCAの自己署名証明書が信頼の起点であり、その秘密鍵はオフラインで保管されます。日常的な発行は中間CAが担当するため、ルートを失効させることなく侵害を封じ込められます。",
+     "vi": "Chứng chỉ tự ký của root CA là gốc của sự tin cậy và khóa riêng của nó được giữ ngoại tuyến; các CA trung gian xử lý việc cấp hằng ngày để một sự cố xâm phạm có thể được kiềm chế mà không phải thu hồi root."
+    },
+    {
+     "i": 12,
+     "ja": "プライベートCAの証明書は外部では信頼されず、グループポリシーやMDMを通じて管理対象デバイスに配布する必要があります。",
+     "vi": "Chứng chỉ của CA riêng không được tin cậy ở bên ngoài và phải được phân phối cho các thiết bị được quản lý qua Group Policy hoặc MDM."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L088",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "デジタル証明書は、公開鍵、鍵の所有者に関する身元情報、発行元CAのデジタル署名を含む電子文書です。公開鍵を身元に結び付け、その公開鍵が何であるか、そして所有者が本物であることを誰が保証するのかに答えます。",
+     "vi": "Chứng chỉ số là một tài liệu điện tử chứa khóa công khai, thông tin danh tính về chủ sở hữu khóa và chữ ký số của CA phát hành. Nó gắn khóa công khai với một danh tính, trả lời khóa công khai là gì và ai bảo chứng rằng chủ sở hữu là thật."
+    },
+    {
+     "i": 2,
+     "ja": "現代の証明書はITUが公開するX.509標準に従っており、バージョン（現代のものはバージョン3）、シリアル番号、署名アルゴリズム、発行者名、有効期間、サブジェクト名、サブジェクトの公開鍵、拡張を含むフィールドを定義し、構造全体がCAの秘密鍵で署名されます。",
+     "vi": "Chứng chỉ hiện đại tuân theo chuẩn X.509 do ITU công bố, định nghĩa các trường gồm phiên bản (phiên bản 3 là hiện đại), số sê-ri, thuật toán chữ ký, tên bên phát hành, thời hạn hiệu lực, tên chủ thể, khóa công khai của chủ thể và các phần mở rộng, với toàn bộ cấu trúc được ký bằng khóa riêng của CA."
+    },
+    {
+     "i": 3,
+     "ja": "Subject Alternative Name（SAN）：証明書が対象とする特定のホスト名を列挙します。",
+     "vi": "Subject Alternative Name (SAN): liệt kê các tên máy chủ cụ thể mà chứng chỉ bao phủ."
+    },
+    {
+     "i": 4,
+     "ja": "Key usage：鍵の許可された用途を定義します。",
+     "vi": "Key usage: định nghĩa các mục đích sử dụng khóa được phép."
+    },
+    {
+     "i": 5,
+     "ja": "CRLとOCSPの場所：失効状態を確認する場所です。",
+     "vi": "Vị trí CRL và OCSP: nơi kiểm tra trạng thái thu hồi."
+    },
+    {
+     "i": 6,
+     "ja": "認識しておくべき証明書の種類がいくつかあります。",
+     "vi": "Cần nhận biết một số loại chứng chỉ."
+    },
+    {
+     "i": 7,
+     "ja": "自己署名：サブジェクトと発行者が同一です。無料で、テスト、ラボ、プライベートルートCAに適していますが、ブラウザには信頼されません（ユーザーに警告が表示されます）。",
+     "vi": "Tự ký (Self-signed): chủ thể và bên phát hành là một; miễn phí và phù hợp cho kiểm thử, phòng lab hoặc CA gốc riêng, nhưng không được trình duyệt tin cậy (người dùng thấy cảnh báo)."
+    },
+    {
+     "i": 8,
+     "ja": "サードパーティ（CA署名/商用）：パブリックCAが発行し、自動的に信頼されます。ドメイン検証（DV）、組織検証（OV）、拡張検証（EV）のレベルがあります。",
+     "vi": "Bên thứ ba (do CA ký/thương mại): do CA công cộng cấp, được tin cậy tự động; có các mức Domain Validated (DV), Organization Validated (OV) và Extended Validation (EV)."
+    },
+    {
+     "i": 9,
+     "ja": "ワイルドカード：アスタリスク（例：*.diontraining.com）を使ってすべてのサブドメインを対象にします。便利ですが、鍵が侵害されるとすべてのサブドメインになりすまされます。",
+     "vi": "Wildcard: dùng dấu hoa thị (ví dụ *.diontraining.com) để bao phủ mọi tên miền con; tiện lợi nhưng nếu khóa bị xâm phạm thì có thể mạo danh mọi tên miền con."
+    },
+    {
+     "i": 10,
+     "ja": "SAN：関連のないドメインも含め、複数の特定のホスト名を1つの証明書に列挙します。",
+     "vi": "SAN: liệt kê nhiều tên máy chủ cụ thể, kể cả các tên miền không liên quan, trong một chứng chỉ."
+    },
+    {
+     "i": 11,
+     "ja": "コード署名：ソフトウェアに署名し、改ざんされていないことをユーザーが検証できるようにします。",
+     "vi": "Ký mã (Code signing): ký phần mềm để người dùng xác minh rằng nó không bị giả mạo."
+    },
+    {
+     "i": 12,
+     "ja": "クライアント：ユーザーをサーバーに対して認証します。サーバー：TLSハンドシェイク中にサーバーをクライアントに対して識別します。",
+     "vi": "Client: xác thực người dùng với máy chủ; Server: định danh máy chủ với client trong quá trình bắt tay TLS."
+    },
+    {
+     "i": 13,
+     "ja": "一般的な証明書ファイル形式には、.CER/.CRT（PEMエンコードされたbase64のX.509証明書）、.PFX/.P12（証明書と秘密鍵のPKCS#12バンドルで、多くの場合パスワードで暗号化）、.PEM（base64形式の1つ以上の証明書と鍵）があります。",
+     "vi": "Các định dạng tệp chứng chỉ phổ biến gồm .CER/.CRT (chứng chỉ X.509 base64 mã hóa PEM), .PFX/.P12 (gói PKCS#12 gồm chứng chỉ cộng khóa riêng, thường được mã hóa bằng mật khẩu) và .PEM (một hoặc nhiều chứng chỉ và khóa ở dạng base64)."
+    },
+    {
+     "i": 15,
+     "ja": "自己署名証明書はブラウザの警告を引き起こすため、公開サイトでは決して使用すべきではありません。サードパーティCAが署名した証明書は自動的に信頼されます。検証レベルはDV（最低）からEV（最も厳格）の順です。",
+     "vi": "Chứng chỉ tự ký gây ra cảnh báo của trình duyệt và không bao giờ nên dùng trên các trang công khai; chứng chỉ do CA bên thứ ba ký được tin cậy tự động. Các mức xác thực xếp từ DV (thấp nhất) đến EV (nghiêm ngặt nhất)."
+    },
+    {
+     "i": 16,
+     "ja": ".PFX/.P12ファイルには証明書だけでなく秘密鍵も含まれるため、機密性が高く、通常はパスワードで保護されます。ワイルドカード証明書はすべてのサブドメインを対象にしますが、リスクが1つの秘密鍵に集中します。",
+     "vi": "Tệp .PFX/.P12 chứa cả khóa riêng lẫn chứng chỉ nên rất nhạy cảm và thường được bảo vệ bằng mật khẩu. Chứng chỉ wildcard bao phủ mọi tên miền con nhưng tập trung rủi ro vào một khóa riêng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L089",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "すべての証明書は、要求、発行、配布と使用、検証、失効または期限切れという5つの主要な段階からなるライフサイクルをたどります。「接続はプライベートではありません」という警告のような、現実の証明書エラーの多くは、これらの段階のいずれかでの不具合から生じます。",
+     "vi": "Mọi chứng chỉ đều trải qua một vòng đời gồm năm giai đoạn chính: yêu cầu, cấp phát, phân phối và sử dụng, xác thực, và thu hồi hoặc hết hạn. Hầu hết lỗi chứng chỉ trong thực tế, như cảnh báo \"your connection is not private\", đều đến từ sự cố ở một trong các giai đoạn này."
+    },
+    {
+     "i": 2,
+     "ja": "ライフサイクルは証明書署名要求（CSR）から始まります。CSRは、要求者の公開鍵と、コモンネーム、組織、国などの身元情報を含む構造化ファイルです。対応する秘密鍵は同時に生成されますが、要求元のシステムから出ることはなく、CSRはその秘密鍵で署名されて所有を証明します。",
+     "vi": "Vòng đời bắt đầu bằng yêu cầu ký chứng chỉ (certificate signing request, CSR), một tệp có cấu trúc chứa khóa công khai của bên yêu cầu cùng thông tin danh tính như common name, tổ chức và quốc gia. Khóa riêng tương ứng được tạo cùng lúc nhưng không bao giờ rời khỏi hệ thống yêu cầu, và CSR được ký bằng khóa riêng đó để chứng minh quyền sở hữu."
+    },
+    {
+     "i": 3,
+     "ja": "CAは証明書の種類に応じて要求を検証します。ドメイン検証証明書はドメインの管理権の確認だけで済むことがあり（Let's EncryptはこれをACMEプロトコルで自動化しています）、拡張検証証明書は組織の法的な存在、住所、事業状況の確認を必要とし、時間もコストもかかります。",
+     "vi": "CA xác thực yêu cầu tùy theo loại chứng chỉ: chứng chỉ Domain Validated có thể chỉ cần xác nhận quyền kiểm soát tên miền (Let's Encrypt tự động hóa việc này bằng giao thức ACME), còn chứng chỉ Extended Validation yêu cầu xác minh sự tồn tại hợp pháp, địa chỉ và tình trạng hoạt động của tổ chức, mất nhiều thời gian và chi phí hơn."
+    },
+    {
+     "i": 4,
+     "ja": "検証後、CAは公開鍵と身元情報に有効期間、シリアル番号、拡張を追加し、全体を自身の秘密鍵で署名して、インストール用に返すことで証明書を発行します。使用中に最も重要なのは秘密鍵が保護され続けることで、そうでなければ証明書を失効させなければなりません。",
+     "vi": "Sau khi xác thực, CA cấp chứng chỉ bằng cách thêm thời hạn hiệu lực, số sê-ri và các phần mở rộng vào khóa công khai và danh tính, rồi ký toàn bộ bằng khóa riêng của chính nó và trả về để cài đặt. Trong quá trình sử dụng, điều quan trọng nhất là khóa riêng phải luôn được bảo vệ, nếu không chứng chỉ phải bị thu hồi."
+    },
+    {
+     "i": 5,
+     "ja": "依拠当事者は、発行元CAの公開鍵に対して署名を確認し、チェーンをたどって信頼されたルートに至り、有効期間を検証し、ホスト名がSANフィールドと一致することを確認し、失効状態を確認することで、証明書を検証します。",
+     "vi": "Các bên tin cậy (relying parties) xác thực chứng chỉ bằng cách kiểm tra chữ ký so với khóa công khai của CA phát hành, đi theo chuỗi đến một root đáng tin cậy, kiểm tra thời hạn hiệu lực, xác nhận tên máy chủ khớp với trường SAN và kiểm tra trạng thái thu hồi."
+    },
+    {
+     "i": 6,
+     "ja": "失効確認のメカニズムは2つあります。",
+     "vi": "Có hai cơ chế kiểm tra thu hồi."
+    },
+    {
+     "i": 7,
+     "ja": "CRL（証明書失効リスト）：CAが公開する、デジタル署名された、失効済みだがまだ期限切れでないシリアル番号のリストです。クライアントは定期的にダウンロードしますが、サイズが大きくなり、遅延が増え、新しい失効の反映が数時間遅れることがあります。",
+     "vi": "CRL (Certificate Revocation List): danh sách do CA công bố, có chữ ký số, gồm các số sê-ri đã bị thu hồi nhưng chưa hết hạn; client tải về định kỳ, nhưng danh sách phình to, tăng độ trễ và có thể chậm hàng giờ so với một vụ thu hồi mới."
+    },
+    {
+     "i": 8,
+     "ja": "OCSP（オンライン証明書状態プロトコル）：CAのレスポンダに対する小さなリアルタイムの問い合わせで、good、revoked、unknownのいずれかを返します。より高速で最新ですが、プライバシーの懸念があり、これはサーバーが新しい署名付き応答をハンドシェイクに添付するOCSPステープリングで対処されます。",
+     "vi": "OCSP (Online Certificate Status Protocol): một truy vấn thời gian thực nhỏ tới responder của CA, trả về good, revoked hoặc unknown; nhanh và cập nhật hơn nhưng gây lo ngại về quyền riêng tư, được giải quyết bằng OCSP Stapling, trong đó máy chủ đính kèm một phản hồi đã ký mới vào quá trình bắt tay."
+    },
+    {
+     "i": 9,
+     "ja": "証明書は最終的に期限切れになるか、早期に失効されます（鍵の侵害、誤発行、情報の変更、CAの削除などのため）。その後、新しいCSRでサイクルが再開します。ベストプラクティスは短い有効期間を推奨しています：パブリックTLS証明書は主要ブラウザによって398日が上限とされ、Let's Encryptの証明書は自動化を促し被害を限定するため、90日しかありません。",
+     "vi": "Chứng chỉ cuối cùng sẽ hết hạn hoặc bị thu hồi sớm (do lộ khóa, cấp sai, thay đổi thông tin hoặc CA bị loại), sau đó chu trình bắt đầu lại với một CSR mới. Thực hành tốt ưu tiên thời hạn ngắn: chứng chỉ TLS công cộng bị các trình duyệt lớn giới hạn tối đa 398 ngày và chứng chỉ Let's Encrypt chỉ kéo dài 90 ngày để buộc tự động hóa và hạn chế thiệt hại."
+    },
+    {
+     "i": 11,
+     "ja": "秘密鍵はCSRとともに生成され、CAに送信されることはありません。送信されるのは公開鍵と身元情報だけです。CSRに何が含まれるかという問題では、これを覚えておいてください。",
+     "vi": "Khóa riêng được tạo cùng với CSR và không bao giờ được gửi cho CA; chỉ khóa công khai và thông tin danh tính được gửi đi. Hãy nhớ điều này cho các câu hỏi về nội dung của một CSR."
+    },
+    {
+     "i": 12,
+     "ja": "CRLはダウンロード可能なリストです（遅く、反映が遅れることがあります）。OCSPはgood/revoked/unknownを返すリアルタイムの問い合わせです。OCSPステープリングは、遅延とプライバシーの懸念の両方を解決します。",
+     "vi": "CRL là danh sách có thể tải về (chậm hơn, có thể bị trễ); OCSP là truy vấn thời gian thực trả về good/revoked/unknown. OCSP Stapling khắc phục cả độ trễ lẫn lo ngại về quyền riêng tư."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L090",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "デジタル署名は、メッセージや文書について3つのことを証明する暗号メカニズムです：真正性（誰が作成したか）、完全性（改ざんされたかどうか）、否認防止（署名者が後から署名を否定できない）。手書きの署名に相当する、数学的により偽造しにくいものです。",
+     "vi": "Chữ ký số là một cơ chế mật mã chứng minh ba điều về một thông điệp hoặc tài liệu: tính xác thực (ai tạo ra nó), tính toàn vẹn (có bị sửa đổi hay không) và chống chối bỏ (người ký không thể sau này phủ nhận đã ký). Đây là tương đương của chữ ký tay nhưng khó giả mạo hơn về mặt toán học."
+    },
+    {
+     "i": 2,
+     "ja": "デジタル署名は、ハッシュアルゴリズムと公開鍵アルゴリズムという2つの基本要素を組み合わせます。送信者側では、メッセージをハッシュ化し（例：SHA-256）、そのダイジェストを送信者の秘密鍵で暗号化して署名を作成し、その署名を元のメッセージに添付します。",
+     "vi": "Chữ ký số kết hợp hai nguyên thủy: một thuật toán băm và một thuật toán bất đối xứng. Ở phía người gửi: băm thông điệp (ví dụ bằng SHA-256), mã hóa digest đó bằng khóa riêng của người gửi để tạo chữ ký, rồi đính kèm chữ ký vào thông điệp gốc."
+    },
+    {
+     "i": 3,
+     "ja": "受信者側では、受信したメッセージを同じアルゴリズムでハッシュ化し、署名を送信者の公開鍵で復号して元のダイジェストを取り出し、比較します。ハッシュが一致すれば、メッセージが改ざんされておらず、送信者から送られたものであり、否認できないことが証明されます。",
+     "vi": "Ở phía người nhận: băm thông điệp nhận được bằng cùng thuật toán, giải mã chữ ký bằng khóa công khai của người gửi để lấy lại digest gốc, rồi so sánh. Hash khớp chứng minh thông điệp không bị sửa đổi, đến từ người gửi và không thể chối bỏ."
+    },
+    {
+     "i": 4,
+     "ja": "デジタル署名は、メッセージ自体が暗号化されないため、機密性を提供しません。鍵の使い方は機密性のシナリオとは逆です：署名では送信者の秘密鍵でハッシュを暗号化するため、公開鍵を持つ誰もが検証できますが、機密性では受信者の公開鍵で暗号化します。",
+     "vi": "Chữ ký số không cung cấp tính bí mật vì bản thân thông điệp không được mã hóa. Các khóa được dùng ngược với tình huống bí mật: ký là mã hóa hash bằng khóa riêng của người gửi để bất kỳ ai có khóa công khai đều xác minh được, trong khi tính bí mật mã hóa bằng khóa công khai của người nhận."
+    },
+    {
+     "i": 5,
+     "ja": "デジタル署名にはPKIが必要です。受信者が、信頼されたCAによって署名された証明書から、送信者の公開鍵の信頼できるコピーを入手できるようにするためです。PKIがなければ、偽の公開鍵で署名を偽造される可能性があります。",
+     "vi": "Chữ ký số cần PKI để người nhận có thể lấy một bản sao đáng tin cậy của khóa công khai của người gửi từ chứng chỉ do một CA đáng tin cậy ký; không có PKI, chữ ký có thể bị giả mạo bằng một khóa công khai giả."
+    },
+    {
+     "i": 6,
+     "ja": "主なデジタル署名アルゴリズムを認識しておきましょう。",
+     "vi": "Hãy nhận biết các thuật toán chữ ký số chính."
+    },
+    {
+     "i": 7,
+     "ja": "RSA：世界で最も広く導入されている署名アルゴリズムです。",
+     "vi": "RSA: thuật toán ký được triển khai rộng rãi nhất trên toàn cầu."
+    },
+    {
+     "i": 8,
+     "ja": "DSA（Digital Signature Algorithm）：デジタル署名標準（DSS）に含まれる米国政府の標準です。",
+     "vi": "DSA (Digital Signature Algorithm): một chuẩn của chính phủ Hoa Kỳ nằm trong Digital Signature Standard (DSS)."
+    },
+    {
+     "i": 9,
+     "ja": "ECDSA：楕円曲線版で、モバイル、スマートカード、コード署名向けに、小さな鍵サイズで強力なセキュリティを提供します。",
+     "vi": "ECDSA: phiên bản đường cong elliptic, cho bảo mật mạnh với kích thước khóa nhỏ, dùng cho thiết bị di động, thẻ thông minh và ký mã."
+    },
+    {
+     "i": 10,
+     "ja": "EdDSA（Ed25519を含む）：より新しく、より高速で、より安全とも言える方式で、SSHやTLS 1.3で使われます。",
+     "vi": "EdDSA (gồm Ed25519): một lược đồ mới hơn, nhanh hơn và có thể cho là an toàn hơn, được dùng trong SSH và TLS 1.3."
+    },
+    {
+     "i": 11,
+     "ja": "デジタル署名は電子署名と同じではありません。電子署名は同意を示すあらゆる電子的な印（名前の入力、チェックボックス、タッチスクリーンへの手書き）であり、デジタル署名は数学的に検証可能な保証を提供する特定の暗号メカニズムです。",
+     "vi": "Chữ ký số không giống chữ ký điện tử. Chữ ký điện tử là bất kỳ dấu hiệu điện tử nào thể hiện sự đồng ý (gõ tên, ô đánh dấu, nét vẽ trên màn hình cảm ứng), còn chữ ký số là một cơ chế mật mã cụ thể cung cấp sự đảm bảo có thể xác minh bằng toán học."
+    },
+    {
+     "i": 13,
+     "ja": "送信者の秘密鍵で署名し、送信者の公開鍵で検証します。デジタル署名は完全性、真正性、否認防止を提供しますが、機密性は提供しません。",
+     "vi": "Ký bằng khóa riêng của người gửi, xác minh bằng khóa công khai của người gửi. Chữ ký số cung cấp tính toàn vẹn, tính xác thực và chống chối bỏ nhưng KHÔNG cung cấp tính bí mật."
+    },
+    {
+     "i": 14,
+     "ja": "デジタル署名（暗号的、ハッシュと公開鍵暗号の組み合わせ）と電子署名（同意を示すあらゆる電子的な印）を混同しないでください。",
+     "vi": "Đừng nhầm chữ ký số (mật mã, băm cộng bất đối xứng) với chữ ký điện tử (bất kỳ dấu hiệu điện tử nào thể hiện sự đồng ý)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L091",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "鍵管理は、暗号鍵のライフサイクル全体を通じて、鍵を生成、保管、配布、ローテーション、廃棄するために行うあらゆることを指す総称です。あらゆる暗号システムの強度は、アルゴリズムがどれほど強力であっても、最終的には鍵がどれだけうまく管理されるかに依存します。",
+     "vi": "Quản lý khóa (key management) là thuật ngữ bao trùm mọi việc làm để tạo, lưu trữ, phân phối, luân chuyển và loại bỏ khóa mật mã trong suốt vòng đời của chúng. Sức mạnh của mọi hệ thống mật mã cuối cùng phụ thuộc vào việc khóa được quản lý tốt đến đâu, bất kể thuật toán mạnh thế nào."
+    },
+    {
+     "i": 2,
+     "ja": "鍵長（キーサイズ）は鍵のビット数です。鍵が長いほど鍵空間が大きくなり、総当たり攻撃が難しくなります。1ビット増えるごとに鍵空間は2倍になるため、20ビット増やすと総当たりは約100万倍困難になります。",
+     "vi": "Độ dài khóa (key length, kích thước khóa) là số bit trong một khóa; khóa càng dài thì không gian khóa càng lớn và tấn công brute-force càng khó. Mỗi bit thêm vào làm gấp đôi không gian khóa, nên thêm hai mươi bit làm brute force khó hơn khoảng một triệu lần."
+    },
+    {
+     "i": 3,
+     "ja": "適切な鍵長はアルゴリズムの種類によって異なります。",
+     "vi": "Độ dài khóa phù hợp phụ thuộc vào loại thuật toán."
+    },
+    {
+     "i": 4,
+     "ja": "共通鍵（AES）：128ビットは一般用途で安全、256ビットは将来の脅威に対しても安全です。非推奨の56ビットDES鍵は数時間で総当たり可能です。",
+     "vi": "Đối xứng (AES): 128 bit an toàn cho dùng chung, 256 bit an toàn ngay cả trước các mối đe dọa trong tương lai; khóa DES 56 bit đã bị ngừng khuyến nghị có thể bị brute-force trong vài giờ."
+    },
+    {
+     "i": 5,
+     "ja": "公開鍵（RSA）：2048ビットが現代の最小値で、長期的なセキュリティには3072ビットと4096ビットが推奨されます。",
+     "vi": "Bất đối xứng (RSA): 2048 bit là mức tối thiểu hiện đại, với 3072 bit và 4096 bit được khuyến nghị cho bảo mật dài hạn."
+    },
+    {
+     "i": 6,
+     "ja": "ECC：より困難な数学の問題に依存しているため、256ビットの鍵はおよそ3072ビットのRSAのセキュリティに相当します。",
+     "vi": "ECC: khóa 256 bit xấp xỉ độ bảo mật của RSA 3072 bit vì nó dựa trên một bài toán khó hơn."
+    },
+    {
+     "i": 7,
+     "ja": "鍵長は量子コンピューティングに対する最初の防衛線です。Shorのアルゴリズムは、実用的などの鍵サイズのRSAやECCも破りうる一方、Groverのアルゴリズムは共通鍵の長さを実質的に半分にするだけなので、何十年も機密を保つ必要があるデータにはAES-128よりAES-256が推奨されます。",
+     "vi": "Độ dài khóa là tuyến phòng thủ đầu tiên trước điện toán lượng tử. Thuật toán Shor có thể phá RSA và ECC ở bất kỳ kích thước khóa thực tế nào, nhưng thuật toán Grover chỉ làm giảm hiệu quả một nửa độ dài của khóa đối xứng, nên AES-256 được khuyến nghị hơn AES-128 cho dữ liệu phải giữ bí mật hàng chục năm."
+    },
+    {
+     "i": 8,
+     "ja": "鍵交換は、通信の前に2者間で暗号鍵を安全に共有するもので、安全な通信路が存在する前に共通鍵が必要になるという、鶏と卵の問題を解決します。主な方法はDiffie-HellmanとRSA鍵交換の2つです。",
+     "vi": "Trao đổi khóa (key exchange) chia sẻ an toàn một khóa mật mã giữa hai bên trước khi giao tiếp, giải quyết bài toán con gà và quả trứng là cần một khóa đối xứng trước khi có kênh an toàn. Hai phương pháp chính là Diffie-Hellman và trao đổi khóa RSA."
+    },
+    {
+     "i": 9,
+     "ja": "Diffie-Hellmanは、鍵そのものを送信することなく、公開された通信路上で2者が共有秘密に合意できるようにするもので、離散対数問題によって保護されています。派生方式には、一時的なDHE、楕円曲線のECDH、一時的な楕円曲線のECDHEがあります。ECDHEは前方秘匿性を提供するため、現代のTLSにおけるゴールドスタンダードです。",
+     "vi": "Diffie-Hellman cho phép hai bên thống nhất một bí mật chung qua kênh công khai mà không cần truyền khóa, được bảo vệ bởi bài toán logarit rời rạc. Các biến thể gồm DHE tạm thời, ECDH đường cong elliptic và ECDHE đường cong elliptic tạm thời; ECDHE là tiêu chuẩn vàng hiện đại cho TLS vì nó cung cấp forward secrecy."
+    },
+    {
+     "i": 10,
+     "ja": "RSA鍵交換では、クライアントがランダムな共通鍵のセッション鍵を生成してサーバーの公開鍵で暗号化し、サーバーが自身の秘密鍵で復号します。単純ですが前方秘匿性がないため、サーバーの秘密鍵が後で盗まれると、記録された過去のすべてのセッションが復号されてしまいます。TLS 1.3は、これを廃止して一時的Diffie-Hellmanを採用しました。",
+     "vi": "Trong trao đổi khóa RSA, client tạo một khóa phiên đối xứng ngẫu nhiên, mã hóa nó bằng khóa công khai của máy chủ, và máy chủ giải mã bằng khóa riêng của mình. Cách này đơn giản nhưng thiếu forward secrecy, nên nếu khóa riêng của máy chủ bị đánh cắp sau này thì mọi phiên đã ghi lại trong quá khứ sẽ bị giải mã; TLS 1.3 đã bỏ nó để chuyển sang Diffie-Hellman tạm thời."
+    },
+    {
+     "i": 11,
+     "ja": "効果的な鍵管理には、強力な乱数源から鍵を生成し、TPMやHSMのような保護されたハードウェアに保管し、定期的に、および侵害が疑われる場合に直ちにローテーションし、廃棄時に安全に破棄することも必要です。",
+     "vi": "Quản lý khóa hiệu quả cũng đòi hỏi tạo khóa từ một nguồn ngẫu nhiên mạnh, lưu chúng trong phần cứng được bảo vệ như TPM hoặc HSM, luân chuyển chúng định kỳ và sau bất kỳ nghi ngờ bị xâm phạm nào, và hủy chúng an toàn khi ngừng sử dụng."
+    },
+    {
+     "i": 13,
+     "ja": "現代の最小鍵長：AES-256（少なくとも128）、RSA 2048ビット以上、ECC 256ビット。Groverのアルゴリズムが共通鍵の強度を半分にすることを覚えておいてください。そのため、長期的な機密性にはAES-256が好まれます。",
+     "vi": "Độ dài khóa tối thiểu hiện đại: AES-256 (hoặc ít nhất 128), RSA 2048 bit trở lên và ECC 256 bit. Hãy nhớ thuật toán Grover làm giảm một nửa độ mạnh khóa đối xứng, nên AES-256 được ưu tiên cho tính bí mật dài hạn."
+    },
+    {
+     "i": 14,
+     "ja": "TLS 1.3のような現代のTLSでは、前方秘匿性の保証があるため、一時的Diffie-Hellman（ECDHE）がほぼ常に正解です。",
+     "vi": "Với TLS hiện đại như TLS 1.3, Diffie-Hellman tạm thời (ECDHE) hầu như luôn là đáp án đúng nhờ bảo đảm forward secrecy của nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L092",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "トランスポート暗号化（通信の暗号化）は、インターネット、LAN、無線リンクを経由して転送中のデータを保護し、読み取り可能なパケットを、意図した受信者だけが開けられる封印された封筒に変えます。知っておくべき4つのプロトコルは、TLS、SSH、IPsec、S/MIMEです。",
+     "vi": "Mã hóa truyền tải (transport encryption, mã hóa giao tiếp) bảo vệ dữ liệu đang truyền qua internet, LAN hoặc liên kết không dây, biến các gói tin đọc được thành phong bì niêm phong mà chỉ người nhận dự kiến mới mở được. Bốn giao thức cần biết là TLS, SSH, IPsec và S/MIME."
+    },
+    {
+     "i": 2,
+     "ja": "TLS（Transport Layer Security）は最も広く使われているトランスポート暗号化プロトコルで、HTTPSのSであり、IMAPS、SMTPS、セキュアFTP、データベース接続も保護します。認証と鍵交換には公開鍵暗号を、大量データの暗号化には共通鍵暗号を組み合わせ、X.509証明書を拠り所とします。SSL 2.0/3.0とTLS 1.0/1.1は非推奨です（TLS 1.0/1.1は2021年にRFC 8996でend-of-lifeと宣言されました）。TLS 1.2は引き続きサポートされており、TLS 1.3が現代のデフォルトです。",
+     "vi": "TLS (Transport Layer Security) là giao thức mã hóa truyền tải được dùng rộng rãi nhất; nó là chữ S trong HTTPS và bao bọc IMAPS, SMTPS, FTP bảo mật và các kết nối cơ sở dữ liệu. Nó kết hợp mật mã bất đối xứng cho xác thực và trao đổi khóa với mật mã đối xứng cho mã hóa khối lượng lớn, dựa trên một chứng chỉ X.509. SSL 2.0/3.0 và TLS 1.0/1.1 đã bị ngừng khuyến nghị (TLS 1.0/1.1 bị tuyên bố end-of-life trong RFC 8996 năm 2021); TLS 1.2 vẫn được hỗ trợ và TLS 1.3 là mặc định hiện đại."
+    },
+    {
+     "i": 3,
+     "ja": "SSH（Secure Shell）は、リモートログイン、コマンド実行、ファイル転送のための暗号化された通信路を提供し、平文のTelnet、rlogin、rshに取って代わりました。サーバー認証には公開鍵暗号を使い、パスワード認証と鍵ベースのユーザー認証をサポートし、接続ごとに一時的Diffie-Hellmanを使います。SSHはTCPポート22で待ち受け、SFTPはその上でファイル転送をトンネリングします。Ed25519鍵が推奨される現代的な選択です。",
+     "vi": "SSH (Secure Shell) cung cấp một kênh mã hóa cho đăng nhập từ xa, thực thi lệnh và truyền tệp, thay thế Telnet, rlogin và rsh dạng văn bản thuần. Nó dùng mật mã khóa công khai để xác thực máy chủ, hỗ trợ xác thực người dùng bằng mật khẩu và bằng khóa, và dùng Diffie-Hellman tạm thời cho mỗi kết nối. SSH lắng nghe trên cổng TCP 22, và SFTP đường hầm hóa việc truyền tệp qua nó; khóa Ed25519 là lựa chọn hiện đại được khuyến nghị."
+    },
+    {
+     "i": 4,
+     "ja": "IPsec（Internet Protocol Security）はネットワーク層で動作し、アプリケーションに対して透過的にIPパケット全体を暗号化するため、拠点間VPNとリモートアクセスVPNの主力となっています。",
+     "vi": "IPsec (Internet Protocol Security) hoạt động ở tầng mạng, mã hóa toàn bộ gói IP một cách trong suốt với ứng dụng, khiến nó trở thành công cụ chủ lực của VPN site-to-site và VPN truy cập từ xa."
+    },
+    {
+     "i": 5,
+     "ja": "AH（Authentication Header）：完全性と認証を提供しますが、機密性は提供しません。",
+     "vi": "AH (Authentication Header): cung cấp tính toàn vẹn và xác thực nhưng không có tính bí mật."
+    },
+    {
+     "i": 6,
+     "ja": "ESP（Encapsulating Security Payload）：機密性、完全性、認証を提供します。",
+     "vi": "ESP (Encapsulating Security Payload): cung cấp tính bí mật, tính toàn vẹn và xác thực."
+    },
+    {
+     "i": 7,
+     "ja": "IKE（Internet Key Exchange）：鍵とセキュリティアソシエーションをネゴシエートします。",
+     "vi": "IKE (Internet Key Exchange): thương lượng khóa và các security association."
+    },
+    {
+     "i": 8,
+     "ja": "トランスポートモード：エンドツーエンドのホスト間通信のために、パケットのペイロードのみを暗号化します。",
+     "vi": "Transport mode: chỉ mã hóa phần payload của gói tin cho giao tiếp đầu cuối giữa các máy."
+    },
+    {
+     "i": 9,
+     "ja": "トンネルモード：元のパケット全体を新しいパケットの中に暗号化します。拠点間VPNで使用されます。",
+     "vi": "Tunnel mode: mã hóa toàn bộ gói tin gốc bên trong một gói tin mới, được dùng bởi VPN site-to-site."
+    },
+    {
+     "i": 10,
+     "ja": "S/MIME（Secure/Multipurpose Internet Mail Extensions）は、各ユーザーに発行されたX.509証明書を使って、エンドツーエンドのメール暗号化とデジタル署名を提供します。これにより、TLSでは残ってしまう、メッセージが保存時や各サーバー経由時に平文のままになるという隙間を埋めます。受信者の公開鍵で暗号化し、送信者の秘密鍵で署名します。",
+     "vi": "S/MIME (Secure/Multipurpose Internet Mail Extensions) cung cấp mã hóa email đầu cuối và chữ ký số bằng chứng chỉ X.509 cấp cho từng người dùng, lấp khoảng trống mà TLS để lại khi thông điệp nằm ở dạng văn bản thuần lúc lưu trữ và tại mỗi chặng máy chủ. Nó mã hóa bằng khóa công khai của người nhận và ký bằng khóa riêng của người gửi."
+    },
+    {
+     "i": 11,
+     "ja": "各プロトコルには典型的なポートの対応があります。",
+     "vi": "Mỗi giao thức có một cổng điển hình đi kèm."
+    },
+    {
+     "i": 12,
+     "ja": "HTTPS（TLS）：TCPポート443。",
+     "vi": "HTTPS (TLS): cổng TCP 443."
+    },
+    {
+     "i": 13,
+     "ja": "SSH：TCPポート22。",
+     "vi": "SSH: cổng TCP 22."
+    },
+    {
+     "i": 14,
+     "ja": "IPsec：ESPにはIPプロトコル50、AHにはIPプロトコル51、IKEにはUDPポート500。",
+     "vi": "IPsec: giao thức IP 50 cho ESP, giao thức IP 51 cho AH, và IKE trên cổng UDP 500."
+    },
+    {
+     "i": 15,
+     "ja": "S/MIME：独自のポートはなく、POP3S、IMAPS、SMTPSの内部で動作します。",
+     "vi": "S/MIME: không có cổng riêng; chạy bên trong POP3S, IMAPS hoặc SMTPS."
+    },
+    {
+     "i": 16,
+     "ja": "TLS 1.3は、RC4や3DESのような弱い暗号を廃止し、前方秘匿性のためにRSA鍵交換を取り除いて一時的Diffie-Hellmanに置き換え、ハンドシェイクを1往復に短縮しました。無料で自動化されたLet's Encrypt証明書が、HTTPSをほぼすべてのWebサイトに広げる後押しをしました。",
+     "vi": "TLS 1.3 đã loại bỏ các mã yếu như RC4 và 3DES, bỏ trao đổi khóa RSA để chuyển sang Diffie-Hellman tạm thời nhằm đạt forward secrecy, và rút gọn quá trình bắt tay xuống một vòng đi-về duy nhất. Chứng chỉ Let's Encrypt miễn phí, tự động đã giúp thúc đẩy HTTPS lên gần như mọi trang web."
+    },
+    {
+     "i": 18,
+     "ja": "ポートを暗記してください：HTTPS/TLS 443、SSH 22、IKE UDP 500、IPsec ESPプロトコル50、AHプロトコル51。ESPは機密性を提供し、AHは提供しないことに注意してください。",
+     "vi": "Hãy ghi nhớ các cổng: HTTPS/TLS 443, SSH 22, IKE UDP 500, IPsec ESP giao thức 50 và AH giao thức 51. Lưu ý ESP cung cấp tính bí mật còn AH thì không."
+    },
+    {
+     "i": 19,
+     "ja": "TLS 1.0と1.1は非推奨であり、TLS 1.3は一時的Diffie-Hellmanによる前方秘匿性を備えた現代の標準です。真のエンドツーエンドのメール暗号化を提供するのは、TLSではなくS/MIMEです。",
+     "vi": "TLS 1.0 và 1.1 đã bị ngừng khuyến nghị và TLS 1.3 là chuẩn hiện đại với forward secrecy nhờ Diffie-Hellman tạm thời. S/MIME, không phải TLS, mới cung cấp mã hóa email đầu cuối thực sự."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L093",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "暗号ツールは、周囲のオペレーティングシステムに鍵を露出させることなく、鍵を生成、保管、使用するために設計された専用のハードウェアとソフトウェアです。知っておくべき4つは、Trusted Platform Module、Hardware Security Module、Key Management Service、セキュアエンクレーブです。",
+     "vi": "Công cụ mật mã là phần cứng và phần mềm chuyên dụng được thiết kế để tạo, lưu trữ và sử dụng khóa mà không để lộ chúng cho hệ điều hành xung quanh. Bốn công cụ cần biết là Trusted Platform Module, Hardware Security Module, Key Management Service và secure enclave."
+    },
+    {
+     "i": 2,
+     "ja": "Trusted Platform Module（TPM）は、マザーボードにはんだ付けされた、独自のプロセッサと保護されたメモリを持つ小型の専用暗号チップです。BitLocker、UEFIセキュアブート、Windows Helloを支え、鍵は平文のままチップの外に出ることはありません。TPM 2.0が現代の標準で、Windows 11の必須要件です。",
+     "vi": "Trusted Platform Module (TPM) là một chip mật mã chuyên dụng nhỏ được hàn lên bo mạch chủ, có bộ xử lý và bộ nhớ được bảo vệ riêng. Nó hỗ trợ BitLocker, UEFI secure boot và Windows Hello; khóa không bao giờ rời chip ở dạng rõ. TPM 2.0 là chuẩn hiện đại và là yêu cầu bắt buộc của Windows 11."
+    },
+    {
+     "i": 3,
+     "ja": "Hardware Security Module（HSM）は、本質的にはTPMを企業向けに拡大したもので、耐タンパー性を持つアプライアンス（PCIカード、ネットワークアプライアンス、またはクラウドサービス）であり、鍵を自身の境界内で生成・保管します。HSMはFIPS 140-2またはFIPS 140-3に対して検証され、CAのルート鍵、PCI DSSの決済処理、コード署名鍵、クラウドのマスター鍵を保護します。",
+     "vi": "Hardware Security Module (HSM) về bản chất là TPM được mở rộng quy mô cho doanh nghiệp, một thiết bị chống can thiệp (tamper-resistant) (thẻ PCI, thiết bị mạng hoặc dịch vụ đám mây) tạo và lưu khóa bên trong ranh giới của chính nó. HSM được thẩm định theo FIPS 140-2 hoặc FIPS 140-3 và bảo vệ khóa gốc của CA, xử lý thanh toán PCI DSS, khóa ký mã và khóa chủ trên đám mây."
+    },
+    {
+     "i": 4,
+     "ja": "Key Management Service（KMS）は、鍵のライフサイクル全体（生成、保管、ローテーション、アクセス制御、監査、破棄）を管理する、集中型でクラウドベースであることが多いサービスで、通常はマスター鍵をHSMで裏付けます。例はAWS KMS、Azure Key Vault、Google Cloud KMSです。開発者は暗号化や復号をKMSに依頼し、マスター鍵がサービスから出ることはありません。",
+     "vi": "Key Management Service (KMS) là một dịch vụ tập trung, thường dựa trên đám mây, quản lý toàn bộ vòng đời khóa (tạo, lưu trữ, luân chuyển, kiểm soát truy cập, kiểm toán, hủy), thường dùng HSM để bảo chứng cho khóa chủ. Ví dụ là AWS KMS, Azure Key Vault và Google Cloud KMS; nhà phát triển yêu cầu nó mã hóa hoặc giải mã trong khi khóa chủ không bao giờ rời dịch vụ."
+    },
+    {
+     "i": 5,
+     "ja": "セキュアエンクレーブは、Apple Secure Enclave、Intel SGX、AMD SEV、ARM TrustZoneのように、メインのシステムオンチップに組み込まれた、分離されたコプロセッサまたは信頼された実行環境です。生体認証テンプレート、決済トークン、鍵などの情報をOSとは別に保管するため、OSが完全に侵害されても内容を読み取れません。",
+     "vi": "Secure enclave là một bộ đồng xử lý tách biệt hoặc môi trường thực thi đáng tin cậy được tích hợp trong system-on-chip chính, như Secure Enclave của Apple, Intel SGX, AMD SEV và ARM TrustZone. Nó lưu các vật liệu như mẫu sinh trắc học, token thanh toán và khóa tách biệt khỏi OS, nên ngay cả khi OS bị xâm phạm hoàn toàn cũng không đọc được nội dung của nó."
+    },
+    {
+     "i": 6,
+     "ja": "これら4つのツールは相互に排他的ではなく、多層防御のために重ねて使われることが多いです。例えば、TPMがノートPCのBitLocker鍵を保護し、クラウドデータはHSMにマスター鍵を置くKMSによって暗号化されます。",
+     "vi": "Bốn công cụ này không loại trừ lẫn nhau và thường được xếp lớp để phòng thủ nhiều tầng; ví dụ TPM bảo vệ khóa BitLocker của laptop trong khi dữ liệu đám mây được mã hóa bởi một KMS có khóa chủ nằm trong HSM."
+    },
+    {
+     "i": 7,
+     "ja": "関連する概念には、ハードウェア裏付けの鍵保管（使用時でも鍵が平文で保護されたハードウェアの外に出ない）、耐タンパー性（ハードウェアが侵入を検知して鍵をゼロ化する）、FIPS 140検証（政府、金融、医療でしばしば要求される独立した認証）があります。",
+     "vi": "Các khái niệm liên quan gồm lưu trữ khóa dựa trên phần cứng (khóa không bao giờ rời phần cứng được bảo vệ ở dạng rõ ngay cả khi đang dùng), khả năng chống can thiệp (phần cứng phát hiện xâm nhập và xóa trắng (zeroize) khóa của nó), và thẩm định FIPS 140 (chứng nhận độc lập thường được yêu cầu trong chính phủ, tài chính và y tế)."
+    },
+    {
+     "i": 9,
+     "ja": "TPMは、ローカルシステム向けにマザーボード上にある単一のチップです。HSMは、耐タンパー性を持つ企業規模のアプライアンス（FIPS 140検証済み）です。KMSは集中型のライフサイクルサービスで、通常はクラウドベースであり、HSMに裏付けられています。",
+     "vi": "TPM là một chip đơn trên bo mạch chủ cho hệ thống cục bộ; HSM là thiết bị chống can thiệp quy mô doanh nghiệp (được thẩm định FIPS 140). KMS là dịch vụ vòng đời tập trung, thường dựa trên đám mây và được HSM hậu thuẫn."
+    },
+    {
+     "i": 10,
+     "ja": "セキュアエンクレーブは、分離されたメモリ内で独自のファームウェアを実行するため、オペレーティングシステムが完全に侵害されても、鍵と機密性の高い処理を保護します。",
+     "vi": "Secure enclave bảo vệ khóa và các thao tác nhạy cảm ngay cả khi hệ điều hành bị xâm phạm hoàn toàn, vì nó chạy firmware riêng trong bộ nhớ tách biệt."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L094",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "難読化（obfuscation）は、分析を困難にするために、データの存在または意味のいずれかを隠す技術の総称です。暗号化が鍵なしではデータを判読不能にするのに対し、難読化は、多くの場合鍵をまったく使わずに、データを認識できなくする、または分析しにくくします。",
+     "vi": "Làm rối (obfuscation) là nhóm kỹ thuật che giấu sự tồn tại hoặc ý nghĩa của dữ liệu để gây khó khăn cho việc phân tích. Trong khi mã hóa khiến dữ liệu không đọc được nếu không có khóa, làm rối khiến dữ liệu không nhận ra được hoặc khó phân tích, thường là hoàn toàn không dùng khóa."
+    },
+    {
+     "i": 2,
+     "ja": "難読化は暗号化の代わりにはなりません。攻撃者を遅らせることはできますが、十分な時間をかけた執念深い敵対者は通常それを元に戻せるため、多層防御戦略の1つの層としてのみ扱うべきです。",
+     "vi": "Làm rối không thay thế được mã hóa. Nó có thể làm chậm kẻ tấn công, nhưng một đối thủ quyết tâm có đủ thời gian thường đảo ngược được, nên chỉ nên coi nó là một lớp trong chiến lược phòng thủ nhiều tầng."
+    },
+    {
+     "i": 3,
+     "ja": "知っておくべき主な難読化技術は、ステガノグラフィとコード難読化の2つです。",
+     "vi": "Hai kỹ thuật làm rối chính cần biết là steganography (giấu tin) và làm rối mã (code obfuscation)."
+    },
+    {
+     "i": 4,
+     "ja": "ステガノグラフィ（ギリシャ語で「覆われた文字」）は、秘密データを通常のキャリアファイルの中に隠し、隠されたデータの存在そのものを秘匿します。最も一般的な形は、各ピクセルの赤、緑、青の値の最下位ビットを上書きして画像にデータを隠す方法です。また、音声、フレームごとの動画、あるいは空白、大文字小文字、不可視のUnicode文字を使ったテキストにもデータを隠せます。",
+     "vi": "Steganography (tiếng Hy Lạp nghĩa là \"chữ viết được che phủ\") giấu dữ liệu bí mật bên trong một tệp mang (carrier) bình thường để chính sự tồn tại của dữ liệu ẩn bị che giấu. Dạng phổ biến nhất giấu dữ liệu trong hình ảnh bằng cách ghi đè bit có trọng số thấp nhất của các giá trị đỏ, xanh lá và xanh dương của mỗi điểm ảnh; nó cũng có thể giấu dữ liệu trong âm thanh, trong video theo từng khung hình, hoặc trong văn bản qua khoảng trắng, cách viết hoa hoặc các ký tự Unicode vô hình."
+    },
+    {
+     "i": 5,
+     "ja": "ステガノグラフィは、多層的な保護のために暗号化と組み合わされることがよくあります：秘密をまず暗号化してからキャリアに隠すため、隠されたデータが発見されても、鍵なしでは読み取れません。APT（高度で持続的な脅威）グループは、これを使ってデータを持ち出し、ソーシャルメディア上の画像の中にコマンド＆コントロール通信を隠してきました。",
+     "vi": "Steganography thường được kết hợp với mã hóa để bảo vệ nhiều lớp: bí mật được mã hóa trước rồi mới giấu trong tệp mang, nên ngay cả khi dữ liệu ẩn bị phát hiện cũng không đọc được nếu không có khóa. Các nhóm đe dọa dai dẳng nâng cao (APT) đã dùng nó để đánh cắp dữ liệu và che giấu lưu lượng command-and-control trong hình ảnh trên mạng xã hội."
+    },
+    {
+     "i": 6,
+     "ja": "コード難読化は、機能を保ったまま、リバースエンジニアリングに抵抗するために、ソースコードやコンパイル済みコードを意図的に変換します。",
+     "vi": "Làm rối mã (code obfuscation) cố ý biến đổi mã nguồn hoặc mã đã biên dịch để chống kỹ thuật đảo ngược (reverse engineering) trong khi vẫn giữ nguyên chức năng."
+    },
+    {
+     "i": 7,
+     "ja": "識別子のリネーム：意味のある名前を、a1やb2のような意味のない名前に置き換えます。",
+     "vi": "Đổi tên định danh: thay các tên có ý nghĩa bằng tên vô nghĩa như a1 và b2."
+    },
+    {
+     "i": 8,
+     "ja": "文字列の暗号化：APIキーなどの機密性の高い文字列を隠し、実行時にのみ復号します。",
+     "vi": "Mã hóa chuỗi: giấu các chuỗi nhạy cảm như khóa API, chỉ giải mã khi chạy."
+    },
+    {
+     "i": 9,
+     "ja": "制御フローの平坦化：コードを、追跡しにくい複雑なステートマシンに再構成します。",
+     "vi": "Làm phẳng luồng điều khiển: sắp xếp lại mã thành một máy trạng thái phức tạp khó theo dõi."
+    },
+    {
+     "i": 10,
+     "ja": "デッドコードの挿入：読み手を惑わせるために無用なコードを追加します。",
+     "vi": "Chèn mã chết: thêm mã vô dụng để đánh lạc hướng người đọc."
+    },
+    {
+     "i": 11,
+     "ja": "アンチデバッグ技術：デバッガを検出して、通常どおりに動作することを拒否します。",
+     "vi": "Kỹ thuật chống gỡ lỗi: phát hiện trình gỡ lỗi và từ chối hoạt động bình thường."
+    },
+    {
+     "i": 12,
+     "ja": "コード難読化には、正当な用途（知的財産の保護、ライセンスチェックの強化、アプリ改変の遅延）があり、ProGuard、R8、Dotfuscatorなどのツールが使われます。一方、マルウェア作者がパッカー、クリプター、自己書き換えコードを使って悪意のある動作をアンチウイルスやアナリストから隠すという、不正な用途もあります。",
+     "vi": "Làm rối mã có những mục đích hợp pháp (bảo vệ tài sản trí tuệ, tăng cường kiểm tra giấy phép, làm chậm việc sửa đổi ứng dụng) với các công cụ như ProGuard, R8 và Dotfuscator, và những mục đích bất hợp pháp khi tác giả mã độc giấu hành vi độc hại khỏi phần mềm diệt virus và các nhà phân tích bằng packer, crypter và mã tự sửa đổi."
+    },
+    {
+     "i": 14,
+     "ja": "難読化はデータやその意味を隠しますが、暗号化ではありません。隠されたデータは暗号化されたデータではないため、主要なセキュリティコントロールとして決して頼ってはいけません。",
+     "vi": "Làm rối che giấu dữ liệu hoặc ý nghĩa của nó nhưng không phải là mã hóa; dữ liệu bị giấu không phải là dữ liệu được mã hóa, nên đừng bao giờ dựa vào nó làm biện pháp kiểm soát bảo mật chính."
+    },
+    {
+     "i": 15,
+     "ja": "ステガノグラフィはキャリアファイルの中にデータの存在を隠します（一般に画像の最下位ビットの変更による）。コード難読化はリバースエンジニアリングに抵抗するためにコードの意味を隠します。",
+     "vi": "Steganography che giấu sự tồn tại của dữ liệu bên trong một tệp mang (thường qua việc thay đổi bit có trọng số thấp nhất trong hình ảnh); làm rối mã che giấu ý nghĩa của mã để chống đảo ngược."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L095",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

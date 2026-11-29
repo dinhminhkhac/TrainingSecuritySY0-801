@@ -1,0 +1,1015 @@
+{
+ "chapter": "ch02",
+ "lessons": [
+  {
+   "lesson_id": "L006",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティと使いやすさは常に緊張関係にあります。セキュリティを強化しすぎるとユーザーは回避策を探すようになり、緩めすぎると攻撃者の侵入を許してしまうため、セキュリティ業務は絶えずバランスを取る作業です。",
+     "vi": "Bảo mật và tính dễ sử dụng luôn có sự giằng co. Siết bảo mật quá mức sẽ đẩy người dùng đi tìm cách lách, còn nới lỏng quá mức thì để kẻ tấn công vào được, vì vậy công việc bảo mật là một việc cân bằng liên tục."
+    },
+    {
+     "i": 2,
+     "ja": "情報セキュリティとは、データや情報そのものを、不正アクセス、改ざん、開示、破壊から保護する取り組みです。対象はデータであり、データを保持するハードウェアではありません。",
+     "vi": "An toàn thông tin (information security) là việc bảo vệ chính dữ liệu và thông tin khỏi truy cập, sửa đổi, tiết lộ hoặc phá hủy trái phép. Nó nói về dữ liệu, không phải phần cứng chứa dữ liệu."
+    },
+    {
+     "i": 3,
+     "ja": "情報システムセキュリティとは、データを保存、処理、送信するシステム（サーバー、ノートPC、スマートフォン、ネットワーク機器、クラウドワークロードなど）を保護する取り組みです。",
+     "vi": "An ninh hệ thống thông tin (information systems security) là việc bảo vệ các hệ thống lưu trữ, xử lý và truyền dữ liệu, bao gồm máy chủ, laptop, điện thoại, thiết bị mạng và khối lượng công việc (workload) trên đám mây."
+    },
+    {
+     "i": 4,
+     "ja": "セクション2は目標1.1に対応しており、セキュリティの概念と対策（コントロール）を説明できることが求められます。このセクションは、コース内のこれ以降のすべてのトピックの土台となります。",
+     "vi": "Phần 2 tương ứng với mục tiêu 1.1, yêu cầu bạn giải thích được các khái niệm và biện pháp kiểm soát (control) bảo mật. Phần này xây dựng nền tảng mà mọi chủ đề sau đó trong khóa học đều dựa vào."
+    },
+    {
+     "i": 5,
+     "ja": "扱う中核的な構成要素は、脅威と脆弱性（両者が組み合わさってリスクになる）、CIAトライアド、否認防止、認証・認可・アカウンティングという3つのA、多層防御・最小権限・ゼロトラストというセキュリティモデル、そしてコントロールのカテゴリとタイプです。",
+     "vi": "Các thành phần cốt lõi được đề cập gồm: mối đe dọa và lỗ hổng (kết hợp lại thành rủi ro), bộ ba CIA, chống chối bỏ (non-repudiation), ba chữ A gồm xác thực (authentication), ủy quyền (authorization) và kiểm toán/ghi vết (accounting), các mô hình bảo mật gồm phòng thủ nhiều lớp (defense in depth), đặc quyền tối thiểu (least privilege) và Zero Trust, cùng với các loại và nhóm biện pháp kiểm soát."
+    },
+    {
+     "i": 6,
+     "ja": "CIAトライアドとは、機密性（confidentiality）、完全性（integrity）、可用性（availability）の頭文字です。",
+     "vi": "Bộ ba CIA là viết tắt của tính bảo mật (confidentiality), tính toàn vẹn (integrity) và tính sẵn sàng (availability)."
+    },
+    {
+     "i": 7,
+     "ja": "3つのAとは、認証（あなたが誰か）、認可（あなたが何をできるか）、アカウンティング（あなたが実際に何をしたか）です。",
+     "vi": "Ba chữ A là xác thực (authentication – bạn là ai), ủy quyền (authorization – bạn được làm gì) và kiểm toán/ghi vết (accounting – bạn thực sự đã làm gì)."
+    },
+    {
+     "i": 8,
+     "ja": "4つのコントロールカテゴリは、技術的または論理的、管理的または運用管理的（マネジメント）、物理的または環境的、そしてオペレーショナルです。",
+     "vi": "Bốn nhóm biện pháp kiểm soát là kỹ thuật hoặc logic, quản lý hoặc hành chính, vật lý hoặc môi trường, và vận hành."
+    },
+    {
+     "i": 9,
+     "ja": "7つのコントロールタイプは、予防的、抑止的、是正的、検知的、補完的、軽減的、指示的です。",
+     "vi": "Bảy loại biện pháp kiểm soát là phòng ngừa (preventive), răn đe (deterring), khắc phục (corrective), phát hiện (detective), bù đắp (compensating), giảm thiểu (mitigating) và chỉ đạo (directive)."
+    },
+    {
+     "i": 11,
+     "ja": "情報セキュリティと情報システムセキュリティの違いを正確に理解してください。データの保護に関する問題であれば情報セキュリティ、データを保持するデバイスやシステムの保護に関する問題であれば情報システムセキュリティです。",
+     "vi": "Hãy nắm chính xác sự khác biệt giữa an toàn thông tin và an ninh hệ thống thông tin. Nếu câu hỏi về việc bảo vệ dữ liệu thì đó là an toàn thông tin; nếu về việc bảo vệ thiết bị hoặc hệ thống chứa dữ liệu thì đó là an ninh hệ thống thông tin."
+    },
+    {
+     "i": 12,
+     "ja": "このセクションで紹介するリスト、特にCIAの3つの柱、3つのA、4つのコントロールカテゴリ、7つのコントロールタイプは、試験で直接問われるため暗記してください。",
+     "vi": "Hãy ghi nhớ các danh sách được giới thiệu trong phần này, đặc biệt là ba trụ cột của CIA, ba chữ A, bốn nhóm biện pháp kiểm soát và bảy loại biện pháp kiểm soát, vì kỳ thi kiểm tra trực tiếp những nội dung này."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L007",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威とは、システムに害を及ぼす可能性のあるあらゆるもの、あるいはあらゆる人です。それは可能性であって確実ではないため、実際に損害を与えなくても脅威となり得ます。",
+     "vi": "Mối đe dọa (threat) là bất kỳ thứ gì hoặc bất kỳ ai có khả năng gây hại cho một hệ thống. Đó là một khả năng chứ không phải điều chắc chắn, nên một thứ vẫn có thể là mối đe dọa dù chưa bao giờ gây thiệt hại."
+    },
+    {
+     "i": 2,
+     "ja": "意図的な脅威は故意によるもので、たとえばランサムウェア集団です。",
+     "vi": "Mối đe dọa có chủ đích là những mối đe dọa cố ý, chẳng hạn như một băng nhóm ransomware."
+    },
+    {
+     "i": 3,
+     "ja": "非意図的な脅威は偶発的なもので、たとえば竜巻や自然災害です。",
+     "vi": "Mối đe dọa không chủ đích là những mối đe dọa ngẫu nhiên, chẳng hạn như lốc xoáy hoặc thiên tai."
+    },
+    {
+     "i": 4,
+     "ja": "脆弱性とは、システム、プロセス、または人に存在する、脅威が悪用し得る弱点であり、たとえば弱いパスワード、パッチの未適用、施錠されていないドアなどです。脅威と異なり、脆弱性は通常、自分たちで修正または補完できる範囲にあります。",
+     "vi": "Lỗ hổng (vulnerability) là điểm yếu trong một hệ thống, quy trình hoặc con người mà mối đe dọa có thể khai thác, chẳng hạn như mật khẩu yếu, thiếu bản vá hoặc cửa không khóa. Khác với mối đe dọa, lỗ hổng thường nằm trong tầm kiểm soát của chúng ta để khắc phục hoặc bù đắp."
+    },
+    {
+     "i": 5,
+     "ja": "リスクは、脅威と脆弱性が重なる場所にのみ存在します。リスクとは、特定の脅威が特定の脆弱性を悪用する可能性を算定したものに、それが起きた場合の影響を組み合わせたものです。",
+     "vi": "Rủi ro chỉ tồn tại ở nơi mối đe dọa và lỗ hổng chồng lên nhau. Rủi ro là khả năng được tính toán rằng một mối đe dọa cụ thể sẽ khai thác một lỗ hổng cụ thể, kết hợp với tác động nếu điều đó xảy ra."
+    },
+    {
+     "i": 6,
+     "ja": "リスクは「リスク＝可能性×影響」という式で表されます。同じ脆弱性でも、どれだけ露出しているか、影響を受けるデータがどれだけ機微かによって、リスクは大きく異なり得ます。",
+     "vi": "Rủi ro được biểu diễn bằng công thức: Rủi ro bằng Khả năng xảy ra (Likelihood) nhân Tác động (Impact). Cùng một lỗ hổng có thể mang mức rủi ro rất khác nhau tùy thuộc vào mức độ phơi bày và độ nhạy cảm của dữ liệu bị ảnh hưởng."
+    },
+    {
+     "i": 7,
+     "ja": "対応する脆弱性のない脅威、あるいは標的とする脅威のない脆弱性は、リスクをほとんど生みません。リスクは両者の交点にのみ存在するからです。",
+     "vi": "Một mối đe dọa không có lỗ hổng tương ứng, hoặc một lỗ hổng không có mối đe dọa nhắm tới, tạo ra rất ít rủi ro, vì rủi ro chỉ nằm ở giao điểm của cả hai."
+    },
+    {
+     "i": 8,
+     "ja": "リスクへの対処には4つの基本的な選択肢があります。コントロールを追加して軽減する、保険やアウトソーシングで移転する、リスクのある活動を行わないことで回避する、対処コストが想定される損害を上回る場合に受容する、の4つです。",
+     "vi": "Có bốn lựa chọn cơ bản để xử lý rủi ro: giảm thiểu bằng cách bổ sung biện pháp kiểm soát, chuyển giao thông qua bảo hiểm hoặc thuê ngoài, tránh bằng cách không thực hiện hoạt động rủi ro, hoặc chấp nhận khi chi phí xử lý vượt quá thiệt hại tiềm tàng."
+    },
+    {
+     "i": 9,
+     "ja": "軽減（Mitigate）：コントロールを追加して、可能性または影響を低減する。",
+     "vi": "Giảm thiểu (Mitigate): bổ sung biện pháp kiểm soát để giảm khả năng xảy ra hoặc tác động."
+    },
+    {
+     "i": 10,
+     "ja": "移転（Transfer）：リスクを他の当事者に移す。通常はサイバー保険やアウトソーシングによる。",
+     "vi": "Chuyển giao (Transfer): chuyển rủi ro sang bên khác, thường thông qua bảo hiểm an ninh mạng hoặc thuê ngoài."
+    },
+    {
+     "i": 11,
+     "ja": "回避（Avoid）：リスクのある活動を完全にやめる。",
+     "vi": "Tránh (Avoid): ngừng hoàn toàn hoạt động có rủi ro."
+    },
+    {
+     "i": 12,
+     "ja": "受容（Accept）：是正にかかるコストが想定される損失を上回る場合に、リスクを引き受ける。",
+     "vi": "Chấp nhận (Accept): gánh chịu rủi ro khi chi phí khắc phục lớn hơn tổn thất tiềm tàng."
+    },
+    {
+     "i": 14,
+     "ja": "用語を混同しないでください。脆弱性は弱点であり、脅威はその弱点を悪用し得るものであり、リスクはその悪用がどれだけ起こりやすいか、そしてどれだけ深刻かを組み合わせたものです。",
+     "vi": "Đừng nhầm lẫn các thuật ngữ. Lỗ hổng là điểm yếu, mối đe dọa là thứ có thể khai thác điểm yếu đó, còn rủi ro là sự kết hợp giữa khả năng khai thác xảy ra và mức độ nghiêm trọng của nó."
+    },
+    {
+     "i": 15,
+     "ja": "「リスク＝可能性×影響」を暗記し、4つのリスク対応が軽減、移転、回避、受容であることを覚えてください。",
+     "vi": "Hãy ghi nhớ Rủi ro bằng Khả năng xảy ra nhân Tác động, và nhớ rằng bốn cách ứng phó rủi ro là giảm thiểu, chuyển giao, tránh và chấp nhận."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L008",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "機密性とは、情報を不正なアクセスや開示から保護することです。データを見ることが認められた人、システム、プロセスだけが実際にそれを見られるようにしつつ、適切な人々がデータを扱えるようにすることを意味します。",
+     "vi": "Tính bảo mật (confidentiality) là việc bảo vệ thông tin khỏi truy cập hoặc tiết lộ trái phép. Nó có nghĩa là chỉ những người, hệ thống hoặc tiến trình được phép xem dữ liệu mới thực sự xem được, đồng thời vẫn cho phép đúng người làm việc với dữ liệu đó."
+    },
+    {
+     "i": 2,
+     "ja": "機密性が重要である主な理由は3つあります。個人のプライバシーの保護、事業上の競争優位性の維持、そして法令・規制の遵守です。",
+     "vi": "Tính bảo mật quan trọng vì ba lý do chính: bảo vệ quyền riêng tư cá nhân, duy trì lợi thế cạnh tranh trong kinh doanh và tuân thủ luật pháp, quy định."
+    },
+    {
+     "i": 3,
+     "ja": "個人のプライバシー：個人は、医療、金融、個人に関する記録が非公開に保たれることを期待しています。",
+     "vi": "Quyền riêng tư cá nhân: mọi người mong đợi hồ sơ y tế, tài chính và hồ sơ cá nhân được giữ kín."
+    },
+    {
+     "i": 4,
+     "ja": "事業上の優位性：設計、顧客リスト、価格設定などの独自データは秘密に保たれなければなりません。",
+     "vi": "Lợi thế kinh doanh: dữ liệu độc quyền như thiết kế, danh sách khách hàng và giá cả phải được giữ bí mật."
+    },
+    {
+     "i": 5,
+     "ja": "規制遵守：HIPAA、PCI DSS、GDPRなどの法令は、特定の種類のデータの保護を義務付けています。",
+     "vi": "Tuân thủ quy định: các luật như HIPAA, PCI DSS và GDPR bắt buộc phải bảo vệ những loại dữ liệu cụ thể."
+    },
+    {
+     "i": 6,
+     "ja": "暗号化は、数学的なアルゴリズムと鍵を用いて、読める平文を読めない暗号文に変換します。そのため、傍受されたデータも正しい鍵がなければ役に立ちません。暗号化は機密性にとって最も重要な唯一の手段であり、保存時と転送時の両方のデータを保護します。",
+     "vi": "Mã hóa biến bản rõ (plaintext) đọc được thành bản mã (ciphertext) không đọc được bằng một thuật toán toán học và một khóa, nên dữ liệu bị chặn bắt sẽ vô dụng nếu không có khóa đúng. Đây là công cụ quan trọng nhất đối với tính bảo mật và bảo vệ dữ liệu cả khi lưu trữ (at rest) lẫn khi truyền (in transit)."
+    },
+    {
+     "i": 7,
+     "ja": "機密性は、暗号化、アクセス制御、データマスキング、物理的セキュリティ、教育と啓発という5つの一般的な方法で実現されます。",
+     "vi": "Tính bảo mật đạt được bằng năm phương pháp phổ biến: mã hóa, kiểm soát truy cập, che giấu dữ liệu (data masking), bảo mật vật lý, và đào tạo cùng nâng cao nhận thức."
+    },
+    {
+     "i": 8,
+     "ja": "暗号化：平文を、読むために鍵が必要な暗号文に変換する。",
+     "vi": "Mã hóa: chuyển bản rõ thành bản mã, cần có khóa mới đọc được."
+    },
+    {
+     "i": 9,
+     "ja": "アクセス制御：誰が何を見られるかを決定する規則と仕組み（ユーザー名、パスワード、MFA、権限リストなど）。",
+     "vi": "Kiểm soát truy cập: các quy tắc và cơ chế (tên người dùng, mật khẩu, MFA, danh sách quyền) quyết định ai được xem gì."
+    },
+    {
+     "i": 10,
+     "ja": "データマスキング：機微なデータを、何も明かさない同じ形式の文字に置き換える。たとえばパスワードの黒丸表示や、x と下4桁で表示されるカード番号など。",
+     "vi": "Che giấu dữ liệu (data masking): thay dữ liệu nhạy cảm bằng các ký tự cùng định dạng không để lộ thông tin, như dấu chấm thay cho mật khẩu hoặc số thẻ hiển thị bằng chữ x kèm bốn chữ số cuối."
+    },
+    {
+     "i": 11,
+     "ja": "物理的セキュリティ：データを保持する物を保護する、錠、バッジリーダー、施錠されたキャビネット、プライバシースクリーン。",
+     "vi": "Bảo mật vật lý: ổ khóa, đầu đọc thẻ, tủ khóa và màn hình chống nhìn trộm để bảo vệ các vật chứa dữ liệu."
+    },
+    {
+     "i": 12,
+     "ja": "教育と啓発：人的な層を守る、セキュリティ意識向上トレーニングとフィッシングシミュレーション。",
+     "vi": "Đào tạo và nâng cao nhận thức: đào tạo nhận thức bảo mật và mô phỏng phishing để bảo vệ lớp con người."
+    },
+    {
+     "i": 14,
+     "ja": "試験で機密性が出てきたら、まず暗号化を思い浮かべてください。データを秘密に保つ最も重要な手段だからです。",
+     "vi": "Khi gặp tính bảo mật trong kỳ thi, hãy nghĩ đến mã hóa đầu tiên, vì đó là công cụ quan trọng nhất để giữ bí mật dữ liệu."
+    },
+    {
+     "i": 15,
+     "ja": "実際の保護策を正しい方法に対応付けられるようにしてください。パスワードの黒丸表示やマスクされたカード番号はデータマスキングであり、ノートPCのプライバシースクリーンや施錠されたサーバールームは物理的セキュリティです。",
+     "vi": "Hãy biết ghép các biện pháp bảo vệ thực tế với đúng phương pháp. Dấu chấm thay mật khẩu và số thẻ bị che là data masking, còn màn hình chống nhìn trộm của laptop hay phòng máy chủ có khóa là bảo mật vật lý."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L009",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "完全性とは、データが、変更する権限のない者によって改変、改ざん、破壊されていないことを意味します。データに完全性があれば、それが作成時、または最後に正当に変更された時のままであると信頼できます。",
+     "vi": "Tính toàn vẹn (integrity) nghĩa là dữ liệu không bị thay đổi, can thiệp hay phá hủy bởi bất kỳ ai không được phép thay đổi. Khi dữ liệu có tính toàn vẹn, bạn có thể tin rằng nó đúng như lúc được tạo ra hoặc lúc được sửa đổi hợp lệ gần nhất."
+    },
+    {
+     "i": 2,
+     "ja": "完全性の意味での正確性とは、元の形から変わっていないことであり、事実として真実であることではありません。虚偽の記述を含むファイルでも、誰も改ざんしていなければ完全性は保たれています。不正な変更はデータ破損であり、完全性の喪失です。",
+     "vi": "Theo nghĩa toàn vẹn, tính chính xác nghĩa là không thay đổi so với dạng ban đầu, chứ không phải đúng về mặt sự thật. Một tệp chứa phát biểu sai vẫn có tính toàn vẹn miễn là không ai can thiệp vào nó; thay đổi trái phép là làm hỏng dữ liệu và là mất tính toàn vẹn."
+    },
+    {
+     "i": 3,
+     "ja": "完全性が重要である主な理由は3つあります。データの正確性の確保、信頼の維持、そしてシステムの正常な稼働の維持です。",
+     "vi": "Tính toàn vẹn quan trọng vì ba lý do chính: đảm bảo độ chính xác của dữ liệu, duy trì niềm tin và giữ cho hệ thống hoạt động đúng."
+    },
+    {
+     "i": 4,
+     "ja": "データの正確性：データは元の形から変わらないままでなければならない。",
+     "vi": "Độ chính xác của dữ liệu: dữ liệu phải giữ nguyên so với dạng ban đầu."
+    },
+    {
+     "i": 5,
+     "ja": "信頼：表示される数値を信頼できなければ、ユーザーはそのシステムを一切信頼しなくなる。",
+     "vi": "Niềm tin: người dùng sẽ hoàn toàn mất tin vào một hệ thống nếu không thể tin vào các con số mà nó hiển thị."
+    },
+    {
+     "i": 6,
+     "ja": "システムの運用性：自動化されたシステムはデータに基づいて重要な判断を下すため、改ざんは壊滅的な結果を招き得る。",
+     "vi": "Khả năng vận hành của hệ thống: các hệ thống tự động đưa ra quyết định quan trọng dựa trên dữ liệu, nên việc can thiệp có thể gây hậu quả thảm khốc."
+    },
+    {
+     "i": 7,
+     "ja": "完全性は、ハッシュ化、デジタル署名、チェックサム、アクセス制御、定期的な監査という5つの主要な方法で維持されます。",
+     "vi": "Tính toàn vẹn được duy trì bằng năm phương pháp chính: băm (hashing), chữ ký số, checksum, kiểm soát truy cập và kiểm toán định kỳ."
+    },
+    {
+     "i": 8,
+     "ja": "ハッシュ化：一方向関数が固定長の値を生成する。データが少しでも変わるとハッシュは大きく変わる（SHA-256など）。",
+     "vi": "Băm (hashing): một hàm một chiều tạo ra giá trị có độ dài cố định; bất kỳ thay đổi nào của dữ liệu cũng làm giá trị băm thay đổi hoàn toàn, như với SHA-256."
+    },
+    {
+     "i": 9,
+     "ja": "デジタル署名：ハッシュ化と非対称暗号を組み合わせ、完全性と出所の証明（否認防止）の両方を提供する。",
+     "vi": "Chữ ký số: kết hợp băm với mã hóa bất đối xứng, cung cấp cả tính toàn vẹn lẫn bằng chứng về nguồn gốc (chống chối bỏ)."
+    },
+    {
+     "i": 10,
+     "ja": "チェックサム：より単純なアルゴリズムでより小さな値を生成する。偶発的な破損の検出には適しているが、執拗な攻撃者に対しては十分に強力ではない。",
+     "vi": "Checksum: một thuật toán đơn giản hơn tạo ra giá trị nhỏ hơn, phù hợp để phát hiện hỏng dữ liệu ngẫu nhiên nhưng không đủ mạnh trước kẻ tấn công quyết tâm."
+    },
+    {
+     "i": 11,
+     "ja": "アクセス制御：権限、ロールベースのアクセス、最小権限を用いて、データを変更できる者を制限する。",
+     "vi": "Kiểm soát truy cập: giới hạn ai được thay đổi dữ liệu bằng quyền hạn, truy cập dựa trên vai trò và đặc quyền tối thiểu."
+    },
+    {
+     "i": 12,
+     "ja": "定期的な監査：ログ、構成変更、アクセス記録を確認し、不正な変更を事後に検出する。",
+     "vi": "Kiểm toán định kỳ: xem xét nhật ký, các thay đổi cấu hình và hồ sơ truy cập để phát hiện các sửa đổi trái phép sau khi sự việc xảy ra."
+    },
+    {
+     "i": 13,
+     "ja": "デジタル署名は、メッセージをハッシュ化し、そのハッシュを送信者の秘密鍵で暗号化することで作成されます。受信者は送信者の公開鍵でそれを復号してハッシュを比較し、メッセージが変更されていないことと、秘密鍵の保有者から送られたことの両方を証明します。",
+     "vi": "Chữ ký số được tạo bằng cách băm một thông điệp rồi mã hóa giá trị băm đó bằng khóa riêng của người gửi. Người nhận giải mã bằng khóa công khai của người gửi và so sánh các giá trị băm, qua đó chứng minh cả việc thông điệp không bị thay đổi lẫn việc nó đến từ người nắm giữ khóa riêng."
+    },
+    {
+     "i": 15,
+     "ja": "試験で完全性が出てきたら、すぐにハッシュ化を思い浮かべてください。完全性の検証に使われる第一の手段です。",
+     "vi": "Khi gặp tính toàn vẹn trong kỳ thi, hãy nghĩ ngay đến băm (hashing), công cụ số một dùng để xác minh tính toàn vẹn."
+    },
+    {
+     "i": 16,
+     "ja": "ハッシュとチェックサムを区別してください。セキュリティ用途ではハッシュが望ましく、チェックサムはより単純なアルゴリズムを使い、偶発的な破損しか検出できません。",
+     "vi": "Hãy phân biệt băm (hash) với checksum. Băm được ưu tiên cho mục đích bảo mật, còn checksum dùng thuật toán đơn giản hơn và chỉ phát hiện được hỏng dữ liệu ngẫu nhiên."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L010",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "可用性とは、承認されたユーザーが必要とするときに、データ、デバイス、ネットワーク、リソースが稼働し、アクセス可能で、正しく機能していることを意味します。機密性が保たれ正確なデータでも、必要なときにユーザーが到達できなければ、それはセキュリティの失敗です。",
+     "vi": "Tính sẵn sàng (availability) nghĩa là dữ liệu, thiết bị, mạng và tài nguyên đang hoạt động, truy cập được và vận hành đúng khi người dùng được ủy quyền cần đến. Dữ liệu bảo mật và chính xác mà người dùng không thể truy cập khi cần vẫn là một thất bại về bảo mật."
+    },
+    {
+     "i": 2,
+     "ja": "可用性はしばしば「ナイン」で測定されます。スリーナイン（99.9パーセント）は年間約8.76時間のダウンタイム、フォーナイン（99.99パーセント）は年間約52.6分、ファイブナイン（99.999パーセント）は年間わずか約5.26分で、最高水準とされています。",
+     "vi": "Tính sẵn sàng thường được đo bằng số chín. Ba số chín (99.9 phần trăm) cho phép khoảng 8.76 giờ ngừng hoạt động mỗi năm, bốn số chín (99.99 phần trăm) cho phép khoảng 52.6 phút mỗi năm, và năm số chín (99.999 phần trăm) là tiêu chuẩn vàng với chỉ khoảng 5.26 phút mỗi năm."
+    },
+    {
+     "i": 3,
+     "ja": "スリーナイン、99.9パーセント：年間のダウンタイムは約8.76時間。",
+     "vi": "Ba số chín, 99.9 phần trăm: khoảng 8.76 giờ ngừng hoạt động mỗi năm."
+    },
+    {
+     "i": 4,
+     "ja": "フォーナイン、99.99パーセント：年間のダウンタイムは約52.6分。",
+     "vi": "Bốn số chín, 99.99 phần trăm: khoảng 52.6 phút ngừng hoạt động mỗi năm."
+    },
+    {
+     "i": 5,
+     "ja": "ファイブナイン、99.999パーセント：年間のダウンタイムは約5.26分。",
+     "vi": "Năm số chín, 99.999 phần trăm: khoảng 5.26 phút ngừng hoạt động mỗi năm."
+    },
+    {
+     "i": 6,
+     "ja": "高可用性が重要である主な理由は3つあります。事業継続性の確保、顧客の信頼の維持、そして組織の評判の保護です。",
+     "vi": "Tính sẵn sàng cao quan trọng vì ba lý do chính: đảm bảo tính liên tục của hoạt động kinh doanh, duy trì niềm tin của khách hàng và bảo vệ danh tiếng của tổ chức."
+    },
+    {
+     "i": 7,
+     "ja": "冗長性、つまり主系が故障したときに引き継ぐ準備のできた重複コンポーネントは、可用性を実現するための最も重要な唯一の戦略です。システムに組み込むべき主要な種類は4つあり、サーバー、データ、ネットワーク、電源の冗長性です。",
+     "vi": "Dự phòng (redundancy), tức các thành phần nhân bản sẵn sàng tiếp quản khi thành phần chính hỏng, là chiến lược quan trọng nhất để đạt được tính sẵn sàng. Có bốn loại chính cần thiết kế vào hệ thống: dự phòng máy chủ, dữ liệu, mạng và nguồn điện."
+    },
+    {
+     "i": 8,
+     "ja": "サーバーの冗長性：ロードバランサーの背後に複数のサーバーを置き、フェイルオーバーにより1台が故障しても別のサーバーが引き継ぐ。",
+     "vi": "Dự phòng máy chủ: nhiều máy chủ đặt sau bộ cân bằng tải (load balancer) với cơ chế chuyển đổi dự phòng (failover) để máy khác tiếp quản nếu một máy hỏng."
+    },
+    {
+     "i": 9,
+     "ja": "データの冗長性：RAID、レプリケーションされたデータベース、バックアップを使ってデータのコピーを複数の場所に保持する。バックアップは、2種類の媒体に3つのコピーを持ち、1つはオフサイトに置く3-2-1ルールに従う。",
+     "vi": "Dự phòng dữ liệu: lưu bản sao dữ liệu ở nhiều nơi bằng RAID, cơ sở dữ liệu sao chép và sao lưu, theo quy tắc sao lưu 3-2-1: ba bản sao trên hai loại phương tiện, trong đó một bản đặt ngoài địa điểm chính."
+    },
+    {
+     "i": 10,
+     "ja": "ネットワークの冗長性：複数のデータ経路を用意し、主回線が故障した場合にトラフィックが副回線へ迂回する。",
+     "vi": "Dự phòng mạng: nhiều đường truyền dữ liệu để lưu lượng được định tuyến lại qua đường phụ nếu đường chính hỏng."
+    },
+    {
+     "i": 11,
+     "ja": "電源の冗長性：UPS装置や発電機などのバックアップ電源。データセンターは少なくともN+1の冗長性を備える。",
+     "vi": "Dự phòng nguồn điện: nguồn điện dự phòng như bộ lưu điện UPS và máy phát điện, trong đó trung tâm dữ liệu có ít nhất mức dự phòng N+1."
+    },
+    {
+     "i": 12,
+     "ja": "可用性を支える関連する概念が2つあります。フォールトトレランスは、コンポーネントが故障しても、多くは処理能力を落としながら稼働を続けるシステムの能力です。レジリエンスは、ハードウェア障害、サイバー攻撃、自然災害などの混乱から迅速に回復する、より広い能力です。",
+     "vi": "Có hai khái niệm liên quan hỗ trợ tính sẵn sàng. Khả năng chịu lỗi (fault tolerance) là khả năng của hệ thống tiếp tục hoạt động, thường với công suất giảm, ngay cả khi các thành phần hỏng. Khả năng phục hồi (resilience) là khả năng rộng hơn để phục hồi nhanh sau gián đoạn như hỏng phần cứng, tấn công mạng hoặc thiên tai."
+    },
+    {
+     "i": 13,
+     "ja": "フォールトトレランス：コンポーネントが故障しても、性能低下の可能性はあるが稼働を継続すること。",
+     "vi": "Khả năng chịu lỗi: tiếp tục hoạt động, có thể ở mức suy giảm, bất chấp việc thành phần bị hỏng."
+    },
+    {
+     "i": 14,
+     "ja": "レジリエンス：あらゆる種類の混乱からの迅速な回復。",
+     "vi": "Khả năng phục hồi: phục hồi nhanh sau mọi loại gián đoạn."
+    },
+    {
+     "i": 16,
+     "ja": "試験で可用性が出てきたら、すぐに冗長性を思い浮かべてください。可用性を実現する主要な手段です。",
+     "vi": "Khi gặp tính sẵn sàng trong kỳ thi, hãy nghĩ ngay đến dự phòng (redundancy), công cụ chính để đạt được nó."
+    },
+    {
+     "i": 17,
+     "ja": "ナインとそれぞれのダウンタイムの数値を覚え、フォールトトレランス（障害中も稼働し続ける）とレジリエンス（混乱後に迅速に回復する）を区別してください。",
+     "vi": "Hãy nắm các số chín và thời gian ngừng hoạt động tương ứng, đồng thời phân biệt khả năng chịu lỗi (vẫn hoạt động trong khi có lỗi) với khả năng phục hồi (phục hồi nhanh sau gián đoạn)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L011",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "否認防止とは、特定の人物またはシステムが特定の行為を行ったことを示す、否定できない検証可能な証拠を持つことを意味します。証拠が確定しているため、ユーザーは後になって、通信への関与や取引の完了を否定できません。",
+     "vi": "Chống chối bỏ (non-repudiation) nghĩa là có bằng chứng không thể phủ nhận, có thể kiểm chứng rằng một người hoặc hệ thống cụ thể đã thực hiện một hành động cụ thể. Nó đảm bảo người dùng không thể về sau chối việc đã tham gia một cuộc giao tiếp hoặc hoàn tất một giao dịch vì bằng chứng đã được khóa lại."
+    },
+    {
+     "i": 2,
+     "ja": "デジタルの世界では、否認防止の主要な仕組みはデジタル署名であり、メッセージをハッシュ化し、そのハッシュを送信者の秘密鍵で暗号化して作成されます。秘密鍵を持つのは送信者だけなので、対応する公開鍵で署名を復号した者は誰でも、出所の暗号学的な証拠と、メッセージが改変されていないことの証拠を得られます。",
+     "vi": "Trong thế giới số, cơ chế chính của chống chối bỏ là chữ ký số, được tạo bằng cách băm một thông điệp rồi mã hóa giá trị băm đó bằng khóa riêng của người gửi. Vì chỉ người gửi nắm khóa riêng, bất kỳ ai giải mã chữ ký bằng khóa công khai tương ứng đều có bằng chứng mật mã về nguồn gốc và về việc thông điệp không bị thay đổi."
+    },
+    {
+     "i": 3,
+     "ja": "否認防止が重要である主な理由は3つあります。デジタル取引の真正性の確認、完全性の強化、そして説明責任の確立です。",
+     "vi": "Chống chối bỏ quan trọng vì ba lý do chính: xác nhận tính xác thực của các giao dịch số, củng cố tính toàn vẹn và tạo ra trách nhiệm giải trình."
+    },
+    {
+     "i": 4,
+     "ja": "真正性：取引を実際に開始したのが誰かを証明する。署名のない通常のメールではこれができない。",
+     "vi": "Tính xác thực: chứng minh ai thực sự đã khởi tạo giao dịch, điều mà email thông thường không có chữ ký không làm được."
+    },
+    {
+     "i": 5,
+     "ja": "完全性の強化：含まれるハッシュにより、改ざんがあれば署名の検証が失敗する。",
+     "vi": "Củng cố tính toàn vẹn: nhờ giá trị băm đi kèm, mọi sự can thiệp đều làm việc xác minh chữ ký thất bại."
+    },
+    {
+     "i": 6,
+     "ja": "説明責任：否定できないデジタルの指紋により、行動が自分に遡って特定されるため、ユーザーはより慎重に行動するようになる。",
+     "vi": "Trách nhiệm giải trình: những dấu vân tay số không thể chối cãi khiến người dùng hành xử cẩn thận hơn vì hành động có thể truy ngược về họ."
+    },
+    {
+     "i": 7,
+     "ja": "デジタル署名以外の否認防止の主要な仕組みは、セキュアな監査証跡です。これは、誰がログインし、何にアクセスし、何を変更したかを記録した、改ざんが検知できるログです。監査ログとデジタル署名は、しばしば連携して企業全体で否認防止を実現します。",
+     "vi": "Ngoài chữ ký số, cơ chế chính khác của chống chối bỏ là vết kiểm toán an toàn (secure audit trail), một nhật ký có khả năng phát hiện can thiệp, ghi lại ai đã đăng nhập, đã truy cập gì và đã thay đổi gì. Nhật ký kiểm toán và chữ ký số thường phối hợp với nhau để mang lại chống chối bỏ trên toàn doanh nghiệp."
+    },
+    {
+     "i": 8,
+     "ja": "DocuSignやAdobe Acrobat Signなどの電子署名プラットフォームは、署名を文書の暗号学的ハッシュに結び付け、タイムスタンプを付与し、IPアドレスと認証方法を記録することで否認防止を提供し、法廷でも通用する完了証明書を生成します。",
+     "vi": "Các nền tảng chữ ký điện tử như DocuSign và Adobe Acrobat Sign cung cấp chống chối bỏ bằng cách gắn chữ ký với giá trị băm mật mã của tài liệu, đóng dấu thời gian, và ghi lại địa chỉ IP cùng phương thức xác thực, tạo ra giấy chứng nhận hoàn tất có giá trị trước tòa."
+    },
+    {
+     "i": 10,
+     "ja": "試験で否認防止が出てきたら、すぐにデジタル署名を思い浮かべてください。それを実現するために使われる主要な技術的手段です。",
+     "vi": "Khi gặp chống chối bỏ trong kỳ thi, hãy nghĩ ngay đến chữ ký số, cơ chế kỹ thuật chính dùng để đạt được nó."
+    },
+    {
+     "i": 11,
+     "ja": "デジタル署名は元のメッセージのハッシュを含むため、否認防止（出所の証明）と完全性の両方を提供することを覚えておいてください。",
+     "vi": "Hãy nhớ rằng chữ ký số mang lại cả chống chối bỏ (bằng chứng về nguồn gốc) lẫn tính toàn vẹn, vì nó bao gồm giá trị băm của thông điệp gốc."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L012",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "認証とは、ユーザー、デバイス、またはシステムが、自称するとおりの人物またはものであることを検証するプロセスです。AAAフレームワークの最初のAであり、環境内で誰かが何かを行うことを許可される前に行われなければなりません。",
+     "vi": "Xác thực là quá trình kiểm tra một người dùng, thiết bị hoặc hệ thống đúng là người hay vật mà nó tuyên bố. Đây là chữ A đầu tiên trong khung AAA và phải diễn ra trước khi bất kỳ ai được phép làm gì trong môi trường."
+    },
+    {
+     "i": 2,
+     "ja": "認証要素は5つあります。知っているもの、持っているもの、本人であること、行うこと、そしている場所（位置）です。",
+     "vi": "Có năm yếu tố xác thực: thứ bạn biết, thứ bạn có, thứ bạn là, thứ bạn làm và nơi bạn đang ở."
+    },
+    {
+     "i": 3,
+     "ja": "知っているもの（知識要素）：パスワード、PIN、秘密の質問の答え。導入コストは低いが、フィッシングやショルダーサーフィンで盗まれやすい。",
+     "vi": "Thứ bạn biết (yếu tố tri thức): mật khẩu, PIN hoặc câu trả lời cho câu hỏi bảo mật; triển khai rẻ nhưng dễ bị đánh cắp qua phishing hoặc nhìn trộm qua vai (shoulder surfing)."
+    },
+    {
+     "i": 4,
+     "ja": "持っているもの（所有要素）：スマートカード、YubiKey、スマートフォンの認証アプリなどの物理的なもので、登録されたデバイスを所持していることを証明する。",
+     "vi": "Thứ bạn có (yếu tố sở hữu): vật thể như thẻ thông minh, YubiKey hoặc ứng dụng xác thực trên điện thoại, chứng minh bạn sở hữu thiết bị đã đăng ký."
+    },
+    {
+     "i": 5,
+     "ja": "本人であること（生体要素またはバイオメトリクス要素）：指紋、顔、虹彩、声などの固有の生体的特徴。便利だが、盗まれても変更できない。",
+     "vi": "Thứ bạn là (yếu tố bản thể hoặc sinh trắc học): đặc điểm sinh học độc nhất như vân tay, khuôn mặt, mống mắt hoặc giọng nói; tiện lợi nhưng không thể thay đổi nếu bị đánh cắp."
+    },
+    {
+     "i": 6,
+     "ja": "行うこと（行動要素）：スワイプのパターン、タイピングのリズム、独自のジェスチャーなどの行動パターンで、生体ではなく行動に基づく。",
+     "vi": "Thứ bạn làm (yếu tố hành động): các mẫu hành vi như kiểu vuốt, nhịp gõ phím hoặc cử chỉ tùy chỉnh, dựa trên hành vi chứ không phải sinh học."
+    },
+    {
+     "i": 7,
+     "ja": "いる場所（場所要素）：物理的またはネットワーク上の場所に基づく認証。",
+     "vi": "Nơi bạn đang ở (yếu tố vị trí): xác thực dựa trên vị trí vật lý hoặc vị trí trên mạng."
+    },
+    {
+     "i": 8,
+     "ja": "多要素認証は、異なるカテゴリの要素を組み合わせて本人確認を行うもので、パスワードだけのような単一要素に頼るよりもはるかに強力です。",
+     "vi": "Xác thực đa yếu tố kết hợp các yếu tố thuộc những nhóm khác nhau để xác minh danh tính, mạnh hơn nhiều so với chỉ dựa vào một yếu tố đơn lẻ như mỗi mật khẩu."
+    },
+    {
+     "i": 9,
+     "ja": "バイオメトリクスには特有の欠点があります。バイオメトリクスデータが盗まれた場合、パスワードのように顔や指紋を変更することはできません。",
+     "vi": "Sinh trắc học có một nhược điểm riêng: nếu dữ liệu sinh trắc bị đánh cắp, bạn không thể đổi khuôn mặt hay vân tay như đổi mật khẩu."
+    },
+    {
+     "i": 11,
+     "ja": "5つの要素を暗記し、例を正しく分類できるようにしてください。パスワードは知っているもの、ワンタイムコードや認証アプリは持っているもの、指紋やFace IDは本人であること、タイピングのリズムやジェスチャーは行うこと、場所のチェックはいる場所です。",
+     "vi": "Hãy ghi nhớ năm yếu tố và phân loại đúng các ví dụ. Mật khẩu là thứ bạn biết, mã dùng một lần hoặc ứng dụng xác thực là thứ bạn có, vân tay hoặc Face ID là thứ bạn là, nhịp gõ phím hoặc cử chỉ là thứ bạn làm, và kiểm tra vị trí là nơi bạn đang ở."
+    },
+    {
+     "i": 12,
+     "ja": "本人であること（バイオメトリクス、生体に基づく）と行うこと（行動に基づく）を区別してください。似て見えることがありますが、別々の要素です。",
+     "vi": "Hãy phân biệt thứ bạn là (sinh trắc học, dựa trên sinh học) với thứ bạn làm (dựa trên hành vi), vì chúng có thể trông giống nhau nhưng là các yếu tố khác nhau."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L013",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "認可とは、認証されたユーザーが何を行うことを許されているかを決定するプロセスです。常に認証の後に行われます。認証は「あなたは誰か」を問い、認可は「あなたは何を行うことを許されているか」を問います。",
+     "vi": "Ủy quyền là quá trình xác định một người dùng đã được xác thực được phép làm gì. Nó luôn diễn ra sau xác thực; xác thực hỏi bạn là ai, còn ủy quyền hỏi bạn được phép làm gì."
+    },
+    {
+     "i": 2,
+     "ja": "認可は、各ユーザーがアクセスできるものを正確に制御し、必要なツールだけを表示することで、機微なデータの保護、システムの完全性の維持、分かりやすいユーザー体験の実現を果たします。",
+     "vi": "Ủy quyền bảo vệ dữ liệu nhạy cảm, duy trì tính toàn vẹn của hệ thống và tạo trải nghiệm người dùng gọn gàng bằng cách kiểm soát chính xác những gì mỗi người dùng có thể truy cập và chỉ hiển thị cho họ các công cụ cần thiết."
+    },
+    {
+     "i": 3,
+     "ja": "機微なデータの保護：機密情報を、本当に必要な人に限定する。",
+     "vi": "Bảo vệ dữ liệu nhạy cảm: giữ thông tin bí mật chỉ trong phạm vi những người thực sự cần."
+    },
+    {
+     "i": 4,
+     "ja": "システムの完全性の維持：構成、コード、財務データを変更できる者を制限し、職務分掌を支える。",
+     "vi": "Duy trì tính toàn vẹn của hệ thống: giới hạn ai được thay đổi cấu hình, mã nguồn hoặc dữ liệu tài chính, hỗ trợ phân tách nhiệm vụ (segregation of duties)."
+    },
+    {
+     "i": 5,
+     "ja": "分かりやすいユーザー体験：ユーザーには必要なメニュー、ファイル、ツールだけが表示され、ミスが減る。",
+     "vi": "Trải nghiệm người dùng gọn gàng: người dùng chỉ thấy các menu, tệp và công cụ họ cần, giúp giảm sai sót."
+    },
+    {
+     "i": 6,
+     "ja": "押さえるべき認可モデルは5つあります。ロールベースアクセス制御、ルールベースアクセス制御、属性ベースアクセス制御、任意アクセス制御、強制アクセス制御です。",
+     "vi": "Có năm mô hình ủy quyền cần biết: kiểm soát truy cập dựa trên vai trò, dựa trên quy tắc, dựa trên thuộc tính, tùy ý và bắt buộc."
+    },
+    {
+     "i": 7,
+     "ja": "ロールベースアクセス制御（RBAC）：権限をロールに割り当て、ユーザーをロールに割り当てる。拡張性が高いため企業で最も一般的。",
+     "vi": "Kiểm soát truy cập dựa trên vai trò (RBAC): quyền được gán cho vai trò, sau đó người dùng được gán vào vai trò; phổ biến nhất trong doanh nghiệp vì dễ mở rộng."
+    },
+    {
+     "i": 8,
+     "ja": "ルールベースアクセス制御：時間帯、送信元IP、デバイスの種類などの事前定義されたルールによってアクセスを許可または拒否する。",
+     "vi": "Kiểm soát truy cập dựa trên quy tắc: cho phép hoặc từ chối truy cập theo các quy tắc định sẵn như thời gian trong ngày, IP nguồn hoặc loại thiết bị."
+    },
+    {
+     "i": 9,
+     "ja": "属性ベースアクセス制御（ABAC）：ユーザー、リソース、環境の属性に基づいて判断し、きめ細かいゼロトラストポリシーを可能にする。",
+     "vi": "Kiểm soát truy cập dựa trên thuộc tính (ABAC): quyết định dựa trên thuộc tính của người dùng, tài nguyên và môi trường, cho phép xây dựng chính sách Zero Trust chi tiết."
+    },
+    {
+     "i": 10,
+     "ja": "任意アクセス制御（DAC）：リソースの所有者が、他に誰がアクセスできるかを決める。Googleドキュメントを共有するのと同様。",
+     "vi": "Kiểm soát truy cập tùy ý (DAC): chủ sở hữu tài nguyên quyết định ai khác có thể truy cập, giống như chia sẻ một Google Doc."
+    },
+    {
+     "i": 11,
+     "ja": "強制アクセス制御（MAC）：システムが、Confidential、Secret、Top Secretなどの機密区分ラベルと、それに対応するクリアランスを用いてアクセスを強制する。政府や軍で一般的。",
+     "vi": "Kiểm soát truy cập bắt buộc (MAC): hệ thống thực thi quyền truy cập bằng các nhãn phân loại như Confidential, Secret và Top Secret cùng các mức thông hành (clearance) tương ứng, phổ biến trong chính phủ và quân đội."
+    },
+    {
+     "i": 12,
+     "ja": "認可の不備は、重大な侵害の主な原因です。OWASP Top 10では、アクセス制御の不備が一貫してWebアプリケーションの脆弱性の第1位に挙げられています。",
+     "vi": "Lỗi ủy quyền là nguyên nhân hàng đầu của các vụ xâm phạm lớn. OWASP Top 10 liên tục xếp kiểm soát truy cập bị lỗi (broken access control) là lỗ hổng ứng dụng web số một."
+    },
+    {
+     "i": 14,
+     "ja": "認可は常に認証の後に行われることを覚え、各アクセス制御モデル（RBAC、ルールベース、ABAC、DAC、MAC）をそれぞれの特徴に対応付けられるようにしてください。",
+     "vi": "Hãy nhớ rằng ủy quyền luôn theo sau xác thực, và biết ghép từng mô hình kiểm soát truy cập (RBAC, dựa trên quy tắc, ABAC, DAC, MAC) với đặc điểm xác định của nó."
+    },
+    {
+     "i": 15,
+     "ja": "MACは政府や軍の環境における機密区分ラベルとクリアランスに、DACはリソースの所有者によるアクセスの付与に結び付けて覚えてください。",
+     "vi": "Hãy gắn MAC với nhãn phân loại và mức thông hành trong môi trường chính phủ và quân đội, còn DAC với việc chủ sở hữu tài nguyên cấp quyền truy cập."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L014",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アカウンティングとは、ユーザーとシステムの活動を監視、記録、追跡し、何が起き、誰が行い、いつ行われたかを示す検証可能な記録を残すプロセスです。AAAの3つ目のAであり、ユーザーが実際に何をしたかを捉えます。",
+     "vi": "Accounting là quá trình giám sát, ghi nhật ký và theo dõi hoạt động của người dùng và hệ thống để có bản ghi có thể kiểm chứng về điều gì đã xảy ra, ai đã làm và khi nào. Đây là chữ A thứ ba trong AAA, ghi lại những gì người dùng thực sự đã làm."
+    },
+    {
+     "i": 2,
+     "ja": "アカウンティングは、ログインとログオフ、ファイルへのアクセス、構成変更、ソフトウェアのインストール、権限昇格、ログインの失敗、ポリシー違反など、環境内のあらゆる意味のあるイベントを記録します。",
+     "vi": "Accounting ghi lại mọi sự kiện có ý nghĩa trong môi trường, gồm đăng nhập và đăng xuất, truy cập tệp, thay đổi cấu hình, cài đặt phần mềm, leo thang đặc quyền, các lần đăng nhập thất bại và vi phạm chính sách."
+    },
+    {
+     "i": 3,
+     "ja": "優れたアカウンティングの取り組みは、5つの主要な成果を支えます。監査証跡の作成、規制遵守の維持、フォレンジック分析の実現、リソース使用の最適化、ユーザーの説明責任の確立です。",
+     "vi": "Một chương trình accounting tốt hỗ trợ năm kết quả chính: tạo vết kiểm toán, duy trì tuân thủ quy định, cho phép phân tích pháp y số, tối ưu hóa việc sử dụng tài nguyên và thiết lập trách nhiệm giải trình của người dùng."
+    },
+    {
+     "i": 4,
+     "ja": "監査証跡：特定のユーザーに紐付けられ、変更から保護された、時系列で改ざん耐性のあるタイムスタンプ付きの記録。",
+     "vi": "Vết kiểm toán: bản ghi theo thứ tự thời gian, chống can thiệp, có dấu thời gian, gắn với từng người dùng cụ thể và được bảo vệ khỏi sửa đổi."
+    },
+    {
+     "i": 5,
+     "ja": "規制遵守：HIPAA、PCI DSS、SOX、GDPRなどのフレームワークは、監査に合格するために詳細な活動ログを要求する。",
+     "vi": "Tuân thủ quy định: các khung như HIPAA, PCI DSS, SOX và GDPR yêu cầu nhật ký hoạt động chi tiết để vượt qua kiểm toán."
+    },
+    {
+     "i": 6,
+     "ja": "フォレンジック分析：ログは、調査担当者が侵害の発生点と、何にアクセスされたかを突き止めるためにたどる手がかりである。",
+     "vi": "Phân tích pháp y số: nhật ký là những dấu vết mà điều tra viên lần theo để tìm điểm bị xâm nhập và những gì đã bị truy cập."
+    },
+    {
+     "i": 7,
+     "ja": "リソースの最適化：使用状況データは、割り当てと支出を適正な規模に調整するのに役立つ。",
+     "vi": "Tối ưu hóa tài nguyên: dữ liệu sử dụng giúp điều chỉnh phân bổ và chi tiêu cho phù hợp quy mô."
+    },
+    {
+     "i": 8,
+     "ja": "ユーザーの説明責任：行動が記録されていると知っていれば、ユーザーはより慎重に行動し、内部者による不正使用が抑止される。",
+     "vi": "Trách nhiệm giải trình của người dùng: biết rằng hành động bị ghi lại khiến người dùng hành xử cẩn thận hơn và răn đe việc lạm dụng từ bên trong."
+    },
+    {
+     "i": 9,
+     "ja": "アカウンティングデータを取得する一般的なツールがいくつかあります。syslogサーバー、ネットワークアナライザー、エンドポイントでの検知と対応、そしてSIEMです。",
+     "vi": "Một số công cụ phổ biến thu thập dữ liệu accounting: máy chủ syslog, bộ phân tích mạng, phát hiện và phản ứng trên điểm cuối, và SIEM."
+    },
+    {
+     "i": 10,
+     "ja": "syslogサーバー：デバイス、サーバー、アプリケーションのログを中央のリポジトリに集約する。",
+     "vi": "Máy chủ syslog: tập hợp nhật ký từ thiết bị, máy chủ và ứng dụng vào một kho lưu trữ trung tâm."
+    },
+    {
+     "i": 11,
+     "ja": "ネットワークアナライザー（WiresharkやZeekなど）：回線上のパケットレベルの活動を取得する。",
+     "vi": "Bộ phân tích mạng (như Wireshark và Zeek): thu thập hoạt động ở mức gói tin trên đường truyền."
+    },
+    {
+     "i": 12,
+     "ja": "エンドポイントでの検知と対応（EDR）ツール（CrowdStrike FalconやSentinelOneなど）：ホスト上のプロセス活動、ファイルの変更、コマンドの実行を記録する。",
+     "vi": "Công cụ phát hiện và phản ứng trên điểm cuối (EDR) (như CrowdStrike Falcon và SentinelOne): ghi lại hoạt động tiến trình, thay đổi tệp và việc thực thi lệnh trên máy chủ lưu trữ (host)."
+    },
+    {
+     "i": 13,
+     "ja": "セキュリティ情報イベント管理（SIEM）（Splunk、Microsoft Sentinel、Elastic Securityなど）：環境全体のイベントをリアルタイムで相関分析する。",
+     "vi": "Quản lý sự kiện và thông tin bảo mật (SIEM) (như Splunk, Microsoft Sentinel và Elastic Security): đối chiếu tương quan các sự kiện từ toàn bộ môi trường theo thời gian thực."
+    },
+    {
+     "i": 14,
+     "ja": "アカウンティングは、セキュリティのオーケストレーション、自動化、対応（SOAR）プラットフォームに連携されます。SOARはSIEMからログを受け取り、侵害されたアカウントの無効化や感染したホストの隔離といった対応プレイブックを自動的に実行します。ログを収集するだけでは不十分であり、監視し、それに基づいて行動しなければなりません。",
+     "vi": "Accounting cung cấp dữ liệu cho các nền tảng điều phối, tự động hóa và ứng phó bảo mật (SOAR), vốn lấy nhật ký từ SIEM và tự động thực thi các playbook ứng phó như vô hiệu hóa tài khoản bị xâm phạm hoặc cô lập máy chủ lưu trữ bị nhiễm. Chỉ thu thập nhật ký là chưa đủ; chúng phải được giám sát và hành động dựa trên đó."
+    },
+    {
+     "i": 16,
+     "ja": "AAAの内訳を覚えてください。認証はあなたが誰か、認可はあなたが何をできるか、アカウンティングはあなたが実際に何をしたかです。",
+     "vi": "Hãy nhớ phân tích AAA: xác thực là bạn là ai, ủy quyền là bạn được làm gì, và accounting là bạn thực sự đã làm gì."
+    },
+    {
+     "i": 17,
+     "ja": "ツールの役割を押さえてください。SIEMは環境全体のイベントを相関分析し、EDRはエンドポイントの活動を記録し、syslogはログを一元化し、SOARは対応プレイブックを自動化します。",
+     "vi": "Hãy nắm vai trò của từng công cụ: SIEM đối chiếu tương quan các sự kiện trên toàn môi trường, EDR ghi lại hoạt động điểm cuối, syslog tập trung nhật ký, và SOAR tự động hóa các playbook ứng phó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L015",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "多層防御とは、重複する複数層のコントロールを用いるセキュリティ戦略であり、いずれかのコントロールが機能しなくなっても、他のコントロールが残って攻撃を阻止または遅延させます。どのコントロールも最終的には故障し、回避され、または設定ミスに陥るため、単一のコントロールだけに頼ってはなりません。",
+     "vi": "Phòng thủ nhiều lớp (defense in depth) là chiến lược bảo mật sử dụng nhiều lớp biện pháp kiểm soát chồng lên nhau, để nếu một biện pháp thất bại thì các biện pháp khác vẫn còn đó để chặn hoặc làm chậm cuộc tấn công. Không bao giờ nên chỉ dựa vào một biện pháp duy nhất, vì mọi biện pháp rồi cũng sẽ hỏng, bị vượt qua hoặc bị cấu hình sai."
+    },
+    {
+     "i": 2,
+     "ja": "階層化されたエンタープライズアーキテクチャには、通常7つの層があります。境界、ネットワーク、エンドポイント、アプリケーション、データ、IDとアクセス、そして人です。",
+     "vi": "Một kiến trúc doanh nghiệp phân lớp thường gồm bảy lớp: vành đai (perimeter), mạng, điểm cuối, ứng dụng, dữ liệu, danh tính và truy cập, và con người."
+    },
+    {
+     "i": 3,
+     "ja": "境界層：ファイアウォール、侵入防止システム、Webアプリケーションファイアウォール、DDoS対策で、明らかな不正トラフィックをフィルタリングする。",
+     "vi": "Lớp vành đai: tường lửa, hệ thống ngăn chặn xâm nhập, tường lửa ứng dụng web và chống DDoS để lọc lưu lượng xấu rõ ràng."
+    },
+    {
+     "i": 4,
+     "ja": "ネットワーク層：VLANによるセグメンテーション、マイクロセグメンテーション、内部ファイアウォールで、横方向の移動を制限する。",
+     "vi": "Lớp mạng: phân đoạn bằng VLAN, vi phân đoạn (microsegmentation) và tường lửa nội bộ để hạn chế di chuyển ngang."
+    },
+    {
+     "i": 5,
+     "ja": "エンドポイント層：アンチウイルス、EDR、ホスト型ファイアウォール、アプリケーションの許可リスト、フルディスク暗号化。",
+     "vi": "Lớp điểm cuối: phần mềm diệt virus, EDR, tường lửa trên máy chủ lưu trữ, danh sách cho phép ứng dụng (allowlisting) và mã hóa toàn bộ ổ đĩa."
+    },
+    {
+     "i": 6,
+     "ja": "アプリケーション層：セキュアコーディング、入力検証、コードレビュー、依存関係のスキャン、積極的なパッチ適用。",
+     "vi": "Lớp ứng dụng: lập trình an toàn, kiểm tra đầu vào, rà soát mã, quét phụ thuộc và vá lỗi tích cực."
+    },
+    {
+     "i": 7,
+     "ja": "データ層：保存時の暗号化、データ損失防止、権利管理、データベースアクティビティ監視を備えた最後の防衛線。",
+     "vi": "Lớp dữ liệu: tuyến phòng thủ cuối cùng với mã hóa khi lưu trữ, chống thất thoát dữ liệu, quản lý quyền và giám sát hoạt động cơ sở dữ liệu."
+    },
+    {
+     "i": 8,
+     "ja": "IDとアクセス層：強力な認証、MFA、最小権限、条件付きアクセスが、あらゆる層を貫いて機能する。",
+     "vi": "Lớp danh tính và truy cập: xác thực mạnh, MFA, đặc quyền tối thiểu và truy cập có điều kiện đan xuyên qua mọi lớp."
+    },
+    {
+     "i": 9,
+     "ja": "人の層：セキュリティ意識向上トレーニング、フィッシングシミュレーション、ポリシー、そして報告する文化。",
+     "vi": "Lớp con người: đào tạo nhận thức bảo mật, mô phỏng phishing, chính sách và văn hóa báo cáo."
+    },
+    {
+     "i": 10,
+     "ja": "多層防御は、多くのセキュリティ製品を購入することと同じではありません。重要なのは、単一障害点がセキュリティ態勢全体を崩壊させないようにすることであり、技術的、管理的、物理的なコントロールを組み合わせて連携させます。",
+     "vi": "Phòng thủ nhiều lớp không đồng nghĩa với việc mua thật nhiều sản phẩm bảo mật. Mục đích là đảm bảo không một điểm lỗi đơn lẻ nào có thể làm sụp đổ tư thế bảo mật, bằng cách kết hợp các biện pháp kỹ thuật, hành chính và vật lý phối hợp với nhau."
+    },
+    {
+     "i": 11,
+     "ja": "実際には、複数の異なる層がそれぞれ攻撃を捕捉する機会を持つことで、攻撃を阻止できます。複数の層が機能しなくなっても、後の層が防衛線を守ることができます。",
+     "vi": "Trong thực tế, một cuộc tấn công có thể bị chặn vì nhiều lớp khác nhau đều có cơ hội phát hiện nó; ngay cả khi nhiều lớp thất bại, một lớp phía sau vẫn có thể giữ vững tuyến phòng thủ."
+    },
+    {
+     "i": 13,
+     "ja": "多層防御が出てきたら、単にセキュリティツールを積み上げることではなく、単一の障害がシステム全体を危険にさらさない、重複する階層化されたコントロールだと考えてください。",
+     "vi": "Khi gặp phòng thủ nhiều lớp, hãy nghĩ đến các biện pháp kiểm soát phân lớp, chồng lên nhau mà không một lỗi đơn lẻ nào làm tổn hại toàn hệ thống, chứ không chỉ là một đống công cụ bảo mật."
+    },
+    {
+     "i": 14,
+     "ja": "強力な多層防御戦略は、1種類に頼るのではなく、技術的、管理的、物理的なコントロールを組み合わせたものであることを認識できるようにしてください。",
+     "vi": "Hãy sẵn sàng nhận ra rằng một chiến lược phòng thủ nhiều lớp mạnh kết hợp các biện pháp kỹ thuật, hành chính và vật lý với nhau thay vì chỉ dựa vào một loại."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L016",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "最小権限とは、すべてのユーザー、サービスアカウント、アプリケーションに、求められるタスクを実行するために必要な最小限の権限のみを付与し、それ以上は付与しないという原則です。アカウントが侵害された場合、被害はそのアカウントが持っていた権限の範囲に限定されます。",
+     "vi": "Đặc quyền tối thiểu (least privilege) là nguyên tắc mọi người dùng, tài khoản dịch vụ và ứng dụng chỉ được cấp các quyền tối thiểu cần thiết để thực hiện các tác vụ yêu cầu, không hơn. Khi một tài khoản bị xâm phạm, thiệt hại bị giới hạn trong phạm vi các đặc quyền mà tài khoản đó nắm giữ."
+    },
+    {
+     "i": 2,
+     "ja": "最小権限が重要である理由は主に4つあります。侵害の影響範囲（ブラストラディウス）を限定する、内部脅威による被害を減らす、攻撃対象領域を縮小する、そして規制遵守を支える、の4つです。",
+     "vi": "Đặc quyền tối thiểu quan trọng vì bốn lý do chính: giới hạn bán kính ảnh hưởng (blast radius) của một vụ xâm phạm, giảm thiệt hại do mối đe dọa nội bộ, thu hẹp bề mặt tấn công và hỗ trợ tuân thủ quy định."
+    },
+    {
+     "i": 3,
+     "ja": "影響範囲の限定：侵害されたアカウントが触れられる環境の範囲を制限する。",
+     "vi": "Giới hạn bán kính ảnh hưởng: hạn chế phần môi trường mà một tài khoản bị xâm phạm có thể chạm tới."
+    },
+    {
+     "i": 4,
+     "ja": "内部脅威の低減：内部者は、すでに許可されていたものにしか損害を与えられず、異常も見つけやすくなる。",
+     "vi": "Giảm mối đe dọa nội bộ: người trong nội bộ chỉ có thể gây hại cho những gì họ đã được phép truy cập, và các bất thường dễ bị phát hiện hơn."
+    },
+    {
+     "i": 5,
+     "ja": "攻撃対象領域の縮小：付与される権限が少ないほど、不要な管理者権限や孤立したアカウントなどの攻撃経路が減る。",
+     "vi": "Thu hẹp bề mặt tấn công: càng ít đặc quyền được cấp thì càng ít đường tấn công, như quyền quản trị không cần thiết và tài khoản mồ côi (orphaned accounts)."
+    },
+    {
+     "i": 6,
+     "ja": "規制遵守：NIST 800-53、ISO 27001、PCI DSS、HIPAAなどのフレームワークは、最小権限の徹底を要求する。",
+     "vi": "Tuân thủ quy định: các khung như NIST 800-53, ISO 27001, PCI DSS và HIPAA yêu cầu thực thi đặc quyền tối thiểu."
+    },
+    {
+     "i": 7,
+     "ja": "最小権限を実装する実践的な手法には、ロールベースアクセス制御、ジャストインタイムアクセス、職務分離、定期的なアクセスレビュー、常時権限の排除があります。",
+     "vi": "Các kỹ thuật thực tiễn để triển khai đặc quyền tối thiểu gồm kiểm soát truy cập dựa trên vai trò, truy cập đúng lúc (just-in-time), phân tách nhiệm vụ, rà soát truy cập định kỳ và loại bỏ đặc quyền thường trực."
+    },
+    {
+     "i": 8,
+     "ja": "ロールベースアクセス制御（RBAC）：必要な権限だけを持つロールを定義し、ユーザーをロールに割り当てる。",
+     "vi": "Kiểm soát truy cập dựa trên vai trò (RBAC): định nghĩa các vai trò chỉ với những quyền cần thiết, rồi gán người dùng vào vai trò."
+    },
+    {
+     "i": 9,
+     "ja": "ジャストインタイム（JIT）アクセス：昇格した権限を、必要な短い時間だけ付与し、その後自動的に取り消す。",
+     "vi": "Truy cập đúng lúc (JIT): chỉ cấp đặc quyền nâng cao trong khoảng thời gian ngắn cần thiết, sau đó tự động thu hồi."
+    },
+    {
+     "i": 10,
+     "ja": "職務分離：機微なタスクを複数の人に分割し、誰か1人だけでは高リスクの行為を完了できないようにする。",
+     "vi": "Phân tách nhiệm vụ: chia các tác vụ nhạy cảm cho nhiều người để không ai có thể một mình hoàn tất một hành động rủi ro cao."
+    },
+    {
+     "i": 11,
+     "ja": "定期的なアクセスレビュー：ユーザーがそのアクセス権を引き続き必要としているかを定期的に認証し、権限の積み上がり（プリビレッジクリープ）に対抗する。",
+     "vi": "Rà soát truy cập định kỳ: chứng nhận định kỳ rằng người dùng vẫn cần quyền truy cập của họ, nhằm chống lại sự phình đặc quyền (privilege creep)."
+    },
+    {
+     "i": 12,
+     "ja": "常時権限の排除：どのアカウントも恒久的な管理者権限を持たない。これをJITと組み合わせたものがゼロスタンディング特権と呼ばれる。",
+     "vi": "Loại bỏ đặc quyền thường trực: không tài khoản nào nắm quyền quản trị vĩnh viễn; khi kết hợp với JIT, điều này được gọi là đặc quyền thường trực bằng không (zero standing privilege)."
+    },
+    {
+     "i": 13,
+     "ja": "プリビレッジクリープとは、人が役割を変え、プロジェクトを引き受け、アクセス権を引き継ぐにつれて、権限が徐々に蓄積していくことです。定期的なアクセスレビューがその主な防御策です。",
+     "vi": "Privilege creep là sự tích lũy dần các quyền khi người dùng đổi vai trò, nhận dự án và kế thừa quyền truy cập. Rà soát truy cập định kỳ là biện pháp phòng thủ chính chống lại nó."
+    },
+    {
+     "i": 15,
+     "ja": "最小権限は一度きりの設定ではなく、継続的な取り組みです。プリビレッジクリープに対抗するための定期的なアクセスレビューに関する問題が出ると予想してください。",
+     "vi": "Đặc quyền tối thiểu là một kỷ luật liên tục, không phải cấu hình làm một lần; hãy dự đoán sẽ có câu hỏi về rà soát truy cập định kỳ để chống privilege creep."
+    },
+    {
+     "i": 16,
+     "ja": "それぞれの手法の違いを押さえてください。JITアクセスは昇格した権限を一時的にのみ付与し、職務分離は高リスクのタスクを分割し、ゼロスタンディング特権は恒久的な管理者権限がないことを意味します。",
+     "vi": "Hãy nắm rõ từng kỹ thuật: truy cập JIT chỉ cấp quyền nâng cao tạm thời, phân tách nhiệm vụ chia nhỏ các tác vụ rủi ro cao, và zero standing privilege nghĩa là không có quyền quản trị vĩnh viễn."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L017",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ゼロトラストとは、従来の境界の内側か外側かを問わず、いかなるユーザー、デバイス、ネットワーク接続も、デフォルトでは信頼すべきではないと想定するセキュリティモデルです。すべてのアクセス要求は、認証、認可され、継続的に検証されなければなりません。これは「決して信頼せず、常に検証する（Never trust, always verify）」という標語で表されます。",
+     "vi": "Zero Trust là mô hình bảo mật giả định rằng không người dùng, thiết bị hay kết nối mạng nào nên được tin cậy theo mặc định, dù ở bên trong hay bên ngoài vành đai truyền thống. Mọi yêu cầu truy cập đều phải được xác thực, ủy quyền và liên tục kiểm tra lại, được tóm gọn trong phương châm Never trust, always verify (Không bao giờ tin, luôn luôn xác minh)."
+    },
+    {
+     "i": 2,
+     "ja": "ゼロトラストは、境界の内側のすべてを信頼済みとして扱っていた境界型セキュリティに取って代わります。このモデルは、リモートワーク、クラウドアプリケーション、モバイルデバイスやパートナーのネットワークをまたいで流れるデータといった、今日の境界のない（deperimeterized）環境では成り立たなくなりました。",
+     "vi": "Zero Trust thay thế bảo mật dựa trên vành đai, vốn coi mọi thứ bên trong vành đai là đáng tin. Mô hình đó đã sụp đổ trong môi trường không còn vành đai (deperimeterized) ngày nay, với làm việc từ xa, ứng dụng đám mây và dữ liệu luân chuyển qua thiết bị di động cùng mạng của đối tác."
+    },
+    {
+     "i": 3,
+     "ja": "ゼロトラストアーキテクチャは、アダプティブID、脅威範囲の縮小、ポリシー駆動型アクセス制御、セキュアゾーンといった主要な原則によって定義されます。",
+     "vi": "Kiến trúc Zero Trust được định nghĩa bởi các nguyên tắc then chốt gồm danh tính thích ứng (adaptive identity), thu hẹp phạm vi mối đe dọa, kiểm soát truy cập dựa trên chính sách và các vùng an toàn (secure zones)."
+    },
+    {
+     "i": 4,
+     "ja": "アダプティブID：ログインのたびに、デバイスの健全性、場所、時間、行動、リソースの機微度など、多くのシグナルを評価する。",
+     "vi": "Danh tính thích ứng: đánh giá nhiều tín hiệu ở mỗi lần đăng nhập, như tình trạng thiết bị, vị trí, thời gian, hành vi và độ nhạy cảm của tài nguyên."
+    },
+    {
+     "i": 5,
+     "ja": "脅威範囲の縮小：マイクロセグメンテーション、ワークロードの分離、厳密に範囲を絞った権限によって、攻撃者の移動を制限する。",
+     "vi": "Thu hẹp phạm vi mối đe dọa: hạn chế sự di chuyển của kẻ tấn công thông qua vi phân đoạn, cô lập workload và các quyền được giới hạn chặt chẽ."
+    },
+    {
+     "i": 6,
+     "ja": "ポリシー駆動型アクセス制御：ポリシーエンジンが、あらゆるアクセス判断についてルールをリアルタイムで評価する。",
+     "vi": "Kiểm soát truy cập dựa trên chính sách: một công cụ chính sách (policy engine) đánh giá các quy tắc theo thời gian thực cho mọi quyết định truy cập."
+    },
+    {
+     "i": 7,
+     "ja": "セキュアゾーン：最も機微なデータを保持する、厳密に管理された隔離領域で、より厳格な認証と認可を必要とする。",
+     "vi": "Vùng an toàn: các khu vực biệt lập được kiểm soát chặt chẽ chứa dữ liệu nhạy cảm nhất, đòi hỏi xác thực và ủy quyền nghiêm ngặt hơn."
+    },
+    {
+     "i": 8,
+     "ja": "ゼロトラストは、2つの論理プレーンを軸に構築されています。コントロールプレーンがアクセス判断を行い、データプレーンがそれを実施します。",
+     "vi": "Zero Trust được xây dựng xoay quanh hai mặt phẳng logic. Mặt phẳng điều khiển (control plane) đưa ra các quyết định truy cập, còn mặt phẳng dữ liệu (data plane) thực thi chúng."
+    },
+    {
+     "i": 9,
+     "ja": "コントロールプレーン：ポリシーエンジン（許可、拒否、ステップアップ認証を決定するルールブック）と、ポリシーアドミニストレーター（ポリシーを管理・配布するもの）を含む。",
+     "vi": "Mặt phẳng điều khiển: gồm policy engine (cuốn quy tắc quyết định cho phép, từ chối hay yêu cầu xác thực nâng cao) và policy administrator (quản lý và phân phối các chính sách)."
+    },
+    {
+     "i": 10,
+     "ja": "データプレーン：サブジェクトまたはシステム（アクセスを要求するユーザー、デバイス、アプリケーション）と、判断が実行されるポリシー適用ポイント（PEP）を含む。PEPの例として、リバースプロキシ、セキュアWebゲートウェイ、IDアウェアプロキシがある。",
+     "vi": "Mặt phẳng dữ liệu: gồm chủ thể hoặc hệ thống (người dùng, thiết bị hoặc ứng dụng yêu cầu truy cập) và điểm thực thi chính sách (PEP), nơi quyết định được thực hiện, chẳng hạn như reverse proxy, cổng web an toàn (secure web gateway) và proxy nhận biết danh tính (identity-aware proxy)."
+    },
+    {
+     "i": 11,
+     "ja": "主要なフレームワークがゼロトラストを体系化しており、NIST特別刊行物800-207のゼロトラストアーキテクチャやCISAゼロトラスト成熟度モデルなどがあります。米国連邦機関は、2021年に署名された大統領令14028に基づき、その実装を義務付けられています。",
+     "vi": "Các khung lớn chính thức hóa Zero Trust, gồm NIST Special Publication 800-207 Zero Trust Architecture và CISA Zero Trust Maturity Model, và các cơ quan liên bang Hoa Kỳ bị yêu cầu triển khai nó theo Sắc lệnh Hành pháp 14028 được ký năm 2021."
+    },
+    {
+     "i": 13,
+     "ja": "ゼロトラストの標語「決して信頼せず、常に検証する（Never trust, always verify）」を暗記し、それが境界のない世界において、従来の「信頼するが検証する（trust but verify）」という境界型モデルに取って代わるものであることを覚えてください。",
+     "vi": "Hãy ghi nhớ phương châm Zero Trust Never trust, always verify, và rằng nó thay thế mô hình cũ trust but verify (tin nhưng vẫn kiểm tra) dựa trên vành đai, dành cho một thế giới không còn vành đai."
+    },
+    {
+     "i": 14,
+     "ja": "2つのプレーンとその構成要素を押さえてください。コントロールプレーンはポリシーエンジンとポリシーアドミニストレーター（判断）を持ち、データプレーンはサブジェクトとポリシー適用ポイント（実施）を持ちます。",
+     "vi": "Hãy nắm hai mặt phẳng và các thành phần của chúng: mặt phẳng điều khiển chứa policy engine và policy administrator (quyết định), còn mặt phẳng dữ liệu chứa chủ thể và điểm thực thi chính sách (thực thi)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L018",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティコントロールとは、組織の情報、システム、資産に対するリスクを低減するために講じられるあらゆる保護策または対抗策であり、データとシステムの機密性、完全性、可用性を守ります。コントロールカテゴリは、コントロールをその実装方法によってグループ化したものです。",
+     "vi": "Biện pháp kiểm soát bảo mật là bất kỳ biện pháp bảo vệ hoặc đối phó nào được áp dụng để giảm rủi ro đối với thông tin, hệ thống hoặc tài sản của tổ chức, bảo vệ tính bảo mật, toàn vẹn và sẵn sàng của dữ liệu và hệ thống. Các nhóm biện pháp kiểm soát phân loại chúng theo cách chúng được triển khai."
+    },
+    {
+     "i": 2,
+     "ja": "セキュリティコントロールのカテゴリは4つあります。技術的または論理的、管理的または運用管理的（マネジメント）、物理的または環境的、そしてオペレーショナルです。",
+     "vi": "Có bốn nhóm biện pháp kiểm soát bảo mật: kỹ thuật hoặc logic, quản lý hoặc hành chính, vật lý hoặc môi trường, và vận hành."
+    },
+    {
+     "i": 3,
+     "ja": "技術的または論理的：ハードウェア、ソフトウェア、ファームウェアによって実装され、設定後は自動的に動作する。例：ファイアウォール、EDR、暗号化、MFA、アクセス制御リスト、SIEM。",
+     "vi": "Kỹ thuật hoặc logic: được triển khai bằng phần cứng, phần mềm và firmware, tự động chạy sau khi cấu hình, như tường lửa, EDR, mã hóa, MFA, danh sách kiểm soát truy cập và SIEM."
+    },
+    {
+     "i": 4,
+     "ja": "管理的または運用管理的：経営陣によって文書化、承認、施行される上位レベルのガバナンス。例：リスクアセスメント、セキュリティポリシー、ビジネスインパクト分析、フレームワークの採用。",
+     "vi": "Quản lý hoặc hành chính: quản trị cấp cao được ban lãnh đạo soạn thảo, phê duyệt và thực thi, như đánh giá rủi ro, chính sách bảo mật, phân tích tác động kinh doanh và việc áp dụng một khung tiêu chuẩn."
+    },
+    {
+     "i": 5,
+     "ja": "物理的または環境的：有形の資産を保護する。例：錠、フェンス、警備員、バッジリーダー、生体認証による入室、マントラップ、カメラ、さらに消火設備、空調管理、サージプロテクター。",
+     "vi": "Vật lý hoặc môi trường: bảo vệ tài sản hữu hình, như ổ khóa, hàng rào, bảo vệ, đầu đọc thẻ, cửa vào bằng sinh trắc học, mantrap, camera, cùng hệ thống chữa cháy, kiểm soát khí hậu và thiết bị chống sốc điện."
+    },
+    {
+     "i": 6,
+     "ja": "オペレーショナル：人が日々実装し実行する。例：バックアップ手順、パッチ管理サイクル、ログレビューのスケジュール、インシデント対応、変更管理、セキュリティ啓発キャンペーン。",
+     "vi": "Vận hành: do con người triển khai và thực hiện hằng ngày, như quy trình sao lưu, chu kỳ quản lý bản vá, lịch xem xét nhật ký, ứng phó sự cố, quản lý thay đổi và các chiến dịch nâng cao nhận thức bảo mật."
+    },
+    {
+     "i": 7,
+     "ja": "一部のコントロールは、実装方法によっては複数のカテゴリに当てはまります。セキュリティ意識向上トレーニングは継続的なプロセスとしてはオペレーショナルですが、それを義務付けるポリシーは管理的です。暗号化は技術的ですが、許容されるアルゴリズムを規定する標準は管理的です。",
+     "vi": "Một số biện pháp kiểm soát có thể thuộc nhiều nhóm tùy cách triển khai. Đào tạo nhận thức bảo mật là vận hành vì là một quy trình liên tục, nhưng chính sách yêu cầu nó là quản lý; mã hóa là kỹ thuật, nhưng tiêu chuẩn quy định các thuật toán được chấp nhận là quản lý."
+    },
+    {
+     "i": 8,
+     "ja": "オペレーショナルコントロールは、管理上の決定を実際に実践で実行する手段です。たとえば、重大な脆弱性を14日以内にパッチ適用すると経営陣が決定することは管理的ですが、運用チームが毎月のパッチサイクルを実行することがオペレーショナルコントロールです。",
+     "vi": "Biện pháp kiểm soát vận hành là cách các quyết định quản lý thực sự được thực hiện trong thực tế. Ví dụ, ban lãnh đạo quyết định vá các lỗ hổng nghiêm trọng trong vòng 14 ngày là quản lý, còn đội vận hành chạy chu kỳ vá hằng tháng là biện pháp kiểm soát vận hành."
+    },
+    {
+     "i": 10,
+     "ja": "コントロールをカテゴリで分類するよう求められたら、そのコントロールが何をするかだけでなく、どのように提供されるか、あるいは誰または何が施行するかに注目してください。",
+     "vi": "Khi được yêu cầu phân loại một biện pháp kiểm soát theo nhóm, hãy tập trung vào cách nó được cung cấp hoặc ai hay cái gì thực thi nó, chứ không chỉ nó làm gì."
+    },
+    {
+     "i": 11,
+     "ja": "4つのカテゴリとその実施主体を覚えてください。技術的はハードウェア・ソフトウェア・ファームウェア、管理的は経営陣によるガバナンス、物理的は建物と設備の保護、オペレーショナルは日々の人によるプロセスです。",
+     "vi": "Hãy nhớ bốn nhóm và đối tượng thực thi của chúng: kỹ thuật là phần cứng/phần mềm/firmware, quản lý là quản trị của ban lãnh đạo, vật lý bảo vệ tòa nhà và thiết bị, và vận hành là các quy trình hằng ngày do con người thực hiện."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L019",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "コントロールタイプは、コントロールが何を達成することを目的としているかを表し、コントロールカテゴリはそれがどのように実装されるかを表します。同じファイアウォールでも、カテゴリでは技術的コントロールですが、タイプでは予防的コントロールです。",
+     "vi": "Loại biện pháp kiểm soát mô tả biện pháp đó nhằm đạt được điều gì, còn nhóm biện pháp kiểm soát mô tả cách nó được triển khai. Cùng một tường lửa là biện pháp kỹ thuật theo nhóm nhưng là biện pháp phòng ngừa theo loại."
+    },
+    {
+     "i": 2,
+     "ja": "セキュリティコントロールのタイプは7つあります。予防的、抑止的、是正的、検知的、補完的、軽減的、指示的です。",
+     "vi": "Có bảy loại biện pháp kiểm soát bảo mật: phòng ngừa, răn đe, khắc phục, phát hiện, bù đắp, giảm thiểu và chỉ đạo."
+    },
+    {
+     "i": 3,
+     "ja": "予防的（Preventive）：インシデントが発生する前にそれを阻止する能動的な対策。例：ファイアウォール、強力なパスワードポリシー、MFA、フルディスク暗号化。",
+     "vi": "Phòng ngừa (Preventive): các biện pháp chủ động chặn sự cố trước khi xảy ra, như tường lửa, chính sách mật khẩu mạnh, MFA và mã hóa toàn bộ ổ đĩa."
+    },
+    {
+     "i": 4,
+     "ja": "抑止的（Deterring、deterrent）：攻撃者に攻撃を試みさせること自体を思いとどまらせる。例：「猛犬注意」の看板、見える位置のカメラ、監視中の警告、制服の警備員。",
+     "vi": "Răn đe (Deterring, deterrent): làm nản lòng kẻ tấn công ngay từ việc thử tấn công, như biển Beware of Dog, camera nhìn thấy được, cảnh báo đang bị giám sát hoặc bảo vệ mặc đồng phục."
+    },
+    {
+     "i": 5,
+     "ja": "是正的（Corrective）：インシデントの後に実施され、被害を抑え、正常と確認された状態に復元する。例：バックアップからの復元、ファイルの隔離、緊急パッチの適用。",
+     "vi": "Khắc phục (Corrective): được thực hiện sau sự cố để hạn chế thiệt hại và khôi phục trạng thái tốt đã biết, như khôi phục từ bản sao lưu, cách ly tệp hoặc áp dụng bản vá khẩn cấp."
+    },
+    {
+     "i": 6,
+     "ja": "検知的（Detective）：何かが起きたことを発見し、適切な担当者に警告する。例：侵入検知システム、ログレビュー、ファイルの完全性監視、SIEMルール。",
+     "vi": "Phát hiện (Detective): phát hiện rằng có điều gì đó đã xảy ra và cảnh báo đúng người, như hệ thống phát hiện xâm nhập, xem xét nhật ký, giám sát tính toàn vẹn tệp và các quy tắc SIEM."
+    },
+    {
+     "i": 7,
+     "ja": "補完的（Compensating）：理想的な主たるコントロールを実装できない場合に代替手段を提供する。例：最新の暗号化に対応できない古いシステムを、隔離してVPNの背後に置く。",
+     "vi": "Bù đắp (Compensating): cung cấp giải pháp thay thế khi không thể triển khai biện pháp chính lý tưởng, như cô lập và đặt một hệ thống cũ sau VPN khi nó không hỗ trợ mã hóa hiện đại."
+    },
+    {
+     "i": 8,
+     "ja": "軽減的（Mitigating）：成功してしまった攻撃の深刻度や影響を低減する。例：レート制限、サンドボックス化、セグメンテーション、DDoSスクラビング。",
+     "vi": "Giảm thiểu (Mitigating): giảm mức độ nghiêm trọng hoặc tác động của một cuộc tấn công đã thành công, như giới hạn tốc độ (rate limiting), sandbox, phân đoạn và lọc DDoS (scrubbing)."
+    },
+    {
+     "i": 9,
+     "ja": "指示的（Directive）：ポリシー、手順、標準を用いて人の行動を指示する。例：利用規定（acceptable use policy）、パスワードポリシー、「関係者以外立入禁止」の標識。",
+     "vi": "Chỉ đạo (Directive): dùng chính sách, quy trình và tiêu chuẩn để định hướng hành vi con người, như chính sách sử dụng chấp nhận được, chính sách mật khẩu hoặc biển Authorized Personnel Only."
+    },
+    {
+     "i": 10,
+     "ja": "補完的コントロールと軽減的コントロールの違いは重要です。補完的コントロールは、導入できない理想的なコントロールの代わりとなるものであり、軽減的コントロールは、それでも起こり得る攻撃の影響を低減するものです。",
+     "vi": "Sự khác biệt giữa biện pháp bù đắp và biện pháp giảm thiểu rất quan trọng: biện pháp bù đắp thay thế cho một biện pháp lý tưởng mà bạn không thể triển khai, còn biện pháp giảm thiểu làm giảm tác động của các cuộc tấn công vẫn có thể xảy ra."
+    },
+    {
+     "i": 11,
+     "ja": "現実のコントロールの多くは、使われ方によって同時に複数のタイプの役割を果たします。アンチウイルスは、既知のシグネチャをスキャンするときは検知的、実行の試みをブロックするときは予防的、悪意のあるファイルを隔離して削除するときは是正的です。",
+     "vi": "Hầu hết các biện pháp kiểm soát trong thực tế đảm nhận nhiều loại cùng lúc tùy cách sử dụng. Phần mềm diệt virus là phát hiện khi quét các chữ ký đã biết, phòng ngừa khi chặn một nỗ lực thực thi, và khắc phục khi cách ly và gỡ bỏ một tệp độc hại."
+    },
+    {
+     "i": 13,
+     "ja": "7つのタイプとその役割を暗記してください。予防的は阻止し、抑止的は思いとどまらせ、是正的は事後に修復し、検知的は発見し、補完的は理想的なコントロールの代わりとなり、軽減的は影響を低減し、指示的は文書化されたルールで行動を導きます。",
+     "vi": "Hãy ghi nhớ bảy loại và vai trò của chúng: phòng ngừa thì chặn, răn đe thì làm nản lòng, khắc phục thì sửa chữa sau đó, phát hiện thì nhận ra, bù đắp thì thay thế cho biện pháp lý tưởng, giảm thiểu thì giảm tác động, và chỉ đạo thì hướng dẫn hành vi bằng các quy tắc bằng văn bản."
+    },
+    {
+     "i": 14,
+     "ja": "重複を問う問題に注意し、補完的（導入できない理想的なコントロールの代替）と軽減的（攻撃が成功した場合に影響を低減）を区別してください。シナリオの中でそのコントロールが果たす具体的な役割を考えてください。",
+     "vi": "Hãy chú ý các câu hỏi về sự chồng lấn và phân biệt bù đắp (giải pháp thay thế cho biện pháp lý tưởng không thể triển khai) với giảm thiểu (giảm tác động khi cuộc tấn công thành công). Hãy xem xét vai trò cụ thể mà biện pháp đó đảm nhận trong kịch bản."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L020",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念または原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

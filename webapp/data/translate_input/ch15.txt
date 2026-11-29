@@ -1,0 +1,154 @@
+CHAPTER ch15: Security Architecture
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L159 | Security Architecture (OBJ. 3.1) ===
+   (Key Takeaways)
+[L159#1] Security architecture is the way an organization designs, structures, and arranges its systems, networks, and services. Nearly every other security control depends on the underlying architecture beneath it.
+[L159#2] Objective 3.1 requires you to compare and contrast the security implications of different architecture models. You must know what each model is, when to choose one over another, and the risks that come with each choice.
+[L159#3] This section covers cloud computing service models (IaaS, PaaS, SaaS, serverless), multicloud, and on-premises infrastructure, contrasting renting capacity from a provider against running everything on your own hardware.
+[L159#4] It also covers the four cloud deployment models (public, private, hybrid, community), Infrastructure as Code, operational technology including industrial control systems and SCADA, microservices versus monolithic architecture, and network segmentation.
+[L159#5] Architecture choices are evaluated against technical considerations such as availability, resilience, proprietary versus open source, usability, responsibility, compute, power requirements, and ease of recovery.
+[L159#6] Architecture is never a purely technical decision, so it must also weigh business considerations such as data sovereignty, data classification, cost, ownership, environmental requirements, scalability, and risk.
+   (Exam Tips)
+[L159#8] Objective 3.1 is a compare-and-contrast objective. Expect scenario questions that describe a situation and ask which architecture model best fits, so focus on the distinguishing trade-offs of each model rather than memorizing definitions alone.
+
+=== L160 | Cloud Computing (OBJ. 3.1) ===
+   (Key Takeaways)
+[L160#1] Cloud computing is the delivery of computing services such as servers, storage, databases, networking, and software over the internet from a provider like AWS, Microsoft Azure, or Google Cloud. You rent capacity and pay only for what you use through utility-like pricing.
+[L160#2] The cloud is broken into four service models that shift responsibility from the customer to the provider as you move down the list.
+[L160#3]   Infrastructure as a Service (IaaS) gives you raw virtual machines, storage, and networking, and you manage everything from the operating system up; an example is Amazon EC2. It offers the most flexibility but the most security responsibility.
+[L160#4]   Platform as a Service (PaaS) has the provider manage the operating system, middleware, and runtime while you deploy your application code; examples include AWS Elastic Beanstalk and Azure App Service.
+[L160#5]   Software as a Service (SaaS) has the provider run the entire application and you just log in and use it; examples include Microsoft 365, Salesforce, and Google Workspace.
+[L160#6]   Serverless computing runs your uploaded functions on demand when an event triggers them, billed only for the milliseconds the code runs; examples include AWS Lambda, Azure Functions, and Google Cloud Functions.
+[L160#7] Serverless introduces its own risks such as overly permissive function roles and event injection. Misconfigured Lambda execution roles have been abused to pivot through AWS environments and exfiltrate data.
+[L160#8] A multicloud strategy deliberately uses two or more cloud providers, such as running production in AWS while keeping disaster recovery in Azure. It provides resilience against a single-provider outage and avoids vendor lock-in, but adds complexity because teams must learn each platform's controls and identity systems.
+[L160#9] On-premises means you own and operate the hardware in your own building or data center. It gives complete control, sometimes required for regulatory or sovereignty reasons, but carries high upfront capital costs, slower scaling, and full responsibility for every layer of the stack.
+[L160#10] Under the shared responsibility model, the cloud security framework dividing obligations between the Cloud Service Provider and the customer, more responsibility shifts to the provider as you move from on-prem toward IaaS, PaaS, SaaS, and serverless. You never offload responsibility for your data, identities, or configurations.
+[L160#11] Misconfigured S3 buckets, leaked API keys, and overly permissive IAM roles remain the leading causes of cloud breaches, and all fall under the customer's side of the shared responsibility model.
+   (Exam Tips)
+[L160#13] Know the service models by who manages the operating system: in IaaS you patch the OS, in PaaS the provider manages the OS so you only deploy code, in SaaS the provider runs the whole application. The customer always retains responsibility for data, identities, and access policies regardless of model.
+[L160#14] If a question describes a cloud breach caused by a misconfigured storage bucket, leaked key, or permissive IAM role, the answer points to the customer's responsibility, not the provider's, under the shared responsibility model.
+
+=== L161 | Cloud Deployment Models (OBJ. 3.1) ===
+   (Key Takeaways)
+[L161#1] Service models like IaaS and SaaS describe what the provider gives you, while deployment models describe who owns and shares the underlying infrastructure. The four deployment models are public, private, hybrid, and community cloud.
+[L161#2] In a public cloud the infrastructure is owned by a third-party provider and shared among many customers, called tenants, accessed over the internet with pay-as-you-go pricing. Its advantages are low cost and high scalability; its main concern is multi-tenancy risk including side-channel attacks, noisy neighbors, and provider-side misconfigurations.
+[L161#3] In a private cloud the infrastructure is dedicated to a single organization, hosted in-house or by a third party with no shared hardware. It offers the most control and customization, making it popular in banking, defense, and healthcare, but carries the full cost of hardware, licensing, and staff. Tools include VMware vSphere, OpenStack, and Azure Stack Hub.
+[L161#4] A hybrid cloud combines a private cloud or on-premises infrastructure with one or more public clouds and connects them so data and applications can move between them. The classic use case keeps sensitive workloads private while putting elastic, customer-facing workloads in the public cloud; its challenge is the complexity of securing two environments plus the connection between them.
+[L161#5] A community cloud is shared between several organizations with similar requirements, such as the same regulatory framework or industry. It lets participants share costs while meeting shared compliance needs but requires strong governance because every member affects the security posture of all the others.
+[L161#6] Data sovereignty drives deployment model selection. If data must remain inside a specific country, such as under GDPR or Canadian privacy law, you may be forced into a private or community deployment, or a public cloud region physically located in that country.
+   (Exam Tips)
+[L161#8] Map keywords to models: a single organization with full control is private; multiple unrelated customers with pay-as-you-go pricing is public; mixing on-prem with cloud and moving workloads between them is hybrid; several related organizations sharing infrastructure with shared compliance needs is community.
+
+=== L162 | Infrastructure as Code (OBJ. 3.1) ===
+   (Key Takeaways)
+[L162#1] Infrastructure as Code (IaC) is the practice of provisioning and managing infrastructure such as virtual machines, networks, load balancers, storage, and firewall rules through machine-readable definition files instead of manual console clicking. It uses declarative code where you describe the desired end state and the tool makes reality match it.
+[L162#2] Common IaC tools include HashiCorp Terraform, AWS CloudFormation, Azure Resource Manager templates, Pulumi, and Ansible, using languages like HashiCorp Configuration Language, YAML, or JSON.
+[L162#3] IaC offers four major benefits.
+[L162#4]   Consistency, because the same code builds identical development, staging, and production environments, eliminating snowflake servers.
+[L162#5]   Version control, because infrastructure is code that can be checked into Git and reviewed, giving a complete audit trail of who changed what and when.
+[L162#6]   Speed, because a team can stand up an entire data center of resources by running a single pipeline.
+[L162#7]   Repeatability, because a failed region can be re-deployed elsewhere with one command.
+[L162#8] IaC introduces three security risks you must know for the exam.
+[L162#9]   Template security: if an attacker modifies a template, they can add a backdoor such as a rule exposing port 22 or an admin IAM role, and the pipeline deploys it automatically. Templates need code review, signing, and pull request approvals.
+[L162#10]   Secrets management: developers sometimes hard-code credentials, API keys, or passwords into templates that get pushed to public repositories. Tens of thousands of exposed Terraform state files with AWS keys and database credentials have been found in public storage. Use a secrets manager like HashiCorp Vault, AWS Secrets Manager, or Azure Key Vault and inject secrets at deployment.
+[L162#11]   Drift detection: drift occurs when the live environment changes but the code does not, such as an engineer manually opening a security group during an outage. The next pipeline run may revert the fix or mask a malicious change. Tools like Terraform Cloud, AWS Config, and driftctl detect drift.
+[L162#12] Supporting concepts include idempotence, where running the same code many times produces the same result as running it once; modular templates that reuse building blocks; and policy as code with tools like Open Policy Agent or HashiCorp Sentinel that block dangerous configurations such as an unencrypted S3 bucket before deployment.
+   (Exam Tips)
+[L162#14] For the exam, memorize the three IaC security risks: template security, secrets management, and drift detection. Treat the IaC pipeline as a production system, because in a cloud environment that pipeline is the key to the kingdom.
+[L162#15] If a scenario describes credentials hard-coded into a template or found in a public repository, the answer is to use a dedicated secrets manager and never store secrets in code.
+
+=== L163 | Operational Technology (OBJ. 3.1) ===
+   (Key Takeaways)
+[L163#1] Operational technology (OT) is the hardware and software that detects or causes a change in the physical world, running processes like the electric grid, water treatment, pipelines, manufacturing lines, and traffic systems. While IT is concerned with data, OT is concerned with physical processes such as opening a valve or spinning a turbine.
+[L163#2] OT flips the usual priorities. Instead of the IT ordering of availability, integrity, and confidentiality, OT prioritizes safety and availability first, because a control system failure can hurt people and destroy equipment.
+[L163#3] You must know four OT system types.
+[L163#4]   ICS (industrial control system) is the umbrella term for any computer-based system that monitors and controls industrial processes.
+[L163#5]   SCADA (Supervisory Control and Data Acquisition) is an ICS used when assets are spread over a wide geographic area, collecting telemetry from remote sensors and sending commands back to remote sites.
+[L163#6]   PLCs (programmable logic controllers) are rugged computers that execute control logic on the factory floor.
+[L163#7]   DCS (distributed control systems) control processes confined to a single facility such as a refinery or power plant.
+[L163#8] Most OT systems were designed before cybersecurity was a concern. They often run outdated operating systems like Windows XP or unpatched embedded firmware, use unauthenticated industrial protocols like Modbus and DNP3, and can last twenty to thirty years. They cannot be patched routinely because rebooting a controller could cause a regional outage.
+[L163#9] The traditional defense is an air-gapped network, one that is physically isolated from all other networks including the internet and corporate IT, with no cable, wireless, or shared storage bridging the gap. In theory this makes the network unreachable to a remote attacker.
+[L163#10] True air gaps are hard to maintain. Stuxnet crossed an air gap into Iranian nuclear facilities via infected USB drives in 2010, the 2021 Colonial Pipeline ransomware forced a fuel pipeline shutdown, an attacker remotely altered chemical levels at the Oldsmar water plant in 2021, and the Chinese group Volt Typhoon pre-positioned inside US critical infrastructure OT networks.
+[L163#11] OT defenses include strong IT/OT network segmentation using the Purdue Model, strict removable media control, jump hosts for remote access, OT-specific monitoring that understands industrial protocols, careful patching during maintenance windows, and isolating unpatchable devices behind compensating controls.
+   (Exam Tips)
+[L163#13] Remember that OT reverses the CIA triad: safety and availability come before confidentiality, because downtime in physical processes can injure people. If a question stresses uptime or safety over data secrecy, it is describing an OT or ICS/SCADA environment.
+[L163#14] An air gap is the strongest isolation but is not infallible, as Stuxnet's USB-borne crossing demonstrates. Removable media control is a key compensating control for air-gapped OT networks.
+
+=== L164 | Microservices (OBJ. 3.1) ===
+   (Key Takeaways)
+[L164#1] In a monolithic architecture the user interface, business logic, and data access layer are packaged as a single deployable unit. Updating one feature requires redeploying the whole application, and one crash can take everything down. Monoliths are simple to start but hard to scale and risky to change as they grow.
+[L164#2] A microservices architecture breaks the system into many small, independent services, each responsible for a single business capability such as authentication, the shopping cart, or payments. Each service runs in its own process, owns its own data, and communicates over the network through lightweight APIs like REST or gRPC.
+[L164#3] Microservices offer four main advantages.
+[L164#4]   Independent scalability, scaling just the service under load without scaling the rest.
+[L164#5]   Technology flexibility, letting each team pick its own language and database.
+[L164#6]   Resilience, because one failed service does not stop the rest of the application.
+[L164#7]   Faster deployment, letting small teams release many times a day without coordinating with everyone.
+[L164#8] Microservices bring five security challenges.
+[L164#9]   A much larger attack surface, exposing hundreds of internal APIs instead of one or two ports.
+[L164#10]   Authentication and authorization between services, where every service-to-service call must be authenticated, usually with mutual TLS or short-lived tokens, and authorized, or a compromised service lets an attacker pivot freely.
+[L164#11]   Increased monitoring and logging complexity, requiring distributed tracing tools like OpenTelemetry, Jaeger, or AWS X-Ray to follow a transaction across services.
+[L164#12]   Container and orchestration risk, since a vulnerable container image, misconfigured Kubernetes role, or exposed Kubernetes API can compromise the platform, as seen in the Dero cryptojacking and SCARLETEEL campaigns.
+[L164#13]   Data consistency challenges, because each service owns its own database and poorly designed patterns can leak sensitive data across service boundaries.
+[L164#14] Microservices defenses include a service mesh like Istio or Linkerd to enforce mutual TLS between services, an API gateway to control north-south traffic, zero-trust principles where every request is authenticated and authorized regardless of source, and tools like Open Policy Agent for fine-grained authorization.
+   (Exam Tips)
+[L164#16] Contrast the two: a monolith is one deployable unit, while microservices are many independently deployable services. Microservices trade a larger attack surface and the need for strong service-to-service authentication for scalability, flexibility, and resilience.
+[L164#17] Because microservices are deployed with containers and Kubernetes, expect questions where the answer involves securing container images, Kubernetes roles, and the orchestration layer, plus enforcing mutual TLS between services.
+
+=== L165 | Network Segmentation (OBJ. 3.1) ===
+   (Key Takeaways)
+[L165#1] Network segmentation breaks a network into smaller, isolated pieces so traffic between them can be controlled, inspected, and limited. On a flat network, breaching any single device lets an attacker move freely to every other system, which is how the 2013 Target breach spread from an HVAC vendor to point-of-sale systems.
+[L165#2] Segmentation is one of the single most effective controls for limiting breach damage, because its whole purpose is to slow or stop lateral movement so an attacker who gets in stays stuck in a small box.
+[L165#3] Logical segmentation uses software and configuration to create separate zones on the same physical hardware, with three core technologies.
+[L165#4]   VLANs use 802.1Q tags inside Ethernet frames to create separate broadcast domains on a single switch, so different teams can share a switch yet live on networks that cannot talk unless a router or firewall allows it.
+[L165#5]   Subnets are logical divisions of an IP network, letting routers, access control lists, and firewalls control which subnets communicate, such as a database subnet that only accepts connections from the application subnet.
+[L165#6]   Security groups are stateful virtual firewalls attached to a workload in cloud environments, enforcing inbound and outbound rules at the hypervisor level, and are a powerful microsegmentation tool.
+[L165#7] Logical segmentation is flexible, cheap, and easy to change, but it depends entirely on configuration, so a misconfigured VLAN, missing access control list, or overly permissive security group can collapse the boundary. Attackers can also use VLAN hopping if a switch is not hardened.
+[L165#8] Physical segmentation uses completely separate hardware, cables, switches, and routers with no shared infrastructure, and its most extreme form is the air gap. It is significantly stronger because there is no software configuration to exploit, and it is used for classified government networks like SIPRNet and JWICS and for OT networks; its downside is high cost and inflexibility.
+[L165#9] Microsegmentation places a tiny firewall around every individual workload, often using software-defined networking and tools like VMware NSX, Illumio, or cloud-native security groups. It is a core building block of zero-trust architectures.
+   (Exam Tips)
+[L165#11] If a question asks how to contain a breach or stop lateral movement, network segmentation is the answer. Logical segmentation (VLANs, subnets, security groups) shares hardware and depends on configuration; physical segmentation uses separate hardware and cannot be crossed by a software exploit. The strongest designs combine both based on data sensitivity.
+
+=== L166 | Technical Considerations (OBJ. 3.1) ===
+   (Key Takeaways)
+[L166#1] When choosing a security architecture, eight technical considerations apply.
+[L166#2]   Availability
+[L166#3]   Resilience
+[L166#4]   Proprietary versus open source
+[L166#5]   Usability
+[L166#6]   Responsibility
+[L166#7]   Compute
+[L166#8]   Power requirements
+[L166#9]   Ease of recovery
+[L166#10] Availability is the percentage of time a system is up and accessible, often defined in service level agreements such as 99.99 percent uptime (about 52 minutes of downtime per year), but you must still plan for rare provider outages. Resilience is the ability to absorb failures and keep operating, often in a degraded state, using redundancy, multiple availability zones, automated failover, and graceful degradation.
+[L166#11] Proprietary technology comes from a single vendor that controls the source code, patching, and licensing, offering reliable support but no ability to verify the code and dependence on the vendor's timeline. Open source lets you inspect and patch code yourself but depends on community maintenance, so supply chain governance still matters.
+[L166#12] Usability matters because a control that is too painful drives users toward shadow IT, and the most secure design that nobody uses is worse than a slightly less secure design that people follow correctly. Evaluate the daily experience of both users and administrators.
+[L166#13] Responsibility shifts with architecture: in on-premises your team owns everything from physical security to the application, while in SaaS almost everything except your data and identities belongs to the provider. You must clearly understand which responsibilities you own before signing up.
+[L166#14] Compute is the processing capacity (CPU, memory, and increasingly GPU) the architecture delivers, and compute-intensive workloads like AI training may need GPU instances or HPC clusters. Power requirements are often overlooked, but modern compute, especially AI, demands large amounts of electricity and cooling, and many older data centers are power-constrained.
+[L166#15] Ease of recovery is how quickly and reliably you can restore service after a failure. Infrastructure as Code with automated backups, immutable infrastructure, and tested runbooks can rebuild in hours, while hand-built snowflake servers take days or weeks, so recovery time objective, recovery point objective, and the cost of downtime should drive recovery automation.
+   (Exam Tips)
+[L166#17] Remember all eight technical considerations: availability, resilience, proprietary versus open source, usability, responsibility, compute, power requirements, and ease of recovery. There is no single best architecture, only the best one for the workload, budget, and threat model in the scenario.
+
+=== L167 | Business Considerations (OBJ. 3.1) ===
+   (Key Takeaways)
+[L167#1] Architecture decisions are also driven by seven business considerations.
+[L167#2]   Data sovereignty
+[L167#3]   Data classification
+[L167#4]   Cost
+[L167#5]   Ownership
+[L167#6]   Environmental considerations
+[L167#7]   Scalability
+[L167#8]   Risk
+[L167#9] Data sovereignty is the principle that data is subject to the laws of the country where it is physically stored, so serving European customers may require keeping data in EU data centers under GDPR. Similar localization laws in China, Russia, and Canada are why providers offer regions like AWS Frankfurt or Azure Germany.
+[L167#10] Data classification labels data by sensitivity, such as public, internal, confidential, and restricted, and each level demands different architectural protections. Public material can live on a public cloud CDN, while top secret data must live on an air-gapped, physically segmented network.
+[L167#11] Cost in public cloud reduces upfront capital expenditure but shifts spending to ongoing operating expenditure that can balloon into cloud bill shock, while on-premises requires huge upfront investment but more predictable long-term cost. Decisions should account for total cost of ownership over the system's lifespan.
+[L167#12] Ownership is about who legally owns the data, infrastructure, and configurations: in SaaS the provider owns the platform but you generally own your data, in a community cloud ownership is shared, and in private on-premises you own everything. Clear ownership determines responsibility for backups, incident response, and liability.
+[L167#13] Environmental considerations include both the physical environment the architecture must operate in, such as temperature, humidity, dust, and vibration that may require ruggedized hardware, and the broader environmental impact, with regulators now requiring disclosure of data center energy use and carbon emissions. Scalability is the ability to grow with demand, where vertical scaling makes one system bigger by adding CPU and RAM and horizontal scaling adds more systems behind a load balancer.
+[L167#14] Risk means every architectural choice changes your risk profile: public cloud adds provider-outage and shared-tenant risk, on-premises adds physical-damage and slower-patching risk, and hybrid adds risk at the boundary. The right architecture is the one whose residual risk the business will accept, which is why NIST 800-37 and ISO 31000 require explicit risk assessment.
+   (Exam Tips)
+[L167#16] Map scenario keywords to the right business consideration: GDPR, country-specific, or jurisdiction point to data sovereignty; top secret, public, or confidential point to data classification; budget, capital expenditure, or operating expense point to cost; growth, peak demand, or seasonal point to scalability.
+
+=== L168 | Section Review ===
+[L168#0] What are the most important things you learned in this section?
+[L168#1] What concept or principle(s) are you unsure of?
+

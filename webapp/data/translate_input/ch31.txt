@@ -1,0 +1,32 @@
+CHAPTER ch31: Conclusion
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L334 | Conclusion ===
+   (Key Takeaways)
+[L334#1] The course covered 30 sections and over 300 lessons spanning all five domains and 27 objectives of the Security+ SY0-801 exam, with domains taught in a pedagogical rather than CompTIA's listed order while still covering every sub-bullet.
+[L334#2] The five exam domains and their weights are General Security Concepts (12%), Threats, Vulnerabilities, and Mitigations (22%), Security Architecture (18%), Security Operations (28%, the largest), and Security Program Management and Oversight (20%).
+[L334#3] The exam is taken at any PearsonVue testing center worldwide or online from home using the PearsonVue OnVue system, which requires being alone in a room, a good internet connection, and a webcam monitored by a live proctor.
+[L334#4] An exam voucher is required and can be purchased at pearsonvue.com or store.comptia.org at full retail price (around $400 in the United States), or at a 10% or greater discount from diontraining.com/vouchers, which also includes free access to a searchable video library.
+[L334#5] The top five exam-day tips are: use a cheat sheet brain-dump on the provided whiteboard in the first minute; skip the performance-based questions (PBQs) and do multiple-choice first; always guess because there is no penalty; pick the time of day when you are sharpest; and walk in confident.
+[L334#6]   Skipping PBQs and returning to them last typically scores students 5 to 10% higher.
+[L334#7]   A skipped question and a wrong guess count the same, so eliminate wrong answers and guess.
+[L334#8]   Practice exams should teach why the right answer is right and the wrong answers are wrong, not be memorized.
+   (Exam Tips)
+[L334#10] Know the domain weights: Security Operations (Domain 4) is the largest at 28%, followed by Threats/Vulnerabilities/Mitigations at 22%, Security Program Management at 20%, Security Architecture at 18%, and General Security Concepts at 12%.
+[L334#11] On exam day, brain-dump a cheat sheet first, skip and return to performance-based questions after the multiple-choice, and never leave a question blank because there is no guessing penalty.
+
+=== L335 | BONUS Where do I go from here ===
+   (Key Takeaways)
+[L335#1] Security+ is the foundational cybersecurity certification and qualifies you for roles such as security analyst, SOC analyst, junior penetration tester, security administrator, systems and network administrator, security engineer, and IT auditor. It also satisfies the U.S. Department of Defense 8140 baseline for many positions.
+[L335#2] For the defensive blue team path, the next step is CompTIA CySA+ (Cybersecurity Analyst), which goes deeper into threat detection, vulnerability management, security operations, and incident response, suiting SOC analysts, threat hunters, and incident responders.
+[L335#3] For the offensive red team path, CompTIA PenTest+ covers the full penetration testing lifecycle from planning and scoping through reconnaissance, exploitation, and reporting. For senior and architect roles, CompTIA SecurityX (formerly CASP+) is the advanced master-level certification covering enterprise architecture, governance, risk, and advanced operations.
+[L335#4] Beyond CompTIA, the ISC2 CISSP is highly respected but requires five years of experience, with the Associate of ISC2 designation available while building it, and the ISC2 CCSP addresses the in-demand cloud security area.
+[L335#5] Continuous learning matters as much as certifications: build a home lab with a SIEM like Security Onion, Wazuh, or Splunk Free; practice on TryHackMe or Hack The Box; follow news sources like The Hacker News, Bleeping Computer, Krebs on Security, and Dark Reading and podcasts like Darknet Diaries and CyberWire Daily; and join community groups like DEFCON, ISSA, OWASP, and BSides.
+   (Exam Tips)
+[L335#7] Know the CompTIA cybersecurity pathway after Security+: CySA+ for defensive/blue team, PenTest+ for offensive/red team, and SecurityX (formerly CASP+) for advanced architect-level roles.
+[L335#8] The CISSP requires five years of experience to earn the full credential, but you can pass the exam and hold the Associate of ISC2 designation while accruing that experience.
+
+=== L336 | Section Review ===
+[L336#0] What are the most important things you learned in this section?
+[L336#1] What concept or principle(s) are you unsure of?
+

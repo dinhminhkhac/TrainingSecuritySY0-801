@@ -1,0 +1,325 @@
+{
+ "chapter": "ch21",
+ "lessons": [
+  {
+   "lesson_id": "L229",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "侵害指標（IoC：Indicator of Compromise）とは、システム、ネットワーク、またはアカウントが侵害された、あるいは攻撃を受けていることを示唆するフォレンジック上の証拠、つまりデジタルのパンくずです。防御側はIoCを使って、侵入をより早く検知し、被害範囲をより速く特定し、調査結果をセキュリティコミュニティと共有します。",
+     "vi": "Chỉ báo xâm phạm (IoC – indicator of compromise) là bằng chứng pháp y, một dấu vết kỹ thuật số, cho thấy một hệ thống, mạng hoặc tài khoản đã bị xâm phạm hoặc đang bị tấn công. Bên phòng thủ dùng IoC để phát hiện xâm nhập sớm hơn, xác định phạm vi thiệt hại nhanh hơn và chia sẻ kết quả với cộng đồng bảo mật."
+    },
+    {
+     "i": 2,
+     "ja": "IoCは、CISA、業界のISAC、VirusTotal、AlienVault OTX、MISPプロジェクトなどの脅威インテリジェンスプラットフォームといった組織によって配布されるため、防御側はキャンペーンが公表された後に、自社環境で同じアーティファクトを検索できます。",
+     "vi": "IoC được phân phối bởi các tổ chức như CISA, các ISAC trong ngành, và các nền tảng threat intelligence như VirusTotal, AlienVault OTX và dự án MISP, để bên phòng thủ có thể tìm kiếm các artifact tương tự trong môi trường của chính mình sau khi một chiến dịch được công bố."
+    },
+    {
+     "i": 3,
+     "ja": "扱うIoCのカテゴリは、ハッシュIoC、ネットワークIoC、悪意のあるプロセス、ファイルシステムアーティファクト、ログ改ざん、平文文字列、過剰なリソース消費、アカウントベースIoCです。",
+     "vi": "Các loại IoC được đề cập gồm hash IoC, network IoC, tiến trình độc hại, artifact của hệ thống tệp, thao túng log, chuỗi plaintext, tiêu thụ tài nguyên quá mức và IoC dựa trên tài khoản."
+    },
+    {
+     "i": 4,
+     "ja": "ハッシュIoCはファイルの暗号学的フィンガープリント、ネットワークIoCは悪意のあるIPとドメイン、アカウントベースIoCにはロックアウト、不可能な移動（impossible travel）、同時セッションが含まれます。",
+     "vi": "Hash IoC là dấu vân tay mật mã của tệp, network IoC là các IP và tên miền độc hại, còn IoC dựa trên tài khoản gồm khóa tài khoản, impossible travel và các phiên đồng thời."
+    },
+    {
+     "i": 6,
+     "ja": "このセクションは目標2.5「悪意のある活動の兆候の分析」に対応しているため、記述された観察結果がどのIoCカテゴリに属するかを特定できるようにしておいてください。",
+     "vi": "Phần này tương ứng với mục tiêu 2.5, phân tích các chỉ báo của hoạt động độc hại, vì vậy hãy sẵn sàng xác định một quan sát được mô tả thuộc loại IoC nào."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L230",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ハッシュはファイルの暗号学的フィンガープリントであり、内容を一意に表す固定長の文字列で、たった1ビットが変わるだけでハッシュは完全に変わります。ハッシュは、既知のマルウェアの識別、ファイルの完全性の検証、ファイルが報告されたサンプルと一致することの確認に使われます。",
+     "vi": "Hash là dấu vân tay mật mã của một tệp, một chuỗi có độ dài cố định đại diện duy nhất cho nội dung của nó, và chỉ cần thay đổi 1 bit cũng làm hash thay đổi hoàn toàn. Hash dùng để nhận diện malware đã biết, xác minh tính toàn vẹn của tệp và xác nhận một tệp khớp với mẫu đã được báo cáo."
+    },
+    {
+     "i": 2,
+     "ja": "MD5は128ビットのハッシュを生成し、32桁の16進数文字で表されます。暗号学的には破られており（衝突が可能）、偶発的な衝突は極めて起こりにくいため、脅威フィードでは今も使われています。SHA-256は256ビットのハッシュを生成し、64桁の16進数文字で表され、VirusTotalやCISAが使用する、衝突耐性を備えた最新の標準です。",
+     "vi": "MD5 tạo ra hash 128-bit hiển thị bằng 32 ký tự hex và đã bị phá vỡ về mặt mật mã (có thể xảy ra va chạm), nhưng vẫn được dùng trong các threat feed vì va chạm ngẫu nhiên là cực kỳ khó xảy ra. SHA-256 tạo ra hash 256-bit hiển thị bằng 64 ký tự hex và là tiêu chuẩn hiện đại chống va chạm được VirusTotal và CISA sử dụng."
+    },
+    {
+     "i": 3,
+     "ja": "典型的なワークフローでは、研究者がマルウェアサンプルのMD5とSHA-256を公開し（CISA/FBIのアドバイザリにおけるLockBit 3.0の暗号化ツールなど）、防御側はエンドポイント、メールゲートウェイ、バックアップのログから、その正確なファイルを検索します。",
+     "vi": "Trong quy trình điển hình, các nhà nghiên cứu công bố MD5 và SHA-256 của một mẫu malware (như với các công cụ mã hóa LockBit 3.0 trong các khuyến cáo của CISA/FBI), và bên phòng thủ tìm kiếm đúng tệp đó trong log của endpoint, cổng email và bản sao lưu."
+    },
+    {
+     "i": 4,
+     "ja": "ハッシュはファイルの完全性の検証にも使われます。ベンダーが正規のダウンロードファイルのSHA-256を公開し、不一致は改ざんされた、またはトロイの木馬化されたファイルを示します。Windows DLLのような重要なシステムファイルでハッシュが変わっている場合は、攻撃者によって置き換えられた、またはパッチされたことを示します。",
+     "vi": "Hash cũng dùng để xác minh tính toàn vẹn của tệp: nhà cung cấp công bố SHA-256 của bản tải xuống hợp pháp, và sự không khớp cho thấy tệp đã bị can thiệp hoặc bị trojan hóa. Hash thay đổi trên một tệp hệ thống quan trọng như DLL của Windows cho thấy nó đã bị kẻ tấn công thay thế hoặc vá."
+    },
+    {
+     "i": 5,
+     "ja": "ハッシュIoCの弱点は、ポリモーフィック型マルウェアが感染のたびに変異して毎回異なるハッシュを生成することです。そのため防御側は、行動ベースの指標や、ssdeepやimphashなどのファジーハッシュにも頼ります。",
+     "vi": "Điểm yếu của hash IoC là malware đa hình (polymorphic) biến đổi sau mỗi lần lây nhiễm để tạo ra hash khác nhau mỗi lần, nên bên phòng thủ cũng dựa vào các chỉ báo hành vi và fuzzy hash như ssdeep hoặc imphash."
+    },
+    {
+     "i": 7,
+     "ja": "長さを覚えておいてください。MD5は32桁の16進数文字（128ビット）、SHA-256は64桁の16進数文字（256ビット）です。ハッシュIoCは、一致した場合は正確で信頼できますが、感染のたびにファイルを変更する攻撃者には無効化されます。",
+     "vi": "Hãy nhớ độ dài: MD5 là 32 ký tự hex (128-bit) và SHA-256 là 64 ký tự hex (256-bit). Hash IoC chính xác và đáng tin cậy khi khớp, nhưng bị vô hiệu hóa bởi kẻ tấn công thay đổi tệp giữa các lần lây nhiễm."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L231",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ネットワークIoCは、あなたの環境と攻撃者のインフラをつなぐデジタルアドレスです。主要な2つのアーティファクトは悪意のあるIPアドレスと悪意のあるドメイン名で、マルウェアはこれらに接続してコマンドを受け取り、データを持ち出し、ペイロードをダウンロードします。",
+     "vi": "Network IoC là các địa chỉ kỹ thuật số nối môi trường của bạn với hạ tầng của kẻ tấn công. Hai artifact chính là địa chỉ IP độc hại và tên miền độc hại, mà malware liên lạc để nhận lệnh, đánh cắp (exfiltrate) dữ liệu hoặc tải payload."
+    },
+    {
+     "i": 2,
+     "ja": "IPアドレスのIoCは価値がありますが、攻撃者がインフラを数時間ごとに入れ替えることもあるため、有効期間が短いです。ドメイン名は、ドメイン生成アルゴリズムが数千のランダムなドメインを作り出すものの、攻撃者がサーバーを移してもしばしば同じドメインを維持するため、より持続的な指標です。",
+     "vi": "IoC dạng địa chỉ IP có giá trị nhưng thời hạn hữu dụng ngắn vì kẻ tấn công luân chuyển hạ tầng, đôi khi vài giờ một lần. Tên miền là chỉ báo bền hơn vì kẻ tấn công thường giữ nguyên tên miền sau khi chuyển máy chủ, dù các thuật toán tạo tên miền (domain generation algorithm) tạo ra hàng nghìn tên miền ngẫu nhiên."
+    },
+    {
+     "i": 3,
+     "ja": "悪意のあるインフラの3つのカテゴリは、コマンド＆コントロール（C2）サーバー（コマンドの送信と窃取データの受信に使われる。QakbotやLockBitのテイクダウンなど）、フィッシングドメイン（偽のログインページをホストする microsoft-secure-login.com のようなそっくりなドメイン）、既知の悪性IP（AbuseIPDB、Spamhaus、Cisco Talosなどのレピュテーションフィードから）です。",
+     "vi": "Ba loại hạ tầng độc hại là máy chủ command-and-control (C2) (dùng để gửi lệnh và nhận dữ liệu bị đánh cắp, như trong các vụ triệt phá Qakbot và LockBit), tên miền phishing (các tên miền giả mạo giống thật như microsoft-secure-login.com lưu trữ trang đăng nhập giả), và IP xấu đã biết (từ các reputation feed như AbuseIPDB, Spamhaus và Cisco Talos)."
+    },
+    {
+     "i": 4,
+     "ja": "ネットワークIoCは、ファイアウォールログ、プロキシログ、DNSクエリログ、NetFlowレコード、エンドポイントのネットワークテレメトリで探索し、Volt Typhoonの指標などの公開されている脅威インテリジェンスと照合します。",
+     "vi": "Bạn săn tìm network IoC trong log tường lửa, log proxy, log truy vấn DNS, bản ghi NetFlow và telemetry mạng của endpoint, so sánh chúng với threat intelligence đã công bố như các chỉ báo của Volt Typhoon."
+    },
+    {
+     "i": 6,
+     "ja": "IPベースのIoCは、侵害が確定したものとして扱う前に調査してください。悪意のあるIPは、共有インフラ（クラウドサーバー、レジデンシャルプロキシ、Tor出口ノード）を使うことが多いためです。ドメインベースのヒットは、正規ユーザーが新規登録されたフィッシングドメインを訪問することはまれなので、確度が高くなります。",
+     "vi": "Hãy điều tra các IoC dựa trên IP trước khi coi chúng là xâm phạm đã được xác nhận, vì IP độc hại thường dùng hạ tầng dùng chung (máy chủ đám mây, residential proxy, Tor exit node). Các kết quả khớp dựa trên tên miền có độ tin cậy cao hơn vì người dùng hợp pháp hiếm khi truy cập các tên miền phishing mới đăng ký."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L232",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "悪意のあるプロセスとは、有害、無許可、または予期しない活動を行っている実行中のプログラムです。すべてのマルウェアは目的を果たすためにプロセスとして実行される必要があるため、プロセスを認識することで防御側は攻撃を検知できます。3つのパターンは、予期しないプロセス、異常な親子関係、異常なリソース消費です。",
+     "vi": "Tiến trình độc hại là một chương trình đang chạy thực hiện hoạt động có hại, trái phép hoặc bất ngờ. Vì mọi malware đều phải chạy như một tiến trình để thực hiện việc của nó, việc nhận ra tiến trình cho phép bên phòng thủ phát hiện cuộc tấn công. Ba mẫu hình là tiến trình không mong đợi, quan hệ cha-con bất thường và tiêu thụ tài nguyên bất thường."
+    },
+    {
+     "i": 2,
+     "ja": "予期しないプロセスとは、そのシステム上に存在する理由のないプログラムで、mimikatz.exe（認証情報のダンプ）やpsexec.exe（横展開）などがあります。防御側は承認済みソフトウェアのインベントリを維持し、EDRを使ってリストにないプロセスにアラートを出します。",
+     "vi": "Tiến trình không mong đợi là các chương trình không có lý do tồn tại trên hệ thống, chẳng hạn mimikatz.exe (dump thông tin xác thực) hoặc psexec.exe (di chuyển ngang). Bên phòng thủ duy trì danh mục phần mềm được phê duyệt và dùng EDR để cảnh báo các tiến trình không có trong danh sách."
+    },
+    {
+     "i": 3,
+     "ja": "異常な親子関係は最も強力な指標の1つです。Microsoft WordがPowerShellを起動すべきではなく、Outlookがcmd.exeを起動すべきではなく、印刷スプーラーがrundll32を起動すべきではありません。CrowdStrike Falcon、Microsoft Defender for Endpoint、SentinelOneなどのEDR製品は、これらのプロセスツリーを監視します。",
+     "vi": "Quan hệ cha-con bất thường là một trong những chỉ báo mạnh nhất: Microsoft Word không nên sinh ra PowerShell, Outlook không nên sinh ra cmd.exe, và print spooler không nên sinh ra rundll32. Các sản phẩm EDR như CrowdStrike Falcon, Microsoft Defender for Endpoint và SentinelOne theo dõi các cây tiến trình này."
+    },
+    {
+     "i": 4,
+     "ja": "攻撃者は、正規の名前を模倣する（cとvを入れ替えたscvhost.exe）、公式に見えるパス（C:\\Windows\\System32_）を使う、あるいは正規のプロセスを起動してそのメモリを悪意のあるコードに置き換えるプロセスホロウイングによって、プロセスを隠します。SolarWinds Sunburst事件は、正規で署名されたOrionプロセス内に悪意のあるコードを読み込ませ、行動分析によってのみ発見されました。",
+     "vi": "Kẻ tấn công che giấu tiến trình bằng cách bắt chước tên hợp pháp (scvhost.exe với c và v bị hoán đổi), dùng đường dẫn trông chính thức (C:\\Windows\\System32_), hoặc process hollowing, trong đó một tiến trình hợp pháp được khởi chạy và bộ nhớ của nó bị thay bằng mã độc. Sự cố SolarWinds Sunburst nạp mã độc vào bên trong tiến trình Orion hợp pháp, đã được ký, và chỉ bị phát hiện nhờ phân tích hành vi."
+    },
+    {
+     "i": 6,
+     "ja": "調査の際は、プロセス名だけでなく、フルパス、コマンドライン引数、親プロセス、デジタル署名、読み込まれたDLL、ネットワーク接続まで確認し、Process Explorer、Autoruns、EDRコンソールなどのツールを使ってください。",
+     "vi": "Khi điều tra, hãy nhìn xa hơn tên tiến trình tới đường dẫn đầy đủ, đối số dòng lệnh, tiến trình cha, chữ ký số, các DLL được nạp và kết nối mạng, bằng các công cụ như Process Explorer, Autoruns hoặc bảng điều khiển EDR."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L233",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ファイルシステムアーティファクトとは、ディスク上のファイル、フォルダー、またはメタデータの変更で、攻撃者の活動を示すものすべてです。4つのカテゴリは、予期しないファイル、変更されたシステムファイル、不審なパス、タイムスタンプの異常です。",
+     "vi": "File system artifact là bất kỳ thay đổi nào về tệp, thư mục hoặc metadata trên đĩa chỉ ra hoạt động của kẻ tấn công. Bốn loại là tệp không mong đợi, tệp hệ thống bị sửa đổi, đường dẫn đáng ngờ và bất thường về timestamp."
+    },
+    {
+     "i": 2,
+     "ja": "予期しないファイルとは、その場所に存在する理由のないファイルで、一時ディレクトリ内のupdate.exeや、C:\\ProgramData内のパスワード保護されたRARアーカイブなどがあります。ごみ箱、AppData、ユーザープロファイル内の実行ファイルは、正規のソフトウェアがそれらの場所から実行されることはまれなため、不審です。",
+     "vi": "Tệp không mong đợi là các tệp không có lý do gì để nằm ở vị trí đó, chẳng hạn update.exe trong thư mục tạm hoặc một kho lưu trữ RAR có mật khẩu trong C:\\ProgramData. Các tệp thực thi trong Recycle Bin, AppData hoặc hồ sơ người dùng là đáng ngờ vì phần mềm hợp pháp hiếm khi chạy từ những vị trí đó."
+    },
+    {
+     "i": 3,
+     "ja": "変更されたシステムファイルは、元のハッシュと一致しなくなります。System File Checker、Tripwire、AIDEなどのツールは、現在の状態を既知の正常なベースラインと比較します。2020年のSolarWinds侵害では、正規で署名されたOrion DLLが、ハッシュによってのみ検出可能なトロイの木馬化バージョンに置き換えられました。",
+     "vi": "Các tệp hệ thống bị sửa đổi không còn khớp với hash gốc. Các công cụ như System File Checker, Tripwire và AIDE so sánh trạng thái hiện tại với baseline đã biết là tốt. Vụ xâm phạm SolarWinds năm 2020 đã thay DLL Orion hợp pháp, đã được ký, bằng một phiên bản bị trojan hóa mà chỉ có thể phát hiện qua hash."
+    },
+    {
+     "i": 4,
+     "ja": "不審なパスとは、C:\\Users\\Public、C:\\ProgramData、C:\\Windows\\Temp、AppDataなど、書き込み可能でしばしばAVの除外対象になっているフォルダーで、LockBit、Black Basta、Akiraなどのランサムウェアファミリーがツールを配置する場所です。",
+     "vi": "Đường dẫn đáng ngờ là các thư mục có thể ghi, thường nằm trong danh sách loại trừ của AV, như C:\\Users\\Public, C:\\ProgramData, C:\\Windows\\Temp và AppData, nơi các họ ransomware như LockBit, Black Basta và Akira đặt (stage) công cụ của chúng."
+    },
+    {
+     "i": 5,
+     "ja": "タイムスタンプの異常はタイムストンピングを示し、攻撃者が作成日時、更新日時、アクセス日時を操作します。作成日が2024年なのに更新日が2009年のSystem32ファイルや、多数のファイルがまったく同じタイムスタンプを共有している場合は危険信号で、NTFSのマスターファイルテーブルと比較することで明らかになります。",
+     "vi": "Bất thường về timestamp cho thấy timestomping, trong đó kẻ tấn công thao túng thời gian tạo, sửa đổi hoặc truy cập. Một tệp System32 có ngày tạo là 2024 nhưng ngày sửa đổi là 2009, hoặc nhiều tệp có cùng chính xác một timestamp, là các dấu hiệu cảnh báo được phát hiện bằng cách so sánh với NTFS Master File Table."
+    },
+    {
+     "i": 7,
+     "ja": "EDRテレメトリ、Windows Sysmonのイベント11、15、23（ファイル作成、ファイルハッシュ、ファイル削除）、FTK ImagerやVelociraptorなどのフォレンジックイメージングツールを使ってアーティファクトを探索し、公開されているIoCと照合します。",
+     "vi": "Hãy săn tìm artifact bằng telemetry EDR, các sự kiện Windows Sysmon 11, 15 và 23 (tạo tệp, hash tệp, xóa tệp), và các công cụ tạo ảnh pháp y như FTK Imager và Velociraptor, so sánh với các IoC đã công bố."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L234",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ログ改ざんは、改ざんそのものが大きなシグナルとなるため、最も確度の高いIoCの1つです。4つの形態は、ログファイルの空白（ギャップ）、タイムスタンプの変更、イベントの削除、ロギングの無効化です。",
+     "vi": "Thao túng log là một trong những IoC có độ tin cậy cao nhất vì chính việc can thiệp đã là một tín hiệu rõ ràng. Bốn dạng là khoảng trống (gap) trong tệp log, timestamp bị sửa đổi, sự kiện bị xóa và logging bị tắt."
+    },
+    {
+     "i": 2,
+     "ja": "ギャップとは、イベントが記録されているはずなのに何もイベントがない期間のことで、例えばドメインコントローラーが午前2時から4時の間に何も記録していない場合です。SIEMプラットフォームは、ログ量がベースラインを下回るとアラートを出します。",
+     "vi": "Gap là một khoảng thời gian không có sự kiện nào trong khi lẽ ra phải có sự kiện được ghi lại, chẳng hạn domain controller không ghi gì trong khoảng 2 đến 4 giờ sáng. Các nền tảng SIEM cảnh báo khi lượng log giảm xuống dưới baseline."
+    },
+    {
+     "i": 3,
+     "ja": "イベントの削除は最も単純な形態です。Windowsでは、セキュリティログのクリア自体がイベントID 1102（監査ログがクリアされました）として記録され、最も確度の高いIoCの1つです。Linuxでは、攻撃者は /var/log/auth.log、/var/log/secure、/var/log/messages を削除または切り詰めます。",
+     "vi": "Sự kiện bị xóa là dạng đơn giản nhất. Trên Windows, việc xóa log bảo mật tự nó được ghi lại thành event ID 1102 (log kiểm toán đã bị xóa), một trong những IoC có độ tin cậy cao nhất. Trên Linux, kẻ tấn công xóa hoặc cắt ngắn (truncate) /var/log/auth.log, /var/log/secure hoặc /var/log/messages."
+    },
+    {
+     "i": 4,
+     "ja": "ロギングの無効化は、Windows Event Logサービスの停止、Sysmonの無効化、auditpol.exeによる監査ポリシーの変更、Linuxでのrsyslogやauditdの強制終了によって、今後の記録をオフにします。",
+     "vi": "Tắt logging chặn việc ghi nhận trong tương lai, bằng cách dừng dịch vụ Windows Event Log, tắt Sysmon, sửa đổi chính sách kiểm toán bằng auditpol.exe, hoặc kill rsyslog hay auditd trên Linux."
+    },
+    {
+     "i": 5,
+     "ja": "ランサムウェアの運用者は日常的にログを改ざんします。LockBitは初期段階でイベントログをクリアしDefenderを無効化し、Contiも同様に行い、Volt Typhoonは、自分たちの活動に関連する特定のイベントだけを削除するためにWindowsのネイティブコマンドを使用しました。",
+     "vi": "Những kẻ vận hành ransomware thường xuyên thao túng log. LockBit xóa event log và tắt Defender ở các bước đầu, Conti cũng làm như vậy, và Volt Typhoon dùng các lệnh Windows gốc để chỉ xóa những sự kiện cụ thể gắn với hoạt động của chúng."
+    },
+    {
+     "i": 7,
+     "ja": "防御策は、ログをほぼリアルタイムでホスト外のSplunk、Microsoft Sentinel、Elasticなどの中央SIEMへ転送することです。これにより、ローカルのログがクリアされても中央のコピーは残り、両者を比較すれば何が削除されたかが分かります。",
+     "vi": "Cách phòng thủ là chuyển log ra khỏi máy chủ gần như theo thời gian thực tới một SIEM trung tâm như Splunk, Microsoft Sentinel hoặc Elastic, để bản sao trung tâm vẫn còn ngay cả khi log cục bộ bị xóa, và so sánh hai bản sẽ cho thấy những gì đã bị xóa."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L235",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "平文文字列とは、バイナリ、メモリダンプ、ネットワークキャプチャに埋め込まれた人間が読めるテキストで、URL、IPアドレス、ファイルパス、レジストリキー、コマンドライン引数、ハードコードされた認証情報などが含まれます。stringsユーティリティは一定の長さを超えるすべての印字可能なシーケンスを抽出し、FLOSSは軽度に難読化された文字列を抽出します。",
+     "vi": "Chuỗi plaintext là văn bản con người đọc được nhúng trong binary, memory dump hoặc bản ghi gói tin mạng, bao gồm URL, địa chỉ IP, đường dẫn tệp, registry key, đối số dòng lệnh và thông tin xác thực được mã hóa cứng. Tiện ích strings trích xuất mọi chuỗi ký tự in được vượt quá một độ dài nhất định, còn FLOSS trích xuất các chuỗi bị làm rối nhẹ (obfuscated)."
+    },
+    {
+     "i": 2,
+     "ja": "バイナリ内の文字列から、埋め込まれたC2のURL、ハードコードされたユーザーエージェント、ビットコインウォレットアドレスが判明することがあります。LockBitのサンプルからは、Torの身代金ポータルのアドレスと暗号化ファイルの拡張子が判明しました。",
+     "vi": "Các chuỗi trong binary có thể tiết lộ một URL C2 được nhúng, một user agent được mã hóa cứng hoặc một địa chỉ ví Bitcoin. Các mẫu LockBit đã tiết lộ địa chỉ cổng đòi tiền chuộc trên Tor và phần mở rộng của tệp đã mã hóa."
+    },
+    {
+     "i": 3,
+     "ja": "メモリダンプ内の文字列は、ディスク上では一度も見えなかった指標を捉えます。暗号化されたマルウェアは実行するために自身を復号する必要があるためです。Cobalt Strikeのビーコンは、C2のURLやウォーターマークを含む識別可能な文字列をメモリ内に残し、WinPmem、FTK Imager、Volatilityで取得されます。",
+     "vi": "Các chuỗi trong memory dump nắm bắt những chỉ báo chưa từng hiện ra trên đĩa, vì malware được mã hóa phải tự giải mã để chạy. Beacon của Cobalt Strike để lại các chuỗi dễ nhận biết trong bộ nhớ, bao gồm URL C2 và watermark, được thu thập bằng WinPmem, FTK Imager hoặc Volatility."
+    },
+    {
+     "i": 4,
+     "ja": "ネットワークキャプチャ内の文字列からは、奇妙なURLに送信されたbase64エンコードのブロブ、マルウェアファミリー固有のユーザーエージェント、長いランダムなDNSサブドメインが判明します。FrameworkPOSやDNSCatで発見されたDNSトンネリングがその例です。",
+     "vi": "Các chuỗi trong bản ghi gói tin mạng tiết lộ các blob mã hóa base64 được gửi (post) tới những URL lạ, user agent của các họ malware, hoặc các subdomain DNS ngẫu nhiên dài, như trường hợp DNS tunneling được phát hiện trong FrameworkPOS và DNSCat."
+    },
+    {
+     "i": 5,
+     "ja": "平文文字列は、認証情報や機密情報も露出させます。2014年のHeartbleedは、平文のユーザー名、パスワード、セッショントークンを含むプロセスメモリを漏えいさせ、2023年のMOVEit攻撃者は、平文のデータベース接続文字列をメモリや設定ファイルから抜き取りました。",
+     "vi": "Chuỗi plaintext cũng làm lộ thông tin xác thực và bí mật. Heartbleed năm 2014 làm rò rỉ bộ nhớ tiến trình chứa tên người dùng, mật khẩu và session token ở dạng plaintext, và những kẻ tấn công MOVEit năm 2023 đã lấy chuỗi kết nối cơ sở dữ liệu dạng plaintext ra khỏi bộ nhớ và tệp cấu hình."
+    },
+    {
+     "i": 7,
+     "ja": "3つの手法を組み合わせてください。疑わしいバイナリに対してstringsを実行する、既知のファミリーをスキャンするためにYARAルール（平文文字列を軸に構築されたパターンマッチングシグネチャ）を使用する、そして脅威インテリジェンスで公開されている文字列をテレメトリから検索する、の3つです。",
+     "vi": "Hãy kết hợp ba kỹ thuật: chạy strings trên các binary đáng ngờ, dùng quy tắc YARA (chữ ký so khớp mẫu được xây dựng dựa trên các chuỗi plaintext) để quét các họ malware đã biết, và tìm trong telemetry các chuỗi được công bố trong threat intelligence."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L236",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "過剰なリソース消費とは、システム、プロセス、またはリンクが、正当な理由なくベースラインを大幅に上回るリソースを使用することです。4つのカテゴリは、CPU、メモリ、ネットワーク、ディスクの消費です。",
+     "vi": "Tiêu thụ tài nguyên quá mức là khi một hệ thống, tiến trình hoặc đường truyền sử dụng nhiều tài nguyên hơn đáng kể so với baseline mà không có lý do chính đáng. Bốn loại là tiêu thụ CPU, bộ nhớ, mạng và đĩa."
+    },
+    {
+     "i": 2,
+     "ja": "CPUの急上昇は、マイニングソフトウェアが電力とハードウェアを消耗させるクリプトジャッキングを最も一般的に示します。2018年のTesla AWSインシデントでは、攻撃者が設定ミスのあるKubernetesコンソール内で数週間マイニングを行いました。",
+     "vi": "Đột biến CPU thường chỉ ra cryptojacking nhất, khi phần mềm đào tiền tiêu tốn điện và phần cứng của bạn, như trong sự cố Tesla AWS năm 2018 khi kẻ tấn công đào tiền trong một bảng điều khiển Kubernetes cấu hình sai suốt nhiều tuần."
+    },
+    {
+     "i": 3,
+     "ja": "ネットワーク消費は、データの持ち出しが大量の外向きトラフィックの急増として現れるため、最も信頼できる指標です。LockBit、Akira、BlackCat、Cl0pなどの二重恐喝型ランサムウェアグループは、暗号化の前にデータを盗み、多くはMEGA、RcloneによるS3、またはファイル共有サービスを経由します。2023年のMOVEitキャンペーンは、主に高い外向き通信量によって検知されました。",
+     "vi": "Mức tiêu thụ mạng là chỉ báo đáng tin cậy nhất vì việc đánh cắp dữ liệu (exfiltration) hiện ra như một đột biến lưu lượng đi ra khổng lồ. Các nhóm ransomware tống tiền kép như LockBit, Akira, BlackCat và Cl0p đánh cắp dữ liệu trước khi mã hóa, thường qua MEGA, Rclone tới S3 hoặc các dịch vụ chia sẻ tệp. Chiến dịch MOVEit năm 2023 được phát hiện chủ yếu nhờ lưu lượng đi ra cao."
+    },
+    {
+     "i": 4,
+     "ja": "メモリ消費は、RAM内のファイルレス型マルウェアや、ステージングされた窃取データを示すことがあり、ディスク消費は、ステージングされたアーカイブやランサムウェアの暗号化、特に多数のユーザー共有に対して同時に発生する大量のディスク読み取りを示すことがあります。",
+     "vi": "Mức tiêu thụ bộ nhớ có thể chỉ ra malware không tệp (fileless) trong RAM hoặc dữ liệu đánh cắp được tập kết (staged), còn mức tiêu thụ đĩa có thể chỉ ra các kho lưu trữ được tập kết hoặc việc ransomware mã hóa, đặc biệt là việc đọc đĩa nặng trên nhiều thư mục chia sẻ của người dùng cùng một lúc."
+    },
+    {
+     "i": 5,
+     "ja": "検知には、正常な動作のベースラインが必要です。Microsoft Defender for Endpoint、CrowdStrike Falcon、Datadog、Prometheus/Grafana、AWS CloudWatch、Azure Monitorなどのツールはベースラインを構築し、逸脱に対してアラートを出します。クラウドの課金アラートが、クリプトジャッキングを最初に捉えることも少なくありません。",
+     "vi": "Việc phát hiện đòi hỏi một baseline về hành vi bình thường. Các công cụ như Microsoft Defender for Endpoint, CrowdStrike Falcon, Datadog, Prometheus/Grafana, AWS CloudWatch và Azure Monitor xây dựng baseline và cảnh báo khi có sai lệch, trong đó cảnh báo hóa đơn đám mây thường là thứ phát hiện cryptojacking đầu tiên."
+    },
+    {
+     "i": 7,
+     "ja": "過剰な消費は必ずしも悪意があるわけではなく（バックアップ、更新、AVスキャン、ビルドは正当にリソースを急増させます）、本当に必要なスキルは、そのスパイクを他の指標と関連付けることです。例えば、未知のプロセスとマイニングプールへの接続、あるいはファイルアクセスとアーカイブ作成とクラウドストレージへの接続です。",
+     "vi": "Việc tiêu thụ quá mức không phải lúc nào cũng độc hại (sao lưu, cập nhật, quét AV và build làm tăng đột biến tài nguyên một cách hợp pháp), vì vậy kỹ năng thực sự là liên hệ đột biến đó với các chỉ báo khác như một tiến trình lạ cộng với kết nối tới mining pool, hoặc truy cập tệp cộng với tạo kho lưu trữ cộng với kết nối tới dịch vụ lưu trữ đám mây."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L237",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アカウントベースIoCとは、認証およびID管理のログに現れる、アカウントが標的にされた、悪用された、または乗っ取られたことを示唆するシグナルです。現代の侵入のほぼすべてで認証情報の悪用が関わるため、これらはマルウェアが実行される前の最も早い兆候であることが多いです。3つの主要な指標は、アカウントロックアウト、不可能な移動（impossible travel）、同時セッションです。",
+     "vi": "Account-based IoC là tín hiệu trong log xác thực và danh tính cho thấy một tài khoản đã bị nhắm tới, bị lạm dụng hoặc bị chiếm quyền. Vì hầu như mọi cuộc xâm nhập hiện đại đều có lạm dụng thông tin xác thực, đây thường là những dấu hiệu sớm nhất, trước khi bất kỳ malware nào chạy. Ba chỉ báo chính là khóa tài khoản, impossible travel và các phiên đồng thời."
+    },
+    {
+     "i": 2,
+     "ja": "アカウントロックアウトは防御的な制御ですが、指標でもあります。1時間以内に数百のアカウントがロックアウトされる、または1つの特権アカウントが時間外に繰り返しロックアウトされる場合は、Volt TyphoonやMidnight Blizzardの侵入で見られたように、ブルートフォースまたはパスワードスプレーを示します。",
+     "vi": "Khóa tài khoản là một biện pháp kiểm soát phòng thủ nhưng cũng là một chỉ báo. Hàng trăm tài khoản bị khóa trong vòng một giờ, hoặc một tài khoản đặc quyền bị khóa lặp đi lặp lại ngoài giờ làm việc, cho thấy brute force hoặc password spraying, như đã thấy trong các vụ xâm nhập của Volt Typhoon và Midnight Blizzard."
+    },
+    {
+     "i": 3,
+     "ja": "不可能な移動（impossible travel）とは、実際の移動では到底カバーできない時間内に、地理的に離れた場所から2回サインインすることです（午前9時にニューヨーク、午前9時15分にシンガポール）。Microsoft Entra ID、Okta、Google Workspaceには、ユーザーの通常の移動パターンに適応する検出機能が組み込まれています。",
+     "vi": "Impossible travel là hai lần đăng nhập từ các vị trí địa lý xa nhau trong một khoảng thời gian mà không chuyến đi thực tế nào có thể đáp ứng (New York lúc 9 giờ sáng, Singapore lúc 9:15 sáng). Microsoft Entra ID, Okta và Google Workspace có sẵn tính năng phát hiện thích nghi với mô hình di chuyển bình thường của người dùng."
+    },
+    {
+     "i": 4,
+     "ja": "同時セッションとは、同じアカウントが複数のデバイスまたはリージョンから同時にアクティブになっていることです。不可能な移動やデバイスフィンガープリントの相違と組み合わさると、特に攻撃者が盗んだセッショントークンをどこからでも再開する場合、最も確度の高い侵害指標の1つとなります。",
+     "vi": "Concurrent session là cùng một tài khoản hoạt động từ nhiều thiết bị hoặc khu vực cùng lúc. Khi kết hợp với impossible travel và dấu vân tay thiết bị khác nhau, đây là một trong những chỉ báo xâm phạm có độ tin cậy cao nhất, đặc biệt khi kẻ tấn công tiếp tục một session token bị đánh cắp từ bất kỳ đâu."
+    },
+    {
+     "i": 5,
+     "ja": "関連するシグナルには、異常なサインイン時間、TorやVPN、クラウドホスティングプロバイダーからのサインイン、突然のMFA変更、新しい認証デバイスの登録があり、2024年のMicrosoftのテナントへのMidnight Blizzardの侵入がその例です。",
+     "vi": "Các tín hiệu liên quan gồm thời gian đăng nhập bất thường, đăng nhập từ Tor hoặc VPN hoặc nhà cung cấp dịch vụ lưu trữ đám mây, thay đổi MFA đột ngột và đăng ký thiết bị xác thực mới, như trong vụ xâm nhập của Midnight Blizzard vào tenant của Microsoft năm 2024."
+    },
+    {
+     "i": 7,
+     "ja": "IDプロバイダーのサインインログを確認してください。Microsoft 365ではEntra IDと統合監査ログ、Google WorkspaceではAdminコンソールの監査ログ、Active Directoryではイベント ID 4624（ログオン）、4625（ログオン失敗）、4740（ロックアウト）、4720-4732（アカウント作成とグループ変更）です。",
+     "vi": "Hãy xem log đăng nhập của nhà cung cấp danh tính: Entra ID và unified audit log cho Microsoft 365, audit log của Admin console cho Google Workspace, và các event ID của Active Directory 4624 (logon), 4625 (logon thất bại), 4740 (khóa tài khoản) và 4720-4732 (tạo tài khoản và thay đổi nhóm)."
+    },
+    {
+     "i": 8,
+     "ja": "アカウントベースIoCは、実際のユーザーも移動し、複数のデバイスを使い、パスワードを打ち間違えるため、誤検知が起こりやすいです。そのため、検知をチューニングし、複数のシグナルを組み合わせるMicrosoft Identity ProtectionやOkta ThreatInsightなどのリスクスコアリングツールに頼ってください。",
+     "vi": "IoC dựa trên tài khoản dễ gây dương tính giả vì người dùng thật cũng đi lại, dùng nhiều thiết bị và gõ nhầm mật khẩu, vì vậy hãy tinh chỉnh các phát hiện và dựa vào các công cụ chấm điểm rủi ro như Microsoft Identity Protection hoặc Okta ThreatInsight vốn kết hợp nhiều tín hiệu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L238",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則に自信がありませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

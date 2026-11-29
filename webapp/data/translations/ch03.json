@@ -1,0 +1,750 @@
+{
+ "chapter": "ch03",
+ "lessons": [
+  {
+   "lesson_id": "L021",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威アクターとは、意図的か偶発的かを問わず、組織のセキュリティやデータに害を及ぼす可能性のある行為に責任を負う個人または組織のことです。ダウンロードしたツールを使う好奇心旺盛な10代の若者から、年間数十億ドルを費やす政府出資の諜報機関まで、幅広い存在がいます。",
+     "vi": "Threat actor (tác nhân đe dọa) là bất kỳ cá nhân hoặc tổ chức nào chịu trách nhiệm cho một hành động, dù cố ý hay vô tình, có khả năng gây hại cho an ninh hoặc dữ liệu của một tổ chức. Họ trải dài từ một thiếu niên tò mò với công cụ tải về cho đến các cơ quan tình báo do chính phủ tài trợ chi hàng tỷ đô la mỗi năm."
+    },
+    {
+     "i": 2,
+     "ja": "このセクションは、Domain 2 の目標 2.1（脅威と脆弱性の特性を説明する）および 2.2（一般的な脅威アクターと動機を説明する）に対応しています。",
+     "vi": "Phần này tương ứng với Domain 2, các mục tiêu 2.1 (giải thích đặc điểm của các mối đe dọa và lỗ hổng) và 2.2 (mô tả các tác nhân đe dọa phổ biến và động cơ)."
+    },
+    {
+     "i": 3,
+     "ja": "脅威アクターの動機には、金銭的利益、影響力、知的財産の窃取、悪名、スパイ活動、恐怖と混乱、恐喝、一般的な好奇心、復讐、イデオロギー的信条、政治的目的、倫理的理由、戦争があります。",
+     "vi": "Động cơ của threat actor bao gồm lợi ích tài chính, ảnh hưởng, đánh cắp tài sản trí tuệ, danh tiếng (notoriety), gián điệp, gây sợ hãi và hỗn loạn, tống tiền, sự tò mò thông thường, trả thù, niềm tin tư tưởng, mục tiêu chính trị, lý do đạo đức và chiến tranh."
+    },
+    {
+     "i": 4,
+     "ja": "ある脅威アクターを別のアクターと区別するために使われる3つの中核的な属性は、内部か外部か、リソースと資金のレベル、そして高度さと能力のレベルです。",
+     "vi": "Ba thuộc tính cốt lõi dùng để phân biệt tác nhân này với tác nhân khác là: bên trong so với bên ngoài, mức độ nguồn lực và tài trợ, và mức độ tinh vi cùng năng lực."
+    },
+    {
+     "i": 5,
+     "ja": "取り上げられる主な脅威アクターの種類は、未熟な攻撃者、ハクティビスト、組織犯罪、国家支援アクター（APT とテロ組織を含む）、内部脅威、競合他社、そして偶発的または意図しないアクターです。",
+     "vi": "Các loại threat actor chính được đề cập gồm: kẻ tấn công thiếu kỹ năng, hacktivist, tội phạm có tổ chức, tác nhân nhà nước (bao gồm APT và các nhóm khủng bố), mối đe dọa nội bộ, đối thủ cạnh tranh, và tác nhân vô tình hoặc không cố ý."
+    },
+    {
+     "i": 6,
+     "ja": "未熟な攻撃者：技術的な専門知識が限られており、容易に入手できるツールやダウンロードしたスクリプトを使う個人。",
+     "vi": "Kẻ tấn công thiếu kỹ năng (Unskilled attackers): những cá nhân có chuyên môn kỹ thuật hạn chế, sử dụng các công cụ có sẵn và script tải về."
+    },
+    {
+     "i": 7,
+     "ja": "ハクティビスト：政治的、社会的、または環境的なイデオロギーに突き動かされる攻撃者。",
+     "vi": "Hacktivist: những kẻ tấn công bị thúc đẩy bởi các tư tưởng chính trị, xã hội hoặc môi trường."
+    },
+    {
+     "i": 8,
+     "ja": "組織犯罪（犯罪シンジケート）：ランサムウェア、個人情報の窃取、ビジネスメール詐欺（BEC）、クレジットカード詐欺を通じて金銭的利益のために攻撃する、組織化された犯罪集団。",
+     "vi": "Tội phạm có tổ chức (crime syndicate): các nhóm tội phạm có cấu trúc tấn công vì lợi ích tài chính thông qua ransomware, đánh cắp danh tính, business email compromise (BEC) và gian lận thẻ tín dụng."
+    },
+    {
+     "i": 9,
+     "ja": "国家支援アクター（Nation-state）：政府の支援を受けた高度なスキルを持つ攻撃者で、スパイ活動、破壊工作、またはサイバー戦争を行います。",
+     "vi": "Tác nhân nhà nước (Nation-state actors): những kẻ tấn công có kỹ năng cao được chính phủ bảo trợ, thực hiện gián điệp, phá hoại hoặc chiến tranh mạng."
+    },
+    {
+     "i": 10,
+     "ja": "内部脅威：組織内部から生じるアクターで、復讐、買収、または不注意が動機となります。",
+     "vi": "Mối đe dọa nội bộ (Insider threats): các tác nhân xuất phát từ bên trong tổ chức, với động cơ là trả thù, hối lộ hoặc bất cẩn."
+    },
+    {
+     "i": 11,
+     "ja": "競合他社：営業秘密や知的財産を盗むために産業スパイ活動を行う企業。",
+     "vi": "Đối thủ cạnh tranh (Competitors): các doanh nghiệp thực hiện gián điệp công nghiệp để đánh cắp bí mật thương mại và tài sản trí tuệ."
+    },
+    {
+     "i": 12,
+     "ja": "偶発的／意図しないアクター：善意のユーザーで、そのミスがセキュリティインシデントを引き起こします。",
+     "vi": "Vô tình/không cố ý (Accidental/unintentional): những người dùng có thiện chí nhưng sai sót của họ gây ra sự cố bảo mật."
+    },
+    {
+     "i": 13,
+     "ja": "脅威のライフサイクルは、偵察、武器化、デリバリー、エクスプロイト、目的の実行という段階を経て進行し、脅威は発生可能性と影響度によって評価されます。",
+     "vi": "Vòng đời mối đe dọa (threat lifecycle) tiến triển qua các giai đoạn trinh sát (reconnaissance), vũ khí hóa (weaponization), phân phối (delivery), khai thác (exploitation) và thực hiện mục tiêu (action on objectives), và các mối đe dọa được đo lường bằng khả năng xảy ra (likelihood) và tác động (impact)."
+    },
+    {
+     "i": 15,
+     "ja": "脅威アクターは、意図的か偶発的かを問わず、害を及ぼす可能性によって定義されることを押さえてください。したがって、悪意がなくても偶発的なアクターは脅威アクターに該当します。",
+     "vi": "Hãy nắm rằng threat actor được định nghĩa bởi khả năng gây hại, dù cố ý hay vô tình, nên các tác nhân vô tình vẫn được tính dù không có ý đồ xấu."
+    },
+    {
+     "i": 16,
+     "ja": "あらゆる侵害のシナリオを見て、その動機と3つの属性（内部／外部、リソース／資金、高度さ／能力）を組み合わせることで、考えられるアクターの種類を特定できるようにしてください。",
+     "vi": "Hãy có thể nhìn vào bất kỳ kịch bản vi phạm nào và xác định loại tác nhân có khả năng nhất bằng cách kết hợp động cơ của nó với ba thuộc tính: bên trong/bên ngoài, nguồn lực/tài trợ, và độ tinh vi/năng lực."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L022",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "動機を理解することで、誰が攻撃しそうか、何を盗むか、それをどう使うかを予測できます。動機の完全なリストは、金銭的利益、影響力、知的財産の窃取、悪名、スパイ活動、恐怖と混乱、恐喝、一般的な好奇心、復讐、イデオロギー的信条、政治的目的、倫理的理由、戦争です。",
+     "vi": "Hiểu động cơ giúp dự đoán ai có khả năng tấn công, họ sẽ lấy gì và sẽ làm gì với nó. Danh sách đầy đủ các động cơ là lợi ích tài chính, ảnh hưởng, đánh cắp tài sản trí tuệ, danh tiếng (notoriety), gián điệp, gây sợ hãi và hỗn loạn, tống tiền, sự tò mò thông thường, trả thù, niềm tin tư tưởng, mục tiêu chính trị, lý do đạo đức và chiến tranh."
+    },
+    {
+     "i": 2,
+     "ja": "金銭的利益はサイバー犯罪で最も一般的な動機であり、LockBit や BlackCat などのランサムウェア運営者、ビジネスメール詐欺、バンキング型トロイの木馬、暗号資産の窃取を後押ししています。Bitcoin での支払い要求は金銭的動機を示すサインです。",
+     "vi": "Lợi ích tài chính là động cơ phổ biến nhất trong tội phạm mạng, thúc đẩy các nhóm vận hành ransomware như LockBit và BlackCat, business email compromise, banking trojan và trộm tiền mã hóa. Yêu cầu thanh toán bằng Bitcoin là dấu hiệu của động cơ tài chính."
+    },
+    {
+     "i": 3,
+     "ja": "スパイ活動とは、通常は政府のために、戦略的優位を得る目的で静かに情報を収集することであり、話題になることではなく、何年も発見されないことを目標とします。ロシアの諜報機関と関連する APT29（Cozy Bear）は、典型的なスパイ活動のアクターです。",
+     "vi": "Gián điệp (espionage) là việc lặng lẽ thu thập thông tin để có lợi thế chiến lược, thường cho một chính phủ, với mục tiêu không bị phát hiện trong nhiều năm thay vì gây chú ý trên báo chí. APT29 (Cozy Bear), liên quan đến tình báo Nga, là một tác nhân gián điệp điển hình."
+    },
+    {
+     "i": 4,
+     "ja": "恐喝は単純な暗号化を超えて進化しています。二重恐喝（double extortion）では、まずデータを盗み、次にシステムを暗号化し、さらにリークサイトでの公開で脅します。Conti や Cl0p などのグループが使用しています。三重恐喝（triple extortion）では、被害者の顧客を攻撃する第3段階が加わります。",
+     "vi": "Tống tiền (extortion) đã tiến hóa vượt ra ngoài mã hóa đơn thuần: double extortion (tống tiền kép) đánh cắp dữ liệu trước, sau đó mã hóa hệ thống, rồi đe dọa công bố trên trang rò rỉ (leak site), được các nhóm như Conti và Cl0p sử dụng. Triple extortion (tống tiền ba lớp) thêm giai đoạn thứ ba là tấn công khách hàng của nạn nhân."
+    },
+    {
+     "i": 5,
+     "ja": "恐怖と混乱は、純粋に破壊を目的とした攻撃の動機となります。例えば、2017年の NotPetya ワイパーは、ランサムウェアを装いながら、身代金の回収ではなくデータの破壊を目的として設計されていました。",
+     "vi": "Gây sợ hãi và hỗn loạn là động cơ của các cuộc tấn công thuần túy nhằm gây gián đoạn, chẳng hạn như wiper NotPetya năm 2017, giả dạng ransomware nhưng được thiết kế để phá hủy dữ liệu thay vì thu tiền chuộc."
+    },
+    {
+     "i": 6,
+     "ja": "影響力：世論の形成や選挙への影響を狙うもので、ロシアの Internet Research Agency が例です。",
+     "vi": "Ảnh hưởng (Influence): định hình dư luận hoặc tác động đến bầu cử, ví dụ điển hình là Russian Internet Research Agency."
+    },
+    {
+     "i": 7,
+     "ja": "知的財産の窃取：設計図、ソースコード、研究成果を盗むもので、APT41 が半導体、ゲーム、製薬企業に対して行ってきました。",
+     "vi": "Đánh cắp tài sản trí tuệ (Intellectual property theft): đánh cắp bản thiết kế, mã nguồn và nghiên cứu, như APT41 đã làm đối với các công ty bán dẫn, trò chơi và dược phẩm."
+    },
+    {
+     "i": 8,
+     "ja": "悪名：自慢する権利を得ることで、未熟な攻撃者によく見られます。",
+     "vi": "Danh tiếng (Notoriety): quyền khoe khoang, phổ biến ở các kẻ tấn công thiếu kỹ năng."
+    },
+    {
+     "i": 9,
+     "ja": "復讐：内部者による損害を与える行為で、例えば解雇された従業員が記録を削除したり、ロジックボムを仕掛けたりすることです。",
+     "vi": "Trả thù (Revenge): các hành vi gây hại của người trong nội bộ, chẳng hạn nhân viên bị sa thải xóa hồ sơ hoặc cài logic bomb."
+    },
+    {
+     "i": 10,
+     "ja": "イデオロギー的・政治的：信念に基づく（Anonymous、IT Army of Ukraine、Killnet）、または特定の政府、政党、政策を標的とするもの。",
+     "vi": "Tư tưởng và chính trị (Ideological and political): dựa trên niềm tin (Anonymous, IT Army of Ukraine, Killnet) hoặc nhắm vào một chính phủ, đảng phái hay chính sách cụ thể."
+    },
+    {
+     "i": 11,
+     "ja": "倫理的：許可のない攻撃を道徳的に正当化するもの。",
+     "vi": "Đạo đức (Ethical): biện minh cho các cuộc tấn công trái phép là chính đáng về mặt đạo đức."
+    },
+    {
+     "i": 12,
+     "ja": "戦争：国家間のサイバー紛争で、重要インフラや市民の士気を標的とするもの。例えば、Volt Typhoon が米国のインフラに事前に潜伏していた事例があります。",
+     "vi": "Chiến tranh (War): xung đột mạng giữa các quốc gia nhắm vào hạ tầng trọng yếu và tinh thần dân thường, chẳng hạn Volt Typhoon cài sẵn (pre-positioning) trong hạ tầng của Hoa Kỳ."
+    },
+    {
+     "i": 14,
+     "ja": "キーワードのトリガーを動機に対応づけてください。Bitcoin や身代金の要求は金銭的利益、二重または三重恐喝は恐喝、選挙干渉やプロパガンダは影響力または政治的、静かな長期的データアクセスはスパイ活動を意味します。",
+     "vi": "Hãy gắn các từ khóa kích hoạt với động cơ: yêu cầu Bitcoin/tiền chuộc nghĩa là lợi ích tài chính, tống tiền kép hoặc ba lớp nghĩa là tống tiền, can thiệp bầu cử và tuyên truyền nghĩa là ảnh hưởng hoặc chính trị, và truy cập dữ liệu lặng lẽ lâu dài nghĩa là gián điệp."
+    },
+    {
+     "i": 15,
+     "ja": "イデオロギー的動機と政治的動機を区別してください。イデオロギー的動機は一般的に信念に基づくもので、政治的動機は特定の政府、政党、または政策の結果に焦点を当てたものです。",
+     "vi": "Hãy phân biệt động cơ tư tưởng với động cơ chính trị: tư tưởng nói chung là dựa trên niềm tin, còn chính trị tập trung vào một chính phủ, đảng phái hoặc kết quả chính sách cụ thể."
+    },
+    {
+     "i": 16,
+     "ja": "NotPetya を恐怖と混乱の教科書的な例として覚えてください。ランサムウェアのように見えましたが、実際は破壊的なワイパーであり、真の動機は支払いではなく混乱の発生でした。",
+     "vi": "Hãy nhớ NotPetya là ví dụ điển hình của gây sợ hãi và hỗn loạn: nó trông giống ransomware nhưng thực chất là wiper phá hủy, nên động cơ thật sự là gây gián đoạn chứ không phải thu tiền."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L023",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "属性は、脅威アクターが何をできるか、どこから活動しているかによってアクターを説明・区別するものであり、動機は攻撃する理由を説明するものです。3つの中核的な属性の区分は、内部か外部か、リソースと資金、高度さと能力です。",
+     "vi": "Thuộc tính (attributes) mô tả và phân biệt các threat actor dựa trên những gì họ có thể làm và họ hoạt động từ đâu, trong khi động cơ mô tả lý do họ tấn công. Ba nhóm thuộc tính cốt lõi là bên trong so với bên ngoài, nguồn lực và tài trợ, và độ tinh vi cùng năng lực."
+    },
+    {
+     "i": 2,
+     "ja": "外部の脅威アクターは、バッジもアカウントも持たずに組織の外部から活動し、フィッシング、公開されている脆弱性の悪用、認証情報の窃取によって侵入しなければなりません。ハクティビスト、組織犯罪、国家支援アクター、競合他社は通常、外部です。",
+     "vi": "Threat actor bên ngoài hoạt động từ ngoài tổ chức, không có thẻ ra vào hay tài khoản, và phải xâm nhập qua phishing, khai thác các lỗ hổng hướng ra công chúng, hoặc đánh cắp thông tin xác thực. Hacktivist, tội phạm có tổ chức, nation-state và đối thủ cạnh tranh thường là bên ngoài."
+    },
+    {
+     "i": 3,
+     "ja": "内部の脅威アクターは、従業員、契約社員、VPN 認証情報を持つベンダー、物理的なアクセス権を持つ清掃スタッフなど、すでに正当なアクセス権を持っています。ほとんどのセキュリティツールは内部者ではなく境界を監視しているため危険であり、外部のアクターが認証情報を盗んで内部者のようにログインすると境界線が曖昧になります。そのため、ゼロトラストが用いられます。",
+     "vi": "Threat actor bên trong đã có quyền truy cập hợp pháp, chẳng hạn nhân viên, nhà thầu, nhà cung cấp có thông tin xác thực VPN, hoặc nhân viên vệ sinh có quyền vào vật lý. Họ nguy hiểm vì hầu hết công cụ bảo mật giám sát vành đai (perimeter) chứ không giám sát người trong nội bộ, và ranh giới trở nên mờ nhạt khi một tác nhân bên ngoài đánh cắp thông tin xác thực và đăng nhập trông như người trong nội bộ, đó là lý do zero trust được sử dụng."
+    },
+    {
+     "i": 4,
+     "ja": "リソースと資金とは、アクターが持つ資金、人員、時間、インフラのことです。スクリプトキディはほとんど何も持たず、LockBit や BlackCat のような組織犯罪グループはアフィリエイトプログラムや利益の再投資を行う企業のように運営され、APT29 や APT41 のような国家支援アクターは、給与を受け取るハッカーや高価なゼロデイを持つ、最も潤沢なリソースを持つアクターです。",
+     "vi": "Nguồn lực và tài trợ (resources and funding) là tiền bạc, con người, thời gian và hạ tầng mà một tác nhân có. Script kiddie gần như không có gì, các nhóm tội phạm có tổ chức như LockBit và BlackCat vận hành như doanh nghiệp với chương trình affiliate và tái đầu tư lợi nhuận, còn các nation-state như APT29 và APT41 là những tác nhân có nguồn lực tốt nhất với hacker hưởng lương và zero-day đắt đỏ."
+    },
+    {
+     "i": 5,
+     "ja": "高度さ（sophistication）は、アクターのツールや手法がどれだけ技術的に進んでいるかを表し、能力（capability）は、実際に何ができるかの幅を表します。未熟な攻撃者は公開されているエクスプロイトを再利用し、中堅のアクターはエクスプロイトを連鎖させて適応し、APT は独自のゼロデイとカスタムマルウェアを開発して何か月も何年も潜伏し続けます。",
+     "vi": "Độ tinh vi (sophistication) mô tả công cụ và kỹ thuật của tác nhân tiên tiến đến mức nào về mặt kỹ thuật, còn năng lực (capability) mô tả phạm vi những gì họ thực sự có thể làm. Kẻ tấn công thiếu kỹ năng tái sử dụng các exploit công khai, tác nhân tầm trung kết nối chuỗi exploit và thích ứng, còn APT tự phát triển zero-day và malware tùy chỉnh và ẩn mình trong nhiều tháng hoặc nhiều năm."
+    },
+    {
+     "i": 6,
+     "ja": "SolarWinds のサプライチェーン侵害（APT29 によるものとされ、2020年末に公表）は、高度な洗練性の典型例です。攻撃者は信頼されたベンダーのビルドパイプラインを侵害し、約18,000の顧客に悪意あるアップデートを配布して、何か月も発見されませんでした。",
+     "vi": "Vụ xâm phạm chuỗi cung ứng SolarWinds (được quy cho APT29, công bố cuối năm 2020) là ví dụ về độ tinh vi cao: kẻ tấn công xâm nhập vào pipeline build của một nhà cung cấp đáng tin cậy và đẩy các bản cập nhật độc hại tới khoảng 18,000 khách hàng, không bị phát hiện trong nhiều tháng."
+    },
+    {
+     "i": 7,
+     "ja": "対策は脅威に見合ったものにすべきです。パッチ適用、ファイアウォール、パスワード衛生は未熟な攻撃者に対する防御となり、APT にはスレットハンティング、行動分析、ネットワークセグメンテーション、専任のインシデント対応が必要です。",
+     "vi": "Biện pháp kiểm soát nên tương xứng với mối đe dọa: vá lỗi, tường lửa và vệ sinh mật khẩu phòng thủ trước kẻ tấn công thiếu kỹ năng, còn APT đòi hỏi threat hunting, phân tích hành vi, phân đoạn mạng và ứng phó sự cố chuyên trách."
+    },
+    {
+     "i": 9,
+     "ja": "3つの属性の区分を正確に暗記してください。内部対外部（どのようなアクセス権を持つか）、リソースと資金（どれだけの火力があるか）、高度さと能力（防御を破れるかどうか）です。",
+     "vi": "Hãy ghi nhớ chính xác ba nhóm thuộc tính: bên trong so với bên ngoài (họ có quyền truy cập gì), nguồn lực và tài trợ (hỏa lực lớn đến đâu), và độ tinh vi cùng năng lực (họ có thể vượt qua phòng thủ của bạn hay không)."
+    },
+    {
+     "i": 10,
+     "ja": "国家支援アクターは、最もリソースが潤沢で最も高度なアクターです。シナリオがカスタムのゼロデイ、数年にわたる潜伏、発見されないアクセスを述べている場合、最適な答えは APT または国家支援アクターです。",
+     "vi": "Nation-state là những tác nhân có nguồn lực tốt nhất và tinh vi nhất; nếu một kịch bản mô tả zero-day tùy chỉnh, tồn tại nhiều năm và truy cập không bị phát hiện, đáp án tốt nhất là APT hoặc nation-state."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L024",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "未熟な攻撃者（スクリプトキディとも呼ばれます）は、独自のツールを開発したり、エクスプロイトを書いたり、悪用している脆弱性を理解したりするための技術的知識を持たず、他者が作ったツールやスクリプトをダウンロードして実行します。スクリプトを実行するだけで自分では書いていないため、スクリプトキディと呼ばれます。",
+     "vi": "Kẻ tấn công thiếu kỹ năng (unskilled attacker), còn gọi là script kiddie, thiếu kiến thức kỹ thuật để tự phát triển công cụ, viết exploit hoặc hiểu các lỗ hổng mà họ khai thác, mà thay vào đó tải về và chạy các công cụ và script do người khác viết. Họ được gọi là script kiddie vì họ chạy script nhưng không tự viết nó."
+    },
+    {
+     "i": 2,
+     "ja": "技術力が低いにもかかわらず、自動化された無料のツールによって参入障壁がほぼゼロまで下がっているため、パッチが適用されていない公開脆弱なサーバーを、自分が何をしたかを理解しないまま見つけて悪用でき、実際に被害をもたらします。",
+     "vi": "Dù kỹ năng thấp, họ vẫn gây thiệt hại thực sự vì các công cụ tự động, miễn phí hạ rào cản gia nhập xuống gần bằng không, cho phép họ tìm và khai thác một máy chủ chưa vá, dễ bị tấn công công khai mà không hiểu mình đã làm gì."
+    },
+    {
+     "i": 3,
+     "ja": "未熟な攻撃で最も一般的なのは、分散型サービス拒否（DDoS）攻撃、基本的なウェブサイトの改ざん、市販のマルウェアです。Low Orbit Ion Cannon（LOIC）は代表的な無料の DDoS ツールで、攻撃者は標的の IP または URL を入力して発射ボタンをクリックするだけです。",
+     "vi": "Các cuộc tấn công thiếu kỹ năng phổ biến nhất là tấn công từ chối dịch vụ phân tán (DDoS), làm biến dạng trang web (defacement) cơ bản và malware có sẵn trên thị trường. Low Orbit Ion Cannon (LOIC) là công cụ DDoS miễn phí điển hình, trong đó kẻ tấn công nhập IP hoặc URL mục tiêu rồi nhấp nút bắn."
+    },
+    {
+     "i": 4,
+     "ja": "また、ブーター／ストレッサーサイトも利用します。これはクレジットカードを持つ誰でも使える有料の DDoS-as-a-Service プラットフォームです。2022年の米国司法省の作戦では48のブーターサイトが一度に押収されましたが、その顧客のほとんどすべてが未熟な攻撃者でした。",
+     "vi": "Họ cũng dùng các trang booter và stresser, nền tảng DDoS-as-a-service trả phí mà bất kỳ ai có thẻ tín dụng đều dùng được. Một chiến dịch năm 2022 của Bộ Tư pháp Hoa Kỳ đã thu giữ 48 trang booter cùng lúc, mà khách hàng của chúng hầu như đều là kẻ tấn công thiếu kỹ năng."
+    },
+    {
+     "i": 5,
+     "ja": "彼らの動機は、金銭やイデオロギーではなく、認知されること、混乱を引き起こすスリル、または好奇心です。標的を絞るのではなく機会主義的で、インターネットをスキャンして狙いやすい対象を探します。そのため、セキュリティチームを持たない小規模な組織、学校、個人にとって脅威となります。",
+     "vi": "Động cơ của họ là sự công nhận, cảm giác hồi hộp khi gây rối loạn, hoặc tò mò chứ không phải tiền hay tư tưởng, và họ mang tính cơ hội chứ không nhắm mục tiêu cụ thể, quét internet để tìm mục tiêu dễ tấn công (low-hanging fruit). Điều này khiến họ là mối đe dọa đối với các tổ chức nhỏ, trường học và cá nhân không có đội ngũ bảo mật."
+    },
+    {
+     "i": 6,
+     "ja": "その膨大な数のため、インターネットに公開されたシステムは稼働開始から数分以内に攻撃を受け、SSH のブルートフォース、スキャン、エクスプロイトの試行という絶え間ないベースラインのノイズが発生します。パッチ適用、強力なパスワード、多要素認証、基本的なファイアウォール、監視によって、容易に防御できます。",
+     "vi": "Do số lượng khổng lồ, bất kỳ hệ thống nào hướng ra internet cũng bị tấn công trong vòng vài phút sau khi hoạt động, tạo ra lượng nhiễu nền liên tục gồm brute-force SSH, quét và các nỗ lực exploit. Họ dễ phòng thủ bằng vá lỗi, mật khẩu mạnh, xác thực đa yếu tố, tường lửa cơ bản và giám sát."
+    },
+    {
+     "i": 8,
+     "ja": "スクリプトキディと未熟な攻撃者は同じものです。高度さが低く、リソースが最小限で、他者のツールに依存し、悪名や好奇心を動機とし、標的型ではなく機会主義的です。",
+     "vi": "Script kiddie và kẻ tấn công thiếu kỹ năng là một: độ tinh vi thấp, nguồn lực tối thiểu, dựa vào công cụ của người khác, bị thúc đẩy bởi danh tiếng hoặc tò mò, và mang tính cơ hội chứ không nhắm mục tiêu."
+    },
+    {
+     "i": 9,
+     "ja": "LOIC やブーター／ストレッサーサイトを、未熟な攻撃者および DDoS と結びつけて覚えてください。シナリオでこれらのツールが出てきたら、最適な答えは未熟な攻撃者を指しています。",
+     "vi": "Hãy liên kết LOIC và các trang booter/stresser với kẻ tấn công thiếu kỹ năng và DDoS; nhận ra các công cụ này trong kịch bản thì đáp án tốt nhất chỉ đến kẻ tấn công thiếu kỹ năng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L025",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ハクティビストとは、個人的な利益や利得のためではなく、政治的、社会的、またはイデオロギー的な大義を推進するために技術的スキルを使う個人またはグループです。動機は大義であり、金ではありません。",
+     "vi": "Hacktivist là cá nhân hoặc nhóm dùng kỹ năng kỹ thuật để thúc đẩy một mục tiêu chính trị, xã hội hoặc tư tưởng thay vì vì lợi ích hay lợi nhuận cá nhân. Động cơ của họ là chính nghĩa, không phải tiền."
+    },
+    {
+     "i": 2,
+     "ja": "ハクティビズムという用語はハッキングとアクティビズムを組み合わせたもので、政治的または社会的な大義を促進するためにハッキングやサイバー技術を使うことを指します。活動家としての意図は、ハッキングそのものと同じくらい重要です。",
+     "vi": "Thuật ngữ hacktivism kết hợp hacking và activism (hoạt động xã hội), chỉ việc dùng hacking và các kỹ thuật mạng để thúc đẩy một mục tiêu chính trị hoặc xã hội; ý định hoạt động xã hội quan trọng ngang với hành vi hack."
+    },
+    {
+     "i": 3,
+     "ja": "ハクティビストの最も一般的な4つの手法は、ウェブサイトの改ざん、分散型サービス拒否攻撃、ドキシング、そして盗んだ機密データの公開です。",
+     "vi": "Bốn phương pháp phổ biến nhất của hacktivist là làm biến dạng trang web (defacement), tấn công từ chối dịch vụ phân tán, doxing, và công bố công khai dữ liệu nhạy cảm bị đánh cắp."
+    },
+    {
+     "i": 4,
+     "ja": "ウェブサイトの改ざん：ホームページを政治的メッセージに置き換えるデジタルの落書きで、標的に恥をかかせ、メディアの注目を集めます。",
+     "vi": "Website defacement: graffiti kỹ thuật số thay trang chủ bằng một thông điệp chính trị để làm mục tiêu xấu hổ và thu hút sự chú ý của truyền thông."
+    },
+    {
+     "i": 5,
+     "ja": "DDoS：標的にトラフィックを浴びせて業務を妨害し、選んだタイミングで派手に目に見える形で行います。",
+     "vi": "DDoS: làm quá tải mục tiêu bằng lưu lượng để gián đoạn hoạt động một cách ồn ào và dễ thấy vào thời điểm đã chọn."
+    },
+    {
+     "i": 6,
+     "ja": "ドキシング：住所、電話番号、財務記録などの個人情報を収集して公開し、現実世界での影響を招くものです。",
+     "vi": "Doxing: thu thập và công bố thông tin riêng tư như địa chỉ, số điện thoại và hồ sơ tài chính để dẫn đến hậu quả ngoài đời thực."
+    },
+    {
+     "i": 7,
+     "ja": "公開データリーク：機密情報を持ち出して公開し、不正とみなすものを暴露して、恥をかかせる効果を最大化します。",
+     "vi": "Rò rỉ dữ liệu công khai (Public data leak): đánh cắp và công bố thông tin nhạy cảm để phơi bày những điều họ cho là sai trái và tối đa hóa sự xấu hổ."
+    },
+    {
+     "i": 8,
+     "ja": "ハクティビストの能力とリソースは、チュートリアルに従う未熟な個人から、独自のエクスプロイトを開発する高度なオペレーターまで、また単独の行為者から緩やかに組織された世界的な集団まで、大きく異なります。",
+     "vi": "Hacktivist rất khác nhau về năng lực và nguồn lực, từ những cá nhân thiếu kỹ năng làm theo hướng dẫn cho đến những người vận hành tinh vi phát triển exploit tùy chỉnh, và từ các tác nhân đơn lẻ đến các tập thể toàn cầu có tổ chức lỏng lẻo."
+    },
+    {
+     "i": 9,
+     "ja": "彼らは、自分たちの大義に反する行動をしていると考える組織や個人を標的にします。これには、汚職や人権侵害で非難される政府、環境破壊や検閲に関与する企業、組織の顔と見なされる公人が含まれます。",
+     "vi": "Họ nhắm vào các tổ chức hoặc cá nhân mà họ tin là hành động chống lại chính nghĩa của mình, gồm các chính phủ bị cáo buộc tham nhũng hoặc vi phạm nhân quyền, các tập đoàn liên quan đến hủy hoại môi trường hoặc kiểm duyệt, và các nhân vật công chúng được coi là gương mặt đại diện của một thể chế."
+    },
+    {
+     "i": 10,
+     "ja": "最もよく知られたハクティビストグループは Anonymous で、20年以上活動している緩やかな連合体であり、2022年にロシアに対してサイバー戦争を宣言しました。他の例としては、政府が組織した IT Army of Ukraine や、NATO 加盟国の政府、病院、銀行、空港に対して DDoS 攻撃を行ってきた親ロシア派グループの Killnet があります。",
+     "vi": "Nhóm hacktivist nổi tiếng nhất là Anonymous, một tập thể liên kết lỏng lẻo hoạt động hơn hai mươi năm, đã tuyên chiến mạng với Nga vào năm 2022. Các ví dụ khác là IT Army of Ukraine do chính phủ tổ chức và nhóm thân Nga Killnet, đã thực hiện các cuộc tấn công DDoS nhằm vào chính phủ NATO, bệnh viện, ngân hàng và sân bay."
+    },
+    {
+     "i": 12,
+     "ja": "ハクティビストを定義づける特徴は、金銭的利益ではなく、イデオロギー的、政治的、または社会的な動機です。シナリオが主張を示すためのウェブサイト改ざんや DDoS を述べている場合、答えはハクティビストです。",
+     "vi": "Đặc điểm xác định của hacktivist là động cơ tư tưởng, chính trị hoặc xã hội thay vì lợi ích tài chính; nếu một kịch bản mô tả defacement hoặc DDoS để đưa ra một tuyên bố, đáp án là hacktivist."
+    },
+    {
+     "i": 13,
+     "ja": "Anonymous は、試験で認識すべき代表的なハクティビストの例です。",
+     "vi": "Anonymous là ví dụ hacktivist tiêu biểu cần nhận ra trong kỳ thi."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L026",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "組織犯罪（犯罪シンジケートとも呼ばれます）は、金銭的利益のためにサイバー犯罪を行う、統制のとれた構造化された集団です。動機はほぼ常に金であり、最も高い見返りが得られる手段で追求されます。",
+     "vi": "Tội phạm có tổ chức (organized crime), còn gọi là crime syndicate, là một nhóm có cấu trúc, phối hợp chặt chẽ, thực hiện tội phạm mạng vì lợi ích tài chính. Động cơ của họ hầu như luôn là tiền, theo đuổi bằng bất cứ phương pháp nào cho lợi nhuận cao nhất."
+    },
+    {
+     "i": 2,
+     "ja": "これらのグループは、マルウェアを開発する開発者、身代金要求を扱う交渉担当者、インフラを運用するオペレーター、場合によっては専任の広報担当者といった専門的な役割を持つ、実際の企業のように運営されています。",
+     "vi": "Các nhóm này vận hành như doanh nghiệp thực thụ với các vai trò chuyên biệt: nhà phát triển xây dựng malware, người đàm phán xử lý yêu cầu tiền chuộc, người vận hành hạ tầng, và đôi khi có cả nhân viên quan hệ công chúng chuyên trách."
+    },
+    {
+     "i": 3,
+     "ja": "法執行機関を混乱させるため、国境をまたいで活動します。例えば、ある国から別の国でレンタルしたインフラを使って攻撃し、さらに第三国の取引所で暗号資産をロンダリングするため、事件が立件される前に資金は消えています。",
+     "vi": "Họ hoạt động xuyên biên giới để gây khó cho cơ quan thực thi pháp luật, ví dụ tấn công từ một quốc gia dùng hạ tầng thuê ở quốc gia khác và rửa tiền mã hóa qua các sàn ở quốc gia thứ ba, nên tiền đã biến mất trước khi vụ án được xây dựng."
+    },
+    {
+     "i": 4,
+     "ja": "彼らは高い技術力と豊富なリソースを持ち、カスタムランサムウェア、必要に応じて購入したゼロデイ、巧妙なフィッシング、支払いに暗号資産を、アフィリエイトの宣伝や勧誘にダークウェブを積極的に利用します。",
+     "vi": "Họ có năng lực kỹ thuật cao và nguồn lực đáng kể: ransomware tùy chỉnh, zero-day mua khi cần, phishing tinh vi, và tích cực dùng tiền mã hóa để thanh toán và dark web để tiếp thị cũng như tuyển dụng affiliate."
+    },
+    {
+     "i": 5,
+     "ja": "Conti：2020～2022年のトップクラスのランサムウェア運営者で、2022年の攻撃によりコスタリカが国家非常事態を宣言しました。チャットログの流出後に解散し、後継グループに再編されました。",
+     "vi": "Conti: nhóm vận hành ransomware hàng đầu giai đoạn 2020-2022, cuộc tấn công năm 2022 khiến Costa Rica tuyên bố tình trạng khẩn cấp quốc gia; giải thể sau khi nhật ký chat bị rò rỉ và tái tổ chức thành các nhóm kế nhiệm."
+    },
+    {
+     "i": 6,
+     "ja": "LockBit：アフィリエイトモデルを持つ主要なランサムウェア・アズ・ア・サービスで、2023年までに最も多作なグループとなりました。インフラは2024年2月に Operation Cronos によって押収されましたが、再構築されました。",
+     "vi": "LockBit: ransomware-as-a-service hàng đầu với mô hình affiliate; là nhóm hoạt động nhiều nhất tính đến năm 2023; hạ tầng bị thu giữ vào tháng 2 năm 2024 bởi Operation Cronos nhưng đã được xây dựng lại."
+    },
+    {
+     "i": 7,
+     "ja": "BlackCat（ALPHV）：解析に抵抗するために Rust で書かれた初期のランサムウェアファミリーで、2024年の Change Healthcare への攻撃の背後にいました。この攻撃で UnitedHealth は数十億ドルの損失を被り、米国人の約3分の1の記録が流出しました。",
+     "vi": "BlackCat (ALPHV): một họ ransomware sớm được viết bằng Rust để chống phân tích; đứng sau vụ tấn công Change Healthcare năm 2024 khiến UnitedHealth thiệt hại hàng tỷ đô la và làm lộ hồ sơ của khoảng một phần ba người Mỹ."
+    },
+    {
+     "i": 8,
+     "ja": "FIN7：長期にわたり活動する金銭目的のグループで、小売、ホスピタリティ、飲食業を標的にフィッシングで決済カードを盗み、ランサムウェアも展開しています。",
+     "vi": "FIN7: nhóm hoạt động lâu năm vì động cơ tài chính, nhắm vào bán lẻ, khách sạn và nhà hàng qua phishing để đánh cắp thẻ thanh toán, đồng thời triển khai cả ransomware."
+    },
+    {
+     "i": 9,
+     "ja": "彼らが好んで使う手口は、クレジットカードの窃取や銀行詐欺から、ビジネスメール詐欺、そして現在では二重恐喝（データを盗み、システムを暗号化し、リークで脅す）を伴うランサムウェアへと進化してきました。",
+     "vi": "Công cụ ưa thích của họ đã tiến hóa từ đánh cắp thẻ tín dụng và gian lận ngân hàng sang business email compromise và hiện nay là ransomware với double extortion (đánh cắp dữ liệu, mã hóa hệ thống, đe dọa rò rỉ)."
+    },
+    {
+     "i": 10,
+     "ja": "政治的動機はありませんが、国内の被害者を狙わない限り自国での活動を容認する国から活動するグループもあり、ロシア語キーボードを検知すると終了するようにマルウェアをコーディングすることさえあります。これは否認可能な資産を作り出すことで、組織犯罪と国家支援活動の境界線を曖昧にしています。",
+     "vi": "Dù không có động cơ chính trị, một số nhóm hoạt động từ các quốc gia dung túng họ miễn là nạn nhân trong nước không bị nhắm tới, thậm chí lập trình malware tự thoát nếu phát hiện bàn phím tiếng Nga, điều này làm mờ ranh giới giữa tội phạm có tổ chức và hoạt động nation-state bằng cách tạo ra những tài sản có thể chối bỏ (deniable assets)."
+    },
+    {
+     "i": 12,
+     "ja": "組織犯罪は、金銭的動機に加えて高い能力と国境を越えた活動によって定義されます。シナリオが構造化された利益追求型のランサムウェア運営を述べている場合、答えは組織犯罪です。",
+     "vi": "Tội phạm có tổ chức được xác định bởi động cơ tài chính cộng với năng lực cao và hoạt động xuyên biên giới; nếu một kịch bản mô tả một hoạt động ransomware có cấu trúc, vì lợi nhuận, đáp án là tội phạm có tổ chức."
+    },
+    {
+     "i": 13,
+     "ja": "アフィリエイトモデルのランサムウェア・アズ・ア・サービスは組織犯罪の特徴です（LockBit、BlackCat）。試験ではこれらの名前と RaaS モデルを認識できるようにしてください。",
+     "vi": "Ransomware-as-a-service với mô hình affiliate là dấu hiệu đặc trưng của tội phạm có tổ chức (LockBit, BlackCat); hãy nhận ra các tên này và mô hình RaaS trong kỳ thi."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L027",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "国家支援アクター（nation-state actor）とは、他国、組織、個人に対するサイバー作戦を行うために政府の支援を受けたグループまたは個人です。通常は諜報機関、軍、または signals intelligence 機関の一部ですが、政府に否認可能性を与えるために独立した請負業者を装うこともあります。",
+     "vi": "Nation-state actor là nhóm hoặc cá nhân được chính phủ bảo trợ để thực hiện các hoạt động mạng nhằm vào các quốc gia, tổ chức hoặc cá nhân khác. Họ thường là một phần của cơ quan tình báo, quân đội hoặc cơ quan tình báo tín hiệu (signals intelligence), nhưng có thể giả làm nhà thầu độc lập để chính phủ có thể chối bỏ một cách hợp lý."
+    },
+    {
+     "i": 2,
+     "ja": "偽旗攻撃（false flag attack）とは、他のグループのマルウェアの特徴、仕込まれた言語文字列、他国のインフラなどを使い、別の誰かが行ったように見せかけて調査員をミスリードするよう、攻撃者が意図的に作戦を偽装することです。これにより、アトリビューション（攻撃元の特定）はサイバーセキュリティで最も難しい問題の1つになっています。",
+     "vi": "False flag attack là khi kẻ tấn công cố ý làm cho chiến dịch trông như do người khác thực hiện, dùng phong cách malware của nhóm khác, chuỗi ngôn ngữ cài cắm, hoặc hạ tầng của quốc gia khác, để đánh lạc hướng điều tra viên. Điều này khiến việc quy kết (attribution) trở thành một trong những vấn đề khó nhất trong an ninh mạng."
+    },
+    {
+     "i": 3,
+     "ja": "国家支援アクターは高度さのスケールの最上位にあり、事実上無制限のリソースを持ちます。カスタムマルウェアを書き、ゼロデイを溜め込み、数年にわたる作戦を実行し、高度で持続的な脅威（APT）として活動します。",
+     "vi": "Nation-state actor ở đỉnh thang đo độ tinh vi với nguồn lực gần như không giới hạn: họ viết malware tùy chỉnh, tích trữ zero-day, thực hiện các chiến dịch nhiều năm và hoạt động như các mối đe dọa dai dẳng nâng cao (advanced persistent threat)."
+    },
+    {
+     "i": 4,
+     "ja": "高度で持続的な脅威（APT）とは、侵入者が不正アクセスを得て長期間発見されずに潜伏し、即座に損害を与えるのではなく、静かにデータを盗んだり監視したりする、長期にわたる標的型攻撃です。この用語はかつては国家のみを指していましたが、現在では最も能力の高い組織犯罪グループも含みます。",
+     "vi": "Advanced persistent threat (APT) là một cuộc tấn công nhắm mục tiêu kéo dài, trong đó kẻ xâm nhập có được quyền truy cập trái phép và không bị phát hiện trong thời gian dài, lặng lẽ đánh cắp dữ liệu hoặc giám sát thay vì gây thiệt hại ngay lập tức. Thuật ngữ này từng chỉ dành cho nation-state nhưng nay cũng bao gồm các nhóm tội phạm có tổ chức có năng lực nhất."
+    },
+    {
+     "i": 5,
+     "ja": "APT29（Cozy Bear）：ロシアの対外情報庁によるものとされ、約18,000の組織に影響した SolarWinds のサプライチェーン侵害（2020年末に公表）の背後にいました。",
+     "vi": "APT29 (Cozy Bear): được quy cho cơ quan tình báo đối ngoại của Nga; đứng sau vụ xâm phạm chuỗi cung ứng SolarWinds (công bố cuối năm 2020) đã tác động đến khoảng 18,000 tổ chức."
+    },
+    {
+     "i": 6,
+     "ja": "APT41：中国の国家と関係するグループで、二重の任務を持ち、昼は政府のためのスパイ活動を行い、夜は金銭目的のサイバー犯罪を行います。",
+     "vi": "APT41: nhóm có liên hệ với nhà nước Trung Quốc với nhiệm vụ kép, ban ngày thực hiện gián điệp cho chính phủ và ban đêm thực hiện tội phạm mạng vì tiền."
+    },
+    {
+     "i": 7,
+     "ja": "Lazarus Group：北朝鮮の諜報機関が運営するアクターで、制裁下にある体制のための資金も稼いでいます。WannaCry（2017年）、バングラデシュ銀行の強盗事件、Ronin Network ブリッジのハッキング（2022年、6億ドル超）の責任があり、3CX のサプライチェーン攻撃（2023年）にも関連しています。",
+     "vi": "Lazarus Group: tác nhân do cơ quan tình báo Triều Tiên điều hành, cũng tạo ra tiền mặt cho chế độ đang bị trừng phạt; chịu trách nhiệm về WannaCry (2017), vụ cướp Ngân hàng Bangladesh, vụ hack cầu nối Ronin Network (2022, hơn 600 triệu đô la), và có liên hệ với vụ tấn công chuỗi cung ứng 3CX (2023)."
+    },
+    {
+     "i": 8,
+     "ja": "Stuxnet：2010年の作戦で、米国とイスラエルの共同作戦によるものと広く見られており、イランのウラン遠心分離機を物理的に破壊し、エアギャップされた重要インフラでさえマルウェアによって損害を受け得ることを証明しました。",
+     "vi": "Stuxnet: chiến dịch năm 2010 được cho là nỗ lực chung của Hoa Kỳ và Israel, đã phá hoại vật lý các máy ly tâm uranium của Iran, chứng minh malware có thể gây hư hại ngay cả hạ tầng trọng yếu bị cô lập vật lý (air-gapped)."
+    },
+    {
+     "i": 9,
+     "ja": "国家支援アクターの動機は主に長期的な戦略目標であり、スパイ活動（外交、軍事、知的財産（IP）、営業秘密）、重要インフラの妨害、影響力の行使と選挙干渉、サイバー戦争です。北朝鮮は大きな例外で、金銭の窃取によって体制の兵器計画の資金を調達しています。",
+     "vi": "Nation-state chủ yếu bị thúc đẩy bởi các mục tiêu chiến lược dài hạn: gián điệp (ngoại giao, quân sự, tài sản trí tuệ (IP) và bí mật thương mại), phá hoại hạ tầng trọng yếu, gây ảnh hưởng và can thiệp bầu cử, và chiến tranh mạng. Triều Tiên là ngoại lệ lớn, dùng trộm cắp tài chính để tài trợ chương trình vũ khí của chế độ."
+    },
+    {
+     "i": 10,
+     "ja": "テロ組織は、イデオロギー、恐怖、政治的動機があるため国家支援アクターと一緒に分類されることが多いですが、国家レベルのサイバー能力にはまだ達していません。主に勧誘、プロパガンダ、通信にインターネットを使い、ISIS 系のグループは基本的な改ざんやリークしか行っていません。",
+     "vi": "Các nhóm khủng bố thường được xếp chung với nation-state do động cơ tư tưởng, sợ hãi và chính trị, nhưng chưa đạt năng lực mạng ở cấp nation-state; họ chủ yếu dùng internet để tuyển mộ, tuyên truyền và liên lạc, với các nhóm liên kết ISIS chỉ thực hiện defacement và rò rỉ cơ bản."
+    },
+    {
+     "i": 12,
+     "ja": "国家支援アクターは最も高度で最もリソースが潤沢です。カスタムのゼロデイ、数年にわたる発見されない潜伏、サプライチェーン侵害を含むシナリオは、国家支援アクターまたは APT を指しています。",
+     "vi": "Nation-state là những tác nhân tinh vi nhất và có nguồn lực tốt nhất; các kịch bản có zero-day tùy chỉnh, tồn tại nhiều năm không bị phát hiện và xâm phạm chuỗi cung ứng chỉ đến nation-state hoặc APT."
+    },
+    {
+     "i": 13,
+     "ja": "国ごとの代表的な名前を押さえてください。APT29（ロシア）、APT41（中国）、Lazarus Group（北朝鮮、金銭目的）、そしてサイバー攻撃が物理的破壊を引き起こした例としての Stuxnet です。",
+     "vi": "Hãy biết các tên tiêu biểu theo quốc gia: APT29 (Nga), APT41 (Trung Quốc) và Lazarus Group (Triều Tiên, vì động cơ tài chính), cùng Stuxnet là ví dụ về tấn công mạng gây phá hủy vật lý."
+    },
+    {
+     "i": 14,
+     "ja": "偽旗攻撃は、他のアクターになりすましてアトリビューションをミスリードするように設計されています。アトリビューションが非常に難しい理由として、この用語を認識してください。",
+     "vi": "False flag attack được thiết kế để đánh lạc hướng việc quy kết bằng cách mạo danh tác nhân khác; hãy nhận ra thuật ngữ này là lý do việc quy kết rất khó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L028",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "内部脅威とは、組織内部から生じるサイバーセキュリティ上の脅威で、現在または過去の従業員、契約社員、ベンダー、ビジネスパートナー、または正当なアクセス権を持つ誰もが該当します。外部の攻撃者とは異なり、初日からすでに鍵を持っています。",
+     "vi": "Mối đe dọa nội bộ (insider threat) là mối đe dọa an ninh mạng xuất phát từ bên trong tổ chức, từ nhân viên hiện tại hoặc cũ, nhà thầu, nhà cung cấp, đối tác kinh doanh hoặc bất kỳ ai có quyền truy cập hợp pháp. Không như kẻ tấn công bên ngoài, họ đã có sẵn chìa khóa ngay từ ngày đầu."
+    },
+    {
+     "i": 2,
+     "ja": "内部者は、ネットワークの構成、システム、プロセス、弱点、死角をすでに知っているため危険であり、行動を起こすと決めたときに圧倒的な優位性を持ちます。",
+     "vi": "Người trong nội bộ nguy hiểm vì họ đã biết sơ đồ mạng, hệ thống, quy trình, điểm yếu và điểm mù, mang lại lợi thế rất lớn khi họ quyết định hành động."
+    },
+    {
+     "i": 3,
+     "ja": "内部者の能力は、アクセス権のレベルとスキルのレベルの両方に依存します。アクセス権が低くてもスキルの高い内部者は権限昇格ができ、アクセス権が高くてもスキルのない内部者でも、正当に到達できるファイルを持ち出すことができます。",
+     "vi": "Năng lực của người trong nội bộ phụ thuộc vào cả mức độ quyền truy cập lẫn mức độ kỹ năng; một người nội bộ có kỹ năng cao nhưng quyền thấp có thể leo thang đặc quyền, còn người có quyền cao mà không có kỹ năng vẫn có thể đánh cắp các tệp mà họ truy cập hợp pháp."
+    },
+    {
+     "i": 4,
+     "ja": "内部脅威にはさまざまな形があります。データの窃取、妨害工作、アクセス権の悪用（例えば著名人の医療記録の詮索）、そしてマルウェアのインストール、認証情報の共有、バックドアの作成による外部攻撃の手助けです。",
+     "vi": "Mối đe dọa nội bộ có nhiều hình thức: đánh cắp dữ liệu, phá hoại, lạm dụng quyền truy cập (chẳng hạn xem trộm hồ sơ y tế của một người nổi tiếng), và hỗ trợ một cuộc tấn công bên ngoài bằng cách cài malware, chia sẻ thông tin xác thực hoặc tạo backdoor."
+    },
+    {
+     "i": 5,
+     "ja": "内部者の動機は多岐にわたり、金銭的利益（機密の売却）、復讐（記録の削除やロジックボムの仕掛け）、イデオロギー（文書のリーク）、そして偶発的で悪意のない不注意（フィッシングリンクのクリックや個人用ストレージへのデータのコピー）があります。",
+     "vi": "Động cơ của người nội bộ rất đa dạng, gồm lợi ích tài chính (bán bí mật), trả thù (xóa hồ sơ hoặc cài logic bomb), tư tưởng (làm rò rỉ tài liệu), và sự bất cẩn vô tình, không ác ý (nhấp vào liên kết phishing hoặc sao chép dữ liệu vào bộ nhớ cá nhân)."
+    },
+    {
+     "i": 6,
+     "ja": "Edward Snowden（2013年）：NSA の契約社員で、正当なアクセス権を使って大量の機密監視文書をコピーして漏洩し、米国史上最も損害の大きい情報窃取と呼ばれています。",
+     "vi": "Edward Snowden (2013): nhà thầu của NSA đã dùng quyền truy cập hợp pháp để sao chép và làm rò rỉ khối lượng lớn tài liệu giám sát mật, được gọi là vụ đánh cắp tình báo gây thiệt hại nhất trong lịch sử Hoa Kỳ."
+    },
+    {
+     "i": 7,
+     "ja": "Jack Teixeira（2023年）：Top Secret のセキュリティクリアランスを持つマサチューセッツ州空軍州兵の隊員で、機密扱いの国防総省文書を Discord サーバーに漏洩し、15年の刑を言い渡されました。",
+     "vi": "Jack Teixeira (2023): một quân nhân Vệ binh Quốc gia Không quân Massachusetts có quyền tiếp cận Top Secret, đã làm rò rỉ tài liệu mật của Lầu Năm Góc lên một máy chủ Discord và bị kết án mười lăm năm tù."
+    },
+    {
+     "i": 8,
+     "ja": "Tesla（2023年）：2人の元従業員が、現在および過去の従業員75,000人以上の個人情報を含む100 GB 超の機密データをニュースメディアに漏洩しました。",
+     "vi": "Tesla (2023): hai cựu nhân viên đã làm rò rỉ hơn 100 GB dữ liệu mật, gồm thông tin cá nhân của hơn 75,000 nhân viên hiện tại và cũ, cho một cơ quan báo chí."
+    },
+    {
+     "i": 9,
+     "ja": "内部脅威への防御策には、ゼロトラストアーキテクチャ、最小権限、定期的なアクセスレビュー、異常を検知するユーザーおよびエンティティの行動分析（UEBA）、職務分離、継続的なセキュリティ意識向上トレーニングがあります。",
+     "vi": "Các biện pháp phòng thủ trước mối đe dọa nội bộ gồm kiến trúc zero trust, đặc quyền tối thiểu (least privilege), rà soát quyền truy cập định kỳ, phân tích hành vi người dùng và thực thể (user and entity behavior analytics) để phát hiện bất thường, phân tách nhiệm vụ (separation of duties) và đào tạo nâng cao nhận thức bảo mật liên tục."
+    },
+    {
+     "i": 11,
+     "ja": "内部脅威は、正当なアクセス権を持つ内部のアクターです。悪意がある場合も偶発的な場合もあり、金銭、復讐、イデオロギー、不注意が動機となります。",
+     "vi": "Mối đe dọa nội bộ là các tác nhân bên trong có quyền truy cập hợp pháp; họ có thể ác ý hoặc vô tình, và bị thúc đẩy bởi tiền, trả thù, tư tưởng hoặc bất cẩn."
+    },
+    {
+     "i": 12,
+     "ja": "境界防御のツールは信頼された内部者を検知できないため、認識すべき最善の防御策は、最小権限、職務分離、ゼロトラスト、行動監視（UEBA）です。",
+     "vi": "Các biện pháp phòng thủ tốt nhất cần nhận ra là đặc quyền tối thiểu, phân tách nhiệm vụ, zero trust và giám sát hành vi (UEBA), vì các công cụ vành đai không phát hiện được người nội bộ đáng tin cậy."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L029",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威アクターとしての競合他社とは、不公正な市場優位を得るためにサイバースパイ活動を行う同じ業界の別の企業で、産業スパイ活動と、営業秘密、知的財産、そして研究開発、顧客リスト、価格戦略、未発表の設計などの競争情報の窃取に焦点を当てています。",
+     "vi": "Đối thủ cạnh tranh (competitor) với tư cách threat actor là một doanh nghiệp khác trong cùng ngành thực hiện gián điệp mạng để có lợi thế không công bằng trên thị trường, tập trung vào gián điệp công nghiệp và đánh cắp bí mật thương mại, tài sản trí tuệ và thông tin cạnh tranh như R&D, danh sách khách hàng, chiến lược giá và các thiết kế chưa phát hành."
+    },
+    {
+     "i": 2,
+     "ja": "この活動はインターネットが登場するずっと前から産業スパイ活動と呼ばれていました。サイバー空間によって、スパイを物理的に潜入させたり紙の資料を盗んだりするよりも、はるかに容易に、迅速に、そして攻撃元を特定しにくくなりました。",
+     "vi": "Hoạt động này được gọi là gián điệp công nghiệp từ lâu trước khi có internet; không gian mạng đã khiến nó dễ hơn, nhanh hơn và khó quy kết hơn đáng kể so với việc cài gián điệp vật lý hoặc đánh cắp tài liệu giấy."
+    },
+    {
+     "i": 3,
+     "ja": "競合他社の動機は限定的で、ほぼ常に競争優位による金銭的利益に帰着します。例えば、ソースコードを盗んで何年もの開発を省いたり、交渉上の立場を盗んでライバルの入札額を下回ったりすることです。",
+     "vi": "Động cơ của đối thủ cạnh tranh hẹp và hầu như luôn quy về lợi ích tài chính thông qua lợi thế cạnh tranh, chẳng hạn bỏ qua nhiều năm phát triển bằng cách đánh cắp mã nguồn hoặc chào giá thấp hơn đối thủ bằng cách đánh cắp lập trường đàm phán."
+    },
+    {
+     "i": 4,
+     "ja": "能力は大きく異なります。小規模なスタートアップにはおそらくリソースがありませんが、大規模な多国籍企業、特に政府と産業の境界が曖昧な場合には、高度な能力を構築できます。多くの競合他社は、請負業者、組織犯罪、フリーランスのハッカーを雇う、ハッカー代行（hack-for-hire）の形で活動します。",
+     "vi": "Năng lực rất khác nhau: một startup nhỏ có thể thiếu nguồn lực, còn một tập đoàn đa quốc gia lớn, đặc biệt khi ranh giới giữa chính phủ và doanh nghiệp mờ nhạt, có thể xây dựng năng lực tinh vi. Nhiều đối thủ thuê nhà thầu, tội phạm có tổ chức hoặc hacker tự do trong các hoạt động hack-for-hire (thuê hacker)."
+    },
+    {
+     "i": 5,
+     "ja": "Dark Basin：2020年に Citizen Lab によって暴露され、企業クライアントに雇われて環境保護活動家、ジャーナリスト、競合企業をスパイしていました。",
+     "vi": "Dark Basin: bị Citizen Lab phơi bày năm 2020, được các khách hàng doanh nghiệp thuê để theo dõi các nhà hoạt động môi trường, nhà báo và doanh nghiệp đối thủ."
+    },
+    {
+     "i": 6,
+     "ja": "Appin：インドを拠点とするハッカー代行企業で、法律事務所、ヘッジファンド、企業を標的にしていたことが記録されており、多くは法的紛争や M&A の争いの最中でした。",
+     "vi": "Appin: công ty hack-for-hire có trụ sở tại Ấn Độ, được ghi nhận nhắm vào các công ty luật, quỹ phòng hộ và doanh nghiệp, thường trong các tranh chấp pháp lý hoặc cuộc chiến M&A."
+    },
+    {
+     "i": 7,
+     "ja": "一般的な攻撃パターンには、主要なエンジニアや経営幹部へのスピアフィッシング、機密データを保持する小規模なサプライヤーや法律事務所へのサプライチェーン侵害、内部者の勧誘や買収があります。",
+     "vi": "Các mẫu tấn công phổ biến gồm spear phishing nhắm vào các kỹ sư chủ chốt và giám đốc điều hành, xâm phạm chuỗi cung ứng của các nhà cung cấp nhỏ hơn hoặc công ty luật nắm giữ dữ liệu mật, và tuyển mộ hoặc hối lộ người nội bộ."
+    },
+    {
+     "i": 8,
+     "ja": "Anthony Levandowski（2017年）：Uber に入社する前に Google の Waymo から数千の機密ファイルを持ち出したとして告発されました。Uber は数億ドルで和解し、彼は2020年に刑を言い渡された後、恩赦を受けました。",
+     "vi": "Anthony Levandowski (2017): bị cáo buộc lấy hàng nghìn tệp mật từ Waymo của Google trước khi gia nhập Uber, công ty này đã dàn xếp hàng trăm triệu đô la; ông bị kết án năm 2020, sau đó được ân xá."
+    },
+    {
+     "i": 9,
+     "ja": "元 Apple エンジニア（2023年）：Apple の自動運転車技術を中国の EV スタートアップのために盗んだとして起訴されました。",
+     "vi": "Cựu kỹ sư Apple (2023): bị truy tố vì đánh cắp công nghệ xe tự lái của Apple cho một startup xe điện (EV) của Trung Quốc."
+    },
+    {
+     "i": 10,
+     "ja": "国有または国の影響下にある企業が諜報機関を使って競争情報を収集する場合、競合他社と国家支援アクターの境界は経済スパイ活動へと曖昧になり得ます。APT41 は、競合他社として行動する国家支援アクターの例です。",
+     "vi": "Ranh giới giữa đối thủ cạnh tranh và nation-state có thể mờ thành gián điệp kinh tế khi các công ty thuộc sở hữu hoặc chịu ảnh hưởng của nhà nước dùng cơ quan tình báo để thu thập thông tin cạnh tranh; APT41 là ví dụ về một nation-state hành động như một đối thủ cạnh tranh."
+    },
+    {
+     "i": 12,
+     "ja": "競合他社の動機は競争優位であり、これは事実上金銭的利益です。シナリオがライバル企業による営業秘密や知的財産（IP）の窃取を述べている場合、答えは競合他社です。",
+     "vi": "Động cơ của đối thủ cạnh tranh là lợi thế cạnh tranh, thực chất là lợi ích tài chính; nếu một kịch bản mô tả việc doanh nghiệp đối thủ đánh cắp bí mật thương mại hoặc tài sản trí tuệ (IP), đáp án là đối thủ cạnh tranh."
+    },
+    {
+     "i": 13,
+     "ja": "多くの競合他社が技術的な作業を自分たちで行うのではなく、ハッカー代行や内部者の勧誘という形で活動していること、そしてその国家支援版が経済スパイ活動であることを認識してください。",
+     "vi": "Hãy nhận ra hack-for-hire và tuyển mộ người nội bộ là cách nhiều đối thủ cạnh tranh hoạt động thay vì tự làm phần kỹ thuật, và gián điệp kinh tế là phiên bản do nhà nước hậu thuẫn."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L030",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "偶発的または意図しない脅威アクターとは、善意の従業員、契約社員、パートナーで、悪意なくミスを犯し、実際のセキュリティインシデントを引き起こす人のことです。どの年でも、善意のユーザーによるミスは、悪意ある攻撃者よりも多くのインシデントを引き起こしています。",
+     "vi": "Threat actor vô tình hoặc không cố ý là một nhân viên, nhà thầu hoặc đối tác có thiện chí mắc lỗi gây ra sự cố bảo mật thực sự mà không có ác ý. Trong bất kỳ năm nào, lỗi của người dùng có thiện chí gây ra nhiều sự cố hơn kẻ tấn công ác ý."
+    },
+    {
+     "i": 2,
+     "ja": "脅威アクターは意図だけでなく行為の影響によって定義されるため、彼らも脅威アクターに分類されます。偶発的に公開されたデータは、盗まれたデータと同じくらい有害です。",
+     "vi": "Họ vẫn được phân loại là threat actor vì threat actor được xác định bởi tác động của hành động, không chỉ ý định; dữ liệu vô tình bị lộ gây hại không kém dữ liệu bị đánh cắp."
+    },
+    {
+     "i": 3,
+     "ja": "一般的な形態は、設定ミス、紛失または盗難にあったデバイス、シャドーIT、フィッシングやソーシャルエンジニアリングへの引っかかり、偶発的なデータ露出、そして偶発的なコードや認証情報の漏えいです。",
+     "vi": "Các hình thức phổ biến là cấu hình sai (misconfiguration), thiết bị bị mất hoặc bị đánh cắp, shadow IT, mắc bẫy phishing hoặc social engineering, vô tình để lộ dữ liệu, và vô tình rò rỉ mã hoặc thông tin xác thực."
+    },
+    {
+     "i": 4,
+     "ja": "設定ミス：最大の類型で、公開された S3 バケットや認証のないまま放置されたデータベースなどがあります。2019年の Capital One の侵害は、設定ミスのあるウェブアプリケーションファイアウォールを起点に1億件以上のレコードが流出しました。",
+     "vi": "Cấu hình sai (Misconfigurations): loại lớn nhất, chẳng hạn S3 bucket công khai hoặc cơ sở dữ liệu bị bỏ không xác thực; vụ vi phạm Capital One năm 2019 làm lộ hơn 100 triệu bản ghi, bắt đầu từ một web application firewall bị cấu hình sai."
+    },
+    {
+     "i": 5,
+     "ja": "紛失または盗難にあったデバイス：暗号化されていないノート PC、タブレット、スマートフォンは、紛失すると全データが漏えいします。",
+     "vi": "Thiết bị bị mất hoặc bị đánh cắp: laptop, máy tính bảng hoặc điện thoại không mã hóa làm rò rỉ toàn bộ dữ liệu khi bị mất."
+    },
+    {
+     "i": 6,
+     "ja": "シャドーIT：IT 部門やセキュリティ部門の承認なしに組織内で使用されるシステム、ソフトウェア、サービスで、例えば顧客データを個人の Dropbox にアップロードすることなどがあり、攻撃者が悪用する死角を作ります。",
+     "vi": "Shadow IT: hệ thống, phần mềm và dịch vụ được dùng trong tổ chức mà không có sự chấp thuận của IT hoặc bảo mật, chẳng hạn tải dữ liệu khách hàng lên Dropbox cá nhân, tạo ra các điểm mù mà kẻ tấn công khai thác."
+    },
+    {
+     "i": 7,
+     "ja": "フィッシングとソーシャルエンジニアリング：誠実な従業員がリンクをクリックしたり送金したりするもので、2021年の Colonial Pipeline や2023年の MGM Resorts のインシデントがその例です。",
+     "vi": "Phishing và social engineering: nhân viên trung thực nhấp vào liên kết hoặc chuyển tiền, như trong các sự cố Colonial Pipeline năm 2021 và MGM Resorts năm 2023."
+    },
+    {
+     "i": 8,
+     "ja": "偶発的なデータ露出：全員に返信（Reply All）のミス、誤った添付ファイル、API キーが写り込んだスクリーンショットなど。",
+     "vi": "Vô tình để lộ dữ liệu: lỗi Reply All, đính kèm nhầm tệp, hoặc ảnh chụp màn hình để lộ API key."
+    },
+    {
+     "i": 9,
+     "ja": "コードや認証情報の漏えい：開発者が公開 GitHub リポジトリにシークレットをコミットすると、ボットが数分以内にスクレイピングして悪用します。",
+     "vi": "Rò rỉ mã hoặc thông tin xác thực: nhà phát triển commit secret lên repo GitHub công khai, nơi các bot thu thập và lạm dụng chúng trong vòng vài phút."
+    },
+    {
+     "i": 10,
+     "ja": "彼らの行動は、実際の動機ではなく、トレーニングや認識の不足、時間的プレッシャー、煩雑な統制へのいら立ち、または単純な人為的ミスによって引き起こされます。",
+     "vi": "Hành vi của họ được thúc đẩy bởi thiếu đào tạo hoặc nhận thức, áp lực thời gian, bực bội với các biện pháp kiểm soát rườm rà, hoặc đơn giản là lỗi của con người, chứ không phải động cơ thực sự nào."
+    },
+    {
+     "i": 11,
+     "ja": "属性で見ると、偶発的なアクターは内部にあり、リソースは最小限で、能力はさまざまです。その行動は攻撃のようには見えないため、従来のセキュリティツールでは見逃されることがよくあります。",
+     "vi": "Xét theo thuộc tính, tác nhân vô tình là bên trong, có nguồn lực tối thiểu và năng lực thay đổi; hành động của họ không giống một cuộc tấn công nên các công cụ bảo mật truyền thống thường bỏ sót."
+    },
+    {
+     "i": 12,
+     "ja": "防御策には、セキュリティ意識向上トレーニング、データ損失防止（DLP）ツール、必須のフルディスク暗号化、リポジトリ内のシークレットの継続的なスキャン、クラウドセキュリティ態勢管理の監査、そして承認済みの使いやすい代替手段を提供することによるシャドーITの削減があります。",
+     "vi": "Các biện pháp phòng thủ gồm đào tạo nâng cao nhận thức bảo mật, công cụ chống thất thoát dữ liệu (data loss prevention), mã hóa toàn bộ ổ đĩa bắt buộc, quét liên tục các repo để tìm secret, kiểm toán cloud security posture management, và giảm shadow IT bằng cách cung cấp các phương án thay thế được phê duyệt, dễ dùng."
+    },
+    {
+     "i": 14,
+     "ja": "偶発的な脅威アクターは、内部にあり、高度ではなく、悪意はありませんが、このカテゴリを定義するのは意図ではなく影響であるため、依然として脅威アクターです。",
+     "vi": "Threat actor vô tình là bên trong, không tinh vi và không ác ý, nhưng vẫn là threat actor vì tác động, chứ không phải ý định, xác định nhóm này."
+    },
+    {
+     "i": 15,
+     "ja": "設定ミスは、偶発的なデータ露出の最も一般的な唯一の原因です。公開されたクラウドバケットや認証のないデータベースは、外部の攻撃者ではなく偶発的なアクターによるものと認識してください。",
+     "vi": "Cấu hình sai là nguyên nhân phổ biến nhất của việc vô tình để lộ dữ liệu; hãy nhận ra một bucket đám mây công khai hoặc cơ sở dữ liệu không xác thực là do tác nhân vô tình, không phải kẻ tấn công bên ngoài."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L031",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威のライフサイクルは、攻撃者が最初に標的を検討してから目的を達成するまでに、サイバー脅威が通過する段階を表します。Lockheed Martin が開発した Cyber Kill Chain によってモデル化されることが最も一般的で、偵察、武器化、デリバリー、エクスプロイト、目的の実行の5つの段階があります。",
+     "vi": "Threat lifecycle mô tả các giai đoạn một mối đe dọa mạng đi qua, từ khi kẻ tấn công bắt đầu cân nhắc mục tiêu đến khi đạt được mục đích. Nó thường được mô hình hóa nhất bằng Cyber Kill Chain do Lockheed Martin phát triển, với năm giai đoạn: trinh sát (reconnaissance), vũ khí hóa (weaponization), phân phối (delivery), khai thác (exploitation) và thực hiện mục tiêu (action on objectives)."
+    },
+    {
+     "i": 2,
+     "ja": "偵察：標的の情報を、受動的（LinkedIn、ウェブサイト、DNS レコード）または能動的（ポートやサービスのスキャン）に収集すること。",
+     "vi": "Trinh sát (Reconnaissance): thu thập thông tin về mục tiêu một cách thụ động (LinkedIn, trang web, bản ghi DNS) hoặc chủ động (quét cổng và dịch vụ)."
+    },
+    {
+     "i": 3,
+     "ja": "武器化：収集した情報をエクスプロイトとペイロードと組み合わせて攻撃ツールにすること。すべて攻撃者側で行われるため、防御側には見えません。",
+     "vi": "Vũ khí hóa (Weaponization): kết hợp thông tin thu thập được với exploit và payload thành một công cụ tấn công, hoàn toàn diễn ra phía kẻ tấn công nên bên phòng thủ không thể thấy."
+    },
+    {
+     "i": 4,
+     "ja": "デリバリー：ペイロードを標的に届けること。最も多いのはフィッシングメールですが、悪意あるサイト、USB メディア、サプライチェーン侵害、直接のエクスプロイトもあります。防御側が現実的に捕捉できる最初の段階です。",
+     "vi": "Phân phối (Delivery): đưa payload đến mục tiêu, thường nhất qua email phishing, nhưng cũng qua trang độc hại, phương tiện USB, xâm phạm chuỗi cung ứng hoặc khai thác trực tiếp; đây là giai đoạn đầu tiên mà bên phòng thủ có thể thực tế bắt được."
+    },
+    {
+     "i": 5,
+     "ja": "エクスプロイト：ペイロードが作動して最初のコード実行を得る段階で、その後、攻撃者は永続化の仕組みを設置し、権限を昇格させ、横展開（ラテラルムーブメント）を行います。",
+     "vi": "Khai thác (Exploitation): payload kích hoạt và cho phép thực thi mã ban đầu, sau đó kẻ tấn công cài đặt cơ chế duy trì (persistence), leo thang đặc quyền và di chuyển ngang (lateral movement)."
+    },
+    {
+     "i": 6,
+     "ja": "目的の実行：攻撃者が、ほとんどの境界防御を突破した後に、意図したこと（データの窃取、ランサムウェアの展開、妨害工作、スパイ活動、またはピボット）を実行すること。",
+     "vi": "Thực hiện mục tiêu (Action on objectives): kẻ tấn công làm điều họ định làm (đánh cắp dữ liệu, triển khai ransomware, phá hoại, gián điệp, hoặc pivot) sau khi vượt qua hầu hết phòng thủ vành đai."
+    },
+    {
+     "i": 7,
+     "ja": "スレットフィードは、悪意ある IP アドレス、ドメイン、ファイルハッシュ、URL、メールの件名などの侵害指標（IOC）が継続的に更新されるストリームです。フィードには、商用（CrowdStrike、Recorded Future、Mandiant）、オープンソース（AlienVault OTX、abuse.ch）、政府系（FBI InfraGard、CISA）があります。",
+     "vi": "Threat feed là luồng chỉ báo thỏa hiệp (IOC - indicators of compromise) được cập nhật liên tục như địa chỉ IP độc hại, tên miền, hash tệp, URL và tiêu đề email. Feed có thể là thương mại (CrowdStrike, Recorded Future, Mandiant), mã nguồn mở (AlienVault OTX, abuse.ch) hoặc của chính phủ (FBI InfraGard, CISA)."
+    },
+    {
+     "i": 8,
+     "ja": "インテリジェンスソースは、生の指標を超えたより広い情報源の集まりで、公開情報からの OSINT、有料ベンダーからのクローズドソースインテリジェンス、業界内でデータを共有する ISAC（Information Sharing and Analysis Centers、情報共有分析センター）、ダークウェブの監視が含まれます。",
+     "vi": "Nguồn tình báo (intelligence sources) là nguồn rộng hơn ngoài các chỉ báo thô, gồm OSINT từ thông tin công khai, tình báo nguồn đóng từ các nhà cung cấp trả phí, ISAC (Information Sharing and Analysis Centers - trung tâm chia sẻ và phân tích thông tin) chia sẻ dữ liệu trong một ngành, và giám sát dark web."
+    },
+    {
+     "i": 9,
+     "ja": "脅威インテリジェンスはレベルによって分類されます。戦略的（主要なアクターが誰で何を求めているか）、運用的（特定のキャンペーンと戦術）、戦術的（セキュリティツールに投入される詳細な IOC）です。成熟したチームは3つすべてを併用します。",
+     "vi": "Threat intelligence được phân loại theo cấp độ: chiến lược (strategic: các tác nhân chính là ai và họ muốn gì), tác nghiệp (operational: các chiến dịch và chiến thuật cụ thể) và chiến thuật (tactical: các IOC chi tiết đưa vào công cụ bảo mật). Một đội ngũ trưởng thành dùng cả ba cùng nhau."
+    },
+    {
+     "i": 10,
+     "ja": "すべての脅威は2つの軸で評価されます。発生可能性（業界、地理、規模、可視性、データに依存して、自組織に対して現実になる確率）と、影響度（発生した場合の被害の大きさ）です。",
+     "vi": "Mọi mối đe dọa được đánh giá theo hai chiều: khả năng xảy ra (likelihood: xác suất nó thành hiện thực đối với tổ chức của bạn, tùy thuộc ngành, địa lý, quy mô, mức độ hiện diện và dữ liệu) và tác động (impact: mức độ thiệt hại nếu nó xảy ra)."
+    },
+    {
+     "i": 11,
+     "ja": "発生可能性と影響度は、通常はマトリクス上でリスク評価に組み合わされ、防御投資の優先順位付けに使われます。発生可能性も影響度も高い脅威に最も多くのリソースが割かれ、発生可能性も影響度も低い脅威は受容されるか、保険によって移転される場合があります。これがリスクベースのセキュリティの核心です。",
+     "vi": "Khả năng xảy ra và tác động được kết hợp thành xếp hạng rủi ro, thường trên một ma trận, để ưu tiên đầu tư phòng thủ. Các mối đe dọa có khả năng cao và tác động cao nhận nhiều nguồn lực nhất, còn các mối đe dọa có khả năng thấp và tác động thấp có thể được chấp nhận hoặc chuyển giao qua bảo hiểm; đây là cốt lõi của bảo mật dựa trên rủi ro."
+    },
+    {
+     "i": 13,
+     "ja": "Cyber Kill Chain の5つの段階を順番に暗記してください。偵察、武器化、デリバリー、エクスプロイト、目的の実行です。デリバリーは、防御側が現実的に検知できる最初の段階です。",
+     "vi": "Hãy ghi nhớ năm giai đoạn Cyber Kill Chain theo thứ tự: trinh sát, vũ khí hóa, phân phối, khai thác, thực hiện mục tiêu. Delivery là giai đoạn đầu tiên mà bên phòng thủ có thể phát hiện một cách thực tế."
+    },
+    {
+     "i": 14,
+     "ja": "リスクは発生可能性×影響度の関数であり、防御の優先順位付けのためにリスクマトリクス上にプロットされます。発生可能性も影響度も低いリスクは、受容または移転（保険）される場合があります。",
+     "vi": "Rủi ro là hàm của khả năng xảy ra nhân với tác động, được vẽ trên ma trận rủi ro để ưu tiên phòng thủ; các rủi ro có khả năng thấp, tác động thấp có thể được chấp nhận hoặc chuyển giao (bảo hiểm)."
+    },
+    {
+     "i": 15,
+     "ja": "インテリジェンスのレベル（戦略的、運用的、戦術的）を押さえ、IOC がスレットフィードを通じて提供される戦術的な指標であること、ISAC が特定の業界内でインテリジェンスを共有することを理解してください。",
+     "vi": "Hãy biết các cấp độ tình báo (chiến lược, tác nghiệp, chiến thuật) và rằng IOC là các chỉ báo chiến thuật được cung cấp qua threat feed; ISAC chia sẻ tình báo trong một ngành cụ thể."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L032",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "chapter": "ch01",
+ "lessons": [
+  {
+   "lesson_id": "L001",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "CompTIA Security+ SY0-801は、中級レベルのIT認定資格であると同時に入門レベルのサイバーセキュリティ認定資格でもあり、企業のセキュリティ態勢を評価し、セキュリティソリューションを提案・実装し、ハイブリッド環境を監視・保護し、セキュリティイベントに対応し、ガバナンス・リスク・コンプライアンスへの理解を示す能力を証明するものです。",
+     "vi": "CompTIA Security+ SY0-801 là chứng chỉ IT trình độ trung cấp đồng thời là chứng chỉ an ninh mạng cấp nhập môn, xác nhận khả năng đánh giá tình trạng bảo mật (security posture) của doanh nghiệp, đề xuất và triển khai các giải pháp bảo mật, giám sát và bảo vệ môi trường hybrid, ứng phó với các sự kiện bảo mật, cũng như thể hiện sự hiểu biết về quản trị, rủi ro và tuân thủ."
+    },
+    {
+     "i": 2,
+     "ja": "CompTIA は、まず A+ と Network+ の認定資格を取得し、さらにハードウェア、ソフトウェア、ネットワークに関する1～2年の実務経験を積むことを推奨していますが、これは推奨であって厳密な要件ではありません。A+ と Network+ の知識は前提知識として扱われます。",
+     "vi": "CompTIA khuyến nghị nên lấy chứng chỉ A+ và Network+ trước, cùng với một đến hai năm kinh nghiệm thực tế về phần cứng, phần mềm và mạng, nhưng đây chỉ là khuyến nghị chứ không phải yêu cầu bắt buộc. Kiến thức từ A+ và Network+ được coi là kiến thức đã có sẵn."
+    },
+    {
+     "i": 3,
+     "ja": "試験は5つの知識ドメインで構成されており、問題はそこから出題されます。",
+     "vi": "Kỳ thi được chia thành năm lĩnh vực kiến thức (domain), các câu hỏi được lấy từ đó."
+    },
+    {
+     "i": 4,
+     "ja": "ドメイン1「General Security Concepts（一般的なセキュリティ概念）」：基本的なセキュリティ概念、セキュリティ統制、変更管理、およびポスト量子への対応を含む暗号ソリューション。",
+     "vi": "Domain 1, General Security Concepts (Các khái niệm bảo mật chung): các khái niệm bảo mật cơ bản, kiểm soát bảo mật, quản lý thay đổi và các giải pháp mật mã, bao gồm sự sẵn sàng cho hậu lượng tử (post-quantum)."
+    },
+    {
+     "i": 5,
+     "ja": "ドメイン2「Threats, Vulnerabilities, and Mitigations（脅威、脆弱性、緩和策）」：脅威アクターとその動機、脅威ベクターと攻撃対象領域、脆弱性の種類、悪意ある活動の兆候、および緩和手法。",
+     "vi": "Domain 2, Threats, Vulnerabilities, and Mitigations (Mối đe dọa, lỗ hổng và biện pháp giảm thiểu): các tác nhân đe dọa và động cơ, vector đe dọa và bề mặt tấn công, các loại lỗ hổng, dấu hiệu của hoạt động độc hại và các kỹ thuật giảm thiểu."
+    },
+    {
+     "i": 6,
+     "ja": "ドメイン3「Security Architecture（セキュリティアーキテクチャ）」：アーキテクチャモデル、企業インフラの保護、データ保護、レジリエンスと復旧（ゼロトラストとSASEを含む）。",
+     "vi": "Domain 3, Security Architecture (Kiến trúc bảo mật): các mô hình kiến trúc, bảo vệ hạ tầng doanh nghiệp, bảo vệ dữ liệu, khả năng phục hồi và khôi phục, bao gồm zero trust và SASE."
+    },
+    {
+     "i": 7,
+     "ja": "ドメイン4「Security Operations（セキュリティ運用）」：脅威管理、脆弱性管理、インシデント対応、一般的なセキュリティ技術、およびAIを活用した検知と対応。",
+     "vi": "Domain 4, Security Operations (Vận hành bảo mật): quản lý mối đe dọa, quản lý lỗ hổng, ứng phó sự cố, các kỹ thuật bảo mật phổ biến, và phát hiện cũng như ứng phó có hỗ trợ của AI."
+    },
+    {
+     "i": 8,
+     "ja": "ドメイン5「Security Program Management and Oversight（セキュリティプログラムの管理と監督）」：セキュリティガバナンス、リスク管理、コンプライアンス、監査、アセスメント、およびセキュリティ意識向上。",
+     "vi": "Domain 5, Security Program Management and Oversight (Quản lý và giám sát chương trình bảo mật): quản trị bảo mật, quản lý rủi ro, tuân thủ, kiểm toán, đánh giá và nhận thức về bảo mật."
+    },
+    {
+     "i": 9,
+     "ja": "試験当日は、最大90問に90分で解答します。大半は単一選択式で、一部に複数選択式があり、模擬環境で業務機能の実行を再現する実技形式問題（PBQ）が少数含まれます。",
+     "vi": "Vào ngày thi, bạn có 90 phút để trả lời tối đa 90 câu hỏi, phần lớn là trắc nghiệm một đáp án, một số là chọn nhiều đáp án, và một vài câu hỏi dựa trên thực hành (PBQ) mô phỏng việc thực hiện một chức năng công việc trong môi trường giả lập."
+    },
+    {
+     "i": 10,
+     "ja": "試験は100～900点のスケールで採点され、合格するには750点以上が必要です。目安として、問題の約80パーセントに正解すれば合格点に達します。",
+     "vi": "Bài thi được chấm trên thang điểm từ 100 đến 900, và bạn phải đạt ít nhất 750 điểm để đỗ. Theo quy tắc kinh nghiệm, trả lời đúng khoảng 80 phần trăm số câu hỏi sẽ đạt điểm đỗ."
+    },
+    {
+     "i": 11,
+     "ja": "受験するには CompTIA から試験バウチャーを購入する必要があり、米国では通常約450ドルです。",
+     "vi": "Để dự thi cần mua voucher thi từ CompTIA, thường có giá khoảng 450 đô la tại Hoa Kỳ."
+    },
+    {
+     "i": 13,
+     "ja": "CompTIA 公式の試験範囲（exam objectives）PDFをダウンロードして印刷し、試験で出題され得るすべてのトピックのチェックリストとして使用してください。すべての試験問題は、これらの公開された試験範囲から直接出題されるためです。",
+     "vi": "Hãy tải xuống và in tệp PDF exam objectives chính thức của CompTIA, rồi dùng nó như danh sách kiểm tra mọi chủ đề mà kỳ thi có thể ra, vì tất cả câu hỏi thi đều được lấy trực tiếp từ các objectives đã công bố này."
+    },
+    {
+     "i": 14,
+     "ja": "試験の構成に合わせて時間配分を計画してください。90分で90問なので1問あたり約1分が目安で、3～5問のPBQは選択式問題より時間がかかることがあります。",
+     "vi": "Hãy lên kế hoạch thời gian theo cấu trúc bài thi: khoảng một phút cho mỗi câu hỏi trong 90 phút với 90 câu, và ba đến năm câu PBQ có thể tốn thời gian hơn các câu trắc nghiệm."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L002",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "Security+ は、約40時間の教室での授業、または500～700ページの教科書に相当する膨大な知識範囲を扱うため、教材の量は実際にかなり多く、集中した学習時間が必要です。",
+     "vi": "Security+ bao gồm một khối lượng kiến thức đáng kể, tương đương khoảng 40 giờ học trên lớp hoặc một cuốn giáo trình dày 500 đến 700 trang, nên lượng tài liệu thực sự rất lớn và đòi hỏi thời gian học tập chuyên tâm."
+    },
+    {
+     "i": 2,
+     "ja": "Security+ はベンダー中立の基礎レベルのサイバーセキュリティ入門であり、5つのドメインすべてを概観します。合格すれば、用語を理解し、中核となる概念を把握し、基本的なセキュリティシナリオを論理的に考えられることを証明できます。",
+     "vi": "Security+ là chương trình nhập môn an ninh mạng ở mức nền tảng, không phụ thuộc nhà cung cấp (vendor-neutral), khảo sát cả năm domain. Đỗ chứng chỉ này chứng minh bạn biết thuật ngữ, hiểu các khái niệm cốt lõi và có thể suy luận qua các tình huống bảo mật cơ bản."
+    },
+    {
+     "i": 3,
+     "ja": "この認定資格は意図的に「広く浅い」（a mile wide and an inch deep）ものです。非常に多くのトピックに触れますが、どれか1つを深く掘り下げることはなく、特定の分野の達人や一人前のサイバーセキュリティ専門家になることを目的としたものではありません。",
+     "vi": "Chứng chỉ này cố ý được thiết kế \"rộng một dặm nhưng sâu một inch\" (a mile wide and an inch deep). Nó đề cập đến rất nhiều chủ đề mà không đi sâu vào bất kỳ chủ đề nào, và không nhằm biến bạn thành bậc thầy ở một lĩnh vực nào hay thành một chuyên gia an ninh mạng hoàn chỉnh."
+    },
+    {
+     "i": 4,
+     "ja": "試験の深さは、認識と推論であり、深い実践的習熟ではありません。",
+     "vi": "Độ sâu của kỳ thi là khả năng nhận biết và suy luận, chứ không phải sự thành thạo thực hành chuyên sâu."
+    },
+    {
+     "i": 5,
+     "ja": "SIEM については、5～10行のログを提示され、攻撃（例えば SQL インジェクションやパスワードスプレー攻撃）を見抜くよう求められることがありますが、1行ずつのフォレンジックな脅威ハンティングを行うことは求められません。",
+     "vi": "Với SIEM, bạn có thể được cho 5 đến 10 dòng log và được yêu cầu nhận ra cuộc tấn công (ví dụ, xác định tấn công SQL injection hoặc password spraying), chứ không phải thực hiện threat hunting pháp y từng dòng log."
+    },
+    {
+     "i": 6,
+     "ja": "ファイアウォールについては、簡単な GUI で許可やブロックといったアクションを選び、3～5個のルールを設定することはありますが、企業向けの完全なルールセットを構築することはありません。",
+     "vi": "Với firewall, bạn có thể phải cấu hình 3 đến 5 quy tắc trong một GUI đơn giản bằng cách chọn các hành động như cho phép (allow) hoặc chặn (block), chứ không phải xây dựng một bộ quy tắc đầy đủ cho doanh nghiệp."
+    },
+    {
+     "i": 7,
+     "ja": "Nmap などのツールについては、それが何であり、なぜ使うのかを知っている必要がありますが、あらゆるスキャンの種類やフラグを習得する必要はありません。",
+     "vi": "Với các công cụ như Nmap, bạn phải biết nó là gì và tại sao lại dùng, chứ không cần thành thạo mọi loại quét và cờ (flag)."
+    },
+    {
+     "i": 8,
+     "ja": "Security+ はゴールではなくスタートラインです。さらに深く学ぶ自然な次のステップには、CompTIA CySA+（脅威ハンティングと防御的セキュリティをより深く扱う）や PenTest+（実践的なペネトレーションテスト）などの上位認定資格に加え、ご自身の専門分野に特化した学習があります。",
+     "vi": "Security+ là vạch xuất phát chứ không phải vạch đích. Các bước tiếp theo tự nhiên để đi sâu hơn gồm các chứng chỉ nâng cao như CompTIA CySA+ (đi sâu hơn vào threat hunting và bảo mật phòng thủ) và PenTest+ (kiểm thử xâm nhập thực hành), cùng với việc học chuyên sâu trong lĩnh vực bạn tập trung."
+    },
+    {
+     "i": 10,
+     "ja": "試験の深さに合わせて期待値を調整してください。問われるのは概念の認識とシナリオを通じた推論なので、低レベルの設定やコマンド構文を暗記するのではなく、ツールや攻撃が何であり、なぜ重要なのかを理解することに学習の焦点を置いてください。",
+     "vi": "Hãy điều chỉnh kỳ vọng theo độ sâu của kỳ thi: bạn được kiểm tra về việc nhận biết khái niệm và suy luận qua các tình huống, vì vậy hãy tập trung học để hiểu một công cụ hay một cuộc tấn công là gì và vì sao nó quan trọng, thay vì ghi nhớ cấu hình mức thấp hay cú pháp lệnh."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L003",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "試験にひっかけ問題はありません。すべての問題は学習した内容に合わせて正確な文言で書かれているので、各問題を注意深く読み、思い込んだ質問ではなく、実際に問われている質問に答えてください。",
+     "vi": "Kỳ thi không có câu hỏi đánh đố; mọi câu hỏi đều được diễn đạt chính xác theo tài liệu đã học, vì vậy hãy đọc kỹ từng câu và trả lời đúng câu hỏi thực sự được đặt ra chứ không phải câu bạn cho rằng đang được hỏi."
+    },
+    {
+     "i": 2,
+     "ja": "ディストラクター（紛らわしい選択肢）やレッドヘリング（見当違いの手がかり）に注意してください。4つの選択肢のうち、正解から注意をそらすために特別に書かれたものがほぼ必ず少なくとも1つあり、それを除外できれば正解の確率が大きく上がります。",
+     "vi": "Hãy cảnh giác với các đáp án gây nhiễu (distractor) hoặc red herring (manh mối đánh lạc hướng). Hầu như luôn có ít nhất một trong bốn lựa chọn được viết riêng để kéo bạn rời khỏi đáp án đúng, và loại bỏ nó sẽ tăng đáng kể cơ hội của bạn."
+    },
+    {
+     "i": 3,
+     "ja": "太字、斜体、またはすべて大文字で表示されているキーワードは、出題者が選択肢を選ぶうえで極めて重要だと示したものであり、細心の注意を払うべきです。",
+     "vi": "Bất kỳ từ khóa nào được in đậm, in nghiêng hoặc viết hoa toàn bộ đều được người ra đề đánh dấu là cực kỳ quan trọng đối với lựa chọn đáp án của bạn và cần được chú ý kỹ."
+    },
+    {
+     "i": 4,
+     "ja": "出題者は問題を書く際にテキストの用語を使っているため、職場での個人的な経験ではなく、常に Security+ のコース教材と CompTIA 公式の受講者向けガイドに基づいて答えてください。",
+     "vi": "Hãy luôn trả lời dựa trên tài liệu khóa học Security+ và sách hướng dẫn học viên chính thức của CompTIA, thay vì kinh nghiệm làm việc cá nhân, vì người ra đề đã dùng thuật ngữ trong sách khi viết câu hỏi."
+    },
+    {
+     "i": 5,
+     "ja": "常に BEST（最も適切な）回答を選んでください。1つの問題に技術的に正しい選択肢が複数ある場合もありますが、最も頻繁に当てはまるという意味で最も正しいのは1つだけです。迷ったときは、最も多くの状況で正しい回答を選んでください。",
+     "vi": "Luôn chọn đáp án TỐT NHẤT (BEST). Một câu hỏi có thể có nhiều lựa chọn đúng về mặt kỹ thuật, nhưng chỉ một lựa chọn đúng nhất vì nó đúng trong nhiều trường hợp nhất; khi phân vân, hãy chọn đáp án đúng trong số lượng tình huống nhiều nhất."
+    },
+    {
+     "i": 6,
+     "ja": "今のうちに、中核となるキーワードのトリガーを頭に叩き込んでください。",
+     "vi": "Hãy rèn luyện bộ não của bạn ngay từ bây giờ với các từ khóa kích hoạt cốt lõi."
+    },
+    {
+     "i": 7,
+     "ja": "機密性（Confidentiality）といえば暗号化を連想します。",
+     "vi": "Confidentiality (tính bí mật) gợi đến mã hóa (encryption)."
+    },
+    {
+     "i": 8,
+     "ja": "完全性（Integrity）といえばハッシュ化を連想します。",
+     "vi": "Integrity (tính toàn vẹn) gợi đến băm (hashing)."
+    },
+    {
+     "i": 9,
+     "ja": "可用性（Availability）といえば冗長性とレジリエンスを連想します。",
+     "vi": "Availability (tính sẵn sàng) gợi đến dự phòng (redundancy) và khả năng phục hồi (resiliency)."
+    },
+    {
+     "i": 10,
+     "ja": "穴埋め問題はないため、定義を一字一句暗記する必要はありません。多肢選択式や複数選択式の回答の中から正しい概念を見分けられれば十分です。すべてベンダー中立なので、ツールについては目的を知っていれば足り、AI のトピックについては、プロンプトインジェクション、モデルポイズニング、データ漏えいといった概念を認識できれば十分です。",
+     "vi": "Bạn không cần học thuộc lòng từng chữ của các định nghĩa vì không có câu hỏi điền vào chỗ trống; bạn chỉ cần nhận ra khái niệm đúng trong các đáp án trắc nghiệm một hoặc nhiều lựa chọn. Mọi thứ đều không phụ thuộc nhà cung cấp, nên với các công cụ bạn chỉ cần biết mục đích của chúng, và với các chủ đề AI bạn chỉ cần nhận ra các khái niệm như prompt injection, model poisoning và data leakage."
+    },
+    {
+     "i": 12,
+     "ja": "PBQ（実技形式問題）は3～5問程度、通常は試験のごく最初に出題されると考えてください。PBQ で時間を取られそうなら、見直し用にフラグを付けて飛ばし、先に素早く解ける選択式問題（多くは1問20～30秒）で得点を確保してから PBQ に戻ると、1つのシミュレーションが時間を使いすぎることを防げます。",
+     "vi": "Hãy chuẩn bị cho khoảng ba đến năm câu hỏi dựa trên thực hành (PBQ), thường ở ngay đầu bài thi. Nếu một PBQ đang làm bạn mất quá nhiều thời gian, hãy đánh dấu để xem lại và bỏ qua, làm trước các câu trắc nghiệm nhanh để lấy điểm (thường 20 đến 30 giây mỗi câu), rồi quay lại các PBQ để một bài mô phỏng đơn lẻ không tiêu tốn quá nhiều thời gian."
+    },
+    {
+     "i": 13,
+     "ja": "焦りとストレスは、実際には知っていた問題を落とす2大要因なので、ストレスとペース配分を管理してください。1問あたり約1分の時間配分を守り、内容を忘れないよう、30～90日以内に認定取得の目標日を設定してください。",
+     "vi": "Hãy kiểm soát căng thẳng và nhịp độ làm bài, vì vội vàng và căng thẳng là hai lý do lớn nhất khiến mọi người làm sai những câu họ thực sự biết. Hãy dùng quỹ thời gian khoảng một phút cho mỗi câu, và đặt ngày mục tiêu lấy chứng chỉ trong vòng 30 đến 90 ngày để giữ kiến thức luôn mới."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L004",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "60-Day Pass Guarantee（60日合格保証）は、diontraining.com でコースに直接登録した受講者のみが対象で、対象となる受講者が初回の受験で不合格だった場合に、再受験用の試験バウチャーの費用を補償します。",
+     "vi": "60-Day Pass Guarantee (bảo đảm đỗ trong 60 ngày) chỉ dành riêng cho học viên đã đăng ký khóa học trực tiếp tại diontraining.com, và sẽ chi trả chi phí voucher thi thay thế nếu học viên đủ điều kiện không đỗ ở lần thi đầu tiên."
+    },
+    {
+     "i": 2,
+     "ja": "保証を受けるには、4つの要件を満たす必要があります。",
+     "vi": "Cần đáp ứng bốn yêu cầu để đủ điều kiện nhận bảo đảm."
+    },
+    {
+     "i": 3,
+     "ja": "diontraining.com からコースを直接購入すること。",
+     "vi": "Mua khóa học trực tiếp từ diontraining.com."
+    },
+    {
+     "i": 4,
+     "ja": "コース動画の100パーセントを修了し、すべてのレッスンを最後まで視聴すること。",
+     "vi": "Hoàn thành 100 phần trăm video của khóa học, xem từng bài học từ đầu đến cuối."
+    },
+    {
+     "i": 5,
+     "ja": "付属のすべての模擬試験を受け、それぞれで85パーセント以上を獲得すること。",
+     "vi": "Làm tất cả các bài thi thử đi kèm và đạt ít nhất 85 phần trăm ở mỗi bài."
+    },
+    {
+     "i": 6,
+     "ja": "コース登録から60日以内に、CompTIA Security+ の公式試験を受験し、不合格となること。",
+     "vi": "Thi và trượt kỳ thi Security+ chính thức của CompTIA trong vòng 60 ngày kể từ khi đăng ký khóa học."
+    },
+    {
+     "i": 7,
+     "ja": "模擬試験で継続的に85パーセント以上を獲得していれば、本試験への準備が十分に整っていることを示しており、その基準に達した受講者の大多数は、保証を使うことなく合格しています。",
+     "vi": "Việc liên tục đạt 85 phần trăm trở lên trong các bài thi thử cho thấy bạn đã sẵn sàng tốt cho kỳ thi thật, và đại đa số học viên đạt mức này đều đỗ mà không cần dùng đến bảo đảm."
+    },
+    {
+     "i": 8,
+     "ja": "この保証は再受験用バウチャーの費用のみを補償するものであり、60日の期間が終了した後に不合格となった受講者には適用されません。そのため、学習計画を立て、その期間内に試験を予約することが重要です。",
+     "vi": "Bảo đảm này chỉ chi trả chi phí voucher thay thế và không áp dụng cho học viên trượt sau khi khoảng thời gian 60 ngày đã kết thúc, vì vậy điều quan trọng là phải lập kế hoạch học và đặt lịch thi trong khoảng thời gian đó."
+    },
+    {
+     "i": 10,
+     "ja": "本試験の日程を決める前に、模擬試験での85パーセントを自分の準備完了の基準にしてください。継続的にこのスコアを取れていることは、初回で合格できることを強く予測させるためです。",
+     "vi": "Hãy dùng mức 85 phần trăm trong các bài thi thử làm chuẩn sẵn sàng của riêng bạn trước khi đặt lịch thi thật, vì việc liên tục đạt điểm này là chỉ báo mạnh cho khả năng đỗ ngay lần thử đầu tiên."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L005",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "このコースでの学習目標は何ですか？また、試験の目標日はいつですか？",
+     "vi": "Mục tiêu học tập của bạn cho khóa học này là gì, và ngày thi mục tiêu của bạn là khi nào?"
+    }
+   ]
+  }
+ ]
+}

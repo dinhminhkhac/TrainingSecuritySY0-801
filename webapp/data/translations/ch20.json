@@ -1,0 +1,465 @@
+{
+ "chapter": "ch20",
+ "lessons": [
+  {
+   "lesson_id": "L215",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アプリケーション攻撃とは、ネットワークやオペレーティングシステムではなく、アプリケーションのロジック、入力処理、または認証情報の仕組みを標的とする攻撃です。攻撃者は、想定外の方法でアプリケーションにデータ、リクエスト、または認証情報を与え、アプリケーションは攻撃者の求めるとおりに動作してしまいます。",
+     "vi": "Tấn công ứng dụng (application attack) nhắm vào logic, cách xử lý đầu vào hoặc cơ chế thông tin xác thực của ứng dụng, chứ không phải mạng hay hệ điều hành. Kẻ tấn công đưa dữ liệu, yêu cầu hoặc thông tin xác thực vào ứng dụng theo những cách không lường trước, và ứng dụng làm đúng những gì kẻ tấn công yêu cầu."
+    },
+    {
+     "i": 2,
+     "ja": "アプリケーション攻撃が重要なのは、アプリケーション層がビジネスの中心であり、顧客がログインし、お金が動き、データが読み取られる場所だからです。2023年のMOVEit侵害ではSQLインジェクションが使われ、2021年のLog4Shellはインジェクション型の欠陥で、何百万台ものサーバーでリモートコード実行を可能にしました。",
+     "vi": "Tấn công ứng dụng quan trọng vì tầng ứng dụng là nơi doanh nghiệp vận hành, nơi khách hàng đăng nhập, tiền được chuyển và dữ liệu được đọc. Vụ xâm phạm MOVEit năm 2023 sử dụng SQL injection, còn Log4Shell năm 2021 là một lỗ hổng kiểu injection cho phép thực thi mã từ xa trên hàng triệu máy chủ."
+    },
+    {
+     "i": 3,
+     "ja": "このセクションで扱う攻撃は、SQLインジェクション、コマンドインジェクションとコードインジェクション、クロスサイトスクリプティング、バッファオーバーフロー、リプレイ攻撃、権限昇格、フォージェリ、ディレクトリトラバーサル、パスワード攻撃、ユーザー列挙、MFAバイパス、スキミングです。",
+     "vi": "Các cuộc tấn công được đề cập trong phần này gồm SQL injection, command injection và code injection, cross-site scripting, buffer overflow, replay attack, privilege escalation, forgery, directory traversal, tấn công mật khẩu, user enumeration, MFA bypass và skimming."
+    },
+    {
+     "i": 4,
+     "ja": "権限昇格には2つの形態があります。垂直型（一般ユーザーが管理者権限またはrootを得る）と水平型（ユーザーが同じ権限レベルの別のユーザーのリソースにアクセスする）です。フォージェリにはCSRFとSSRFが含まれます。",
+     "vi": "Privilege escalation có hai dạng: dọc (vertical – người dùng thường giành quyền admin hoặc root) và ngang (horizontal – người dùng truy cập tài nguyên của người dùng khác có cùng mức đặc quyền). Forgery bao gồm CSRF và SSRF."
+    },
+    {
+     "i": 6,
+     "ja": "このセクションは目標2.5「悪意のある活動の兆候の分析」に対応しているため、シナリオ問題では各攻撃の特徴と兆候を見分けることに重点を置いてください。",
+     "vi": "Phần này tương ứng với mục tiêu 2.5, phân tích các chỉ báo của hoạt động độc hại, vì vậy hãy tập trung nhận biết dấu hiệu đặc trưng và các chỉ báo của từng cuộc tấn công trong các câu hỏi tình huống."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L216",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "SQLインジェクション（SQLi）は、不適切な入力処理を悪用して、攻撃者が悪意のあるSQLを注入し、データベースにそれを実行させる攻撃で、データの読み取り・変更・削除、認証情報テーブルのダンプ、サーバーの乗っ取りが可能になります。SQLはSELECT、INSERT、UPDATE、DELETEの操作をサポートしています。",
+     "vi": "SQL injection (SQLi) khai thác việc xử lý đầu vào kém để kẻ tấn công chèn SQL độc hại mà cơ sở dữ liệu sẽ thực thi, cho phép đọc, sửa hoặc xóa dữ liệu, dump các bảng thông tin xác thực, hoặc chiếm quyền điều khiển máy chủ. SQL hỗ trợ các thao tác SELECT, INSERT, UPDATE và DELETE."
+    },
+    {
+     "i": 2,
+     "ja": "典型的な例では、パスワード欄に ' OR '1'='1 と入力することで、条件が常に真となり、本物のパスワードなしでアクセスが許可されます。ログにアポストロフィや 1=1 のようなものが見られる場合は、SQLインジェクションの強い兆候です。",
+     "vi": "Ví dụ kinh điển là nhập ' OR '1'='1 vào trường mật khẩu để điều kiện luôn đúng và quyền truy cập được cấp mà không cần mật khẩu thật. Thấy dấu nháy đơn và 1=1 hoặc tương tự trong log là chỉ báo mạnh của SQL injection."
+    },
+    {
+     "i": 3,
+     "ja": "エラーベースのSQLインジェクションは、不正な文を送信して詳細なエラーメッセージを発生させ、データベースの種類、テーブル名やカラム名、またはデータを漏えいさせます。高速で目立ちやすく、アプリケーションが詳細なエラーを表示することが前提となります。",
+     "vi": "Error-based SQL injection gửi các câu lệnh sai cú pháp để tạo ra thông báo lỗi chi tiết làm lộ loại cơ sở dữ liệu, tên bảng và cột, hoặc dữ liệu. Cách này nhanh, ồn ào (dễ bị phát hiện) và đòi hỏi ứng dụng hiển thị lỗi chi tiết."
+    },
+    {
+     "i": 4,
+     "ja": "ブラインドSQLインジェクションは、エラーや出力が見えない場合に機能します。ブール型ブラインドは、真の条件と偽の条件でページが異なるかどうかを観察し、時間ベースのブラインドは、条件が真ならスリープするようデータベースに指示して応答時間を測定します。",
+     "vi": "Blind SQL injection hoạt động khi không thấy lỗi hay kết quả đầu ra. Boolean-based blind quan sát xem trang có khác nhau giữa điều kiện đúng và sai hay không, còn time-based blind yêu cầu cơ sở dữ liệu tạm dừng (sleep) nếu điều kiện đúng rồi đo thời gian phản hồi."
+    },
+    {
+     "i": 5,
+     "ja": "Cl0pランサムウェアグループが悪用した2023年のMOVEit Transfer侵害は、数千の組織からデータを盗むために使われたSQLインジェクションの脆弱性であり、SQLiは20年以上にわたりOWASP Top Tenに入り続けています。",
+     "vi": "Vụ xâm phạm MOVEit Transfer năm 2023 do nhóm ransomware Cl0p khai thác là một lỗ hổng SQL injection được dùng để đánh cắp dữ liệu từ hàng nghìn tổ chức, và SQLi đã nằm trong OWASP Top Ten hơn hai mươi năm."
+    },
+    {
+     "i": 7,
+     "ja": "SQLインジェクションをどう防ぐかと問われた場合、主な答えは常にパラメータ化クエリ（プリペアドステートメント）であり、入力は厳密にデータとして扱われ、決してコードとして扱われません。補助的な対策は、入力検証、Webアプリケーションファイアウォール、データベースアカウントの最小権限です。",
+     "vi": "Nếu được hỏi cách ngăn chặn SQL injection, câu trả lời chính luôn là truy vấn tham số hóa (parameterized queries, hay prepared statements), trong đó đầu vào được xử lý nghiêm ngặt như dữ liệu và không bao giờ như mã. Các biện pháp hỗ trợ là kiểm tra đầu vào (input validation), web application firewall và đặc quyền tối thiểu cho tài khoản cơ sở dữ liệu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L217",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "すべてのインジェクション攻撃は同じ根本原因を共有しています。アプリケーションが信頼できないユーザー入力をコマンドやクエリに直接混ぜ込み、検証せずに実行してしまうことです。SQLインジェクション以外に押さえるべき変種は、OSコマンドインジェクション、LDAPインジェクション、XMLインジェクションです。",
+     "vi": "Mọi cuộc tấn công injection đều có chung nguyên nhân gốc: ứng dụng trộn trực tiếp đầu vào không đáng tin cậy của người dùng vào một lệnh hoặc truy vấn rồi thực thi mà không kiểm tra. Ngoài SQL injection, các biến thể cần biết là OS command injection, LDAP injection và XML injection."
+    },
+    {
+     "i": 2,
+     "ja": "OSコマンドインジェクションは、exec、system、popenなどの関数を通じてユーザー入力がシステムシェルに到達したときに発生し、8.8.8.8; cat /etc/passwd のような入力によって攻撃者のコマンドが実行されます。防御策は、生の入力を決してシェルに渡さないこと、引数を分離した安全なライブラリ呼び出しを使うこと、許可リストに照らして検証することです。",
+     "vi": "OS command injection xảy ra khi đầu vào của người dùng đến được shell hệ thống thông qua các hàm như exec, system hoặc popen, cho phép đầu vào như 8.8.8.8; cat /etc/passwd chạy các lệnh của kẻ tấn công. Cách phòng thủ là không bao giờ truyền đầu vào thô vào shell, dùng các lời gọi thư viện an toàn với các đối số tách riêng, và kiểm tra theo danh sách cho phép (allow-list)."
+    },
+    {
+     "i": 3,
+     "ja": "LDAPインジェクションは、ディレクトリへのクエリ（例えば、ワイルドカードや常に真と評価される論理演算子の注入）を操作して、認証を回避したり、Active Directoryからユーザー情報をダンプしたりします。防御策は、パラメータ化されたLDAPクエリ、特殊文字のエスケープ、厳格な入力検証です。",
+     "vi": "LDAP injection thao túng các truy vấn thư mục (ví dụ chèn ký tự đại diện hoặc toán tử logic luôn cho kết quả đúng) để vượt qua xác thực hoặc dump danh sách người dùng từ Active Directory. Cách phòng thủ là truy vấn LDAP tham số hóa, escape các ký tự đặc biệt và kiểm tra đầu vào nghiêm ngặt."
+    },
+    {
+     "i": 4,
+     "ja": "XMLインジェクションには、外部エンティティ参照が file:///etc/passwd のようなローカルファイルを指してファイルを盗んだりSSRFを行ったりするXML外部エンティティ（XXE）攻撃と、入れ子になったエンティティ参照が指数関数的に展開してサーバーをクラッシュさせるXMLボム（billion laughs攻撃）が含まれます。防御策は、外部エンティティの処理を無効化し、エンティティの展開を制限することです。",
+     "vi": "XML injection bao gồm tấn công XML External Entity (XXE), trong đó một tham chiếu thực thể bên ngoài trỏ tới tệp cục bộ như file:///etc/passwd để đánh cắp tệp hoặc thực hiện SSRF, và XML bomb (billion laughs attack), trong đó các tham chiếu thực thể lồng nhau mở rộng theo cấp số nhân làm sập máy chủ. Cách phòng thủ là tắt xử lý thực thể bên ngoài và giới hạn việc mở rộng thực thể."
+    },
+    {
+     "i": 5,
+     "ja": "一般的なコードインジェクションは、攻撃者が与えたデータをコードとして扱ってしまうもので、Log4jが特殊な文字列を評価したLog4Shell（2021年）や、Spring FrameworkのSpring4Shell（2022年）がその例であり、いずれも任意のコマンド実行につながりました。",
+     "vi": "Code injection nói chung là xử lý dữ liệu do kẻ tấn công cung cấp như mã, ví dụ Log4Shell (2021) khi Log4j đánh giá một chuỗi đặc biệt, và Spring4Shell (2022) trong Spring Framework, cả hai đều dẫn đến thực thi lệnh tùy ý."
+    },
+    {
+     "i": 7,
+     "ja": "すべてのコマンドインジェクションおよびコードインジェクションに共通する防御策は、厳格な入力検証、パラメータ化クエリまたは安全なライブラリ関数の使用、そして危険なパーサー機能をデフォルトで無効化することです。",
+     "vi": "Biện pháp phòng thủ chung cho mọi loại command injection và code injection là kiểm tra đầu vào nghiêm ngặt, truy vấn tham số hóa hoặc hàm thư viện an toàn, và tắt mặc định các tính năng nguy hiểm của parser."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L218",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "クロスサイトスクリプティング（XSS）は、悪意のあるスクリプト（通常はJavaScript）を信頼されたWebページに注入し、他のユーザーのブラウザに攻撃者のコードを実行させます。攻撃者はサーバー上でコードを実行するのではなく、被害者のブラウザに実行させるのであり、これによりCookieの窃取、キー入力の記録、認証情報の取得が可能になります。",
+     "vi": "Cross-site scripting (XSS) chèn script độc hại, thường là JavaScript, vào một trang web đáng tin cậy để trình duyệt của những người dùng khác thực thi mã của kẻ tấn công. Kẻ tấn công không chạy mã trên máy chủ mà khiến trình duyệt của nạn nhân chạy nó, từ đó có thể đánh cắp cookie, ghi lại thao tác gõ phím hoặc lấy thông tin xác thực."
+    },
+    {
+     "i": 2,
+     "ja": "リフレクテッドXSSは、リクエスト（多くはURLパラメータ）にスクリプトを含め、サイトがそれをサニタイズせずにそのまま返す攻撃です。1回の往復で完結し、細工されたリンクを通じて届けられ、小なり記号の %3C のようなURLエンコードで隠されることが多いです。",
+     "vi": "Reflected XSS đưa script vào một yêu cầu (thường là tham số URL) mà trang web phản hồi lại ngay lập tức mà không làm sạch (sanitize). Đây là một vòng đi–về duy nhất, được chuyển qua một liên kết bị độc hóa, thường được che giấu bằng mã hóa URL như %3C cho dấu nhỏ hơn."
+    },
+    {
+     "i": 3,
+     "ja": "ストアド（永続型）XSSは、悪意のあるスクリプトをデータベース（コメント、投稿、プロフィール、レビューなど）に保存し、そのページを読み込むすべての訪問者に実行させます。特別なリンクのクリックが不要なため、リフレクテッドXSSよりも危険です。",
+     "vi": "Stored (persistent) XSS lưu script độc hại vào cơ sở dữ liệu (bình luận, bài đăng, hồ sơ hoặc đánh giá) để mọi khách truy cập tải trang đó đều thực thi nó. Nó nguy hiểm hơn reflected XSS vì không cần nhấp vào một liên kết đặc biệt."
+    },
+    {
+     "i": 4,
+     "ja": "DOMベースXSSは、被害者のブラウザ内のクライアント側だけで発生し、ページのJavaScriptがURLやローカルストレージからデータを読み取り、サニタイズせずにページへ書き込みます。ペイロードがサーバーに届かないため、WAFなどのサーバー側の防御では検知できません。",
+     "vi": "DOM-based XSS xảy ra hoàn toàn ở phía client trong trình duyệt của nạn nhân, khi JavaScript của trang đọc dữ liệu từ URL hoặc local storage và ghi vào trang mà không làm sạch. Không có payload nào đến máy chủ, nên các biện pháp phòng thủ phía máy chủ như WAF không thể nhìn thấy."
+    },
+    {
+     "i": 5,
+     "ja": "2018年のBritish Airwaysの侵害は、Magecartグループの仕業とされ、チェックアウトページに注入されたストアドXSS型のスクリプトを使って、数十万人の顧客のカード情報を盗みました。",
+     "vi": "Vụ xâm phạm British Airways năm 2018, được cho là của nhóm Magecart, đã dùng một script kiểu stored XSS được chèn vào trang thanh toán để đánh cắp thông tin thẻ của hàng trăm nghìn khách hàng."
+    },
+    {
+     "i": 7,
+     "ja": "XSSに対する最も重要な防御策は出力エンコーディングであり、入力検証、コンテンツセキュリティポリシー（CSP）、CookieのHttpOnlyおよびSecureフラグ、そして出力をデフォルトでエンコードするReact、Angular、Vueなどの最新フレームワークがそれを補完します。",
+     "vi": "Biện pháp phòng thủ XSS quan trọng nhất là mã hóa đầu ra (output encoding), được hỗ trợ bởi kiểm tra đầu vào, content security policy (CSP), các cờ HttpOnly và Secure trên cookie, và các framework hiện đại như React, Angular và Vue vốn mã hóa đầu ra theo mặc định."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L219",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "バッファオーバーフローは、メモリバッファが保持できる量を超えるデータを書き込み、余分なデータが隣接するメモリを上書きする攻撃です。CやC++はバッファの境界を自動でチェックしないため特に多く、Java、C#、Go、Rustは自動でチェックします。",
+     "vi": "Buffer overflow ghi vào bộ đệm bộ nhớ nhiều dữ liệu hơn mức nó có thể chứa, và phần dữ liệu thừa ghi đè lên vùng nhớ lân cận. Lỗi này đặc biệt phổ biến trong C và C++ vì các ngôn ngữ đó không tự động kiểm tra giới hạn bộ đệm, trong khi Java, C#, Go và Rust kiểm tra tự động."
+    },
+    {
+     "i": 2,
+     "ja": "スタックベースのバッファオーバーフローは、スタック上の関数のリターンアドレスを上書きし、関数が戻るときにCPUが攻撃者の制御するコードへジャンプするようにします。この手法はスタックスマッシングと呼ばれます。ヒープベースのバッファオーバーフローは、動的に確保されたメモリとそこに含まれるポインタを破壊します。",
+     "vi": "Stack-based buffer overflow ghi đè địa chỉ trả về (return address) của hàm trên stack để khi hàm trả về, CPU nhảy tới mã do kẻ tấn công kiểm soát, một kỹ thuật gọi là smashing the stack. Heap-based buffer overflow làm hỏng vùng nhớ cấp phát động và các con trỏ nằm trong đó."
+    },
+    {
+     "i": 3,
+     "ja": "実行が別の場所へ向けられると、攻撃者はCPUをシェルコードに向けるか、リターン指向プログラミング（ROP）を使って、すでにメモリ上にある正規コードの小さな断片を連鎖させます。",
+     "vi": "Khi luồng thực thi đã bị chuyển hướng, kẻ tấn công trỏ CPU tới shellcode, hoặc dùng return-oriented programming (ROP) để nối các đoạn mã hợp lệ nhỏ đã có sẵn trong bộ nhớ."
+    },
+    {
+     "i": 4,
+     "ja": "実際の例には、Heartbleed（OpenSSLにおける関連するバッファオーバーリード）と、2017年にWannaCryとNotPetyaを支えた、Windows SMBプロトコルのバッファオーバーフローであるEternalBlueがあります。",
+     "vi": "Các ví dụ thực tế gồm Heartbleed (một lỗi buffer over-read liên quan trong OpenSSL) và EternalBlue, một lỗi buffer overflow trong giao thức Windows SMB đã tiếp sức cho WannaCry và NotPetya năm 2017."
+    },
+    {
+     "i": 6,
+     "ja": "押さえるべき防御策は、セーフコーディング（境界チェックと安全な文字列関数）、スタックカナリア（ローカル変数とリターンアドレスの間に置く乱数値で、上書きを検知する）、データ実行防止（DEP/NXビット、メモリを実行不可にマークする）、アドレス空間配置のランダム化（ASLR、メモリ位置をランダム化する）、そしてタイムリーなパッチ適用です。",
+     "vi": "Các biện pháp phòng thủ cần biết gồm lập trình an toàn (kiểm tra giới hạn và dùng hàm chuỗi an toàn), stack canary (một giá trị ngẫu nhiên đặt giữa các biến cục bộ và địa chỉ trả về để phát hiện việc ghi đè), data execution prevention (DEP/NX bit, đánh dấu vùng nhớ là không thể thực thi), address space layout randomization (ASLR, ngẫu nhiên hóa vị trí bộ nhớ) và vá lỗi kịp thời."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L220",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "リプレイ攻撃は、正規の認証、セッション、またはトランザクションのデータを取得し、後でそれを再送信して不正アクセスを得たり、トランザクションを繰り返したりする攻撃です。攻撃者はパスワードを解読したり暗号を破ったりする必要はなく、有効なメッセージを取得して再送するだけです。",
+     "vi": "Replay attack bắt lấy dữ liệu xác thực, phiên hoặc giao dịch hợp lệ rồi gửi lại sau đó để truy cập trái phép hoặc lặp lại một giao dịch. Kẻ tấn công không cần bẻ khóa mật khẩu hay phá mã hóa, chỉ cần bắt và gửi lại một thông điệp hợp lệ."
+    },
+    {
+     "i": 2,
+     "ja": "セッションリプレイは、有効なセッショントークンを取得し、それを再送して認証済みユーザーになりすます攻撃で、特にCookieにHttpOnly/Secureフラグがない場合や、有効期限が切れない場合に起こります。多くのセッションハイジャック攻撃は、機能的にはセッションリプレイです。",
+     "vi": "Session replay bắt một session token hợp lệ và phát lại để giả mạo người dùng đã xác thực, đặc biệt khi cookie thiếu cờ HttpOnly/Secure hoặc không bao giờ hết hạn. Nhiều cuộc tấn công session hijacking về mặt chức năng chính là session replay."
+    },
+    {
+     "i": 3,
+     "ja": "クレデンシャルリプレイは、ユーザー名とハッシュ化されたパスワード、またはKerberosチケットなど、実際のログイン認証情報を取得する攻撃です。Windowsに対するパス・ザ・ハッシュ攻撃は、盗んだNTLMハッシュを再利用して、パスワードを解読せずに他のマシンへ認証します。",
+     "vi": "Credential replay bắt thông tin đăng nhập thực tế như tên người dùng và mật khẩu đã băm hoặc một vé Kerberos. Tấn công pass-the-hash trên Windows phát lại một hash NTLM bị đánh cắp để xác thực tới các máy khác mà không cần bẻ khóa mật khẩu."
+    },
+    {
+     "i": 4,
+     "ja": "ワイヤレスリプレイは、WEPにおいて初期化ベクトルのトラフィックを取得するもので、これがWEPがWPA2とWPA3に置き換えられた理由です。トランザクションリプレイは、サーバーが重複を検知できない場合、送金などの取得したメッセージを複数回再送信します。",
+     "vi": "Wireless replay bắt lưu lượng initialization vector trong WEP, đó là lý do WEP bị thay thế bởi WPA2 và WPA3. Transaction replay gửi lại nhiều lần một thông điệp đã bắt được như lệnh chuyển tiền nếu máy chủ không thể phát hiện trùng lặp."
+    },
+    {
+     "i": 6,
+     "ja": "防御策は、タイムスタンプ（Kerberosは小さな時間枠外のメッセージを拒否するため、5分以内の時刻同期が極めて重要）、ノンス（サーバーが追跡する一度だけ使われる数値）、適切な無効化を伴う短命なセッショントークン、MFA、そしてリプレイ保護が組み込まれたTLS 1.3やWPA3などの最新の暗号化通信です。",
+     "vi": "Các biện pháp phòng thủ là timestamp (Kerberos từ chối thông điệp nằm ngoài một khoảng thời gian nhỏ, đó là lý do đồng bộ thời gian trong vòng 5 phút là then chốt), nonce (một số chỉ dùng một lần được máy chủ theo dõi), session token tồn tại ngắn với cơ chế vô hiệu hóa phù hợp, MFA, và các phương thức truyền tải mã hóa hiện đại như TLS 1.3 và WPA3 có sẵn bảo vệ chống replay."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L221",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "権限昇格とは、攻撃者が許可されていない権限やアクセスを得ることで、ほとんどの場合、低レベルのアカウントを侵害した後の追加ステップとして行われます。ほぼすべての侵害に登場します。",
+     "vi": "Privilege escalation là khi kẻ tấn công giành được quyền hạn hoặc quyền truy cập mà họ không được phép có, hầu như luôn là bước tiếp theo sau khi xâm phạm một tài khoản cấp thấp. Nó xuất hiện trong gần như mọi vụ xâm phạm."
+    },
+    {
+     "i": 2,
+     "ja": "垂直型権限昇格は、一般ユーザーが管理者、root、ドメイン管理者になるなど、権限の階層を上方向へ移動します。攻撃者に「王国の鍵」を与えるため、最も危険な形態です。",
+     "vi": "Vertical privilege escalation đi lên theo bậc thang đặc quyền, chẳng hạn người dùng thường trở thành administrator, root hoặc domain admin. Đây là dạng nguy hiểm nhất vì nó trao cho kẻ tấn công \"chìa khóa vương quốc\"."
+    },
+    {
+     "i": 3,
+     "ja": "水平型権限昇格は、同じ権限レベルの別のユーザーのリソースにアクセスするため横方向へ移動するもので、例えばURL内のアカウントIDを1234から5678に変更して他のユーザーのデータを閲覧する場合です。これはしばしば安全でない直接オブジェクト参照（IDOR）です。",
+     "vi": "Horizontal privilege escalation di chuyển sang ngang để truy cập tài nguyên của người dùng khác có cùng mức đặc quyền, chẳng hạn đổi ID tài khoản trong URL từ 1234 thành 5678 để xem dữ liệu của người dùng khác. Đây thường là insecure direct object reference (IDOR)."
+    },
+    {
+     "i": 4,
+     "ja": "攻撃者は、パッチ未適用のOSの脆弱性（ローカル権限昇格）、設定ミス（弱いファイル権限、過度に許可的なsudo、書き込み可能なサービス実行ファイル）、アプリケーションの欠陥（アクセス制御の不備）、そしてMimikatz、パス・ザ・ハッシュ、ゴールデンチケットなどのツールを使って収集した認証情報を悪用して権限を昇格させます。",
+     "vi": "Kẻ tấn công leo thang đặc quyền bằng cách khai thác các lỗ hổng OS (hệ điều hành) chưa vá (local privilege escalation), cấu hình sai (quyền tệp yếu, sudo quá dễ dãi, tệp thực thi của dịch vụ có thể ghi), lỗi ứng dụng (broken access control), và thông tin xác thực thu thập được bằng các công cụ như Mimikatz, pass-the-hash và golden ticket."
+    },
+    {
+     "i": 5,
+     "ja": "2022年のUber侵害では、攻撃者はMFA疲労攻撃で委託業者を侵害し、PowerShellスクリプト内にハードコードされた管理者認証情報を見つけ、環境全体で管理者権限へ昇格しました。",
+     "vi": "Trong vụ xâm phạm Uber năm 2022, kẻ tấn công dùng MFA fatigue để xâm phạm một nhà thầu, tìm thấy thông tin xác thực admin được mã hóa cứng (hard-coded) trong một script PowerShell, và leo thang lên quyền administrator trên toàn môi trường."
+    },
+    {
+     "i": 7,
+     "ja": "防御策は、最小権限、迅速なパッチ適用（CISAの既知の悪用された脆弱性カタログを確認）、構成の堅牢化、アプリケーションにおけるオブジェクトごとの適切な認可チェック、そして新しい特権アカウントや、ユーザーのコンテキストからSYSTEMで起動するプロセスなどの兆候の監視です。",
+     "vi": "Các biện pháp phòng thủ là đặc quyền tối thiểu, vá lỗi nhanh (kiểm tra danh mục known exploited vulnerabilities của CISA), tăng cường bảo mật cấu hình, kiểm tra ủy quyền phù hợp cho từng đối tượng trong ứng dụng, và giám sát các chỉ báo như tài khoản đặc quyền mới hoặc tiến trình khởi chạy dưới SYSTEM từ ngữ cảnh người dùng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L222",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "フォージェリは、正規のユーザーやサーバーが意図していないリクエストをシステムに実行させる攻撃で、受信側システムが送信元に置く信頼を悪用します。押さえるべき2つの攻撃は、クロスサイトリクエストフォージェリ（CSRF）とサーバーサイドリクエストフォージェリ（SSRF）です。",
+     "vi": "Forgery đánh lừa hệ thống thực hiện một yêu cầu mà người dùng hợp pháp hoặc máy chủ không hề có ý định gửi, lạm dụng sự tin tưởng mà hệ thống nhận đặt vào nguồn gửi. Hai cuộc tấn công cần biết là cross-site request forgery (CSRF) và server-side request forgery (SSRF)."
+    },
+    {
+     "i": 2,
+     "ja": "CSRFは、認証済みユーザーのブラウザを騙して、ユーザーがログインしているサイトへリクエストを送信させます（例えば、送金を送信する隠しフォーム）。ブラウザが有効なセッションCookieを自動的に付加するため、サイトはそれを処理します。状態を変更する操作にのみ有効で、ワンクリック攻撃またはセッションライディング攻撃と呼ばれます。",
+     "vi": "CSRF đánh lừa trình duyệt của người dùng đã xác thực gửi một yêu cầu tới trang web mà người dùng đang đăng nhập (ví dụ một biểu mẫu ẩn gửi lệnh chuyển tiền). Trình duyệt tự động đính kèm cookie phiên hợp lệ, nên trang web xử lý yêu cầu đó. Nó chỉ hiệu quả với các hành động làm thay đổi trạng thái và được gọi là tấn công one-click hoặc session-riding."
+    },
+    {
+     "i": 3,
+     "ja": "CSRFへの防御策は、アンチCSRFトークン（シンクロナイザートークン、フォームごとの一意で予測不能なトークン）、SameSite Cookie属性（LaxまたはStrict、現在は最新ブラウザでデフォルト）、そして機密性の高い操作に対する再認証またはステップアップMFAです。",
+     "vi": "Các biện pháp phòng thủ CSRF là anti-CSRF token (synchronizer token, một token duy nhất không thể đoán trước cho mỗi biểu mẫu), thuộc tính cookie SameSite (Lax hoặc Strict, hiện là mặc định trong các trình duyệt hiện đại), và xác thực lại hoặc step-up MFA cho các hành động nhạy cảm."
+    },
+    {
+     "i": 4,
+     "ja": "SSRFは、サーバーを騙して攻撃者の制御するリクエストを行わせるもので、多くは内部リソースや、一時的な認証情報を盗むための 169.254.169.254 のクラウドメタデータサービスが標的となります。これは、1億件を超えるレコードが流出した2019年のCapital One侵害での足がかりでした。",
+     "vi": "SSRF đánh lừa một máy chủ thực hiện các yêu cầu do kẻ tấn công kiểm soát, thường tới tài nguyên nội bộ hoặc dịch vụ metadata đám mây tại 169.254.169.254 để đánh cắp thông tin xác thực tạm thời. Đây là điểm xoay (pivot) trong vụ xâm phạm Capital One năm 2019 làm lộ hơn 100 triệu bản ghi."
+    },
+    {
+     "i": 5,
+     "ja": "SSRFへの防御策は、厳格なURL許可リスト、内部IPレンジやクラウドメタデータアドレスへのリクエストの拒否、AWSインスタンスメタデータサービスバージョン2（セッショントークンを使用）の要求、そしてネットワークセグメンテーションです。",
+     "vi": "Các biện pháp phòng thủ SSRF là allow-list URL nghiêm ngặt, từ chối các yêu cầu tới dải IP nội bộ và địa chỉ metadata đám mây, yêu cầu AWS instance metadata service phiên bản 2 (dùng session token), và phân đoạn mạng."
+    },
+    {
+     "i": 7,
+     "ja": "2つを区別してください。CSRFは、サイトがユーザーのブラウザに置く信頼を悪用し（ユーザーからのリクエストを偽造）、SSRFは、サーバーに置かれた信頼を悪用します（サーバーからのリクエストを偽造し、多くは内部システムに到達するため）。",
+     "vi": "Hãy phân biệt hai loại: CSRF lạm dụng sự tin tưởng mà một trang web đặt vào trình duyệt của người dùng (giả mạo yêu cầu từ người dùng), còn SSRF lạm dụng sự tin tưởng đặt vào một máy chủ (giả mạo yêu cầu từ máy chủ, thường để tiếp cận các hệ thống nội bộ)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L223",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ディレクトリトラバーサル（パストラバーサル）攻撃は、ファイルパスを操作して、攻撃者が意図されたディレクトリの外にあるファイルへアクセスする攻撃です。典型的な手法は ../ のシーケンスを挿入してファイルシステムツリーを上へたどり、/etc/passwd、設定ファイル、秘密鍵などの機密ファイルを読み取ります。",
+     "vi": "Tấn công directory traversal (path traversal) thao túng đường dẫn tệp để kẻ tấn công truy cập các tệp nằm ngoài thư mục dự kiến. Kỹ thuật kinh điển là chèn chuỗi ../ để leo lên cây hệ thống tệp và đọc các tệp nhạy cảm như /etc/passwd, tệp cấu hình hoặc khóa riêng."
+    },
+    {
+     "i": 2,
+     "ja": "Windowsでは、攻撃者はバックスラッシュを使い、SAMデータベースやweb.configなどのファイルを狙います。Linuxでは、一般的な標的として /etc/passwd、/etc/shadow、SSH秘密鍵、データベース設定ファイルがあります。",
+     "vi": "Trên Windows, kẻ tấn công dùng dấu gạch chéo ngược và nhắm vào các tệp như cơ sở dữ liệu SAM hoặc web.config. Trên Linux, các mục tiêu phổ biến gồm /etc/passwd, /etc/shadow, khóa riêng SSH và tệp cấu hình cơ sở dữ liệu."
+    },
+    {
+     "i": 3,
+     "ja": "攻撃者は、URLエンコードされた %2E%2E%2F、二重エンコード、またはフィルターが ../ を1回しか除去しない場合の繰り返しシーケンスなどのエンコード技法で、弱いフィルターを回避します。このため、厳格でよくテストされた入力検証が必要です。",
+     "vi": "Kẻ tấn công vượt qua các bộ lọc yếu bằng các mẹo mã hóa như %2E%2E%2F được mã hóa URL, mã hóa kép, hoặc các chuỗi lặp lại khi bộ lọc chỉ loại bỏ ../ một lần. Đó là lý do cần kiểm tra đầu vào nghiêm ngặt và được thử nghiệm kỹ."
+    },
+    {
+     "i": 4,
+     "ja": "アプリケーションが、与えられたパスを使ってファイルをコードとして取り込む場合、トラバーサルはローカルファイルインクルージョン（LFI）またはリモートファイルインクルージョン（RFI）となり、どちらもリモートコード実行への直接的な経路です。",
+     "vi": "Khi ứng dụng dùng đường dẫn được cung cấp để include một tệp như mã, traversal trở thành local file inclusion (LFI) hoặc remote file inclusion (RFI), cả hai đều là con đường trực tiếp tới thực thi mã từ xa."
+    },
+    {
+     "i": 5,
+     "ja": "Cl0pが悪用した2023年のGoAnywhere MFTの脆弱性はパストラバーサル型の欠陥であり、いくつかのファイアウォールやVPNアプライアンスの脆弱性も、管理者認証情報を露出させるトラバーサルのバグでした。",
+     "vi": "Lỗ hổng GoAnywhere MFT năm 2023 do Cl0p khai thác là một lỗi kiểu path traversal, và một số lỗ hổng của thiết bị tường lửa và VPN cũng là các lỗi traversal làm lộ thông tin xác thực admin."
+    },
+    {
+     "i": 7,
+     "ja": "防御策は、厳格な入力検証（さらに望ましいのは、ユーザー識別子をハードコードされたファイルの許可リストにマッピングすること）、正規化（デコード後に絶対パスへ解決し、意図したディレクトリ内にとどまることを検証する）、Webサーバーアカウントの最小権限、chrootジェイルまたはコンテナ、そしてWebアプリケーションファイアウォールです。",
+     "vi": "Các biện pháp phòng thủ là kiểm tra đầu vào nghiêm ngặt (tốt hơn nữa là ánh xạ một định danh người dùng tới allow-list tệp được mã hóa cứng), chuẩn hóa đường dẫn (canonicalization: phân giải thành đường dẫn tuyệt đối sau khi giải mã và xác minh nó vẫn nằm trong thư mục dự kiến), đặc quyền tối thiểu cho tài khoản máy chủ web, chroot jail hoặc container, và web application firewall."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L224",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "パスワード攻撃には、オンライン型（稼働中のシステムへログイン試行を送る）とオフライン型（盗んだハッシュデータベースを攻撃者自身のマシンで解読する）があります。押さえるべき種類は、ブルートフォース、辞書攻撃、ハイブリッド、レインボーテーブル、パスワードスプレー、クレデンシャルスタッフィングです。",
+     "vi": "Tấn công mật khẩu có dạng trực tuyến (online – gửi các lần thử đăng nhập tới hệ thống đang chạy) và ngoại tuyến (offline – bẻ khóa cơ sở dữ liệu hash bị đánh cắp trên máy của chính kẻ tấn công). Các loại cần biết là brute force, dictionary, hybrid, rainbow table, password spraying và credential stuffing."
+    },
+    {
+     "i": 2,
+     "ja": "ブルートフォースは、1つのアカウントに対して考えられるすべてのパスワードを試すもので、計算コストが高いものの、オフラインのGPUでは、生のMD5やソルトなしのSHA1のような弱いハッシュに対して1秒あたり数十億回の推測が可能です。長いパスワードはブルートフォースに強いため、長さは強度に正比例します。",
+     "vi": "Brute force thử mọi mật khẩu có thể đối với một tài khoản và tốn nhiều tài nguyên tính toán, tuy nhiên GPU ngoại tuyến có thể thử hàng tỷ lần đoán mỗi giây đối với các hash yếu như MD5 thô hoặc SHA1 không có salt. Mật khẩu dài hơn chống lại brute force tốt hơn, nên độ dài tỷ lệ thuận trực tiếp với độ mạnh."
+    },
+    {
+     "i": 3,
+     "ja": "辞書攻撃は、rockyou.txt（1,430万件）のような、可能性の高いパスワードのワードリストを使用します。ハイブリッド攻撃は、hashcatなどのツールを使って、辞書の単語をルールで変形します（Password1、P@ssword、password2026）。",
+     "vi": "Dictionary attack dùng các danh sách từ chứa những mật khẩu có khả năng cao như rockyou.txt (14,3 triệu mục). Hybrid attack biến đổi các từ trong từ điển bằng quy tắc (Password1, P@ssword, password2026) bằng các công cụ như hashcat."
+    },
+    {
+     "i": 4,
+     "ja": "レインボーテーブルは、ハッシュから平文への事前計算済みの検索テーブルで、1つのテーブルですべてのアカウントを一度に解読できるため、ソルトなしのハッシュに対して壊滅的です。防御策は、ソルト（パスワードごとの一意なランダム値）に加えて、bcrypt、scrypt、Argon2のような低速な最新のハッシュアルゴリズムを使うことです。",
+     "vi": "Rainbow table là các bảng tra cứu hash-sang-văn bản thuần được tính trước, gây hậu quả nghiêm trọng với hash không có salt vì một bảng bẻ khóa được mọi tài khoản cùng lúc. Cách phòng thủ là salting (một giá trị ngẫu nhiên duy nhất cho mỗi mật khẩu) cộng với các thuật toán băm hiện đại chậm như bcrypt, scrypt và Argon2."
+    },
+    {
+     "i": 5,
+     "ja": "パスワードスプレーは、ロックアウトのしきい値を下回るために、数千のアカウントに対して1つか2つの一般的なパスワードを試すもので、MFAのないクラウド認証に対する国家支援の攻撃者に好まれています。クレデンシャルスタッフィングは、漏えいしたユーザー名とパスワードの組み合わせを他のサイトで再利用し、パスワードの使い回しに賭けます。",
+     "vi": "Password spraying thử một hoặc hai mật khẩu phổ biến trên hàng nghìn tài khoản để nằm dưới ngưỡng khóa tài khoản, và là chiêu ưa thích của các tác nhân cấp quốc gia nhắm vào xác thực đám mây không có MFA. Credential stuffing phát lại các tổ hợp tên người dùng và mật khẩu bị rò rỉ trên các trang khác, đánh cược vào việc dùng lại mật khẩu."
+    },
+    {
+     "i": 7,
+     "ja": "アカウントロックアウト（通常3～5回の試行）は、オンラインのブルートフォースに対する主な防御策ですが、過度に厳しいロックアウトはサービス拒否に悪用される可能性があります。MFAは、それだけで事実上すべての古典的なパスワード攻撃を無効化します。",
+     "vi": "Khóa tài khoản (thường sau 3 đến 5 lần thử) là biện pháp phòng thủ chính chống brute force trực tuyến, dù việc khóa quá gắt gao có thể bị lạm dụng để gây từ chối dịch vụ. Chỉ riêng MFA đã vô hiệu hóa hầu như mọi cuộc tấn công mật khẩu cổ điển."
+    },
+    {
+     "i": 8,
+     "ja": "防御を多層化してください。強力なパスフレーズ（15文字以上。NISTは強制的なローテーションよりも長さと漏えいチェックを推奨）、アカウントロックアウト、レート制限とCAPTCHA、MFA、ソルト付きの最新ハッシュ、そしてログイン失敗の急増や不可能な移動（impossible travel）に対するSIEM監視です。",
+     "vi": "Hãy phòng thủ nhiều lớp: cụm mật khẩu mạnh (15+ ký tự, NIST ưu tiên độ dài và kiểm tra rò rỉ hơn là buộc đổi định kỳ), khóa tài khoản, giới hạn tốc độ và CAPTCHA, MFA, băm hiện đại có salt, và giám sát SIEM để phát hiện các đợt đăng nhập thất bại dồn dập hoặc impossible travel (di chuyển bất khả thi)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L225",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ユーザー列挙は、ターゲットシステムでどのユーザー名が有効かを突き止める手法です。攻撃者がパスワード攻撃を実在するアカウントだけに絞れるようにする偵察ステップであり、パスワードスプレーやクレデンシャルスタッフィングを大幅に強化します。",
+     "vi": "User enumeration là kỹ thuật dùng để phát hiện tên người dùng nào hợp lệ trong hệ thống mục tiêu. Đây là bước trinh sát giúp kẻ tấn công chỉ tập trung các cuộc tấn công mật khẩu vào những tài khoản có thật, tăng sức mạnh đáng kể cho password spraying và credential stuffing."
+    },
+    {
+     "i": 2,
+     "ja": "エラーメッセージによる列挙は、ログインフォームが、誤ったパスワード（パスワードが正しくありません）と存在しないユーザー（そのユーザーは存在しません）とで異なる応答を返す場合に機能します。パスワードリセットページも同様に情報を漏えいします。",
+     "vi": "Enumeration qua thông báo lỗi hoạt động khi biểu mẫu đăng nhập đưa ra phản hồi khác nhau cho mật khẩu sai (mật khẩu không đúng) so với người dùng không tồn tại (người dùng đó không tồn tại). Các trang đặt lại mật khẩu cũng làm lộ thông tin theo cách tương tự."
+    },
+    {
+     "i": 3,
+     "ja": "応答時間による列挙は、ユーザー名が存在しない場合にサーバーがパスワードのハッシュ化ステップを省略して速く応答することがあるため、時間差から有効なユーザー名を推測します。大規模に行えば、数百ミリ秒の差でも十分です。",
+     "vi": "Enumeration qua thời gian phản hồi suy ra tên người dùng hợp lệ từ sự chênh lệch thời gian, vì máy chủ có thể bỏ qua bước băm mật khẩu và phản hồi nhanh hơn khi tên người dùng không tồn tại. Chỉ vài trăm mili giây cũng đủ khi thực hiện ở quy mô lớn."
+    },
+    {
+     "i": 4,
+     "ja": "微妙な応答の違いによる列挙は、表示されるメッセージが同一であっても、応答の長さ、HTTPステータス、Cookie、ヘッダー、または隠しフィールドの違いから有効なユーザーを検出します。ユーザー名がすでに使われていると表示する登録ページも、同様に情報を漏えいします。",
+     "vi": "Enumeration qua khác biệt phản hồi tinh vi phát hiện người dùng hợp lệ từ sự khác nhau về độ dài phản hồi, trạng thái HTTP, cookie, header hoặc trường ẩn, ngay cả khi thông báo hiển thị giống hệt nhau. Các trang đăng ký thông báo tên người dùng đã được sử dụng cũng làm lộ thông tin này."
+    },
+    {
+     "i": 5,
+     "ja": "ログインフォーム以外にも、攻撃者はLinkedIn、GitHub、企業サイト、侵害データベースから名前を収集し、既知のメール形式を使って、ありそうなユーザー名に変換します。このため、一部の企業は firstname.lastname から jdion4245 のような形式へ移行しました。",
+     "vi": "Ngoài biểu mẫu đăng nhập, kẻ tấn công thu thập tên từ LinkedIn, GitHub, các trang web công ty và cơ sở dữ liệu bị rò rỉ, rồi chuyển chúng thành các tên người dùng có khả năng cao bằng định dạng email đã biết, đó là lý do một số công ty chuyển từ firstname.lastname sang các định dạng như jdion4245."
+    },
+    {
+     "i": 7,
+     "ja": "防御の原則は、ユーザー名が有効かどうかにかかわらず、すべての応答を同一にすることです。汎用的なエラーメッセージ、定時間の応答処理（ダミーのハッシュ処理を常に実行するなど）、レート制限とCAPTCHA、列挙パターンの監視、そしてMFAです。",
+     "vi": "Nguyên tắc phòng thủ là mọi phản hồi phải giống hệt nhau bất kể tên người dùng có hợp lệ hay không: thông báo lỗi chung chung, xử lý phản hồi trong thời gian không đổi (ví dụ luôn thực hiện một phép băm giả), giới hạn tốc độ và CAPTCHA, giám sát các mẫu enumeration, và MFA."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L226",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "MFAは認証情報ベースの攻撃の大半を無効化しますが、万能ではありません。押さえるべきバイパス手法は、MFA疲労（プッシュボミング）、SIMスワッピング、セッションハイジャック、MFAフォールバックの悪用です。",
+     "vi": "MFA vô hiệu hóa hầu hết các cuộc tấn công dựa trên thông tin xác thực, nhưng nó không phải phép màu, và các kỹ thuật vượt qua cần biết là MFA fatigue (push bombing), SIM swapping, session hijacking và lạm dụng phương án dự phòng của MFA."
+    },
+    {
+     "i": 2,
+     "ja": "MFA疲労は、プッシュ型MFAを標的に、ユーザーがいらだちや混乱から承認をタップするまで承認プロンプトを繰り返し発生させる攻撃で、偽のIT担当者からの電話と組み合わせることもあります。これが2022年にUberを侵害しました。防御策は、数字マッチング、プロンプトの制限、生体認証による確認、FIDO2ハードウェアキーです。",
+     "vi": "MFA fatigue nhắm vào MFA dựa trên push bằng cách liên tục kích hoạt các lời nhắc phê duyệt cho đến khi người dùng nhấn chấp thuận vì bực bội hoặc nhầm lẫn, đôi khi kèm một cuộc gọi giả mạo bộ phận IT. Cách này đã xâm phạm Uber năm 2022. Cách phòng thủ là number matching, giới hạn số lời nhắc, xác nhận sinh trắc học và khóa phần cứng FIDO2."
+    },
+    {
+     "i": 3,
+     "ja": "SIMスワッピングは、SMSベースのMFAを標的に、通信事業者を説得して被害者の番号を攻撃者の制御するSIMへ移行（ポート）させ、MFAコードを含むすべてのテキストと通話が攻撃者に届くようにします。防御策は、SMSから認証アプリ、ハードウェアトークン、または数字マッチング付きのプッシュへ移行することです。",
+     "vi": "SIM swapping nhắm vào MFA dựa trên SMS bằng cách thuyết phục nhà mạng chuyển (port) số của nạn nhân sang một SIM do kẻ tấn công kiểm soát, để mọi tin nhắn và cuộc gọi, bao gồm cả mã MFA, đều đến tay kẻ tấn công. Cách phòng thủ là chuyển khỏi SMS sang ứng dụng xác thực, token phần cứng hoặc push có number matching."
+    },
+    {
+     "i": 4,
+     "ja": "セッションハイジャック（トークン窃取またはパス・ザ・クッキー）は、すでにMFAを通過したセッショントークンを盗み、攻撃者がMFAを完全に回避します。Evilginxのようなフィッシングキットは、本物のログインページの前に置かれる透過型リバースプロキシとして機能し、認証情報とセッションCookieを取得します。防御策は、フィッシング耐性のあるFIDO2/パスキー、条件付きアクセス、短いセッション有効期間です。",
+     "vi": "Session hijacking (đánh cắp token hoặc pass-the-cookie) đánh cắp một session token đã qua MFA để kẻ tấn công vượt qua hoàn toàn MFA. Các bộ công cụ phishing như Evilginx hoạt động như reverse proxy trong suốt đặt trước trang đăng nhập thật để bắt thông tin xác thực và cookie phiên. Cách phòng thủ là FIDO2/passkey chống phishing, conditional access và thời gian sống phiên ngắn."
+    },
+    {
+     "i": 5,
+     "ja": "MFAフォールバックの悪用は、バックアップの電話、リカバリーコード、秘密の質問、ヘルプデスクによるリセットなど、より弱い復旧経路を強制します。Scattered Spiderは2023年にヘルプデスクへのソーシャルエンジニアリングを使ってMFAデバイスをリセットさせました。防御策は、すべてのフォールバック経路を強化し、高権限のリセットには強力な本人確認を要求することです。",
+     "vi": "Lạm dụng phương án dự phòng của MFA ép sử dụng một đường khôi phục yếu hơn như điện thoại dự phòng, mã khôi phục, câu hỏi bảo mật hoặc đặt lại qua help desk. Scattered Spider đã dùng social engineering nhắm vào help desk năm 2023 để đặt lại các thiết bị MFA. Cách phòng thủ là củng cố mọi đường dự phòng và yêu cầu xác minh danh tính mạnh cho các lần đặt lại đặc quyền cao."
+    },
+    {
+     "i": 7,
+     "ja": "最も重要な防御策は、フィッシング耐性のあるMFA、つまりFIDO2セキュリティキーまたはパスキーであり、認証情報を正規のドメインに暗号学的に紐付けるため、中継（リレー）できません。SMSをプライマリ要素として無効化し、プッシュ通知で数字マッチングを有効にしてください。",
+     "vi": "Biện pháp phòng thủ quan trọng nhất là MFA chống phishing, tức khóa bảo mật FIDO2 hoặc passkey, vốn ràng buộc mật mã thông tin xác thực với tên miền hợp lệ và không thể bị chuyển tiếp (relay). Hãy tắt SMS làm yếu tố chính và bật number matching trên thông báo push."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L227",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "スキミングは、入力ポイントに設置されたデバイスやコードを通じて決済カードデータを取得し、攻撃者がカードを複製したりデータを売却したりできるようにします。物理世界とデジタル世界にまたがります。変種は、カードリーダースキマー、ATMスキマー、POSスキマー、Eコマーススキマーです。",
+     "vi": "Skimming thu thập dữ liệu thẻ thanh toán thông qua một thiết bị hoặc đoạn mã đặt tại điểm nhập, để kẻ tấn công có thể sao chép thẻ hoặc bán dữ liệu. Nó trải rộng cả thế giới vật lý lẫn kỹ thuật số. Các biến thể là card reader skimmer, ATM skimmer, point-of-sale skimmer và e-commerce skimmer."
+    },
+    {
+     "i": 2,
+     "ja": "カードリーダースキマーは、ガソリンポンプやキオスクの正規リーダーの上に取り付けられるハードウェアで、PINを取得するためのピンホールカメラやオーバーレイキーパッドを伴うことが多く、多くはBluetooth、Wi-Fi、またはセルラーでデータを無線送信します。",
+     "vi": "Card reader skimmer là phần cứng gắn đè lên đầu đọc hợp pháp trên trụ bơm xăng hoặc ki-ốt, thường kèm camera lỗ kim hoặc bàn phím phủ lên để lấy mã PIN, và nhiều loại truyền dữ liệu không dây qua Bluetooth, Wi-Fi hoặc mạng di động."
+    },
+    {
+     "i": 3,
+     "ja": "ATMスキマーには、カードスロットのオーバーレイ、カメラ、偽のキーパッドに加え、高度なシミング（チップスロット内部の薄いデバイス）やディープインサート型スキマーがあります。POSスキマーは、ハードウェアのオーバーレイ、またはシステムメモリからカードデータを読み取るマルウェアで、4,000万枚のカードが盗まれた2013年のTarget侵害がその例です。",
+     "vi": "ATM skimmer gồm lớp phủ khe thẻ, camera và bàn phím giả, cùng với shimming nâng cao (một thiết bị mỏng bên trong khe chip) và deep-insert skimmer. POS skimmer có thể là lớp phủ phần cứng hoặc phần mềm độc hại đọc dữ liệu thẻ từ bộ nhớ hệ thống, như trong vụ xâm phạm Target năm 2013 đã đánh cắp 40 triệu thẻ."
+    },
+    {
+     "i": 4,
+     "ja": "Eコマーススキマー（デジタルスキミングまたはMagecart型攻撃）は、チェックアウトページに悪意のあるJavaScriptを注入し、顧客の入力と同時にカードデータを密かにコピーします。Magecartは2018年以降、British Airways、Ticketmaster、Newegg、そして何千もの小規模店舗を継続的に攻撃してきました。",
+     "vi": "E-commerce skimmer (digital skimming hay tấn công kiểu Magecart) chèn JavaScript độc hại vào trang thanh toán để âm thầm sao chép dữ liệu thẻ khi khách hàng gõ. Magecart đã tấn công British Airways, Ticketmaster, Newegg và hàng nghìn cửa hàng nhỏ hơn liên tục từ năm 2018."
+    },
+    {
+     "i": 6,
+     "ja": "EMVチップは、再利用できない取引ごとの一意のクリプトグラムを生成することで、カード提示型のスキミングを防御しますが、磁気ストライプやカード非提示取引は保護しません。これがMagecartの突くギャップです。",
+     "vi": "Chip EMV phòng thủ chống skimming khi thẻ có mặt (card-present) bằng cách tạo một cryptogram duy nhất cho mỗi giao dịch không thể tái sử dụng, nhưng chúng không bảo vệ dải từ hoặc các giao dịch không có thẻ (card-not-present), đó là khoảng trống mà Magecart khai thác."
+    },
+    {
+     "i": 7,
+     "ja": "トークン化は、実際のカード番号（PAN）を、特定のデバイスと加盟店以外では価値を持たないランダムなトークンに置き換え、カード提示型とカード非提示型の両方の取引を保護します。EMV、トークン化、ポイントツーポイント暗号化、PCI DSS準拠、改ざん点検、コンテンツ監視を多層的に組み合わせてください。",
+     "vi": "Tokenization thay số thẻ thật (PAN) bằng một token ngẫu nhiên không có giá trị bên ngoài thiết bị và đơn vị bán hàng cụ thể của nó, bảo vệ cả giao dịch card-present lẫn card-not-present. Hãy kết hợp nhiều lớp: EMV, tokenization, mã hóa điểm-tới-điểm (point-to-point encryption), tuân thủ PCI DSS, kiểm tra chống can thiệp và giám sát nội dung."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L228",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則に自信がありませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+{
+ "chapter": "ch16",
+ "lessons": [
+  {
+   "lesson_id": "L169",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティインフラストラクチャとは、組織のデータとサービスを保護するために連携して機能する、ハードウェア、ソフトウェア、ネットワーク、ID、ポリシーの組み合わせです。目標は、各コンポーネントが互いを支える防御可能なアーキテクチャを構築することです。",
+     "vi": "Hạ tầng bảo mật (security infrastructure) là sự kết hợp của phần cứng, phần mềm, mạng, danh tính và chính sách phối hợp với nhau để bảo vệ dữ liệu và dịch vụ của tổ chức. Mục tiêu là xây dựng một kiến trúc có thể phòng thủ được, trong đó mỗi thành phần hỗ trợ các thành phần còn lại."
+    },
+    {
+     "i": 2,
+     "ja": "本セクションはDomain 3: Security Architectureの objective 3.2 に対応しており、シナリオに応じてインフラストラクチャを最適に保護するようセキュリティアーキテクチャを管理することが求められます。",
+     "vi": "Phần này tương ứng với Domain 3: Security Architecture, objective 3.2, yêu cầu bạn quản lý kiến trúc bảo mật để bảo vệ hạ tầng tốt nhất trong một tình huống cho trước."
+    },
+    {
+     "i": 3,
+     "ja": "扱うトピックには、インフラストラクチャの考慮事項、ゼロトラストアーキテクチャ、VPNとトンネリング、リモートアクセス、エンドツーエンド暗号化メッセージング、Security Service Edge、ファイル転送のセキュリティ、アウトオブバンド管理、IDマネジメント、障害モードが含まれます。",
+     "vi": "Các chủ đề được đề cập gồm các cân nhắc về hạ tầng, kiến trúc Zero Trust, VPN và tunneling, truy cập từ xa, nhắn tin mã hóa đầu cuối, Security Service Edge, bảo mật truyền tệp, quản lý ngoài băng tần (out-of-band), quản lý danh tính và các chế độ lỗi (failure modes)."
+    },
+    {
+     "i": 4,
+     "ja": "知っておくべき3つのトンネリングプロトコルはIPsec、SSL/TLS、SSHで、いずれも信頼できないネットワーク上に暗号化されたトンネルを構築します。",
+     "vi": "Ba giao thức tunneling bạn phải biết là IPsec, SSL/TLS và SSH, mỗi giao thức đều xây dựng một đường hầm mã hóa qua một mạng không đáng tin cậy."
+    },
+    {
+     "i": 5,
+     "ja": "Security Service Edge（SSE）は、セキュアWebゲートウェイ、クラウドアクセスセキュリティブローカー、ゼロトラストネットワークアクセスを1つのサービスに統合した、クラウド提供型のセキュリティです。",
+     "vi": "Security Service Edge (SSE) là dịch vụ bảo mật được cung cấp từ đám mây, kết hợp secure web gateway, cloud access security broker và zero trust network access thành một gói duy nhất."
+    },
+    {
+     "i": 7,
+     "ja": "Objective 3.2 はシナリオベースのため、単一の定義を思い出すことよりも、与えられた状況に最適なアーキテクチャ上の対策やトレードオフを選ぶことが問われると考えてください。各技術がどのような場合に最適な答えになるかに注目してください。",
+     "vi": "Objective 3.2 dựa trên tình huống, vì vậy hãy chờ đợi việc phải chọn biện pháp kiểm soát kiến trúc hoặc sự đánh đổi tốt nhất cho một hoàn cảnh cho trước thay vì nhớ một định nghĩa đơn lẻ. Hãy tập trung vào việc khi nào mỗi công nghệ là đáp án tốt nhất."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L170",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "インフラストラクチャの考慮事項とは、環境がどれだけ防御しやすいかを決める、設計時のアーキテクチャ上の決定です。4つの主な考慮事項は、デバイスの配置、セキュリティゾーン、攻撃対象領域、多様性です。",
+     "vi": "Các cân nhắc về hạ tầng là những quyết định kiến trúc được đưa ra ở thời điểm thiết kế, quyết định mức độ môi trường có thể phòng thủ được. Bốn cân nhắc chính là vị trí đặt thiết bị, vùng bảo mật (security zone), bề mặt tấn công và tính đa dạng."
+    },
+    {
+     "i": 2,
+     "ja": "デバイスの配置とは、セキュリティデバイスを物理的・論理的に配置し、対象とするトラフィックを実際に検査できるようにすることです。Webアプリケーションファイアウォールは公開Webサーバーの前に、内部ファイアウォールは機密ゾーンの間に、IDSセンサーはトラフィックが信頼レベルをまたぐチョークポイントに配置します。誤った場所にあるデバイスは何も見えず、ポリシーを適用できません。",
+     "vi": "Vị trí đặt thiết bị là việc định vị các thiết bị bảo mật về mặt vật lý và logic để chúng thực sự kiểm tra được lưu lượng mà bạn quan tâm. Web application firewall thuộc về phía trước các máy chủ web hướng ra công chúng, firewall nội bộ thuộc về giữa các vùng nhạy cảm, và cảm biến IDS thuộc về các điểm nghẽn (choke point) nơi lưu lượng đi qua các mức tin cậy. Một thiết bị đặt sai vị trí sẽ bị \"mù\" và không thể thực thi chính sách."
+    },
+    {
+     "i": 3,
+     "ja": "セキュリティゾーンとは、同じ信頼レベルとセキュリティポリシーを共有するシステムの論理的なグループで、ファイアウォールなどのポリシー適用ポイントによって他のゾーンから分離されます。ゾーン間のトラフィックは明示的なルールに一致する場合にのみ許可されるため、攻撃者が1台のホストを侵害した後に移動できる範囲が限定されます。",
+     "vi": "Vùng bảo mật (security zone) là một nhóm logic các hệ thống có cùng mức tin cậy và chính sách bảo mật, được ngăn cách với các vùng khác bằng firewall hoặc điểm thực thi chính sách khác. Lưu lượng giữa các vùng chỉ được phép khi khớp với một quy tắc rõ ràng, điều này giới hạn việc kẻ tấn công có thể di chuyển xa đến đâu sau khi xâm phạm một máy chủ đơn lẻ."
+    },
+    {
+     "i": 4,
+     "ja": "パブリックインターネットゾーン",
+     "vi": "Vùng internet công cộng"
+    },
+    {
+     "i": 5,
+     "ja": "インターネットに面したサービス向けのスクリーンドサブネットまたはDMZ",
+     "vi": "Screened subnet hoặc DMZ cho các dịch vụ hướng ra internet"
+    },
+    {
+     "i": 6,
+     "ja": "ワークステーション用の内部ユーザーゾーン",
+     "vi": "Vùng người dùng nội bộ cho các máy trạm"
+    },
+    {
+     "i": 7,
+     "ja": "バックエンドシステム用のサーバーゾーン",
+     "vi": "Vùng máy chủ cho các hệ thống back-end"
+    },
+    {
+     "i": 8,
+     "ja": "カード会員情報や医療情報などの機密データ用の制限ゾーン",
+     "vi": "Vùng hạn chế cho dữ liệu nhạy cảm như thông tin chủ thẻ hoặc thông tin y tế"
+    },
+    {
+     "i": 9,
+     "ja": "攻撃対象領域とは、攻撃者が環境と接触しうるすべてのポイントの総和であり、開いているポート、公開されたAPI、インターネットに面したアプリケーション、フィッシングされうる従業員、VPNアクセスを持つサードパーティのすべてが含まれます。未使用のポートを閉じ、不要なサービスを削除し、レガシーアプリケーションを廃止し、迅速にパッチを適用し、管理インターフェースを内部ネットワークに限定することで、これをできるだけ小さく保つことが目標です。",
+     "vi": "Bề mặt tấn công là tổng của mọi điểm mà kẻ tấn công có thể tương tác với môi trường của bạn, bao gồm mọi cổng đang mở, API bị phơi bày, ứng dụng hướng ra internet, nhân viên có thể bị phishing và bên thứ ba có quyền truy cập VPN. Mục tiêu là giữ nó nhỏ nhất có thể bằng cách đóng các cổng không dùng, gỡ bỏ các dịch vụ không cần thiết, loại bỏ ứng dụng cũ (legacy), vá lỗi nhanh chóng và giới hạn các giao diện quản trị trong mạng nội bộ."
+    },
+    {
+     "i": 10,
+     "ja": "多様性とは、単一の脆弱性で環境全体が侵害されないよう、異なる層で異なるベンダー、技術、製品を使用することです。セグメンテーション用ファイアウォールが別のベンダー製であれば、あるファイアウォールベンダーの重大なCVEが攻撃者に無傷の経路を与えることはありません。トレードオフとして、トレーニングと運用の複雑さが増すため、多様性はレジリエンスと単純さの間のバランスです。",
+     "vi": "Tính đa dạng nghĩa là dùng các nhà cung cấp, công nghệ và sản phẩm khác nhau ở các tầng khác nhau để một lỗ hổng đơn lẻ không thể làm xâm phạm toàn bộ môi trường. Một CVE nghiêm trọng ở một hãng firewall sẽ không mở đường trọn vẹn cho kẻ tấn công nếu firewall phân đoạn đến từ một hãng khác. Đánh đổi là phải đào tạo thêm và độ phức tạp vận hành tăng lên, nên tính đa dạng là sự cân bằng giữa khả năng phục hồi và sự đơn giản."
+    },
+    {
+     "i": 12,
+     "ja": "4つの枠組みを覚えてください。デバイスの配置は何を見て適用できるかを決め、セキュリティゾーンは誰が誰と通信できるかを決め、攻撃対象領域の管理はいくつの扉を開けたままにするかを決め、多様性は1つのベンダーの不運が会社全体の不運になるかどうかを決めます。",
+     "vi": "Hãy nhớ khung bốn phần: vị trí đặt thiết bị quyết định bạn thấy và thực thi được gì, vùng bảo mật quyết định ai được nói chuyện với ai, quản lý bề mặt tấn công quyết định bạn để mở bao nhiêu cánh cửa, và tính đa dạng quyết định liệu \"ngày xui\" của một nhà cung cấp có trở thành \"ngày xui\" của cả công ty hay không."
+    },
+    {
+     "i": 13,
+     "ja": "設問が、検査ツールがすでに信頼されたイースト・ウェスト方向のトラフィックしか見ていない状況を述べている場合、問題はデバイスの配置の不備です。攻撃者が1回の侵害後に自由に移動する状況を述べている場合、問題はセキュリティゾーンへのセグメンテーションの欠如です。",
+     "vi": "Nếu một tình huống mô tả công cụ kiểm tra chỉ thấy lưu lượng east-west vốn đã được tin cậy, vấn đề là vị trí đặt thiết bị kém. Nếu nó mô tả kẻ tấn công di chuyển tự do sau một lần xâm phạm, vấn đề là thiếu phân đoạn thành các vùng bảo mật."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L171",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ゼロトラストアーキテクチャは、「決して信頼せず、常に検証する」という原則に基づくセキュリティモデルです。すべてのリクエストは敵対的なネットワークから来たものとして扱われ、アクセスが許可される前に認証、認可、継続的な評価を受けなければならず、社内ファイアウォールの内側にあるものをすべて信頼していた従来のモデルに取って代わります。",
+     "vi": "Kiến trúc Zero Trust là mô hình bảo mật dựa trên nguyên tắc không bao giờ tin cậy, luôn xác minh (never trust, always verify). Mọi yêu cầu đều được coi như đến từ một mạng thù địch và phải được xác thực, phân quyền và đánh giá liên tục trước khi cấp quyền truy cập, thay thế mô hình cũ vốn tin cậy mọi thứ bên trong firewall doanh nghiệp."
+    },
+    {
+     "i": 2,
+     "ja": "ゼロトラストは3つの柱、すなわちユーザー認証、デバイス管理、アプリケーションアクセス制御に基づいています。",
+     "vi": "Zero Trust dựa trên ba trụ cột: xác thực người dùng, quản lý thiết bị và kiểm soát truy cập ứng dụng."
+    },
+    {
+     "i": 3,
+     "ja": "ユーザー認証には、ハードウェアセキュリティキーやパスキーなど、強力で通常はフィッシング耐性のある多要素認証が必要です。認証は一度きりではなく継続的であり、場所、時間帯、デバイス、リソースの機密度などのコンテキスト信号を評価し、何か異常があれば追加の認証要求を行ったりセッションをブロックしたりできます。",
+     "vi": "Xác thực người dùng đòi hỏi xác thực đa yếu tố mạnh, thường là loại chống phishing như khóa bảo mật phần cứng hoặc passkey. Việc xác thực diễn ra liên tục thay vì một lần, đánh giá các tín hiệu ngữ cảnh như vị trí, thời gian trong ngày, thiết bị và độ nhạy cảm của tài nguyên, và có thể nâng mức thử thách hoặc chặn phiên nếu có điều gì bất thường."
+    },
+    {
+     "i": 4,
+     "ja": "デバイス管理は、デバイスインベントリとデバイスヘルスを通じて、ユーザーだけでなくデバイスも検証します。インベントリは、統合エンドポイント管理を通じて管理されるすべてのエンドポイントの信頼できる一覧であり、インベントリにないデバイスは認証できません。デバイスヘルスは、OSにパッチが適用されているか、ディスク暗号化が有効か、EDRエージェントが動作しているか、デバイスが脱獄（jailbreak）やroot化されていないかを確認し、不合格のデバイスをブロックまたは是正します。",
+     "vi": "Quản lý thiết bị xác minh cả thiết bị lẫn người dùng thông qua kiểm kê thiết bị (device inventory) và tình trạng thiết bị (device health). Inventory là danh sách có thẩm quyền của mọi endpoint được quản lý qua unified endpoint management; thiết bị không có trong inventory thì không thể xác thực. Device health kiểm tra OS đã được vá, mã hóa đĩa đã bật, agent EDR đang chạy và thiết bị không bị jailbreak hoặc root, đồng thời chặn hoặc khắc phục bất kỳ thiết bị nào không đạt."
+    },
+    {
+     "i": 5,
+     "ja": "アプリケーションアクセス制御は、ID、デバイスの状態、コンテキスト信号を組み合わせたポリシーを用いて、アプリケーションごとに適用されます。ユーザーをネットワーク上に置く代わりに、必要な特定のアプリケーションにのみ接続します。Zero Trust Network Access（ZTNA）は、検証済みデバイス上の検証済みユーザーから単一のアプリケーションへ仲介されたトンネルを構築し、ID層でのマイクロセグメンテーションを実現して、アカウントが侵害された場合の影響範囲を縮小します。",
+     "vi": "Kiểm soát truy cập ứng dụng được thực thi theo từng ứng dụng bằng các chính sách kết hợp danh tính, tình trạng thiết bị (device posture) và tín hiệu ngữ cảnh. Thay vì đặt người dùng vào mạng, người dùng chỉ được kết nối tới những ứng dụng cụ thể họ cần. Zero Trust Network Access (ZTNA) dựng các đường hầm có môi giới (brokered) từ người dùng đã xác minh trên thiết bị đã xác minh tới một ứng dụng duy nhất, tạo ra microsegmentation ở tầng danh tính, giúp thu hẹp phạm vi ảnh hưởng nếu một tài khoản bị xâm phạm."
+    },
+    {
+     "i": 6,
+     "ja": "ゼロトラストは単一の製品ではなく、道のりです。組織は通常、強力なIDとMFAから始め、デバイスの状態チェックを追加し、その後レガシーVPNをZTNAブローカーに置き換えます。多くの場合、CISA Zero Trust Maturity Modelをロードマップとして使用します。",
+     "vi": "Zero Trust là một hành trình chứ không phải một sản phẩm đơn lẻ. Các tổ chức thường bắt đầu với danh tính mạnh và MFA, bổ sung kiểm tra tình trạng thiết bị, rồi thay VPN cũ bằng một ZTNA broker, thường dùng CISA Zero Trust Maturity Model làm lộ trình."
+    },
+    {
+     "i": 8,
+     "ja": "ゼロトラストのキーワードは「決して信頼せず、常に検証する」であり、ネットワーク上の場所にかかわらずすべてのリクエストを継続的に検証します。内部トラフィックをデフォルトで信頼していた従来の境界型モデルとの違いに注意してください。",
+     "vi": "Từ khóa gợi ý của Zero Trust là never trust, always verify, với việc xác minh liên tục mọi yêu cầu bất kể vị trí trên mạng. Hãy chú ý sự khác biệt so với mô hình vành đai (perimeter) cũ vốn mặc định tin cậy lưu lượng nội bộ."
+    },
+    {
+     "i": 9,
+     "ja": "設問が、ユーザーをネットワーク上に置かない、アプリケーション単位でIDを認識するアクセスでレガシーVPNを置き換えることを求めている場合、答えはZero Trust Network Access（ZTNA）です。",
+     "vi": "Nếu một câu hỏi yêu cầu thay VPN cũ bằng truy cập theo từng ứng dụng, nhận biết danh tính và không bao giờ đặt người dùng vào mạng, đáp án là Zero Trust Network Access (ZTNA)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L172",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "VPNは信頼できないネットワーク上に安全で暗号化された接続を作り、2つのエンドポイントが同じプライベートネットワーク上にいるかのように通信できるようにします。トンネリングは元のパケットを外側のパケットで包むカプセル化の仕組みであり、その上に重ねられた暗号化が内容の機密性を保ちます。知っておくべき3つのプロトコルはIPsec、SSL/TLS、SSHです。",
+     "vi": "VPN tạo một kết nối an toàn, được mã hóa qua một mạng không đáng tin cậy để hai điểm cuối có thể giao tiếp như thể ở trên cùng một mạng riêng. Tunneling là cơ chế đóng gói (encapsulation) bọc gói tin gốc bên trong một gói tin bên ngoài, và lớp mã hóa chồng lên trên giữ bí mật nội dung. Ba giao thức bạn phải biết là IPsec, SSL/TLS và SSH."
+    },
+    {
+     "i": 2,
+     "ja": "IPsecはネットワーク層で動作し、サイト間VPNや多くの企業向けクライアントVPNで主流の選択肢であり、機密性、完全性、認証、リプレイ防止を提供します。AHは完全性と認証を提供しますが暗号化は行わず、ESPは機密性、完全性、認証を提供し、最新のほとんどの導入で使われています。トランスポートモードはペイロードのみを暗号化し（クライアントからサイト）、トンネルモードは新しいIPヘッダー内でパケット全体を暗号化します（サイト間）。",
+     "vi": "IPsec hoạt động ở tầng mạng và là lựa chọn chiếm ưu thế cho VPN site-to-site và nhiều VPN client doanh nghiệp, cung cấp tính bảo mật, toàn vẹn, xác thực và chống phát lại (anti-replay). AH cung cấp tính toàn vẹn và xác thực nhưng không mã hóa, trong khi ESP cung cấp bảo mật, toàn vẹn và xác thực và là loại hầu hết các triển khai hiện đại sử dụng. Transport mode chỉ mã hóa payload (client-to-site), còn tunnel mode mã hóa toàn bộ gói tin bên trong một header IP mới (site-to-site)."
+    },
+    {
+     "i": 3,
+     "ja": "SSL/TLSは上位層で動作し、HTTPSの基盤であり、TLS VPNはTCPポート443でクライアントとゲートウェイの間に暗号化トンネルを作ります。ポート443はほぼどこでも開いているため、TLS VPNはホテルのWi-Fi、カフェ、制限の厳しいネットワークでも動作し、クライアントレス型ではソフトウェアをインストールせずにブラウザ経由で社内アプリにアクセスできます。",
+     "vi": "SSL/TLS hoạt động ở các tầng trên và là nền tảng của HTTPS, còn TLS VPN tạo một đường hầm mã hóa giữa client và gateway qua cổng TCP 443. Vì cổng 443 gần như mở ở mọi nơi, TLS VPN hoạt động được trên Wi-Fi khách sạn, quán cà phê và các mạng hạn chế, và biến thể clientless cho phép người dùng truy cập các ứng dụng nội bộ qua trình duyệt mà không cần cài phần mềm."
+    },
+    {
+     "i": 4,
+     "ja": "SSHはアプリケーション層のTCPポート22で動作し、Telnetやrloginに代わる暗号化された代替手段として設計されました。対称暗号化によって機密性と完全性を提供し、パスワード、またはより一般的には公開鍵で認証し、踏み台ホスト（bastion host）やジャンプサーバー経由でプライベートデータベースにアクセスするなど、別のプロトコルをトンネリングするSSHポートフォワーディングをサポートします。",
+     "vi": "SSH hoạt động ở tầng ứng dụng trên cổng TCP 22 và được thiết kế như một sự thay thế có mã hóa cho Telnet và rlogin. Nó cung cấp tính bảo mật và toàn vẹn bằng mã hóa đối xứng, xác thực bằng mật khẩu hoặc phổ biến hơn là khóa công khai, và hỗ trợ SSH port forwarding để tunnel một giao thức khác, chẳng hạn truy cập một cơ sở dữ liệu riêng qua bastion host hoặc jump server."
+    },
+    {
+     "i": 5,
+     "ja": "フルトンネルは、クライアントのすべてのパケットをVPN経由で送信し、敵対的なネットワーク上ではより安全な選択肢です。スプリットトンネルは、社内宛のトラフィックだけをVPN経由で送り、その他のトラフィックはインターネットに直接送るため、高速で帯域を節約できますが、クライアントがVPNと信頼できないネットワークに同時に接続されるマルチホーム状態になるため、攻撃対象領域が広がります。",
+     "vi": "Full tunnel gửi mọi gói tin của client qua VPN và là lựa chọn an toàn hơn trên các mạng thù địch. Split tunnel chỉ gửi lưu lượng hướng tới doanh nghiệp qua VPN và để lưu lượng khác đi thẳng ra internet, nhanh hơn và tiết kiệm băng thông nhưng mở rộng bề mặt tấn công vì client đồng thời kết nối (multi-homed) với cả VPN và một mạng không đáng tin cậy."
+    },
+    {
+     "i": 7,
+     "ja": "プロトコルをユースケースに対応づけてください。両端を管理できる常設のサイト間VPNや企業のクライアントトンネルにはIPsec、どこからでも接続するリモートワーカーやクライアントレスのブラウザアクセスにはSSL/TLS、個別サーバーへの管理アクセスやアドホックなポートフォワーディングにはSSHです。",
+     "vi": "Hãy ghép giao thức với trường hợp sử dụng: IPsec cho VPN site-to-site thường trực và các đường hầm client doanh nghiệp nơi bạn kiểm soát cả hai đầu, SSL/TLS cho lực lượng làm việc từ xa kết nối từ bất cứ đâu và truy cập trình duyệt clientless, và SSH cho truy cập quản trị vào từng máy chủ và port forwarding đột xuất (ad hoc)."
+    },
+    {
+     "i": 8,
+     "ja": "IPsecの詳細を完全に覚えてください。AHは完全性と認証のみ（暗号化なし）、ESPは機密性を追加、トランスポートモードはペイロードを暗号化、トンネルモードはパケット全体を暗号化します。SSL/TLS VPNはTCPポート443、SSHはTCPポート22を使用します。",
+     "vi": "Hãy nắm chắc các chi tiết IPsec: AH chỉ cho toàn vẹn và xác thực (không mã hóa), ESP bổ sung tính bảo mật, transport mode mã hóa payload, và tunnel mode mã hóa toàn bộ gói tin. SSL/TLS VPN dùng cổng TCP 443 và SSH dùng cổng TCP 22."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L173",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "リモートアクセスとは、ユーザー、管理者、サービスが、物理コンソール以外の場所からシステムを操作できるようにするあらゆる方法です。リモートセッションを乗っ取られると、攻撃者は事実上データセンターに歩いて入れてしまうため、最も狙われやすい機能の1つです。知っておくべき3つのプロトコルはRDP、VNC、SSHです。",
+     "vi": "Truy cập từ xa là bất kỳ phương pháp nào cho phép người dùng, quản trị viên hoặc dịch vụ tương tác với một hệ thống từ nơi khác ngoài bảng điều khiển vật lý của nó. Đây là một trong những khả năng bị nhắm tới nhiều nhất, vì chiếm quyền một phiên từ xa cho phép kẻ tấn công về thực chất bước thẳng vào trung tâm dữ liệu. Ba giao thức cần biết là RDP, VNC và SSH."
+    },
+    {
+     "i": 2,
+     "ja": "RDPはMicrosoft独自のグラフィカルなリモートアクセスプロトコルで、TCPポート3389を使用し、キーボード、マウス、音声、クリップボード、プリンターのリダイレクトを備えたWindowsデスクトップ全体を提供します。インターネットに直接公開されたRDPはランサムウェアの主要な初期アクセス経路となってきたため、決してインターネットに公開してはならず、MFAを必須とし、VPNまたはZTNAブローカーの背後に置き、強力なTLSを備えたRemote Desktop Gatewayを使用してください。",
+     "vi": "RDP là giao thức truy cập từ xa đồ họa độc quyền của Microsoft trên cổng TCP 3389, cung cấp toàn bộ màn hình Windows với chuyển hướng bàn phím, chuột, âm thanh, clipboard và máy in. RDP bị phơi bày trực tiếp ra internet là một trong những vector truy cập ban đầu hàng đầu của ransomware, nên không bao giờ được để hướng ra internet; hãy yêu cầu MFA, đặt nó sau VPN hoặc ZTNA broker, và dùng Remote Desktop Gateway với TLS mạnh."
+    },
+    {
+     "i": 3,
+     "ja": "VNCは、TCPポート5900でRemote Frame Bufferプロトコルを使用するクロスプラットフォームのグラフィカルプロトコルで、Linux、macOS、Windowsが混在する環境で便利です。多くの古い実装は弱い暗号化または暗号化なしであるため、信頼できないネットワーク越しのVNCは常にSSHまたはVPN内にトンネリングし、強力な認証とTLSを備えた最新の実装を使用してください。",
+     "vi": "VNC là giao thức đồ họa đa nền tảng dùng giao thức Remote Frame Buffer trên cổng TCP 5900, hữu ích trong môi trường hỗn hợp và trên Linux, macOS và Windows. Nhiều bản triển khai cũ dùng mã hóa yếu hoặc không mã hóa, nên VNC qua một mạng không đáng tin cậy phải luôn được tunnel bên trong SSH hoặc VPN và dùng bản triển khai hiện đại với xác thực mạnh và TLS."
+    },
+    {
+     "i": 4,
+     "ja": "SSHは、Linux、Unix、macOS、ネットワークデバイスにおけるコマンドラインでのリモート管理の標準であり、TCPポート22を使用し、機密性と完全性を提供し、パスワードよりも公開鍵認証を強く推奨します。鍵ベースの認証では、サーバーが公開鍵を保管し、秘密鍵の保持者だけが接続できるため、総当たりのパスワード推測は意味を持たなくなります。SSHは踏み台ホストやジャンプサーバーのアーキテクチャの基盤でもあります。",
+     "vi": "SSH là chuẩn cho quản trị từ xa bằng dòng lệnh trên Linux, Unix, macOS và các thiết bị mạng qua cổng TCP 22, cung cấp tính bảo mật và toàn vẹn và rất khuyến khích dùng xác thực bằng khóa công khai thay vì mật khẩu. Với xác thực dựa trên khóa, máy chủ lưu khóa công khai và chỉ người giữ khóa riêng mới kết nối được, khiến việc đoán mật khẩu bằng brute-force trở nên vô nghĩa, và SSH là nền tảng của các kiến trúc bastion host và jump server."
+    },
+    {
+     "i": 5,
+     "ja": "ユーザー管理は特権アカウントのライフサイクルプロセスです。オンボーディング時に最小限の権限を持つ固有の名前付きアカウントを割り当て、役割変更時にアクセスを更新し、ユーザーが退職した当日にすべてのアカウントを無効化します。共有の管理者アカウントは説明責任を損なうため廃止しなければならず、サービスアカウントは棚卸しとローテーションを行い、ドメイン管理者やrootなどの特権アカウントはCyberArk、BeyondTrust、HashiCorp VaultなどのPAMツールで保管する必要があります。",
+     "vi": "Quản lý người dùng là quy trình vòng đời cho các tài khoản đặc quyền: cấp một tài khoản có tên riêng, duy nhất với quyền tối thiểu khi tiếp nhận (onboarding), cập nhật quyền truy cập khi đổi vai trò và vô hiệu hóa mọi tài khoản ngay trong ngày người dùng rời đi. Các tài khoản quản trị dùng chung phải bị loại bỏ vì chúng phá hủy tính trách nhiệm giải trình, tài khoản dịch vụ phải được kiểm kê và xoay vòng, và các tài khoản đặc quyền như domain admin và root nên được lưu trong kho (vault) của công cụ PAM như CyberArk, BeyondTrust hoặc HashiCorp Vault."
+    },
+    {
+     "i": 6,
+     "ja": "ユーザーアクセスには最小権限の原則が適用され、すべてのユーザー、サービスアカウント、管理者が必要な権限のみを与えられ、それ以上は与えられません。ロールベースアクセス制御、機密性の高い操作に対する時間制限付きのジャストインタイムアクセス、職務分掌、定期的なアクセスレビューで徹底し、強力な認証、完全なセッションログ記録、監視と組み合わせます。",
+     "vi": "Truy cập của người dùng áp dụng nguyên tắc đặc quyền tối thiểu để mọi người dùng, tài khoản dịch vụ và quản trị viên chỉ nhận được những quyền cần thiết và không hơn. Hãy thực thi bằng kiểm soát truy cập dựa trên vai trò, truy cập just-in-time có giới hạn thời gian cho các thao tác nhạy cảm, phân tách nhiệm vụ và rà soát truy cập định kỳ, kết hợp với xác thực mạnh, ghi log toàn bộ phiên và giám sát."
+    },
+    {
+     "i": 8,
+     "ja": "ポートとプラットフォームを暗記してください。RDPはTCP 3389（Windows）、VNCはTCP 5900（クロスプラットフォーム）、SSHはTCP 22（コマンドライン）です。繰り返し出るベストプラクティスの答えは、RDPをインターネットに公開せず、リモートアクセスをMFA付きのVPNまたはZTNAブローカーの背後に置くことです。",
+     "vi": "Hãy học thuộc các cổng và nền tảng: RDP trên TCP 3389 (Windows), VNC trên TCP 5900 (đa nền tảng), SSH trên TCP 22 (dòng lệnh). Đáp án thực hành tốt nhất lặp đi lặp lại là không bao giờ phơi bày RDP ra internet và đặt truy cập từ xa sau VPN hoặc ZTNA broker có MFA."
+    },
+    {
+     "i": 9,
+     "ja": "設問が、過剰な権限を持つアカウントや共有の管理者認証情報を述べている場合、最良の答えは、最小権限、固有の名前付きアカウント、特権アクセスの保管と仲介を行うPAMソリューションに関するものです。",
+     "vi": "Khi một tình huống mô tả tài khoản bị cấp quyền quá mức hoặc thông tin xác thực quản trị dùng chung, các đáp án tốt nhất liên quan đến đặc quyền tối thiểu, tài khoản có tên riêng duy nhất và giải pháp PAM để lưu trữ trong vault và môi giới quyền truy cập đặc quyền."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L174",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "エンドツーエンド暗号化メッセージング（E2EE）は、送信者のデバイス上でメッセージを暗号化し、暗号化された状態で中継し、受信者のデバイス上でのみ復号します。鍵はエンドポイントだけに存在するため、サービスを運営するプロバイダーでさえ内容を読むことができません。これは、プロバイダーが平文を見ることができる通常のSMS、従来のメール、基本的な通信経路のみ暗号化するメッセンジャーとは異なります。",
+     "vi": "Nhắn tin mã hóa đầu cuối (E2EE) mã hóa tin nhắn trên thiết bị của người gửi, chuyển tiếp ở dạng đã mã hóa và chỉ giải mã trên thiết bị của người nhận. Vì các khóa chỉ nằm trên các điểm cuối, ngay cả nhà cung cấp vận hành dịch vụ cũng không đọc được nội dung, khác với SMS thông thường, email truyền thống hoặc các ứng dụng nhắn tin chỉ mã hóa đường truyền cơ bản mà nhà cung cấp thấy được văn bản thuần (plaintext)."
+    },
+    {
+     "i": 2,
+     "ja": "Signalは広くゴールドスタンダードと見なされており、X3DH鍵合意とDouble Ratchetアルゴリズムを組み合わせてフォワードシークレシーとポスト侵害セキュリティを提供する、オープンソースのSignal Protocolに基づいています。フォワードシークレシーとは、盗まれた長期鍵では過去のメッセージを復号できないことを意味し、ポスト侵害セキュリティとは、新しいメッセージがやり取りされるにつれてプロトコルが自己修復し、攻撃者を再び締め出すことを意味します。",
+     "vi": "Signal được nhiều người coi là chuẩn vàng, xây dựng trên Signal Protocol mã nguồn mở, kết hợp thỏa thuận khóa X3DH với thuật toán Double Ratchet để cung cấp forward secrecy (bí mật tiến) và post-compromise security (bảo mật sau xâm phạm). Forward secrecy nghĩa là khóa dài hạn bị đánh cắp không thể giải mã các tin nhắn trong quá khứ, còn post-compromise security nghĩa là giao thức tự phục hồi và khóa kẻ tấn công ra ngoài trở lại khi các tin nhắn mới được trao đổi."
+    },
+    {
+     "i": 3,
+     "ja": "Metaが所有するWhatsAppは、2016年に同じSignal Protocolを採用し、すべての個人チャット、グループチャット、通話でデフォルトでエンドツーエンド暗号化を有効にしています。メッセージの内容は確かに保護されますが、WhatsAppはメタデータ（誰と、いつ、どのくらいの頻度で話したか）を収集してMetaと共有しており、プロトコルはこれを暗号化しないため、プライバシーを重視するユーザーはSignalを好むことが多いです。",
+     "vi": "WhatsApp, thuộc sở hữu của Meta, đã áp dụng cùng Signal Protocol vào năm 2016 và bật mã hóa đầu cuối theo mặc định cho mọi cuộc trò chuyện cá nhân, nhóm và cuộc gọi. Nội dung tin nhắn thực sự được bảo vệ, nhưng WhatsApp thu thập và chia sẻ metadata với Meta (bạn nói chuyện với ai, khi nào và thường xuyên ra sao), thứ mà giao thức không mã hóa, nên những người dùng chú trọng quyền riêng tư thường ưu tiên Signal."
+    },
+    {
+     "i": 4,
+     "ja": "iMessageはAppleデバイス間のApple独自のE2EEシステムで、Appleのアイデンティティサービスから取得した受信者の公開鍵で各メッセージを暗号化します。2023年後半に追加されたPQ3は、「今収集して後で復号する（harvest now, decrypt later）」攻撃に備えるためポスト量子暗号を導入し、Advanced Data Protectionはエンドツーエンド暗号化をiCloudバックアップにまで拡張します。",
+     "vi": "iMessage là hệ thống E2EE độc quyền của Apple giữa các thiết bị Apple, mã hóa từng tin nhắn bằng khóa công khai của người nhận được lấy từ dịch vụ danh tính của Apple. PQ3, được thêm vào cuối năm 2023, đưa vào mật mã hậu lượng tử (post-quantum cryptography) để chống lại các cuộc tấn công \"harvest now, decrypt later\" (thu thập bây giờ, giải mã sau), và Advanced Data Protection mở rộng mã hóa đầu cuối sang các bản sao lưu iCloud."
+    },
+    {
+     "i": 5,
+     "ja": "内部的には、各ユーザーが長期鍵ペアを持ち、Elliptic Curve Diffie-Hellmanなどの鍵合意で共有秘密を導出し、それがメッセージ本文を暗号化する対称アルゴリズム（通常はGCMモードのAES-256）に渡されます。Double Ratchetはメッセージごとに鍵をローテーションしてフォワードシークレシーを提供し、アイデンティティは、中間者攻撃を検出するために帯域外で比較される安全番号やセキュリティコードによって検証されます。",
+     "vi": "Ở bên trong, mỗi người dùng có một cặp khóa dài hạn; một thỏa thuận khóa như Elliptic Curve Diffie-Hellman tạo ra một bí mật chung, được đưa vào một thuật toán đối xứng (thường là AES-256 ở chế độ GCM) để mã hóa phần thân tin nhắn. Double Ratchet xoay vòng khóa sau mỗi tin nhắn để cung cấp forward secrecy, và danh tính được xác minh thông qua safety number hoặc mã bảo mật được so sánh ngoài băng tần (out of band) để phát hiện tấn công man-in-the-middle."
+    },
+    {
+     "i": 6,
+     "ja": "E2EEは通信中のメッセージを保護しますが、侵害されたエンドポイントには対処できないため、デバイス上のスパイウェアは画面から直接メッセージを読み取れます。メタデータ、グループのメンバー構成、クラウドバックアップは、それらの機能が明示的に設計に組み込まれていない限り常に保護されるとは限らず、一部の法域では合法的アクセスを求める提案が引き続きバックドアを迫っています。",
+     "vi": "E2EE bảo vệ tin nhắn khi truyền nhưng không chống lại một điểm cuối bị xâm phạm, nên spyware trên thiết bị có thể đọc tin nhắn trực tiếp từ màn hình. Nó không phải lúc nào cũng bảo vệ metadata, thành viên nhóm hoặc bản sao lưu đám mây trừ khi các tính năng đó được thiết kế rõ ràng, và các đề xuất truy cập hợp pháp (lawful access) ở một số khu vực pháp lý vẫn tiếp tục thúc ép đưa vào backdoor."
+    },
+    {
+     "i": 8,
+     "ja": "E2EEは鍵をエンドポイントに置くためプロバイダーが内容を読めないこと、そしてSignal Protocol（X3DHとDouble Ratchet）がフォワードシークレシーとポスト侵害セキュリティを提供することを理解してください。WhatsAppは同じプロトコルを使用しますが、メタデータは保持します。",
+     "vi": "Hãy nắm rằng E2EE giữ khóa trên các điểm cuối nên nhà cung cấp không đọc được nội dung, và rằng Signal Protocol (X3DH cộng Double Ratchet) cung cấp forward secrecy và post-compromise security. WhatsApp dùng cùng giao thức nhưng giữ lại metadata."
+    },
+    {
+     "i": 9,
+     "ja": "重要な限界を覚えてください。E2EEは、侵害されたエンドポイントや、デフォルトではメタデータとクラウドバックアップを保護しません。設問がスマートフォン上のスパイウェアに関するものである場合、通信中の暗号化は役に立ちません。",
+     "vi": "Hãy nhớ giới hạn quan trọng: E2EE không bảo vệ một điểm cuối bị xâm phạm hoặc, theo mặc định, metadata và bản sao lưu đám mây. Nếu một tình huống liên quan đến spyware trên điện thoại, mã hóa khi truyền không giúp được gì."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L175",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "Security Service Edge（SSE）は、複数の中核的な制御を単一のサービスに統合したクラウド提供型のセキュリティプラットフォームを指すGartner定義のカテゴリーで、境界型セキュリティに代わる現代的な選択肢です。SSEは、ソフトウェア定義WAN（SD-WAN）を加えた、より大きなSecure Access Service Edge（SASE）モデルのセキュリティ側の半分にあたります。",
+     "vi": "Security Service Edge (SSE) là một danh mục do Gartner định nghĩa cho nền tảng bảo mật được cung cấp từ đám mây, kết hợp nhiều biện pháp kiểm soát cốt lõi thành một dịch vụ duy nhất, đóng vai trò là giải pháp thay thế hiện đại cho bảo mật dựa trên vành đai. SSE là nửa bảo mật của mô hình Secure Access Service Edge (SASE) lớn hơn, vốn bổ sung thêm mạng diện rộng định nghĩa bằng phần mềm (SD-WAN)."
+    },
+    {
+     "i": 2,
+     "ja": "SSEが存在する理由は、従来のハブアンドスポーク型モデルが、すべての支社やリモートユーザーのトラフィックをMPLSまたはVPN経由で中央のデータセンターに引き戻して検査しており、ユーザーが在宅勤務をし、アプリケーションとデータがSaaSやクラウドストレージに移ると、遅く、高価で、意味のないものになったためです。SSEはセキュリティスタックをクラウドに移し、最寄りのプロバイダーのPoP（接続拠点）でトラフィックが検査されるようにします。",
+     "vi": "SSE tồn tại vì mô hình hub-and-spoke cũ đưa toàn bộ lưu lượng của chi nhánh và người dùng từ xa quay ngược (backhaul) qua MPLS hoặc VPN về một trung tâm dữ liệu trung tâm để kiểm tra, điều này trở nên chậm, tốn kém và vô nghĩa khi người dùng làm việc tại nhà còn ứng dụng và dữ liệu chuyển sang SaaS và lưu trữ đám mây. SSE chuyển bộ công cụ bảo mật lên đám mây để lưu lượng được kiểm tra tại điểm hiện diện (point of presence) gần nhất của nhà cung cấp."
+    },
+    {
+     "i": 3,
+     "ja": "SSEの3つの中核コンポーネントは、セキュアWebゲートウェイ（SWG）、クラウドアクセスセキュリティブローカー（CASB）、ゼロトラストネットワークアクセス（ZTNA）です。",
+     "vi": "Ba thành phần cốt lõi của SSE là secure web gateway (SWG), cloud access security broker (CASB) và zero trust network access (ZTNA)."
+    },
+    {
+     "i": 4,
+     "ja": "セキュアWebゲートウェイは、Webフィルタリングプロキシのクラウド提供版です。管理対象ユーザーからのすべてのWebリクエストがこれを通過し、URLフィルタリング、マルウェア検査、TLS復号、IDベースのポリシー適用が行われ、ユーザーの場所にかかわらず、フィッシングサイトをブロックし、疑わしいダウンロードをサンドボックスで検査します。",
+     "vi": "Secure web gateway là phiên bản cung cấp từ đám mây của một proxy lọc web. Mọi yêu cầu web từ người dùng được quản lý đều đi qua nó để lọc URL, kiểm tra malware, giải mã TLS và thực thi chính sách dựa trên danh tính, chặn các trang phishing và chạy sandbox cho các tệp tải xuống đáng ngờ bất kể người dùng ở đâu."
+    },
+    {
+     "i": 5,
+     "ja": "クラウドアクセスセキュリティブローカーは、ユーザーと許可されたクラウドアプリケーションの間に位置し、可視性と制御を提供します。インラインモードではデータパス上（多くはSWGとともに）に位置してリアルタイムに検査・ブロックし、APIモードではクラウドプロバイダーのAPIに接続して、機密データ、リスクのある共有、ポリシー違反を事後にスキャンします。また、許可されていないクラウド利用、すなわちシャドーITも検出します。",
+     "vi": "Cloud access security broker nằm giữa người dùng và các ứng dụng đám mây được phê duyệt để cung cấp khả năng hiển thị và kiểm soát. Ở chế độ inline, nó nằm trên đường dữ liệu (thường cùng với SWG) để kiểm tra và chặn theo thời gian thực, còn ở chế độ API, nó kết nối với API của nhà cung cấp đám mây để quét dữ liệu nhạy cảm, chia sẻ rủi ro và vi phạm chính sách sau sự việc. Nó cũng phát hiện việc sử dụng đám mây chưa được phê duyệt, tức shadow IT."
+    },
+    {
+     "i": 6,
+     "ja": "ゼロトラストネットワークアクセスは、ユーザーが使用を許可された特定のアプリケーションにのみ接続することで、従来のVPNに取って代わります。ユーザーはZTNAブローカーに認証し、ブローカーがポリシーに照らしてIDとデバイスの状態を確認し、仲介された暗号化されたアプリケーション固有の接続を構築するため、ユーザーがネットワークを目にすることはありません。",
+     "vi": "Zero trust network access thay thế VPN truyền thống bằng cách chỉ kết nối người dùng tới những ứng dụng cụ thể mà họ được phép dùng. Người dùng xác thực với ZTNA broker, broker kiểm tra danh tính và tình trạng thiết bị theo chính sách và dựng một kết nối được mã hóa, có môi giới, dành riêng cho ứng dụng, nên người dùng không bao giờ nhìn thấy mạng."
+    },
+    {
+     "i": 8,
+     "ja": "SSEの3つのコンポーネントとそれぞれの役割を暗記してください。SWGはWeb閲覧を保護し、CASBはクラウドアプリ（シャドーITの検出を含む）に対する可視性と制御を提供し、ZTNAは仲介され、IDを認識する、アプリケーション単位のアクセスでレガシーVPNに取って代わります。",
+     "vi": "Hãy học thuộc ba thành phần SSE và chức năng của từng thành phần: SWG bảo vệ việc duyệt web, CASB cung cấp khả năng hiển thị và kiểm soát đối với ứng dụng đám mây (bao gồm phát hiện shadow IT), và ZTNA thay thế VPN cũ bằng truy cập có môi giới, nhận biết danh tính, theo từng ứng dụng."
+    },
+    {
+     "i": 9,
+     "ja": "SSEとSASEを混同しないでください。SSEはセキュリティスタック（SWG、CASB、ZTNA）であり、SASEはSSEにSD-WANネットワーキングを加えたものです。SSEは信頼を単一のプロバイダーに集中させるため、プロバイダーの障害がすべてのユーザーに影響しうるというトレードオフにも注意してください。",
+     "vi": "Đừng nhầm SSE với SASE. SSE là bộ công cụ bảo mật (SWG cộng CASB cộng ZTNA), còn SASE là SSE cộng mạng SD-WAN. Hãy lưu ý sự đánh đổi là SSE tập trung sự tin cậy vào một nhà cung cấp duy nhất, nên sự cố của nhà cung cấp có thể ảnh hưởng đến mọi người dùng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L176",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ファイル転送セキュリティとは、傍受や改ざんにさらすことなくシステム間でデータを移動する取り組みです。通常のFTPは、ユーザー名、パスワード、ファイル内容をTCPポート21で平文のまま送信するため避けなければなりません。4つの安全な方法はSFTP、FTPS、SCP、MFTです。",
+     "vi": "Bảo mật truyền tệp là thực hành di chuyển dữ liệu giữa các hệ thống mà không để lộ nó trước việc bị nghe lén hoặc can thiệp. Phải tránh FTP thuần vì nó truyền tên người dùng, mật khẩu và nội dung tệp ở dạng văn bản thuần (clear text) qua cổng TCP 21. Bốn phương pháp an toàn là SFTP, FTPS, SCP và MFT."
+    },
+    {
+     "i": 2,
+     "ja": "SFTP（SSH File Transfer Protocol）はFTPではなく、TCPポート22で動作するSSHのサブシステムであり、SSHの強力な暗号化、完全性保護、公開鍵認証を継承します。LinuxやUnix環境におけるデフォルトの安全なファイル転送の選択肢であり、ほとんどの汎用的でスクリプト化された安全なアップロードにとって正しい答えです。",
+     "vi": "SFTP, tức SSH File Transfer Protocol, hoàn toàn không phải FTP mà là một hệ thống con (subsystem) của SSH chạy trên cổng TCP 22, thừa hưởng khả năng mã hóa mạnh, bảo vệ toàn vẹn và xác thực bằng khóa công khai của SSH. Đây là lựa chọn truyền tệp an toàn mặc định trong môi trường Linux và Unix và là đáp án đúng cho hầu hết các lần tải lên an toàn đa dụng và theo script."
+    },
+    {
+     "i": 3,
+     "ja": "FTPS（FTP Secure）は、TLSで包まれた元のFTPプロトコルです。Implicit FTPSはTCPポート990を使用してTLSハンドシェイクをすぐに開始し、explicit FTPSはTCPポート21を使用してAUTH TLSコマンドを発行しセッションをアップグレードします。FTPSは古いエンタープライズや企業間（B2B）のワークフローで一般的で、制御チャネルとデータチャネルが別々であるため、ファイアウォール越しの利用が難しいことで知られています。",
+     "vi": "FTPS, hay FTP Secure, là giao thức FTP gốc được bọc trong TLS. Implicit FTPS dùng cổng TCP 990 và bắt đầu bắt tay TLS ngay lập tức, còn explicit FTPS dùng cổng TCP 21 và gửi lệnh AUTH TLS để nâng cấp phiên. FTPS phổ biến trong các quy trình doanh nghiệp và business-to-business cũ và nổi tiếng là khó dùng qua firewall vì nó dùng các kênh điều khiển và dữ liệu riêng biệt."
+    },
+    {
+     "i": 4,
+     "ja": "SCP（Secure Copy Protocol）もTCPポート22のSSH上で動作しますが、対話的なファイル管理なしに、ファイルを地点Aから地点Bへコピーするだけです。セキュリティ上の問題と安全確認の欠如のため、OpenSSHではSFTPを優先して非推奨化が進んでおり、従来SCPが使われていた作業でも、最新の環境ではSFTPの利用が増えています。",
+     "vi": "SCP, tức Secure Copy Protocol, cũng chạy trên SSH ở cổng TCP 22 nhưng chỉ sao chép một tệp từ điểm A đến điểm B mà không có quản lý tệp tương tác. Nó đang bị OpenSSH loại bỏ dần (deprecated) để ưu tiên SFTP do các vấn đề bảo mật và thiếu các kiểm tra an toàn, nên các môi trường hiện đại ngày càng dùng SFTP ngay cả cho những tác vụ trước đây dùng SCP."
+    },
+    {
+     "i": 5,
+     "ja": "MFT（マネージドファイル転送）は単一のプロトコルではなくエンタープライズ製品のカテゴリーであり、SFTP、FTPS、HTTPS、AS2をサポートし、自動化されたワークフロー、鍵管理を伴うエンドツーエンド暗号化、ロールベースアクセス制御、完全なチェーン・オブ・カストディの監査、DLP統合、HIPAA、PCI DSS、GDPRなどのフレームワーク向けのコンプライアンスレポートを追加します。",
+     "vi": "MFT, hay managed file transfer, là một danh mục sản phẩm doanh nghiệp chứ không phải một giao thức đơn lẻ, hỗ trợ SFTP, FTPS, HTTPS và AS2 và bổ sung các quy trình tự động hóa, mã hóa đầu cuối với quản lý khóa, kiểm soát truy cập dựa trên vai trò, kiểm toán chuỗi lưu giữ (chain-of-custody) đầy đủ, tích hợp DLP và báo cáo tuân thủ cho các khung như HIPAA, PCI DSS và GDPR."
+    },
+    {
+     "i": 6,
+     "ja": "プロトコルにかかわらず、同じ原則が適用されます。強力な認証情報、できれば公開鍵で認証し、転送用アカウントを最小限の権限に制限してchrootまたはjail化されたディレクトリに配置し、すべての転送を中央のSIEMに記録し、インターネットに面した転送サーバーに積極的にパッチを適用します。",
+     "vi": "Bất kể giao thức nào, cùng các nguyên tắc vẫn áp dụng: xác thực bằng thông tin xác thực mạnh và tốt nhất là khóa công khai, hạn chế các tài khoản truyền tệp ở quyền tối thiểu và đặt chúng trong một thư mục chrooted hoặc jailed, ghi log mọi lần truyền vào một SIEM trung tâm và vá máy chủ truyền tệp hướng ra internet một cách quyết liệt."
+    },
+    {
+     "i": 8,
+     "ja": "ツールをシナリオに対応づけてください。汎用的な安全な転送とスクリプトにはSFTP、すでにFTPSを使っている古いパートナーとの連携にはFTPS、手早い単一ファイルのコピーにはSCP（ただし現在はSFTPが推奨）、エンタープライズ規模でガバナンス、自動化、監査が必要な場合はMFTです。",
+     "vi": "Hãy ghép công cụ với tình huống: SFTP cho truyền tệp an toàn đa dụng và script, FTPS khi tích hợp với một đối tác cũ đã dùng nó, SCP cho việc sao chép nhanh một tệp đơn (dù hiện nay SFTP được ưu tiên hơn), và MFT khi bạn cần quản trị, tự động hóa và kiểm toán ở quy mô doanh nghiệp."
+    },
+    {
+     "i": 9,
+     "ja": "SSHベースのプロトコル（SFTPとSCP、どちらもTCP 22）と、TLSベースのFTPS（implicitはTCP 990、explicitはTCP 21）を区別してください。設問が、どのファイルを誰がどのパートナーに送ったか、そして何も改ざんされていないことを証明する必要がある場合、答えはMFTです。",
+     "vi": "Hãy phân biệt các giao thức dựa trên SSH (SFTP và SCP, đều dùng TCP 22) với FTPS dựa trên TLS (TCP 990 cho implicit, TCP 21 cho explicit). Nếu một tình huống cần chứng minh ai đã gửi tệp nào cho đối tác nào và rằng không có gì bị can thiệp, đáp án là MFT."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L177",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アウトオブバンド（OOB）管理とは、本番データネットワークから完全に分離された専用のネットワークまたはチャネルを通じて、ネットワークおよびインフラストラクチャデバイスを管理することです。その反対のインバンド管理は本番トラフィックと同じネットワークを使うため便利ですが、本番ネットワークがダウンしたり、輻輳したり、侵害されたりした場合、つまりアクセスが最も必要なときに機能しなくなります。",
+     "vi": "Quản lý ngoài băng tần (out-of-band, OOB) là việc quản trị các thiết bị mạng và hạ tầng qua một mạng hoặc kênh chuyên dụng hoàn toàn tách biệt khỏi mạng dữ liệu production. Ngược lại, quản lý trong băng tần (in-band) dùng cùng mạng với lưu lượng production, tiện lợi nhưng thất bại khi mạng production sập, bị nghẽn hoặc bị xâm phạm, đúng vào lúc cần truy cập nhất."
+    },
+    {
+     "i": 2,
+     "ja": "OOB管理ネットワークは、環境の他の部分が壊れていたり攻撃を受けていたりしても、管理者が重要なデバイスに到達できるように構築されます。各デバイスは専用の管理インターフェースを持ち、独自のスイッチ、ファイアウォール、ジャンプサーバー、インターネット回線を備えた別の管理ネットワークに接続され、厳重に制御された適用ポイントを経由する以外に、本番プレーンと管理プレーンの間に経路はありません。",
+     "vi": "Mạng quản lý OOB được xây dựng để quản trị viên có thể tiếp cận các thiết bị quan trọng ngay cả khi phần còn lại của môi trường bị hỏng hoặc đang bị tấn công. Mỗi thiết bị có một giao diện quản lý chuyên dụng kết nối với một mạng quản lý riêng có switch, firewall, jump server và đường uplink internet riêng, không có đường đi nào giữa mặt phẳng production và mặt phẳng quản lý ngoại trừ qua các điểm thực thi được kiểm soát chặt chẽ."
+    },
+    {
+     "i": 3,
+     "ja": "OOB管理には3つの主な利点があります。障害時にも確実にアクセスでき、誤設定された変更にログインしてロールバックできること、本番ネットワークに侵入した攻撃者から管理トラフィックを分離できること、そしてPCI DSSやHIPAAなどのコンプライアンスフレームワークで重要となる、機密性の高い管理操作のためのクリーンで監査可能なチャネルを確保できることです。",
+     "vi": "Quản lý OOB mang lại ba lợi ích chính: truy cập đáng tin cậy khi sự cố để bạn có thể đăng nhập và hoàn nguyên một thay đổi cấu hình sai, cách ly lưu lượng quản lý khỏi kẻ tấn công đã xâm nhập mạng production, và một kênh sạch, có thể kiểm toán cho các hành động quản trị nhạy cảm, điều quan trọng đối với các khung tuân thủ như PCI DSS và HIPAA."
+    },
+    {
+     "i": 4,
+     "ja": "実装パターンは3つあります。",
+     "vi": "Có ba mẫu triển khai."
+    },
+    {
+     "i": 5,
+     "ja": "OpengearやLantronixなどのシリアルコンソールサーバーを用いた専用コンソールアクセス。多くの場合、ローカルのインターネットに依存しないセルラーモデム経由で到達できます",
+     "vi": "Truy cập console chuyên dụng dùng máy chủ serial console như Opengear hoặc Lantronix, thường truy cập được qua modem di động không phụ thuộc vào internet cục bộ"
+    },
+    {
+     "i": 6,
+     "ja": "専用の管理インターフェース。エンタープライズ向けスイッチ、ルーター、ファイアウォールの別個のmgmt Ethernetポートに加え、Dell iDRAC、HP iLO、IPMIなどのサーバーのベースボード管理コントローラー",
+     "vi": "Các giao diện quản lý chuyên dụng, tức các cổng mgmt Ethernet riêng trên switch, router và firewall doanh nghiệp, cùng với các baseboard management controller của máy chủ như Dell iDRAC, HP iLO và IPMI"
+    },
+    {
+     "i": 7,
+     "ja": "論理的または仮想的なOOB。共有ハードウェア上で厳格なアクセス制御を備えた完全に分離されたVLANまたはVRFを用いる方式で、完全な物理的分離よりも安価です",
+     "vi": "OOB logic hoặc ảo, một VLAN hoặc VRF hoàn toàn tách biệt trên phần cứng dùng chung với kiểm soát truy cập nghiêm ngặt, rẻ hơn so với tách biệt vật lý hoàn toàn"
+    },
+    {
+     "i": 8,
+     "ja": "管理ネットワークはすべてにアクセスできるため、本番と同様に慎重に堅牢化しなければなりません。MFAは必須で、すべての管理操作をSIEMに記録し、ジャンプサーバーにはパッチを適用して送信元許可リストで制限し、BMCやIPMIインターフェースは、認証が弱いBMCの脆弱性が長年続いてきたため、決してインターネットに直接公開してはなりません。",
+     "vi": "Mạng quản lý có quyền truy cập vào mọi thứ, nên nó phải được gia cố cẩn thận như production. MFA là bắt buộc, mọi hành động quản trị nên được ghi log vào SIEM, jump server phải được vá và giới hạn bằng danh sách cho phép nguồn (source allow-list), và các giao diện BMC và IPMI không bao giờ được phơi bày trực tiếp ra internet vì lịch sử lâu dài của các lỗ hổng BMC có xác thực yếu."
+    },
+    {
+     "i": 10,
+     "ja": "OOB管理のキーワードは、本番トラフィックから分離された、管理専用のネットワークまたはチャネルです。設問が、本番ネットワークの障害時に機器へ到達できなくなる状況を述べている場合、解決策はアウトオブバンド管理です。",
+     "vi": "Từ khóa gợi ý của quản lý OOB là một mạng hoặc kênh riêng, chuyên dụng cho quản trị, được cách ly khỏi lưu lượng production. Nếu một tình huống mô tả việc mất khả năng tiếp cận thiết bị khi mạng production gặp sự cố, giải pháp là quản lý ngoài băng tần."
+    },
+    {
+     "i": 11,
+     "ja": "OOB管理のクラウド版にはAWS Systems Manager Session ManagerとAzure Bastionがあり、SSHやRDPをインターネットに公開せずにインスタンスを管理できる、マネージドで監査可能な経路を提供します。BMC/IPMIインターフェースは決してインターネットに直接公開しないでください。",
+     "vi": "Các giải pháp tương đương OOB trên đám mây là AWS Systems Manager Session Manager và Azure Bastion, cung cấp một đường dẫn được quản lý, có kiểm toán để quản trị các instance mà không phơi bày SSH hoặc RDP ra internet. Không bao giờ phơi bày trực tiếp các giao diện BMC/IPMI ra internet."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L178",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "IDマネジメントとは、環境内で誰または何が認証でき、認証後にどのような権限を持つかを決定するプロセスと技術の集合です。現代のIDには人間だけでなく、サービス、スクリプト、スケジュールされたタスク、コンテナ、ロボット、APIも含まれるため、人間以外のIDの扱いは人間のアカウントの扱いと同様に重要です。知っておくべき3つの概念は、グループ管理サービスアカウント、最小権限アクセスアカウント、権限の積み上がり（privilege creep）です。",
+     "vi": "Quản lý danh tính (identity management) là tập hợp các quy trình và công nghệ quyết định ai hoặc cái gì có thể xác thực trong một môi trường và có những quyền gì sau khi vào. Danh tính hiện đại không chỉ gồm con người mà còn gồm dịch vụ, script, tác vụ theo lịch, container, robot và API, nên việc xử lý danh tính phi con người quan trọng ngang với xử lý tài khoản của con người. Ba khái niệm cần biết là group managed service account, tài khoản truy cập đặc quyền tối thiểu và privilege creep."
+    },
+    {
+     "i": 2,
+     "ja": "グループ管理サービスアカウント（gMSA）は、Windows Server 2012で導入された、サービスを実行するために設計された特別なActive Directoryアカウントの種類です。Active Directoryがパスワードを自動的に生成、ローテーション、管理し、人間がそれを知ることはありません。デフォルトでは30日ごとに、高エントロピーの乱数240バイトを使って変更され、認可されたコンピューターのみが取得できます。従来の単一マシン用のマネージドサービスアカウントとは異なり、gMSAはIISのWebファームやSQL Serverのフェイルオーバークラスターなど、サーバーのグループにまたがって実行できます。",
+     "vi": "Group managed service account (gMSA) là một loại tài khoản Active Directory đặc biệt, được giới thiệu trong Windows Server 2012, được thiết kế để chạy các dịch vụ. Active Directory tự động tạo, xoay vòng và quản lý mật khẩu mà không ai biết, đổi mỗi 30 ngày theo mặc định bằng 240 byte ngẫu nhiên entropy cao, và chỉ các máy tính được ủy quyền mới truy xuất được. Khác với managed service account đơn máy cũ hơn, gMSA có thể chạy trên một nhóm máy chủ như web farm IIS hoặc SQL Server failover cluster."
+    },
+    {
+     "i": 3,
+     "ja": "最小権限アクセスアカウントは、最小権限の原則の実践的な実装であり、すべてのアカウント（人、サービス、マシン）が、そのタスクに必要な権限のみを持ち、それ以上は持ちません。ロールベースアクセス制御、限られた期間だけ権限を付与するジャストインタイムの昇格、CyberArk、BeyondTrust、Delinea、HashiCorp Vaultなどの特権アクセス管理（PAM）製品によって実現され、ドメイン管理者には特権アクセスワークステーション（PAW）が組み合わされることも多いです。",
+     "vi": "Tài khoản truy cập đặc quyền tối thiểu là cách triển khai thực tế của nguyên tắc đặc quyền tối thiểu, trong đó mọi tài khoản (người, dịch vụ hoặc máy) chỉ có những quyền cần cho tác vụ của nó và không hơn. Nó được thực thi qua kiểm soát truy cập dựa trên vai trò, nâng quyền just-in-time cấp đặc quyền trong một khoảng thời gian giới hạn, và các sản phẩm quản lý truy cập đặc quyền (PAM) như CyberArk, BeyondTrust, Delinea và HashiCorp Vault, thường kết hợp với các máy trạm truy cập đặc quyền (PAW) cho quản trị viên domain."
+    },
+    {
+     "i": 4,
+     "ja": "権限の積み上がり（privilege creep）とは、アカウントに権限が時間とともにゆっくりと静かに蓄積されていくことで、ほとんどの場合、役割が変わっても以前の権限が削除されないことが原因です。何年も異動を重ねると、1つのアカウントがほぼすべてにアクセスできるようになり、非常に価値の高い標的になります。監査報告書や侵害調査で一貫して指摘されており、攻撃者はゼロデイではなく、過剰な権限を持つアカウントを1つ見つけるだけで足りることがよくあります。",
+     "vi": "Privilege creep là sự tích lũy quyền chậm rãi và âm thầm trên một tài khoản theo thời gian, hầu như luôn do người dùng đổi vai trò mà quyền cũ không bị gỡ bỏ. Sau nhiều năm chuyển vị trí, một tài khoản có thể truy cập gần như mọi thứ, khiến nó trở thành mục tiêu cực kỳ giá trị. Nó được nêu nhất quán trong các báo cáo kiểm toán và điều tra xâm phạm, nơi kẻ tấn công thường chỉ cần một tài khoản bị cấp quyền quá mức thay vì một zero-day."
+    },
+    {
+     "i": 5,
+     "ja": "権限の積み上がりは、管理者やリソースオーナーが定められた周期ごとにすべての権限を承認する定期的なアクセスレビュー（再認定キャンペーン）、権限を個人ではなく役割に紐づけるロールベースアクセス制御、そして異常を検出し、職務分掌を徹底し、不要なアクセスを削除するSailPoint、Saviynt、Microsoft Entra ID Governanceなどの自動化されたIDガバナンスツールによって抑制します。",
+     "vi": "Privilege creep được chống lại bằng việc rà soát truy cập định kỳ (chiến dịch tái chứng nhận) trong đó các quản lý và chủ sở hữu tài nguyên xác nhận mọi quyền theo một chu kỳ xác định, bằng kiểm soát truy cập dựa trên vai trò để quyền gắn với vai trò thay vì cá nhân, và bằng các công cụ quản trị danh tính tự động như SailPoint, Saviynt và Microsoft Entra ID Governance phát hiện bất thường, thực thi phân tách nhiệm vụ và gỡ bỏ quyền truy cập không cần thiết."
+    },
+    {
+     "i": 7,
+     "ja": "gMSAの決定的な特徴は、人間が知らない自動生成・自動ローテーションされるパスワードであり、スクリプトや設定ファイルに埋もれた静的なサービスアカウントパスワードの問題を解決します。従来の単一マシン用MSAとは異なり、複数のサーバーにまたがれることを覚えておいてください。",
+     "vi": "Đặc điểm xác định của gMSA là mật khẩu được tạo và xoay vòng tự động mà không ai biết, giải quyết vấn đề mật khẩu tài khoản dịch vụ tĩnh bị chôn trong script và tệp cấu hình. Hãy nhớ rằng nó có thể trải rộng trên nhiều máy chủ, khác với MSA đơn máy cũ hơn."
+    },
+    {
+     "i": 8,
+     "ja": "設問が、役割変更を経て徐々に過剰な権限が蓄積したアカウントを述べている場合、それは権限の積み上がり（privilege creep）であり、是正策は定期的なアクセスレビューに加えて、ロールベースアクセス制御とIDガバナンスです。",
+     "vi": "Nếu một tình huống mô tả một tài khoản dần tích lũy quyền thừa qua các lần đổi vai trò, đó là privilege creep, và biện pháp khắc phục là rà soát truy cập định kỳ cộng với kiểm soát truy cập dựa trên vai trò và quản trị danh tính."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L179",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "障害モードとは、システムが正しく動作しなくなったときの事前定義された動作です。ファイアウォール、IPS、Webアプリケーションファイアウォール、IDプロバイダー、物理アクセスパネルなど、あらゆるセキュリティデバイスは、故障時にすべてのトラフィックをブロックしてアクセスを拒否するか、すべてのトラフィックを通過させてアクセスを許可するかを選択しなければなりません。これらの選択がフェイルクローズとフェイルオープンです。",
+     "vi": "Chế độ lỗi (failure mode) là hành vi được định sẵn của một hệ thống khi nó ngừng hoạt động đúng. Mọi thiết bị bảo mật, bao gồm firewall, IPS, web application firewall, nhà cung cấp danh tính và bảng điều khiển truy cập vật lý, phải chọn giữa chặn mọi lưu lượng và từ chối truy cập, hoặc cho qua mọi lưu lượng và cấp truy cập khi bị hỏng. Các lựa chọn này là fail-closed và fail-open."
+    },
+    {
+     "i": 2,
+     "ja": "フェイルクローズのシステム（フェイルセキュアとも呼ばれます）は、障害時にトラフィックをブロックまたはアクセスを拒否し、デフォルトでロックダウン状態になります。利点は、デバイスがポリシーを適用できない場合でもセキュリティポリシーが維持されるため、再起動中に何もすり抜けないことです。欠点は可用性への影響で、正常なアプリケーションの前にあるフェイルクローズのファイアウォールが故障すると、そのアプリケーションもオフラインになります。",
+     "vi": "Hệ thống fail-closed, còn gọi là fail-secure, chặn lưu lượng hoặc từ chối truy cập khi lỗi, mặc định ở trạng thái khóa chặt. Ưu điểm là nó giữ nguyên chính sách bảo mật ngay cả khi thiết bị không thể thực thi, nên không có gì lọt qua trong lúc khởi động lại. Nhược điểm là ảnh hưởng đến tính sẵn sàng, vì một firewall fail-closed đặt trước một ứng dụng khỏe mạnh vẫn làm ứng dụng đó ngoại tuyến khi nó hỏng."
+    },
+    {
+     "i": 3,
+     "ja": "フェイルオープンのシステム（フェイルセーフとも呼ばれます）は、障害時にトラフィックを許可しアクセスを認め、デフォルトでロック解除状態になります。利点は可用性を維持できること、そして物理セキュリティにおいては、電磁ロックが故障しても人が閉じ込められないという人の安全を確保できることです。欠点は、障害中にセキュリティ制御が迂回されるため、障害を引き起こせる、または障害を待てる攻撃者が侵入できることです。",
+     "vi": "Hệ thống fail-open, còn gọi là fail-safe, cho phép lưu lượng và cho phép truy cập khi lỗi, mặc định ở trạng thái mở khóa. Ưu điểm là giữ được tính sẵn sàng và, trong an ninh vật lý, giữ an toàn cho con người, vì mọi người không bị mắc kẹt khi khóa từ hỏng. Nhược điểm là biện pháp kiểm soát bảo mật bị vượt qua trong lúc lỗi, nên kẻ tấn công có thể gây ra hoặc chờ một sự cố sẽ lọt qua được."
+    },
+    {
+     "i": 4,
+     "ja": "正しい選択は、デバイスの役割と管理しているリスクによって決まります。",
+     "vi": "Lựa chọn đúng phụ thuộc vào vai trò của thiết bị và rủi ro đang được quản lý."
+    },
+    {
+     "i": 5,
+     "ja": "境界ファイアウォールはほぼ常にフェイルクローズです。障害時に開く門は門ではないからです",
+     "vi": "Firewall vành đai hầu như luôn fail closed, vì một cánh cổng mở ra khi lỗi thì không phải là cánh cổng"
+    },
+    {
+     "i": 6,
+     "ja": "本番環境のインラインIPSはトラフィックが流れ続けるようフェイルオープンに設定されることが多く、オフラインになったIPSが見逃すものはホストベースEDRなどの第二の層が捕捉します",
+     "vi": "IPS inline trong production thường được cấu hình fail-open để lưu lượng tiếp tục chảy, với một lớp thứ hai như EDR trên máy chủ bắt những gì IPS đang ngoại tuyến bỏ sót"
+    },
+    {
+     "i": 7,
+     "ja": "物理アクセス制御は通常、停電時や火災報知時に人が避難できるようフェイルセーフ（解錠）になり、サーバールームや金庫室はフェイルセキュアの例外です",
+     "vi": "Kiểm soát truy cập vật lý thường fail safe (mở khóa) khi mất điện hoặc có báo cháy để mọi người có thể sơ tán, với phòng máy chủ và hầm chứa là ngoại lệ fail-secure"
+    },
+    {
+     "i": 8,
+     "ja": "クラウドとIDシステムでは、プラットフォームのデフォルトに任せるのではなく、ブレークグラスアカウントと緊急手順を用いた意図的な計画が必要です",
+     "vi": "Các hệ thống đám mây và danh tính đòi hỏi lập kế hoạch có chủ đích, dùng tài khoản break-glass và các quy trình khẩn cấp thay vì mặc định của nền tảng"
+    },
+    {
+     "i": 9,
+     "ja": "障害モードの検討は、意図的かつ明示的に行うべきです。すべてのセキュリティ制御について、フェイルオープンかフェイルクローズか、その理由、障害期間中にどのような補完的統制があるか、障害が直ちに検知されるようデバイスをどう監視するかを文書化し、ランブックに復旧手順、手動フェイルオーバーを実行できる人、ブレークグラスアカウントの保護方法を記載してください。",
+     "vi": "Việc thảo luận chế độ lỗi nên có chủ đích và rõ ràng. Với mọi biện pháp kiểm soát bảo mật, hãy ghi lại nó fail open hay closed và vì sao, có những biện pháp bù trừ nào cho khoảng thời gian lỗi, và thiết bị được giám sát thế nào để lỗi được phát hiện ngay lập tức, đồng thời bảo đảm runbook mô tả việc khôi phục, ai có thể kích hoạt failover thủ công và cách bảo vệ các tài khoản break-glass."
+    },
+    {
+     "i": 11,
+     "ja": "同義語と優先順位を覚えてください。フェイルクローズ＝フェイルセキュアで、可用性よりセキュリティを優先します。フェイルオープン＝フェイルセーフで、セキュリティよりも可用性、そして物理セキュリティでは人命の安全を優先します。",
+     "vi": "Hãy nhớ các từ đồng nghĩa và thứ tự ưu tiên: fail-closed bằng fail-secure và ưu tiên bảo mật hơn tính sẵn sàng; fail-open bằng fail-safe và ưu tiên tính sẵn sàng và, trong an ninh vật lý, an toàn tính mạng, hơn bảo mật."
+    },
+    {
+     "i": 12,
+     "ja": "普遍的な正解はありません。デバイスの役割から考えてください。境界ファイアウォールはフェイルクローズ、インラインIPSはしばしばフェイルオープン、建物のドアは人命を守るためフェイルセーフ、IDシステムは意図的なブレークグラス計画が必要です。",
+     "vi": "Không có đáp án đúng chung cho mọi trường hợp. Hãy suy luận từ vai trò của thiết bị: firewall vành đai fail closed, IPS inline thường fail open, cửa tòa nhà fail safe để bảo vệ tính mạng, và các hệ thống danh tính cần lập kế hoạch break-glass có chủ đích."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L180",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "理解に自信のない概念や原則は何ですか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

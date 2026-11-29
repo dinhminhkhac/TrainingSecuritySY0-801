@@ -1,0 +1,130 @@
+CHAPTER ch25: Vulnerability Management
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L273 | Vulnerability Management (OBJ. 2.1) ===
+   (Key Takeaways)
+[L273#1] Vulnerability management is the systematic, ongoing process an organization uses to find, evaluate, prioritize, and fix security weaknesses across its networks, systems, and applications. It is a continuous cycle, not a single tool or one-time task, because new vulnerabilities are published daily and configurations constantly drift.
+[L273#2] The goal of vulnerability management is to reduce the window of time between when a vulnerability appears and when it is mitigated on your systems.
+[L273#3] The vulnerability management workflow moves through distinct phases, each handled by specific tools and techniques.
+[L273#4]   Vulnerability scanning: automated discovery of weaknesses using tools like Nessus, Qualys, OpenVAS, and Nmap, with authenticated and unauthenticated scans.
+[L273#5]   Identification tools: Internet Protocol Address Management (IPAM) to track every IP address, and cloud security posture management (CSPM) to find cloud misconfigurations across AWS, Azure, and Google Cloud.
+[L273#6]   Source code review: manual and automated analysis of application code to find vulnerabilities before they reach production.
+[L273#7]   Vulnerability scoring and prioritization: ranking findings using CVSS, the National Vulnerability Database (NVD), and Common Vulnerabilities and Exposures (CVE) identifiers.
+[L273#8]   Remediation: fixing vulnerabilities through patching, configuration changes, compensating controls, or formal risk acceptance.
+[L273#9]   Verification: rescanning, regression testing, and validation to confirm the fix worked.
+[L273#10]   Vulnerability reporting: internal communication of findings through dashboards, metrics, and trend analysis.
+[L273#11]   Bug bounty and responsible disclosure: external reporting where outside researchers report vulnerabilities through platforms like HackerOne and Bugcrowd.
+[L273#12] Major companies like Apple, Google, and Microsoft regularly pay six and even seven-figure bug bounties for serious findings reported through responsible disclosure programs.
+   (Exam Tips)
+[L273#14] This section maps to two objectives: 2.1, explain characteristics of threats and vulnerabilities, and 4.3, perform tasks associated with vulnerability management. Know that vulnerability management is a continuous cycle, not a one-time event.
+[L273#15] Be able to place each phase in order: scan, identify, review, score and prioritize, remediate, verify, then report. Questions often test which phase a described activity belongs to.
+
+=== L274 | Vulnerability Scanning (OBJ. 4.3) ===
+   (Key Takeaways)
+[L274#1] Vulnerability scanning is the automated discovery of vulnerabilities across networks, systems, and applications. A scanner sends probes to each target, compares the responses against a database of known vulnerabilities, and produces a report with a severity rating for each finding.
+[L274#2] Four common scanning tools each serve a distinct role.
+[L274#3]   Nessus: a commercial scanner from Tenable that uses plugins to detect tens of thousands of known vulnerabilities and is one of the most widely deployed scanners.
+[L274#4]   Qualys: a cloud-based, software-as-a-service vulnerability management platform that scans from the cloud or via lightweight agents and includes built-in dashboards and compliance reporting.
+[L274#5]   OpenVAS: the leading open-source scanner, now part of the Greenbone Vulnerability Manager, that uses network vulnerability tests (NVTs).
+[L274#6]   Nmap: the network mapper, a network discovery and port scanning tool whose Nmap Scripting Engine (NSE) can perform lightweight vulnerability checks and map the attack surface before a heavier scan.
+[L274#7] An unauthenticated scan is performed without login credentials and only sees what an external attacker would see, such as open ports, listening services, and banners. It tends to miss internal vulnerabilities and produce more false positives because it makes educated guesses from banner information.
+[L274#8] An authenticated (credentialed) scan uses valid credentials to log into the target and inspect the file system, registry, patch level, configuration files, and installed software. It finds far more vulnerabilities and produces dramatically fewer false positives, giving a more accurate picture of real risk.
+[L274#9] Scans can also be active or passive. An active scan sends traffic to the target, as Nessus and Nmap do, while a passive scan only listens to network traffic and infers what is present. Passive scanning is preferred for sensitive environments like industrial control systems where active probes could crash a fragile device.
+[L274#10] Scan frequency matters. Most mature organizations run weekly or daily authenticated scans against internal systems and continuous scans against internet-facing assets, because faster scanning means faster discovery and closure of new vulnerabilities.
+   (Exam Tips)
+[L274#12] If a question asks which scan finds the most vulnerabilities with the fewest false positives, the answer is an authenticated or credentialed scan. The terms authenticated and credentialed are used interchangeably.
+[L274#13] For sensitive or fragile systems like industrial control systems where active probing could cause a crash, choose passive scanning.
+
+=== L275 | Identification Tools (OBJ. 4.3) ===
+   (Key Takeaways)
+[L275#1] Vulnerability scanners can only scan what they know exists, so forgotten cloud instances, missing inventory items, and unmanaged devices slip through. Identification tools like IPAM and CSPM close this visibility gap.
+[L275#2] Internet Protocol Address Management (IPAM) is the discipline and tooling used to track, manage, and document every IP address in the environment. It integrates with DHCP, DNS, switches, and network management tools to maintain a real-time picture of which addresses are in use and which device owns each one. Examples include Infoblox, BlueCat, SolarWinds IPAM, and the open-source phpIPAM.
+[L275#3] IPAM supports vulnerability management by spotting new or unauthorized devices, identifying abandoned addresses, and feeding an accurate asset list into the scanner so every host gets scanned. It also aids incident response by instantly identifying which device owns a malicious IP, who owns it, and where it is located.
+[L275#4] Cloud Security Posture Management (CSPM) tools are purpose-built to identify misconfigurations and policy violations across cloud platforms like AWS, Azure, and Google Cloud, catching issues traditional scanners were not designed to find, such as a public S3 bucket, a security group allowing SSH from 0.0.0.0, or a virtual machine deployed without disk encryption.
+[L275#5] CSPM tools connect to cloud provider APIs using read-only credentials, continuously inventory every resource, and compare configurations against best-practice rules and compliance frameworks like CIS benchmarks, NIST 800-53, PCI DSS, and HIPAA. Common platforms include Wiz, Prisma Cloud, Microsoft Defender for Cloud, AWS Security Hub, and Lacework.
+[L275#6] Together, IPAM tells you what is on your traditional networks and CSPM tells you what is in your cloud accounts. The scanner uses both as inputs so no asset or misconfiguration goes unnoticed. The 2019 Capital One breach resulted from a misconfigured AWS Web Application Firewall that enabled a server-side request forgery attack.
+   (Exam Tips)
+[L275#8] Pick the tool for the job: use IPAM to track IP addresses, find rogue devices on the internal network, and maintain an authoritative device list. Use CSPM to identify cloud misconfigurations like a public S3 bucket or an unencrypted database in AWS, Azure, or Google Cloud.
+
+=== L276 | Source Code Review (OBJ. 4.3) ===
+   (Key Takeaways)
+[L276#1] A source code review is the manual and automated analysis of source code to identify vulnerabilities before they reach production. It catches issues a scanner cannot, such as a SQL injection bug developers built into a custom web application, and is a core part of a secure software development life cycle.
+[L276#2] Static application security testing (SAST), also called white-box testing, reads the application's code without executing it to find insecure patterns like unsanitized user input passed into a SQL query, deprecated cryptographic libraries, or hard-coded passwords. It can be integrated into the developer environment, version control, or the CI/CD pipeline. Tools include SonarQube, Checkmarx, Fortify, Veracode, and Semgrep. Its advantage is finding issues early when they are cheapest to fix.
+[L276#3] Dynamic application security testing (DAST), also called black-box testing, has no access to source code and interacts with the running application from the outside like an attacker, crawling URLs and sending malicious payloads. Tools include OWASP ZAP, Burp Suite, Acunetix, and Invicti. DAST excels at finding runtime vulnerabilities like cross-site scripting, broken authentication, and SQL injection. The hybrid approach is interactive application security testing (IAST).
+[L276#4] Peer code review is the human inspection of code by another developer before it is merged, typically through a pull request workflow on GitHub, GitLab, Bitbucket, or Azure DevOps. Humans catch logic flaws, business-logic vulnerabilities, and design mistakes that automated tools miss.
+[L276#5] Software composition analysis (SCA) inspects third-party libraries and open-source dependencies and alerts when a known CVE is published in one. Tools include Snyk, Dependabot, and OWASP Dependency-Check. This matters because the Log4Shell vulnerability (CVE-2021-44228) in the tiny Log4j logging library forced teams worldwide to track down every place it was used.
+[L276#6] A memory aid: SAST looks at the code at rest, like reading the blueprint of a house, while DAST looks at the code in motion, like walking around the house trying every door and window.
+   (Exam Tips)
+[L276#8] Match the keyword to the technique: white-box and analyzing code without running it equals SAST; black-box and testing the running application like an attacker equals DAST; a human developer reviewing a pull request equals peer code review.
+[L276#9] If a question describes checking third-party or open-source dependencies for known CVEs, the answer is software composition analysis (SCA).
+
+=== L277 | Vulnerability Scoring and Prioritization (OBJ. 4.3) ===
+   (Key Takeaways)
+[L277#1] Vulnerability scoring and prioritization turns a long list of raw findings into an ordered, actionable remediation plan. Because a scan may produce thousands of findings that are not equally dangerous, three closely related resources are used to score and rank them: CVE, NVD, and CVSS.
+[L277#2] A CVE (Common Vulnerabilities and Exposures) is a standardized naming system for publicly disclosed vulnerabilities run by the MITRE corporation, using the format CVE-year-number. It lets everyone in the industry refer to the same vulnerability by the same identifier.
+[L277#3] The NVD (National Vulnerability Database), run by NIST at nvd.nist.gov, is the U.S. government's enriched repository of CVE data. It adds a CVSS score, affected products, references to advisories, and links to patches for each published CVE.
+[L277#4] CVSS (Common Vulnerability Scoring System) is the standardized framework for scoring severity, producing a 0 to 10 number from metrics covering attack vector, attack complexity, privileges required, user interaction, and impact on confidentiality, integrity, and availability.
+[L277#5]   0 is none (no real threat).
+[L277#6]   0.1 to 3.9 is low.
+[L277#7]   4.0 to 6.9 is medium.
+[L277#8]   7.0 to 8.9 is high.
+[L277#9]   9.0 to 10.0 is critical.
+[L277#10] CVSS version 3.1 has been the dominant standard, while CVSS version 4.0, released in 2023, added metrics for attack requirements, automation potential, and the safety impact of operational technology systems. Both 3.1 and 4.0 are in active use.
+[L277#11] CVSS gives technical severity but not the actual risk to your specific organization, so a severity assessment must be layered on top considering whether the asset is internet-facing, processes sensitive data, has a known public exploit, or is being actively exploited in the wild. CISA's Known Exploited Vulnerabilities (KEV) catalog lists CVEs confirmed under active exploitation and signals that you should patch them immediately regardless of CVSS score.
+[L277#12] Prioritization also depends on reviewing penetration test reports, because testers often chain together individually low or medium findings into a complete compromise. A strong process starts with the CVSS score from NVD, adjusts for exposure and sensitivity, bumps priority for KEV or public exploits, layers in pen test findings, and assigns timelines such as critical within 7 days, high within 30, medium within 60, and low within 90 days.
+   (Exam Tips)
+[L277#14] Memorize the CVSS severity bands: none is 0, low is 0.1 to 3.9, medium is 4.0 to 6.9, high is 7.0 to 8.9, and critical is 9.0 to 10.0. A score like 9.8 is critical.
+[L277#15] Keep the three resources straight: CVE is the unique identifier (MITRE), NVD is the enriched lookup database (NIST), and CVSS is the 0 to 10 scoring system. If a vulnerability is in the CISA KEV catalog, prioritize patching it now regardless of its CVSS score.
+
+=== L278 | Remediation (OBJ. 4.3) ===
+   (Key Takeaways)
+[L278#1] Remediation is the actual work of fixing vulnerabilities once they have been identified, scored, and prioritized. It takes four primary forms: patching, configuration changes, compensating controls, and risk acceptance.
+[L278#2] Patching is the most common and direct form, applying a vendor-provided code change that closes the underlying flaw. A disciplined process tests the patch in a non-production lab first, then deploys in waves, using tools like Microsoft Endpoint Configuration Manager, Intune, Ansible, and Jamf. Mature organizations keep an emergency patch process for zero-days and CISA KEV-listed CVEs.
+[L278#3] Configuration changes fix vulnerabilities caused by insecure settings rather than a software bug, such as disabling TLS 1.0 in favor of TLS 1.2 or 1.3, placing an exposed database behind a firewall, or flipping a public S3 bucket to private with a least-privilege policy. They are often applied through infrastructure-as-code tools like Terraform, Ansible, and AWS CloudFormation.
+[L278#4] Compensating controls are alternative security measures used when a vulnerability cannot be patched or reconfigured, such as an end-of-life system, a fragile legacy industrial control system, or a patch that would break a critical application. Examples include a web application firewall, an isolated VLAN, intrusion detection signatures, multifactor authentication, or extra monitoring. The vulnerability still exists, but the attacker has a much harder time reaching or exploiting it.
+[L278#5] Risk acceptance is a formal, documented business decision that the cost of remediation exceeds the risk of leaving the vulnerability in place. It must be made by an authorized risk owner, recorded in the risk register, and assigned a re-evaluation date. It is never an excuse to simply ignore a vulnerability.
+[L278#6] Remediation must be coordinated with change management, which evaluates risk, schedules the change, and creates a backout plan in case something goes wrong.
+   (Exam Tips)
+[L278#8] Choose the best remediation by scenario: if a patch is available and supported, patch; if the issue is a misconfiguration like TLS or weak permissions, make a configuration change; if the system cannot be patched, use a compensating control; if cost outweighs risk and leadership signed off, use risk acceptance.
+[L278#9] Risk acceptance is only valid when the risk is evaluated, understood, documented, and signed off by an authorized owner with a re-evaluation date. Ignoring a vulnerability is not risk acceptance.
+
+=== L279 | Verification (OBJ. 4.3) ===
+   (Key Takeaways)
+[L279#1] Verification is the process of confirming that remediation actually fixed the vulnerability and that the system still works correctly afterward. A patch can fail to install, a reboot can be missed, a configuration change can be rolled back, or the fix can introduce a new problem, so verification proves the work achieved the intended result. It uses three activities: rescanning, regression testing, and validation.
+[L279#2] Rescanning means running the same vulnerability scan again against the same target after remediation to confirm the finding is now closed. Use the same scanner, the same scan profile, and ideally the same credentials so results are directly comparable. Nessus and Qualys offer rescan or differential scan features to target only remediated findings. A finding that still appears is a critical signal that the patch failed or the wrong version was deployed.
+[L279#3] Regression testing confirms the remediation did not break anything else, since any change carries risk. It can mean logging in and clicking through critical workflows, automated regression test suites in a software pipeline, or scripted health checks and synthetic transactions in an infrastructure context. The aim is to catch a broken email or web application before users do.
+[L279#4] Validation is the broader confirmation that ties everything together, confirming the vulnerability is gone, the system still works, and the security outcome was achieved. It can include a targeted manual exploit attempt, a focused penetration test for high-severity findings, log review and monitoring, and in regulated environments an external auditor or qualified security assessor independently confirming the fix.
+[L279#5] Validation is where documentation becomes critical. Every remediation should be tracked in the ticketing or vulnerability management platform with a record of when the fix was applied, who applied it, what scan or test confirmed it, and when validation completed, creating the paper trail that lets the team, auditors, and leadership trust the metrics.
+[L279#6] The verification flow runs: apply the patch, reboot if needed, rescan to confirm the finding is closed, run regression tests to confirm the application still works, validate the fix and update the ticket. Only then does the vulnerability move from open to closed.
+   (Exam Tips)
+[L279#8] Watch for scenarios where a vulnerability is reported as fixed but no rescanning or testing was performed. Remediation must always be verified before a finding is closed; without verification you only have hope, not a fix.
+[L279#9] Distinguish the three activities: rescanning confirms the vulnerability is gone, regression testing confirms nothing else broke, and validation provides the broader documented assurance the security outcome was achieved.
+
+=== L280 | Vulnerability Reporting (OBJ. 4.3) ===
+   (Key Takeaways)
+[L280#1] Internal vulnerability reporting is how findings, progress, and trends are communicated to stakeholders, leadership, and remediation teams so the right people see the right information at the right time and things actually get fixed. It uses three primary tools: dashboards, metrics, and trend analysis.
+[L280#2] A dashboard is a visual interface showing the current vulnerability landscape at a glance and is built into platforms like Tenable.io, Qualys VMDR, Rapid7 InsightVM, and Microsoft Defender Vulnerability Management. Dashboards must be tailored to the audience: administrators need a tactical view by host and CVE, analysts need an operational view of scan coverage and triage queues, and executives need a strategic view of high-level risk and compliance status.
+[L280#3] Metrics are specific, measurable numbers tracked over time, including mean time to detect (MTTD), mean time to remediate (MTTR), the number of open critical vulnerabilities, the percentage of assets covered by scans, the patch compliance rate, and the average CVSS score of open findings. Good metrics drive good behavior by turning abstract risk into concrete numbers leadership can engage with.
+[L280#4] Trend analysis looks at how metrics change over time to show whether the program is improving, holding steady, or declining. A downward trend in critical and high-severity findings means remediation is outpacing new discoveries; an upward trend means the organization is becoming less secure and needs leadership attention. Trends also reveal spikes after Patch Tuesday or major disclosures like Log4Shell or MOVEit Transfer (CVE-2023-34362).
+[L280#5] Written reports must be tailored to each audience: technical teams need a detailed list by host and severity, middle managers need a summary tied to business units and budgets, executives need a one to two-page summary of top risks and resource decisions, and the board needs a strategic view of residual risk, regulatory exposure, and peer benchmarks.
+[L280#6] Vulnerability reports must be kept confidential because a report is essentially a roadmap of how to break into the network. They must be encrypted, stored in access-controlled repositories, and shared only on a need-to-know basis. Reporting should also integrate with ticketing and change management so findings auto-generate tickets and statuses feed back into the dashboard.
+   (Exam Tips)
+[L280#8] Tailor the report to the audience: technical teams get detailed host-and-severity lists, executives get short risk-and-trend summaries, and the board gets residual risk and benchmarks. A leaked vulnerability report is a worst-case exposure, so reports must be encrypted and access-controlled.
+[L280#9] Know the key metrics by name: mean time to detect (MTTD), mean time to remediate (MTTR), scan coverage percentage, and patch compliance rate. Trend analysis, not a single snapshot, shows whether the program is improving or declining.
+
+=== L281 | Bug Bounty and Responsible Disclosure (OBJ. 4.3) ===
+   (Key Takeaways)
+[L281#1] Bug bounty and responsible disclosure are the external side of vulnerability reporting, two formal mechanisms for receiving vulnerability reports from outside researchers and channeling that global talent into a safe, structured pipeline instead of letting findings reach the black market.
+[L281#2] Responsible disclosure, also called coordinated vulnerability disclosure, is the ethical practice of reporting a vulnerability privately to the affected vendor, giving them reasonable time to fix it, and disclosing publicly only after the fix is available or the agreed deadline passes. Its goal is to protect end users by letting the vendor patch before attackers learn of the flaw.
+[L281#3] A responsible disclosure policy is a formal document, often published at a path like /.well-known/security.txt, that defines in-scope and out-of-scope assets, the reporting channel, legal safe harbor language for good-faith researchers, and response timelines. U.S. government agencies are required to publish vulnerability disclosure policies under CISA Binding Operational Directive 20-01.
+[L281#4] A bug bounty program adds financial rewards on top of responsible disclosure, with payouts scaled to severity from a few hundred dollars for low-severity issues to hundreds of thousands for critical remote code execution. Programs are typically run on platforms like HackerOne and Bugcrowd, and major companies like Apple, Google, Microsoft, and Meta run their own. Apple offers up to 2 million dollars for a full attack chain, and live hacking events like Pwn2Own pay cash for working exploits.
+[L281#5] Bug bounty programs tap a global talent pool, pay only for real and previously unknown findings (pay-for-results), create a continuous feedback loop unlike a point-in-time penetration test, and give researchers a legal channel that keeps findings off the black market.
+[L281#6] Running a program requires a clearly defined scope, rules of engagement that prohibit social engineering, denial-of-service, and access to real customer data, legal safe harbor language, and a triage team to validate and deduplicate reports. Bug bounties supplement but do not replace internal scanning, source code review, penetration testing, and the internal security team.
+   (Exam Tips)
+[L281#8] Distinguish the two: responsible disclosure is privately reporting a vulnerability and giving the vendor time to fix it before going public, while a bug bounty program adds monetary rewards and is run through platforms like HackerOne and Bugcrowd.
+[L281#9] Remember that a bug bounty program is pay-for-results and provides continuous coverage, unlike a penetration test which is a single snapshot in time. It supplements, not replaces, an internal security program.
+
+=== L282 | Section Review ===
+[L282#0] What are the most important things you learned in this section?
+[L282#1] What concept or principle(s) are you unsure of?
+

@@ -1,0 +1,945 @@
+{
+ "chapter": "ch04",
+ "lessons": [
+  {
+   "lesson_id": "L033",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威ベクターとは、攻撃者がシステム、ネットワーク、または人に対して、悪意あるペイロードを配送したり、不正アクセスを得たり、望まれない行為を実行したりするための手段または経路です。例として、メール、USB サムドライブ、QR コード、Bluetooth があります。",
+     "vi": "Threat vector (vector đe dọa) là phương tiện hoặc đường dẫn mà kẻ tấn công dùng để chuyển payload độc hại, giành quyền truy cập trái phép hoặc thực hiện một hành động không mong muốn nhằm vào hệ thống, mạng hoặc con người. Ví dụ gồm email, USB thumb drive, mã QR và Bluetooth."
+    },
+    {
+     "i": 2,
+     "ja": "脅威ベクターはカテゴリごとにグループ化されます。各カテゴリには固有の侵害指標と固有の防御統制があるため、カテゴリを認識すれば適切な緩和策を予測できます。",
+     "vi": "Threat vector được nhóm thành các danh mục vì mỗi danh mục có các chỉ báo thỏa hiệp (indicators of compromise) và biện pháp kiểm soát phòng thủ riêng; nhận ra danh mục cho phép bạn dự đoán biện pháp giảm thiểu phù hợp."
+    },
+    {
+     "i": 3,
+     "ja": "このセクションは Domain 2（Threats, Vulnerabilities, and Attacks）の目標 2.3 に対応しており、脅威ベクターとソースを説明できることが求められます。",
+     "vi": "Phần này tương ứng với Domain 2 (Threats, Vulnerabilities, and Attacks), Objective 2.3, yêu cầu bạn mô tả các threat vector và nguồn đe dọa."
+    },
+    {
+     "i": 4,
+     "ja": "取り上げられる脅威ベクターのカテゴリは、メッセージベース、イメージベース、添付ファイルベース、ブラウザベース、ネットワークベース、リモートアクセス、エンドポイントベース、サプライチェーン、外部メディア、人的、IoT、OT、物理、シグナルベースです。",
+     "vi": "Các danh mục threat vector được đề cập gồm: dựa trên tin nhắn (message-based), dựa trên hình ảnh (image-based), dựa trên tệp đính kèm (attachment-based), dựa trên trình duyệt (browser-based), dựa trên mạng (network-based), truy cập từ xa (remote access), dựa trên endpoint, chuỗi cung ứng (supply chain), phương tiện bên ngoài (external media), dựa trên con người (human-based), IoT, OT, vật lý (physical) và dựa trên tín hiệu (signal-based)."
+    },
+    {
+     "i": 5,
+     "ja": "メッセージベース：メール、SMS、RCS、インスタントメッセージ、および Slack、Teams、Zoom チャットなどのコラボレーションツール。",
+     "vi": "Message-based: email, SMS, RCS, nhắn tin tức thời và các công cụ cộng tác như Slack, Teams và Zoom chat."
+    },
+    {
+     "i": 6,
+     "ja": "イメージベース：QR コード、画像ファイルに埋め込まれた悪意あるコンテンツ、偽の CAPTCHA チャレンジ。",
+     "vi": "Image-based: mã QR, nội dung độc hại nhúng trong tệp hình ảnh và các thử thách CAPTCHA giả."
+    },
+    {
+     "i": 7,
+     "ja": "添付ファイルベース：埋め込まれた Office マクロ、武器化された RTF ファイル、悪意ある PDF ファイル。",
+     "vi": "Attachment-based: macro Office nhúng, tệp RTF bị vũ khí hóa và tệp PDF độc hại."
+    },
+    {
+     "i": 8,
+     "ja": "ブラウザベース：悪意ある拡張機能、JavaScript 攻撃、パスワードマネージャーの侵害、盗まれたクッキー、乗っ取られたセッショントークン。",
+     "vi": "Browser-based: tiện ích mở rộng độc hại, tấn công JavaScript, xâm phạm trình quản lý mật khẩu, cookie bị đánh cắp và session token bị chiếm đoạt."
+    },
+    {
+     "i": 9,
+     "ja": "ネットワークベース：インフラデバイス、仮想化デバイス、盗まれたセッションキー。",
+     "vi": "Network-based: thiết bị hạ tầng, thiết bị ảo hóa và session key bị đánh cắp."
+    },
+    {
+     "i": 10,
+     "ja": "リモートアクセス：Remote Desktop Protocol、Virtual Network Computing（VNC）、仮想プライベートネットワーク。",
+     "vi": "Remote access: Remote Desktop Protocol, Virtual Network Computing (VNC) và mạng riêng ảo (virtual private network)."
+    },
+    {
+     "i": 11,
+     "ja": "エンドポイントベース：モバイルデバイス、ワークステーション、サーバー、タブレット、信頼されたデバイス、組み込みツール、living-off-the-land ツール。",
+     "vi": "Endpoint-based: thiết bị di động, workstation, máy chủ, máy tính bảng, thiết bị tin cậy, công cụ tích hợp sẵn và công cụ living-off-the-land."
+    },
+    {
+     "i": 12,
+     "ja": "サプライチェーン：サードパーティプロバイダー、マネージドサービスプロバイダー、物流プロバイダー、SaaS プロバイダー。",
+     "vi": "Supply chain: nhà cung cấp bên thứ ba, nhà cung cấp dịch vụ được quản lý (managed service provider), nhà cung cấp logistics và nhà cung cấp SaaS."
+    },
+    {
+     "i": 13,
+     "ja": "外部メディア：悪意ある USB ドライブやその他のリムーバブルメディア。",
+     "vi": "External media: ổ USB độc hại và các phương tiện lưu trữ di động khác."
+    },
+    {
+     "i": 14,
+     "ja": "人的：なりすまし、契約社員、訪問者、生体認証への攻撃、水飲み場攻撃。",
+     "vi": "Human-based: mạo danh, nhà thầu, khách đến thăm, tấn công sinh trắc học và tấn công watering hole."
+    },
+    {
+     "i": 15,
+     "ja": "IoT：スマートカメラ、センサー、プリンター。",
+     "vi": "IoT: camera thông minh, cảm biến và máy in."
+    },
+    {
+     "i": 16,
+     "ja": "OT：産業制御システムと SCADA。",
+     "vi": "OT: hệ thống điều khiển công nghiệp và SCADA."
+    },
+    {
+     "i": 17,
+     "ja": "物理：錠、ドア、アクセスベスティビュール、アクセスパス。",
+     "vi": "Physical: khóa, cửa, access vestibule và thẻ ra vào."
+    },
+    {
+     "i": 18,
+     "ja": "シグナルベース：Bluetooth、無線周波数、近距離無線通信。",
+     "vi": "Signal-based: Bluetooth, tần số vô tuyến và giao tiếp trường gần (near-field communications)."
+    },
+    {
+     "i": 19,
+     "ja": "各カテゴリについて、3つの問いに注目してください。攻撃者はどのようにペイロードを侵入させるか、侵入後に攻撃者は何をしたいか、そしてそのベクターの悪用を防ぐためにどの統制をその前に置くべきか、です。",
+     "vi": "Với mỗi danh mục, hãy tập trung vào ba câu hỏi: kẻ tấn công đưa payload vào bằng cách nào, kẻ tấn công muốn làm gì khi đã vào bên trong, và biện pháp kiểm soát nào cần đặt trước vector đó để ngăn việc khai thác nó."
+    },
+    {
+     "i": 21,
+     "ja": "試験では、シナリオを読んで、まず脅威ベクターのカテゴリ（例：メッセージベース、サプライチェーン、シグナルベース）を分類し、次にそのカテゴリに合致する統制を選んでください。",
+     "vi": "Trong kỳ thi, hãy đọc kịch bản và trước tiên phân loại danh mục threat vector (ví dụ: message-based, supply chain hoặc signal-based), sau đó chọn biện pháp kiểm soát phù hợp với danh mục đó."
+    },
+    {
+     "i": 22,
+     "ja": "各カテゴリにどの具体的な技術が属するかを暗記してください。QR コード（イメージベース）や USB ドライブ（外部メディア）のような例を正しいカテゴリに当てはめられるかどうかが、問題の分かれ目になることが多いためです。",
+     "vi": "Hãy ghi nhớ công nghệ cụ thể nào thuộc về danh mục nào, vì các câu hỏi thường phụ thuộc vào việc xếp đúng một ví dụ như mã QR (image-based) hoặc ổ USB (external media) vào danh mục của nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L034",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "メッセージベースのベクターは、メッセージングチャネルを通じて攻撃を配送し、現代の組織への最も一般的な侵入口です。侵害の大半は、依然としてフィッシングメールやソーシャルエンジニアリングのメッセージが人に届くことから始まります。",
+     "vi": "Message-based vector chuyển tải các cuộc tấn công qua các kênh nhắn tin và là điểm xâm nhập phổ biến nhất vào các tổ chức hiện đại; phần lớn các vụ vi phạm vẫn bắt đầu bằng một email phishing hoặc tin nhắn social engineering đến tay một con người."
+    },
+    {
+     "i": 2,
+     "ja": "メッセージベースの主なベクターは5つあります。メール、SMS、RCS、インスタントメッセージ、コラボレーションツールです。",
+     "vi": "Có năm message-based vector chính: email, SMS, RCS, nhắn tin tức thời và các công cụ cộng tác."
+    },
+    {
+     "i": 3,
+     "ja": "メールは元祖のフィッシングチャネルで、攻撃者が実在の受信トレイを乗っ取って偽の請求書を送るビジネスメール詐欺（BEC）や、Microsoft 365 や Google Workspace のログインページを複製する認証情報フィッシングキットを運びます。",
+     "vi": "Email là kênh phishing nguyên thủy và mang theo business email compromise (BEC), trong đó kẻ tấn công chiếm quyền một hộp thư thật để gửi hóa đơn giả, cùng các bộ công cụ credential phishing sao chép trang đăng nhập Microsoft 365 hoặc Google Workspace."
+    },
+    {
+     "i": 4,
+     "ja": "SMS フィッシングはスミッシング（smishing）と呼ばれます。よく偽装される送信元には、Amazon、IRS、USPS、FedEx、UPS、有料道路システムがあります。小さな画面では送信元や URL の詳細が隠れ、SMS にはメール並みのスパムフィルタリングがないため、SMS は危険です。",
+     "vi": "SMS phishing được gọi là smishing; các người gửi thường bị giả mạo gồm Amazon, IRS, USPS, FedEx, UPS và hệ thống đường thu phí. SMS nguy hiểm vì màn hình nhỏ che giấu chi tiết người gửi và URL, và SMS thiếu bộ lọc spam ở cấp độ email."
+    },
+    {
+     "i": 5,
+     "ja": "RCS は SMS の現代的な後継で、Android では長年使われており、Apple は2024年に iOS 18 で追加しました。画像、ブランド化された送信者ロゴ、インラインボタンをサポートしており、攻撃者は「今すぐ支払う」ボタン付きの認証済みに見えるバッジのような、説得力のある偽物を作れます。",
+     "vi": "RCS là phiên bản kế nhiệm hiện đại của SMS, được dùng trên Android nhiều năm và Apple bổ sung vào iOS 18 năm 2024. Nó hỗ trợ hình ảnh, logo người gửi mang thương hiệu và các nút nội tuyến, cho phép kẻ tấn công tạo hàng giả thuyết phục như một huy hiệu trông như đã xác minh kèm nút Pay Now."
+    },
+    {
+     "i": 6,
+     "ja": "インスタントメッセージには WhatsApp、Telegram、Signal、Discord があり、企業のメールセキュリティを回避します。Lazarus Group は、偽の採用担当者を装った誘い文句で会話を WhatsApp に移し、悪意あるファイルを配送します。",
+     "vi": "Nhắn tin tức thời gồm WhatsApp, Telegram, Signal và Discord, vốn vượt qua bảo mật email doanh nghiệp. Lazarus Group dùng mồi nhử nhà tuyển dụng giả để chuyển cuộc trò chuyện sang WhatsApp nhằm gửi các tệp độc hại."
+    },
+    {
+     "i": 7,
+     "ja": "コラボレーションツールには Microsoft Teams、Slack、Zoom、Google Chat があります。Midnight Blizzard は、侵害したテナントの名前を IT サポートに見えるよう変更し、MFA の承認を促すことで Teams フィッシングを実行しました。",
+     "vi": "Công cụ cộng tác gồm Microsoft Teams, Slack, Zoom và Google Chat. Midnight Blizzard đã thực hiện phishing qua Teams bằng cách đổi tên một tenant bị xâm phạm để trông như bộ phận hỗ trợ IT và thúc giục phê duyệt MFA."
+    },
+    {
+     "i": 8,
+     "ja": "ユーザーはチャットやコラボレーションプラットフォームを信頼しており、プラットフォームが安全だと思い込むため、メール内の同じリンクよりも、その中の悪意あるリンクをより簡単にクリックしてしまいます。",
+     "vi": "Người dùng tin tưởng các nền tảng chat và cộng tác nên nhấp vào các liên kết độc hại trong đó dễ dàng hơn so với cùng liên kết trong email, vì họ cho rằng nền tảng là an toàn."
+    },
+    {
+     "i": 9,
+     "ja": "メールの防御策には、送信者認証のための SPF、DKIM、DMARC、セキュアメールゲートウェイ、添付ファイルのサンドボックス化があります。SMS と RCS は、ユーザー意識向上トレーニングとキャリアレベルのフィルタリングに依存します。",
+     "vi": "Biện pháp phòng thủ email gồm SPF, DKIM và DMARC để xác thực người gửi, secure email gateway và sandbox cho tệp đính kèm; SMS và RCS dựa vào đào tạo nâng cao nhận thức người dùng và lọc ở cấp nhà mạng."
+    },
+    {
+     "i": 10,
+     "ja": "インスタントメッセージとコラボレーションツールでは、テナント外部からユーザーにメッセージを送れる相手を制限し、可能な場合は外部とのファイル共有をブロックし、フィッシングを認識した報告ボタンを有効にしてください。",
+     "vi": "Với nhắn tin tức thời và công cụ cộng tác, hãy hạn chế ai có thể nhắn tin cho người dùng từ bên ngoài tenant, chặn chia sẻ tệp bên ngoài khi có thể, và bật các nút báo cáo nhận biết phishing."
+    },
+    {
+     "i": 12,
+     "ja": "フィッシングメッセージ、悪意あるチャットリンク、スミッシングのテキストを述べるシナリオは、メッセージベースの脅威ベクターを指しています。",
+     "vi": "Một kịch bản mô tả tin nhắn phishing, liên kết chat độc hại hoặc tin nhắn smishing chỉ đến message-based threat vector."
+    },
+    {
+     "i": 13,
+     "ja": "キーワードと用語を対応づけてください。スミッシングは SMS フィッシング、ビジネスメール詐欺は不正な請求書を送るための正規の受信トレイの乗っ取り、SPF、DKIM、DMARC はメール送信者認証の統制です。",
+     "vi": "Hãy ghép từ khóa với thuật ngữ: smishing là SMS phishing, business email compromise là chiếm quyền một hộp thư hợp pháp để gửi hóa đơn gian lận, và SPF, DKIM, DMARC là các biện pháp xác thực người gửi email."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L035",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "イメージベースのベクターは、テキストに適用される多くの統制を回避できるため、画像を配送メカニズムとして使います。例えば、物理的なチラシ上の QR コードは、メールセキュリティゲートウェイを通過することがありません。",
+     "vi": "Image-based vector dùng hình ảnh làm cơ chế phân phối vì chúng vượt qua nhiều biện pháp kiểm soát áp dụng cho văn bản; chẳng hạn mã QR trên tờ rơi vật lý không bao giờ đi qua email security gateway."
+    },
+    {
+     "i": 2,
+     "ja": "イメージベースのベクターには3つのタイプがあります。QR コード、画像内に埋め込まれたコンテンツ、CAPTCHA ベースの攻撃です。",
+     "vi": "Có ba loại image-based vector: mã QR, nội dung nhúng trong hình ảnh và các tấn công dựa trên CAPTCHA."
+    },
+    {
+     "i": 3,
+     "ja": "QR コードは URL をエンコードした二次元バーコードで、QR フィッシングはクイッシング（quishing）と呼ばれます。URL が画像の中にあるため、メールゲートウェイは検査できず、スキャンはエンタープライズのセキュリティエージェントのない個人のスマートフォンで読み込まれることがよくあります。",
+     "vi": "Mã QR là mã vạch hai chiều mã hóa một URL; phishing qua QR được gọi là quishing. Vì URL nằm trong hình ảnh, email gateway không thể kiểm tra nó, và việc quét thường diễn ra trên điện thoại cá nhân không có agent bảo mật doanh nghiệp."
+    },
+    {
+     "i": 4,
+     "ja": "埋め込みコンテンツは、ステガノグラフィを使ってピクセルデータに悪意あるコードを隠したり、Apple ImageIO のバグなどの画像レンダリングライブラリの脆弱性を悪用したりします。後者は、クリック不要で画像をプレビューするだけでリモートコード実行を達成できます。",
+     "vi": "Nội dung nhúng dùng steganography (kỹ thuật giấu tin) để ẩn mã độc trong dữ liệu điểm ảnh hoặc khai thác lỗ hổng của thư viện render hình ảnh, như các lỗi Apple ImageIO, có thể đạt remote code execution chỉ bằng việc xem trước một hình ảnh mà không cần nhấp chuột."
+    },
+    {
+     "i": 5,
+     "ja": "CAPTCHA ベースの攻撃には、フィッシングキットを隠す偽の CAPTCHA ページと、ClickFix 詐欺があります。ClickFix は、ユーザーに Windows+R、Ctrl+V、Enter の順に押させ、ページが密かにクリップボードに置いた悪意ある PowerShell コマンドを実行させます。",
+     "vi": "Các tấn công dựa trên CAPTCHA gồm trang CAPTCHA giả che giấu bộ phishing kit và trò lừa ClickFix, hướng dẫn người dùng nhấn Windows+R, rồi Ctrl+V, rồi Enter, chạy một lệnh PowerShell độc hại mà trang web đã âm thầm đặt vào clipboard."
+    },
+    {
+     "i": 6,
+     "ja": "ClickFix または偽 CAPTCHA の手法は、Lumma Stealer のような情報窃取型マルウェアやリモートアクセス型トロイの木馬を、毎月数千人のユーザーに展開するために使われています。",
+     "vi": "Kỹ thuật ClickFix hoặc CAPTCHA giả được dùng để triển khai các information stealer như Lumma Stealer và remote access trojan nhắm vào hàng nghìn người dùng mỗi tháng."
+    },
+    {
+     "i": 7,
+     "ja": "QR コードへの防御策には、メールのリンクと同じように疑ってかかるようユーザーを訓練することと、開く前に QR の内容をデコードして検査するモバイル脅威防御を使用することがあります。",
+     "vi": "Biện pháp phòng thủ cho mã QR gồm đào tạo người dùng nghi ngờ chúng như liên kết email và dùng mobile threat defense giải mã và kiểm tra nội dung QR trước khi mở."
+    },
+    {
+     "i": 8,
+     "ja": "埋め込みコンテンツに対しては、オペレーティングシステムと画像レンダリングライブラリにパッチを適用し続け、添付ファイルをサンドボックスで検証実行（デトネーション）してください。CAPTCHA 攻撃に対しては、ウェブサイトに求められてもキーボードショートカットを実行したりコマンドを貼り付けたりしないようユーザーを訓練し、EDR で不審な PowerShell の連鎖を検知してください。",
+     "vi": "Với nội dung nhúng, hãy luôn vá hệ điều hành và thư viện render hình ảnh, và kích nổ (detonate) tệp đính kèm trong sandbox; với tấn công CAPTCHA, hãy đào tạo người dùng không bao giờ chạy phím tắt hoặc dán lệnh theo yêu cầu của một trang web và dùng EDR để gắn cờ các chuỗi PowerShell đáng ngờ."
+    },
+    {
+     "i": 10,
+     "ja": "スキャンされた QR コード、細工された画像の添付ファイル、偽の人間確認チャレンジを含むシナリオは、イメージベースのベクターです。",
+     "vi": "Một kịch bản liên quan đến mã QR được quét, tệp đính kèm hình ảnh bị nhiễm độc hoặc thử thách xác minh con người giả là image-based vector."
+    },
+    {
+     "i": 11,
+     "ja": "クイッシングは QR コードフィッシングであること、そして ClickFix 詐欺は偽の人間確認プロンプトを通じて、ユーザーを騙して攻撃者の PowerShell を貼り付けて実行させるものであることを押さえてください。",
+     "vi": "Hãy biết rằng quishing là phishing qua mã QR và trò lừa ClickFix đánh lừa người dùng dán và chạy PowerShell của kẻ tấn công thông qua các lời nhắc xác minh con người giả."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L036",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "添付ファイルベースのベクターは、メール、チャットメッセージ、ダウンロードに添付されたファイルの中に悪意あるペイロードを忍ばせ、請求書、履歴書、契約書などの日常的な業務ファイルを装います。",
+     "vi": "Attachment-based vector mang payload độc hại bên trong một tệp đính kèm email, tin nhắn chat hoặc tệp tải về, ngụy trang thành các tệp công việc thông thường như hóa đơn, sơ yếu lý lịch hoặc hợp đồng."
+    },
+    {
+     "i": 2,
+     "ja": "押さえておくべき添付ファイルの種類は、埋め込みマクロ、Rich Text Format（RTF）文書、Portable Document Format（PDF）ファイルの3つです。",
+     "vi": "Ba loại tệp đính kèm cần biết là macro nhúng, tài liệu Rich Text Format (RTF) và tệp Portable Document Format (PDF)."
+    },
+    {
+     "i": 3,
+     "ja": "マクロは Office 文書内のコード（通常は Visual Basic for Applications）で、ユーザーが「コンテンツの有効化」をクリックすると実行されます。Emotet、TrickBot、Dridex を運びました。Microsoft は2022年にインターネット由来のマクロを既定でブロックし始めたため、攻撃者はパスワード保護された ZIP、ISO ファイル、OneNote に文書を隠して Mark of the Web を回避するようになりました。",
+     "vi": "Macro là mã, thường là Visual Basic for Applications, bên trong một tài liệu Office chạy khi người dùng nhấp Enable Content; nó đã mang theo Emotet, TrickBot và Dridex. Microsoft bắt đầu chặn macro có nguồn gốc từ internet theo mặc định vào năm 2022, đẩy kẻ tấn công giấu tài liệu trong ZIP có mật khẩu, tệp ISO hoặc OneNote để vượt qua Mark of the Web."
+    },
+    {
+     "i": 4,
+     "ja": "RTF は Microsoft の形式で、オブジェクトを埋め込んだり Office の解析バグを悪用したりできます。CVE-2017-11882（Equation Editor）は何年も悪用されており、APT28 と APT40 は RoyalRoad のような RTF エクスプロイトビルダーを外交・軍事の標的に対して使用しました。",
+     "vi": "RTF là định dạng của Microsoft có thể nhúng đối tượng và khai thác lỗi phân tích cú pháp của Office; CVE-2017-11882 (Equation Editor) đã bị khai thác trong nhiều năm, và APT28 cùng APT40 đã dùng các trình xây dựng exploit RTF như RoyalRoad nhắm vào các mục tiêu ngoại giao và quân sự."
+    },
+    {
+     "i": 5,
+     "ja": "PDF がベクターになる方法は3つあります。DocuSign や Adobe Sign を装ったフィッシングサイトへの埋め込みリンク、埋め込まれた悪意ある JavaScript ペイロード、そして2024年の Foxit Reader の脆弱性のような PDF リーダー自体のエクスプロイトです。PDF は、画像として QR コードを運ぶためにも使われます。",
+     "vi": "PDF trở thành vector theo ba cách: liên kết nhúng tới trang phishing ngụy trang thành DocuSign hoặc Adobe Sign, payload JavaScript độc hại nhúng, hoặc khai thác chính trình đọc PDF như các lỗ hổng Foxit Reader năm 2024. PDF cũng được dùng để mang mã QR dưới dạng hình ảnh."
+    },
+    {
+     "i": 6,
+     "ja": "防御策には、添付ファイルをサンドボックスで検証実行してその挙動を検査するセキュアメールゲートウェイと、Microsoft グループポリシーによるインターネット由来のマクロのブロックがあります。",
+     "vi": "Biện pháp phòng thủ gồm secure email gateway kích nổ tệp đính kèm trong sandbox và kiểm tra hành vi của chúng, và chặn macro có nguồn gốc internet qua Microsoft Group Policy."
+    },
+    {
+     "i": 7,
+     "ja": "業務上許容される場合は、RTF、ISO、パスワード保護されたアーカイブなどのリスクの高いファイルタイプをゲートウェイで除去してください。ほとんどのエクスプロイトは既知のバグを狙うため、Office、PDF リーダー、オペレーティングシステムにパッチを適用し続け、コンテンツを有効にする前に送信者を確認するようユーザーを訓練してください。",
+     "vi": "Hãy loại bỏ các loại tệp rủi ro như RTF, ISO và tệp lưu trữ có mật khẩu tại gateway khi nhu cầu kinh doanh cho phép, luôn vá Office, trình đọc PDF và hệ điều hành vì hầu hết exploit nhắm vào các lỗi đã biết, và đào tạo người dùng xác minh người gửi trước khi bật nội dung."
+    },
+    {
+     "i": 9,
+     "ja": "ユーザーがファイルを受け取り、開き、侵害されるシナリオは、添付ファイルベースのベクターを示しています。主要な3つの例は、マクロ、RTF ファイル、PDF です。",
+     "vi": "Một kịch bản trong đó người dùng nhận một tệp, mở nó và bị xâm phạm cho thấy attachment-based vector; ba ví dụ chính là macro, tệp RTF và PDF."
+    },
+    {
+     "i": 10,
+     "ja": "マクロはユーザーが「コンテンツの有効化」をクリックする必要があること、そしてグループポリシーによるインターネット由来の文書からのマクロのブロックが、マクロに対する主要な統制であることを覚えてください。",
+     "vi": "Hãy nhớ macro yêu cầu người dùng nhấp Enable Content, và chặn macro từ tài liệu có nguồn gốc internet qua Group Policy là biện pháp kiểm soát macro chính."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L037",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ブラウザは、ほとんどのワークステーションで最も使われているアプリケーションであり、メール、ネットバンキング、基幹業務アプリ、SaaS のすべてがその中で動作するため、巨大な攻撃対象領域です。",
+     "vi": "Trình duyệt là ứng dụng được dùng nhiều nhất trên hầu hết workstation và là bề mặt tấn công khổng lồ vì email, ngân hàng, ứng dụng nghiệp vụ và SaaS đều chạy bên trong nó."
+    },
+    {
+     "i": 2,
+     "ja": "ブラウザベースのベクターは5つあります。拡張機能、JavaScript、パスワードマネージャー、クッキー、セッショントークンです。",
+     "vi": "Có năm browser-based vector: tiện ích mở rộng (extension), JavaScript, trình quản lý mật khẩu, cookie và session token."
+    },
+    {
+     "i": 3,
+     "ja": "拡張機能は、すべてのサイト上のデータの読み取りと変更という広範な権限を要求することが多く、悪意ある拡張機能は認証情報を盗んだり、セッションを乗っ取ったり、クリプトマイナーを注入したりできます。2024年後半の Cyberhaven の侵害のように、正規の拡張機能も公式のアップデートチャネルを通じて乗っ取られることがあります。",
+     "vi": "Extension thường yêu cầu quyền rộng để đọc và thay đổi mọi dữ liệu trang web, cho phép một extension độc hại đánh cắp thông tin xác thực, chiếm phiên hoặc chèn cryptominer; các extension hợp pháp cũng có thể bị chiếm đoạt qua kênh cập nhật chính thức, như vụ xâm phạm Cyberhaven cuối năm 2024."
+    },
+    {
+     "i": 4,
+     "ja": "JavaScript は、ドライブバイダウンロード、クロスサイトスクリプティング、ブラウザ・イン・ザ・ブラウザ型フィッシング、チェックアウトページにコードを注入してカード番号を盗むウェブスキミング（Magecart）を配送します。British Airways や Ticketmaster で見られました。",
+     "vi": "JavaScript phân phối drive-by download, cross-site scripting, phishing browser-in-the-browser và web skimming (Magecart) chèn mã vào trang thanh toán để đánh cắp số thẻ, như đã thấy ở British Airways và Ticketmaster."
+    },
+    {
+     "i": 5,
+     "ja": "パスワードマネージャーは、1つを侵害すれば保存されているすべての認証情報が得られるため、ベクターになり得ます。2022年の LastPass の侵害では暗号化されたボールトが持ち出され、RedLine、Raccoon、Lumma などのインフォスティーラーはブラウザに保存された認証情報をダンプします。",
+     "vi": "Trình quản lý mật khẩu có thể trở thành vector vì xâm phạm một cái sẽ lấy được mọi thông tin xác thực đã lưu; vụ vi phạm LastPass năm 2022 đã đánh cắp các vault được mã hóa, và các infostealer như RedLine, Raccoon và Lumma trích xuất thông tin xác thực lưu trong trình duyệt."
+    },
+    {
+     "i": 6,
+     "ja": "クッキーは認証状態を保持しているため、盗まれたクッキーはパスワードと同等の価値を持ち、それをインポートすることで攻撃者は MFA を回避できます。インフォスティーラーはクッキーデータベースを狙い、2024年の Snowflake 関連の侵害でも見られました。",
+     "vi": "Cookie lưu trạng thái xác thực nên một cookie bị đánh cắp có thể có giá trị như mật khẩu và cho phép kẻ tấn công vượt qua MFA bằng cách nhập nó vào; các infostealer nhắm vào cơ sở dữ liệu cookie, như trong các vụ vi phạm liên quan đến Snowflake năm 2024."
+    },
+    {
+     "i": 7,
+     "ja": "セッショントークンは、ログイン中のユーザーに発行される暗号学的な認証情報（OAuth、OpenID Connect、SAML アサーション）です。これを盗めばパスワードと MFA の両方を回避でき、Midnight Blizzard の攻撃の中心となった手法です。",
+     "vi": "Session token là thông tin xác thực mật mã được cấp cho người dùng đã đăng nhập (OAuth, OpenID Connect, SAML assertion); đánh cắp một token vượt qua cả mật khẩu lẫn MFA, một kỹ thuật trọng tâm trong các cuộc tấn công của Midnight Blizzard."
+    },
+    {
+     "i": 8,
+     "ja": "トークンの窃取は現在、最上位の ID 脅威となっており、Microsoft、Okta、Google はトークンバインディングと継続的アクセス評価を展開しています。",
+     "vi": "Đánh cắp token hiện là mối đe dọa danh tính hàng đầu, thúc đẩy Microsoft, Okta và Google triển khai token binding và continuous access evaluation."
+    },
+    {
+     "i": 9,
+     "ja": "防御策には、エンタープライズブラウザ管理による拡張機能の許可リスト化、サードパーティ JavaScript のレビュー、強力なマスターパスワードと侵害検知を備えたエンタープライズパスワードマネージャー、HttpOnly と Secure フラグを付けた短いクッキー有効期間、発行元デバイスに紐づけたトークンバインディングがあります。",
+     "vi": "Biện pháp phòng thủ gồm danh sách cho phép (allowlist) extension qua quản lý trình duyệt doanh nghiệp, rà soát JavaScript bên thứ ba, trình quản lý mật khẩu doanh nghiệp với master password mạnh và phát hiện vi phạm, thời gian sống cookie ngắn với cờ HttpOnly và Secure, và token binding gắn với thiết bị phát hành."
+    },
+    {
+     "i": 10,
+     "ja": "Content Security Policy とサードパーティスクリプトへの Subresource Integrity は、悪意ある JavaScript とウェブスキミングに対して特に有効な防御となります。",
+     "vi": "Content Security Policy và Subresource Integrity cho script bên thứ ba giúp phòng thủ đặc biệt trước JavaScript độc hại và web skimming."
+    },
+    {
+     "i": 12,
+     "ja": "悪意あるプラグイン、スクリプトベースのエクスプロイト、盗まれたボールト、乗っ取られたクッキー、再利用されたセッショントークンに関するシナリオは、ブラウザベースのベクターです。",
+     "vi": "Một kịch bản về plug-in độc hại, exploit dựa trên script, vault bị đánh cắp, cookie bị chiếm đoạt hoặc session token bị tái sử dụng là browser-based vector."
+    },
+    {
+     "i": 13,
+     "ja": "セッショントークンや認証クッキーを盗むと、攻撃者は新たにログインするのではなく、すでに認証済みのセッションを再利用するため、MFA を回避できることを覚えてください。",
+     "vi": "Hãy nhớ rằng đánh cắp session token hoặc cookie xác thực vượt qua MFA vì kẻ tấn công tái sử dụng một phiên đã được xác thực thay vì đăng nhập mới."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L038",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ネットワークベースのベクターは基盤となるインフラを標的にします。1台のスイッチ、ルーター、ファイアウォールを侵害すれば、攻撃者は数百から数千のユーザーのトラフィックを可視化または制御できる可能性があります。",
+     "vi": "Network-based vector nhắm vào hạ tầng nền tảng; xâm phạm một switch, router hoặc firewall có thể cho kẻ tấn công khả năng quan sát hoặc kiểm soát lưu lượng của hàng trăm hoặc hàng nghìn người dùng."
+    },
+    {
+     "i": 2,
+     "ja": "ネットワークベースの3つのサブタイプは、インフラデバイス、仮想化デバイス、セッションキーです。",
+     "vi": "Ba loại phụ của network-based là thiết bị hạ tầng, thiết bị ảo hóa và session key."
+    },
+    {
+     "i": 3,
+     "ja": "インフラデバイスには、ルーター、スイッチ、ファイアウォール、ロードバランサー、ワイヤレスコントローラー、VPN コンセントレーターが含まれます。Volt Typhoon や Salt Typhoon のような国家支援アクターは Cisco、Fortinet、Ivanti のデバイス内に潜伏しており、Salt Typhoon は米国の通信事業者を侵害しました。これらは、サポート終了のファームウェアを実行していることが多く、EDR の対象外であるため、攻撃にさらされています。",
+     "vi": "Thiết bị hạ tầng gồm router, switch, firewall, load balancer, wireless controller và VPN concentrator; các nation-state như Volt Typhoon và Salt Typhoon đã ẩn mình trong thiết bị Cisco, Fortinet và Ivanti, với Salt Typhoon xâm phạm các nhà cung cấp viễn thông Hoa Kỳ. Chúng bị phơi nhiễm vì thường chạy firmware hết vòng đời hỗ trợ (end-of-life) và không được EDR bao phủ."
+    },
+    {
+     "i": 4,
+     "ja": "仮想化デバイスには、仮想マシン、仮想スイッチ、仮想ファイアウォール、ハイパーバイザー、コンテナホストが含まれます。2023年の ESXiArgs キャンペーンは CVE-2021-21974 を悪用して、パッチ未適用の VMware ESXi ホスト上で VM を直接暗号化し、Akira と Black Basta は不正な VM を展開してエンドポイント検知を回避しました。",
+     "vi": "Thiết bị ảo hóa gồm máy ảo, switch ảo, firewall ảo, hypervisor và container host; chiến dịch ESXiArgs năm 2023 đã khai thác CVE-2021-21974 để mã hóa trực tiếp các VM trên các máy chủ VMware ESXi chưa vá, và Akira cùng Black Basta triển khai các VM giả mạo (rogue VM) để né tránh phát hiện endpoint."
+    },
+    {
+     "i": 5,
+     "ja": "セッションキーは、会話を暗号化するために確立される暗号鍵で、TLS、IPsec、SSH、Kerberos で使われます。これを盗めば機密トラフィックを復号できます。攻撃者は Kerberos の krbtgt キーを抽出して Golden Ticket を偽造し、2020年の SolarWinds の侵害では、盗まれた SAML 署名キーが偽のトークンの偽造に使われました。",
+     "vi": "Session key là khóa mật mã được thiết lập để mã hóa một cuộc hội thoại, được dùng bởi TLS, IPsec, SSH và Kerberos; đánh cắp một khóa giải mã được lưu lượng bí mật. Kẻ tấn công trích xuất khóa Kerberos krbtgt để giả mạo Golden Ticket, và vụ xâm phạm SolarWinds năm 2020 liên quan đến khóa ký SAML bị đánh cắp để giả mạo token."
+    },
+    {
+     "i": 6,
+     "ja": "最新の TLS におけるフォワードシークレシー（前方秘匿性）は、鍵が後から入手されても、キャプチャされたトラフィックが後で復号されることを防ぐため重要です。",
+     "vi": "Forward secrecy (bí mật tiến) trong TLS hiện đại quan trọng vì nó ngăn lưu lượng bị bắt được bị giải mã sau này ngay cả khi khóa bị lấy được sau đó."
+    },
+    {
+     "i": 7,
+     "ja": "インフラデバイスは、専用の管理ネットワーク、すべてのデバイスログインでの MFA、エッジアプライアンスの迅速なパッチ適用、継続的な構成監視で防御してください。",
+     "vi": "Hãy phòng thủ thiết bị hạ tầng bằng mạng quản trị chuyên dụng, MFA cho mọi lần đăng nhập thiết bị, vá nhanh các thiết bị biên (edge appliance) và giám sát cấu hình liên tục."
+    },
+    {
+     "i": 8,
+     "ja": "仮想化デバイスは、ハイパーバイザーへの積極的なパッチ適用、管理インターフェースの本番トラフィックからの分離、不正な VM 作成の監視で防御してください。セッションキーは、ハードウェアセキュリティモジュール、krbtgt のような高価値キーの定期的なローテーション、異常なチケット発行活動の検知で保護してください。",
+     "vi": "Hãy phòng thủ thiết bị ảo hóa bằng cách vá hypervisor quyết liệt, cô lập giao diện quản trị khỏi lưu lượng sản xuất và giám sát việc tạo VM trái phép; bảo vệ session key bằng hardware security module, xoay vòng định kỳ các khóa giá trị cao như krbtgt, và phát hiện hoạt động cấp ticket bất thường."
+    },
+    {
+     "i": 10,
+     "ja": "脆弱なルーター、侵害されたハイパーバイザー、盗まれた暗号鍵に関するシナリオは、ネットワークベースのベクターです。",
+     "vi": "Một kịch bản về router dễ bị tấn công, hypervisor bị xâm phạm hoặc khóa mật mã bị đánh cắp là network-based vector."
+    },
+    {
+     "i": 11,
+     "ja": "Kerberos の krbtgt キーの抽出は Golden Ticket の偽造に、盗まれた SAML 署名キーは偽のフェデレーテッドトークンに結びつけて覚えてください。これらは典型的なセッションキー攻撃です。",
+     "vi": "Hãy liên kết việc trích xuất khóa Kerberos krbtgt với giả mạo Golden Ticket, và khóa ký SAML bị đánh cắp với token liên kết (federated) giả; đây là các tấn công session key điển hình."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L039",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "リモートアクセスのベクターは、部外者に企業ネットワークへの入口を与える技術です。弱い認証情報、パッチの欠如、設定ミスにより、攻撃者は正面玄関から入り込めます。",
+     "vi": "Remote access vector là các công nghệ cho phép người ngoài có đường vào mạng doanh nghiệp; thông tin xác thực yếu, thiếu bản vá hoặc cấu hình sai cho phép kẻ tấn công đi vào bằng cửa trước."
+    },
+    {
+     "i": 2,
+     "ja": "押さえておくべき3つのリモートアクセス技術は、Remote Desktop Protocol（RDP）、Virtual Network Computing（VNC）、仮想プライベートネットワーク（VPN）です。",
+     "vi": "Ba công nghệ truy cập từ xa cần biết là Remote Desktop Protocol (RDP), Virtual Network Computing (VNC) và mạng riêng ảo (VPN)."
+    },
+    {
+     "i": 3,
+     "ja": "RDP は完全なグラフィカルな Windows セッションを提供し、ランサムウェアの初期アクセスベクターとして常に上位にあります。攻撃者は Shodan や Censys で公開された RDP を見つけ、クレデンシャルスタッフィングを実行します。BlueKeep 脆弱性（CVE-2019-0708）は、脆弱な RDP サーバーに対する認証なしのリモートコード実行を可能にしました。",
+     "vi": "RDP cung cấp một phiên Windows đồ họa đầy đủ và luôn là một trong những initial access vector hàng đầu của ransomware; kẻ tấn công tìm RDP bị phơi nhiễm bằng Shodan hoặc Censys và thực hiện credential stuffing. Lỗ hổng BlueKeep, CVE-2019-0708, cho phép thực thi mã từ xa không cần xác thực nhằm vào các máy chủ RDP dễ bị tấn công."
+    },
+    {
+     "i": 4,
+     "ja": "VNC は Windows、Mac、Linux 向けのクロスプラットフォームのリモートデスクトッププロトコルです。古いバージョンは認証が弱いか既定でなしであることが多く、産業制御システムを含め、数万のインターネット公開 VNC インスタンスがパスワードなしで稼働しています。",
+     "vi": "VNC là giao thức remote desktop đa nền tảng cho Windows, Mac và Linux; các phiên bản cũ thường có xác thực yếu hoặc mặc định không có, và hàng chục nghìn thực thể VNC phơi ra internet chạy không có mật khẩu, bao gồm cả hệ thống điều khiển công nghiệp."
+    },
+    {
+     "i": 5,
+     "ja": "VPN はリモートエンドポイントと企業ネットワーク間のトラフィックを暗号化します。Pulse Secure、Fortinet FortiOS、Ivanti Connect Secure、Cisco AnyConnect、Citrix NetScaler、SonicWall のアプライアンスの脆弱性が大規模に悪用されました。Ivanti の CVE-2023-46805 と CVE-2024-21887 は、パッチが存在する前に悪用されました。",
+     "vi": "VPN mã hóa lưu lượng giữa một endpoint từ xa và mạng doanh nghiệp; các lỗ hổng thiết bị trong Pulse Secure, Fortinet FortiOS, Ivanti Connect Secure, Cisco AnyConnect, Citrix NetScaler và SonicWall đã bị khai thác trên quy mô lớn. Ivanti CVE-2023-46805 và CVE-2024-21887 đã bị khai thác trước khi có bản vá."
+    },
+    {
+     "i": 6,
+     "ja": "このカテゴリの中核的な防御策：最新の認証なしにリモートアクセスサービスをインターネットに公開しない、すべてのリモートアクセス経路で MFA を必須にする、これらは最上位の標的であるためリモートアクセスインフラに積極的にパッチを適用する。",
+     "vi": "Các biện pháp phòng thủ cốt lõi cho danh mục này: không bao giờ phơi bày dịch vụ truy cập từ xa ra internet nếu không có xác thực hiện đại, yêu cầu MFA trên mọi đường truy cập từ xa, và vá hạ tầng truy cập từ xa quyết liệt vì đây là mục tiêu hàng đầu."
+    },
+    {
+     "i": 7,
+     "ja": "異常なログイン場所、あり得ない移動（impossible travel）、クレデンシャルスタッフィングを監視し、ネットワーク全体ではなく特定のアプリケーションに対してユーザーを認証するゼロトラストネットワークアクセスの採用を検討してください。",
+     "vi": "Hãy giám sát các vị trí đăng nhập bất thường, impossible travel (di chuyển bất khả thi) và credential stuffing, và cân nhắc zero trust network access, xác thực người dùng cho từng ứng dụng cụ thể thay vì cho toàn bộ mạng."
+    },
+    {
+     "i": 8,
+     "ja": "RDP 固有の防御策には、RDP を直接インターネットに公開しない、MFA を必須にする、Remote Desktop Gateway を使う、IP アドレスでアクセスを制限する、があります。",
+     "vi": "Các biện pháp phòng thủ riêng cho RDP gồm không bao giờ phơi bày RDP trực tiếp ra internet, yêu cầu MFA, dùng Remote Desktop Gateway và hạn chế truy cập theo địa chỉ IP."
+    },
+    {
+     "i": 10,
+     "ja": "攻撃者がリモート管理プロトコルまたは VPN アプライアンスを使ってネットワークの外部からログインするシナリオは、リモートアクセスのベクターです。",
+     "vi": "Một kịch bản trong đó kẻ tấn công đăng nhập từ bên ngoài mạng bằng giao thức quản trị từ xa hoặc thiết bị VPN là remote access vector."
+    },
+    {
+     "i": 11,
+     "ja": "ゼロトラストネットワークアクセスは、1回のログインの後にネットワーク全体ではなく特定のアプリケーションへのアクセスを許可するため、従来型の VPN の近代化として最適な答えです。",
+     "vi": "Zero trust network access là hiện đại hóa đáp án tốt nhất cho VPN cũ vì nó cấp quyền truy cập vào các ứng dụng cụ thể thay vì toàn bộ mạng sau một lần đăng nhập."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L040",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "エンドポイントとは、ユーザーや他のシステムと対話するネットワークの端にあるあらゆるデバイスです。フィッシングのクリックや認証情報の窃取の後に、攻撃者が最初に触れるものであり、その後ピボットし、権限を昇格させ、横展開します。",
+     "vi": "Endpoint là bất kỳ thiết bị nào ở rìa mạng tương tác với người dùng hoặc hệ thống khác; đó là thứ đầu tiên kẻ tấn công chạm đến sau khi nhấp phishing hoặc đánh cắp thông tin xác thực, sau đó chúng pivot, leo thang đặc quyền và di chuyển ngang."
+    },
+    {
+     "i": 2,
+     "ja": "エンドポイントベースのベクターは7つあります。モバイルデバイス、ワークステーション、サーバー、タブレット、信頼されたデバイス、組み込みツール、living-off-the-land ツールです。",
+     "vi": "Có bảy endpoint-based vector: thiết bị di động, workstation, máy chủ, máy tính bảng, thiết bị tin cậy, công cụ tích hợp sẵn và công cụ living-off-the-land."
+    },
+    {
+     "i": 3,
+     "ja": "モバイルデバイスは、Pegasus や Predator のようなスパイウェアやゼロクリックエクスプロイトによって侵害される可能性があり、業務用メールや認証情報を保持し、私用と業務用が混在しています。",
+     "vi": "Thiết bị di động có thể bị xâm phạm bởi spyware như Pegasus và Predator hoặc bởi exploit zero-click, và chúng chứa email và thông tin xác thực doanh nghiệp trong khi trộn lẫn việc dùng cá nhân và công việc."
+    },
+    {
+     "i": 4,
+     "ja": "ワークステーション（Windows、macOS、Linux のノート PC とデスクトップ）は、ランサムウェア、インフォスティーラー、リモートアクセス型トロイの木馬に最もよく狙われるエンドポイントで、攻撃者にネットワーク内の足がかり（ビーチヘッド）を与えます。",
+     "vi": "Workstation (laptop và desktop Windows, macOS, Linux) là endpoint phổ biến nhất của ransomware, infostealer và remote access trojan, cho kẻ tấn công một bàn đạp (beachhead) bên trong mạng."
+    },
+    {
+     "i": 5,
+     "ja": "サーバーはアプリケーションとデータをホストします。Cl0p による2023年の MOVEit Transfer の悪用は、たった1つの SQL インジェクションのバグを通じて2,700を超える組織に影響しました。",
+     "vi": "Máy chủ lưu trữ ứng dụng và dữ liệu; vụ Cl0p khai thác MOVEit Transfer năm 2023 đã ảnh hưởng hơn 2,700 tổ chức chỉ qua một lỗi SQL injection."
+    },
+    {
+     "i": 6,
+     "ja": "タブレットはモバイルとワークステーションの境界を曖昧にし、業務アプリを実行して認証情報を保存していることが多いものの、Windows ノート PC のような EDR の対象範囲を欠くことがよくあります。",
+     "vi": "Máy tính bảng làm mờ ranh giới giữa thiết bị di động và workstation, thường chạy ứng dụng nghiệp vụ và lưu thông tin xác thực, nhưng thường thiếu phạm vi bao phủ EDR như laptop Windows."
+    },
+    {
+     "i": 7,
+     "ja": "信頼されたデバイスは、ユーザーの ID に登録され、認証が緩和されます。攻撃者が管理するデバイスを信頼済みとして登録すると条件付きアクセスを回避でき、Midnight Blizzard は永続化のためにこれを行いました。",
+     "vi": "Thiết bị tin cậy (trusted device) được đăng ký với danh tính người dùng và được nới lỏng xác thực; đăng ký một thiết bị do kẻ tấn công kiểm soát làm thiết bị tin cậy sẽ vượt qua conditional access, như Midnight Blizzard đã làm để duy trì quyền truy cập."
+    },
+    {
+     "i": 8,
+     "ja": "組み込みツールは、PowerShell、Windows Management Instrumentation、タスクスケジューラ、PsExec など、オペレーティングシステム自体のツールセットで、署名されて信頼されており、通常の管理活動に紛れ込みます。",
+     "vi": "Công cụ tích hợp sẵn (built-in tools) là bộ công cụ của chính hệ điều hành, như PowerShell, Windows Management Instrumentation, scheduled task và PsExec, được ký số và tin cậy nên hòa lẫn vào hoạt động quản trị bình thường."
+    },
+    {
+     "i": 9,
+     "ja": "Living-off-the-land ツール（LOLBins または LOLBAS）は、署名された Microsoft のバイナリを悪用します。例えば、ペイロードのダウンロードに certutil、bitsadmin、許可リストの回避に mshta と regsvr32、DLL のロードに rundll32 を使います。APT29 と APT41 はこの手口で知られています。",
+     "vi": "Công cụ living-off-the-land (LOLBins hoặc LOLBAS) lạm dụng các binary Microsoft đã ký như certutil để tải payload, bitsadmin, mshta, regsvr32 để vượt qua allowlist, và rundll32 để nạp DLL; APT29 và APT41 nổi tiếng với kỹ thuật này."
+    },
+    {
+     "i": 10,
+     "ja": "Living-off-the-land の手法は、悪用されるバイナリがオペレーティングシステムのベンダーによりデジタル署名されており悪意あるものとして検知されないため、従来のアンチウイルスを回避します。",
+     "vi": "Kỹ thuật living-off-the-land né tránh phần mềm diệt virus truyền thống vì các binary bị lạm dụng được nhà cung cấp hệ điều hành ký số và không bị gắn cờ là độc hại."
+    },
+    {
+     "i": 11,
+     "ja": "防御策には、すべてのエンドポイントタイプにわたる EDR、ベースラインを適用して信頼を取り消すモバイルデバイス管理、実行できるバイナリを制限するアプリケーション許可リスト、スクリプトブロックログを伴う PowerShell の制約付き言語モードがあります。",
+     "vi": "Biện pháp phòng thủ gồm EDR trên mọi loại endpoint, mobile device management để áp dụng baseline và thu hồi tin cậy, application allowlisting để giới hạn binary được chạy, và PowerShell constrained language mode kèm script block logging."
+    },
+    {
+     "i": 12,
+     "ja": "組み込みツールの不審な使用を監視してください。例えば、certutil が外部 URL からダウンロードしている、rundll32 が異常な DLL をロードしている、などです。",
+     "vi": "Hãy giám sát việc sử dụng đáng ngờ các công cụ tích hợp sẵn, chẳng hạn certutil tải từ URL bên ngoài hoặc rundll32 nạp các DLL bất thường."
+    },
+    {
+     "i": 14,
+     "ja": "侵害されたノート PC、誤って登録されたデバイス、攻撃者による PowerShell や certutil の使用に関するシナリオは、エンドポイントベースのベクターです。",
+     "vi": "Một kịch bản về laptop bị xâm phạm, thiết bị bị đăng ký sai hoặc kẻ tấn công dùng PowerShell hoặc certutil là endpoint-based vector."
+    },
+    {
+     "i": 15,
+     "ja": "Living-off-the-land（LOLBins）は、検知を回避するために正規の署名済みバイナリを悪用することを表すキーワードです。certutil、regsvr32、rundll32、mshta、bitsadmin を例として認識してください。",
+     "vi": "Living-off-the-land (LOLBins) là từ khóa chỉ việc lạm dụng các binary hợp pháp đã ký để né tránh phát hiện; hãy nhận ra certutil, regsvr32, rundll32, mshta và bitsadmin là các ví dụ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L041",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "サプライチェーン攻撃は、本当の標的への入口として信頼されたサードパーティを侵害するもので、標的を直接攻撃するのではなく、信頼関係を悪用します。",
+     "vi": "Supply chain attack xâm phạm một bên thứ ba đáng tin cậy như con đường vào mục tiêu thực sự, khai thác mối quan hệ tin cậy thay vì tấn công trực tiếp mục tiêu."
+    },
+    {
+     "i": 2,
+     "ja": "サプライチェーンの4つのサブタイプは、サードパーティプロバイダー、マネージドサービスプロバイダー（MSP）、物流プロバイダー、SaaS プロバイダーです。",
+     "vi": "Bốn loại phụ của supply chain là nhà cung cấp bên thứ ba, nhà cung cấp dịch vụ được quản lý (MSP), nhà cung cấp logistics và nhà cung cấp SaaS."
+    },
+    {
+     "i": 3,
+     "ja": "サードパーティプロバイダーとは、アクセス権を持つあらゆるベンダー、契約社員、インテグレーター、サプライヤーです。2013年の Target の侵害は HVAC ベンダーへのフィッシングから始まり、4,000万人を超える顧客のクレジットカードの窃取につながりました。",
+     "vi": "Nhà cung cấp bên thứ ba là bất kỳ vendor, nhà thầu, nhà tích hợp hoặc nhà cung ứng nào có quyền truy cập; vụ vi phạm Target năm 2013 bắt đầu bằng việc phishing một nhà cung cấp HVAC và dẫn đến việc đánh cắp thẻ tín dụng của hơn bốn mươi triệu khách hàng."
+    },
+    {
+     "i": 4,
+     "ja": "MSP は IT、セキュリティ、クラウドサービスを管理しているため、1社を侵害すれば数十から数百の下流の顧客に到達します。REvil による2021年の Kaseya VSA 攻撃は約1,500の顧客にランサムウェアを配布し、2020年の SolarWinds Orion 攻撃は18,000の顧客がインストールしたアップデートに SUNBURST バックドアを挿入し、2023年の 3CX 攻撃は汚染されたアップデートを使いました。",
+     "vi": "MSP quản lý dịch vụ IT, bảo mật hoặc đám mây nên xâm phạm một MSP tiếp cận được hàng chục hoặc hàng trăm khách hàng ở hạ nguồn. Vụ tấn công Kaseya VSA năm 2021 của REvil đã đẩy ransomware tới khoảng 1,500 khách hàng; vụ tấn công SolarWinds Orion năm 2020 chèn backdoor SUNBURST vào một bản cập nhật được 18,000 khách hàng cài đặt; vụ tấn công 3CX năm 2023 dùng một bản cập nhật bị nhiễm độc."
+    },
+    {
+     "i": 5,
+     "ja": "物流プロバイダーは配送や配達を担います。2017年の NotPetya 攻撃は、ウクライナの会計ソフトウェア M.E.Doc から拡散し、Maersk だけで約3億ドルの損害をもたらしました。",
+     "vi": "Nhà cung cấp logistics xử lý vận chuyển và giao hàng; vụ tấn công NotPetya năm 2017 lan ra từ phần mềm kế toán Ukraine M.E.Doc và gây thiệt hại khoảng 300 triệu đô la chỉ riêng cho Maersk."
+    },
+    {
+     "i": 6,
+     "ja": "SaaS プロバイダーは共有のクラウドアプリケーションを運用しているため、侵害されるとすべての顧客が一度に被害を受けます。2023年の MOVEit の悪用は2,700以上の組織に影響しました。2024年の Snowflake 関連の侵害は、Snowflake 自体の侵害ではなく、顧客側の MFA の欠如とインフォスティーラーによって収集された認証情報が原因でした。",
+     "vi": "Nhà cung cấp SaaS vận hành các ứng dụng đám mây dùng chung nên một vụ vi phạm làm lộ mọi khách hàng cùng lúc. Vụ khai thác MOVEit năm 2023 ảnh hưởng hơn 2,700 tổ chức; các vụ vi phạm liên quan đến Snowflake năm 2024 là do khách hàng thiếu MFA và thông tin xác thực bị infostealer thu thập, không phải do Snowflake bị xâm phạm."
+    },
+    {
+     "i": 7,
+     "ja": "CISA と NSA は、MSP とソフトウェアベンダーが国家支援アクターや組織犯罪アクターにとって最上位のサプライチェーンの標的であると繰り返し警告しています。",
+     "vi": "CISA và NSA đã nhiều lần cảnh báo rằng MSP và nhà cung cấp phần mềm là mục tiêu supply chain hàng đầu của nation-state và các tác nhân tội phạm có tổ chức."
+    },
+    {
+     "i": 8,
+     "ja": "防御は、サードパーティリスク管理プログラムを中心とします。アクセス権を持つすべてのベンダーを棚卸しし、リスクで階層化し、契約上のセキュリティ統制と監査権条項を要求し、サプライヤーの侵害通知を監視します。",
+     "vi": "Phòng thủ xoay quanh chương trình quản lý rủi ro bên thứ ba: kiểm kê mọi vendor có quyền truy cập, phân tầng theo rủi ro, yêu cầu các biện pháp kiểm soát bảo mật theo hợp đồng và điều khoản quyền kiểm toán, và giám sát thông báo vi phạm của nhà cung cấp."
+    },
+    {
+     "i": 9,
+     "ja": "ソフトウェアサプライチェーンでは、ソフトウェア部品表（SBOM）を要求し、アップデートの完全性を検証し、ベンダー管理ツールをセグメント化してください。SaaS では、すべてのテナントで MFA を強制し、特権操作をログに記録し、クラウドセキュリティ態勢管理を使用してください。",
+     "vi": "Với chuỗi cung ứng phần mềm, hãy yêu cầu software bill of materials, xác thực tính toàn vẹn của bản cập nhật và phân đoạn các công cụ quản lý của vendor; với SaaS, hãy bắt buộc MFA trên mọi tenant, ghi log các hành động đặc quyền và dùng cloud security posture management."
+    },
+    {
+     "i": 11,
+     "ja": "侵害されたベンダー、汚染されたソフトウェアアップデート、MSP の侵害、SaaS を起点とした露出に関するシナリオは、サプライチェーンのベクターです。",
+     "vi": "Một kịch bản về vendor bị xâm phạm, bản cập nhật phần mềm bị nhiễm độc, vi phạm MSP hoặc phơi nhiễm do SaaS là supply chain vector."
+    },
+    {
+     "i": 12,
+     "ja": "SolarWinds（SUNBURST）、Kaseya、3CX は、汚染されたアップデートによるサプライチェーン攻撃の代表的な例です。ソフトウェア部品表（SBOM）をソフトウェアサプライチェーンの防御に結びつけて覚えてください。",
+     "vi": "SolarWinds (SUNBURST), Kaseya và 3CX là các ví dụ supply chain điển hình về bản cập nhật bị nhiễm độc; hãy liên kết software bill of materials (SBOM) với phòng thủ chuỗi cung ứng phần mềm."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L042",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "外部メディアのベクターは悪意ある USB デバイスを中心としていますが、概念はあらゆるリムーバブルメディアに当てはまります。USB ポートは2000年代初頭から攻撃ベクターであり、ポートがあらゆる場所にあり、人間の好奇心が続くため、今でも一般的です。",
+     "vi": "External media vector tập trung vào thiết bị USB độc hại, dù các khái niệm áp dụng cho mọi phương tiện lưu trữ di động; cổng USB đã là attack vector từ đầu những năm 2000 và vẫn phổ biến vì cổng có ở khắp nơi và sự tò mò của con người vẫn còn."
+    },
+    {
+     "i": 2,
+     "ja": "主な形態は、従来型の USB 上のマルウェア、BadUSB と HID 偽装デバイス、USB ドロップ攻撃、悪意ある USB 充電器とジュースジャッキング、リムーバブルメディアによるデータ持ち出しです。",
+     "vi": "Các hình thức chính là malware trên USB cổ điển, thiết bị BadUSB và giả mạo HID, tấn công thả USB (USB drop), bộ sạc USB độc hại và juice jacking, và đánh cắp dữ liệu qua phương tiện lưu trữ di động."
+    },
+    {
+     "i": 3,
+     "ja": "従来型の USB 上のマルウェアは、開いたとき、または自動実行で実行される悪意あるファイルを保存しています。Stuxnet（2010年）は USB ドライブでイランの Natanz 施設のエアギャップを越え、2022年には FBI が、FIN7 が Amazon と HHS からの贈り物を装った USB ドライブを郵送したと警告しました。",
+     "vi": "Malware trên USB cổ điển lưu các tệp độc hại chạy khi mở hoặc qua auto-run; Stuxnet (2010) đã vượt qua air gap tại cơ sở Natanz của Iran trên một ổ USB, và năm 2022 FBI cảnh báo FIN7 đã gửi qua bưu điện các ổ USB ngụy trang thành quà từ Amazon và HHS."
+    },
+    {
+     "i": 4,
+     "ja": "BadUSB と HID 偽装デバイスは、キーボード（Human Interface Device）として認識され、人間離れした速度でコマンドを入力して PowerShell を開き、ペイロードをダウンロードします。Hak5 Rubber Ducky、Bash Bunny、OMG ケーブルなどのツールは100ドル未満です。",
+     "vi": "Thiết bị BadUSB và giả mạo HID xuất hiện như một bàn phím (Human Interface Device) và gõ lệnh với tốc độ siêu phàm để mở PowerShell và tải payload; các công cụ như Hak5 Rubber Ducky, Bash Bunny và cáp OMG có giá dưới một trăm đô la."
+    },
+    {
+     "i": 5,
+     "ja": "USB ドロップ攻撃（ベイティング）は、ラベルを付けたドライブを駐車場やロビーに置いておく手口です。イリノイ大学の研究では、置かれたドライブの半数近くが差し込まれることが示されました。",
+     "vi": "Tấn công USB drop (baiting) để lại một ổ có dán nhãn ở bãi đỗ xe hoặc sảnh; nghiên cứu của Đại học Illinois cho thấy gần một nửa số ổ bị thả đã được cắm vào."
+    },
+    {
+     "i": 6,
+     "ja": "ジュースジャッキングは、公共の USB 充電ポートを改ざんして、マルウェアを配送したりデータを持ち出したりします。FBI と FCC が警告しており、USB データブロッカーを使うか、壁のコンセントから充電することが防御策です。",
+     "vi": "Juice jacking sửa đổi một cổng sạc USB công cộng để phát tán malware hoặc đánh cắp dữ liệu; FBI và FCC đã cảnh báo về nó, và dùng USB data blocker hoặc sạc từ ổ cắm tường là biện pháp phòng thủ."
+    },
+    {
+     "i": 7,
+     "ja": "リムーバブルメディアによるデータ持ち出しは、正規の USB ドライブを漏えい経路に変えます。Edward Snowden は NSA の施設からデータを持ち出すために、数ギガバイトをリムーバブルメディアに読み込みました。データ損失防止ツールがこれに対する防御となります。",
+     "vi": "Đánh cắp dữ liệu qua phương tiện lưu trữ di động biến một ổ USB hợp pháp thành kênh rò rỉ; Edward Snowden đã nạp hàng gigabyte lên phương tiện lưu trữ di động để mang ra khỏi một cơ sở của NSA, và các công cụ data loss prevention phòng thủ trước điều này."
+    },
+    {
+     "i": 8,
+     "ja": "BadUSB デバイスが特に危険なのは、オペレーティングシステムがそれをストレージではなく信頼されたキーボードとして認識するため、ストレージベースの統制を発動させることなくキーストロークを注入できるからです。",
+     "vi": "Thiết bị BadUSB đặc biệt nguy hiểm vì hệ điều hành nhận ra nó là bàn phím đáng tin cậy chứ không phải thiết bị lưu trữ, nên nó chèn phím gõ mà không kích hoạt các biện pháp kiểm soát dựa trên lưu trữ."
+    },
+    {
+     "i": 9,
+     "ja": "防御策には、不要な USB ポートの無効化、承認済みのハードウェア ID のみを許可するデバイス制御付きのエンドポイント保護の使用、リムーバブルメディアの自動実行のブロック、コピーできる内容を制限する DLP の使用があります。",
+     "vi": "Biện pháp phòng thủ gồm vô hiệu hóa các cổng USB không cần thiết, dùng endpoint protection có device control chỉ cho phép các hardware ID được phê duyệt, chặn tự động thực thi từ phương tiện lưu trữ di động, và dùng DLP để hạn chế những gì được sao chép."
+    },
+    {
+     "i": 10,
+     "ja": "自分で購入していない、または信頼できる出所から受け取っていない USB デバイスは絶対に接続しないようユーザーを訓練し、機密性の高い環境ではポートを物理的にロックするか塞いでください。",
+     "vi": "Hãy đào tạo người dùng không bao giờ cắm thiết bị USB mà họ không tự mua hoặc không nhận từ nguồn đáng tin cậy, và khóa vật lý hoặc lấp các cổng trong môi trường rất nhạy cảm."
+    },
+    {
+     "i": 12,
+     "ja": "ユーザーが拾った USB メモリを差し込む、フラッシュドライブが入った不審な荷物を受け取る、公共のキオスクでスマートフォンを充電する、といったシナリオは、外部メディアのベクターです。",
+     "vi": "Một kịch bản trong đó người dùng cắm USB nhặt được, nhận gói hàng lạ chứa ổ flash hoặc sạc điện thoại tại kiosk công cộng là external media vector."
+    },
+    {
+     "i": 13,
+     "ja": "ジュースジャッキングは悪意ある公共の充電ポートを表すキーワード（防御策：USB データブロッカー）で、BadUSB はキーボード（HID）を装ってキーストロークを注入するデバイスです。",
+     "vi": "Juice jacking là từ khóa cho cổng sạc công cộng độc hại (phòng thủ: USB data blocker), và BadUSB là thiết bị giả làm bàn phím (HID) để chèn phím gõ."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L043",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "人的ベクターは技術ではなく人を悪用します。人は常に最も弱いリンクであり、クリックする、ドアを開ける、パスワードを共有する、見知らぬ人を信頼するよう説得されれば、強力な技術的統制も機能しなくなります。",
+     "vi": "Human-based vector khai thác con người thay vì công nghệ; con người luôn là mắt xích yếu nhất, và ngay cả các biện pháp kiểm soát kỹ thuật mạnh cũng thất bại khi một người bị thuyết phục nhấp chuột, mở cửa, chia sẻ mật khẩu hoặc tin một người lạ."
+    },
+    {
+     "i": 2,
+     "ja": "人的ベクターは5つあります。なりすまし、契約社員、訪問者、生体認証、水飲み場（watering hole）です。",
+     "vi": "Có năm human-based vector: mạo danh (impersonation), nhà thầu (contractor), khách đến thăm (visitor), sinh trắc học (biometric) và watering hole."
+    },
+    {
+     "i": 3,
+     "ja": "なりすましとは、信頼された人物を装って被害者に行動させることです。2023年の MGM Resorts の侵害は、Scattered Spider が LinkedIn で見つけた実在の従業員を装って IT ヘルプデスクに電話をかけたことから始まり、数時間以内にドメイン管理者権限を得ました。",
+     "vi": "Mạo danh là giả làm một người đáng tin để khiến nạn nhân hành động; vụ vi phạm MGM Resorts năm 2023 bắt đầu bằng việc Scattered Spider gọi điện cho help desk IT giả làm một nhân viên thật tìm thấy qua LinkedIn, giành quyền domain admin trong vòng vài giờ."
+    },
+    {
+     "i": 4,
+     "ja": "契約社員のベクターは、統制がより弱い非従業員が持つ正当なアクセス権を悪用します。防御策には、厳格なオフボーディング、契約社員専用の ID の分離、ジャストインタイムアクセス、従業員と同じレベルでの契約社員の監視があります。",
+     "vi": "Contractor vector khai thác quyền truy cập hợp pháp do những người không phải nhân viên nắm giữ với các biện pháp kiểm soát yếu hơn; biện pháp phòng thủ gồm quy trình offboarding nghiêm ngặt, danh tính nhà thầu riêng, truy cập just-in-time và giám sát nhà thầu ở mức độ ngang với nhân viên."
+    },
+    {
+     "i": 5,
+     "ja": "訪問者のベクターは、テールゲーティング（認可された従業員の後についてバッジ式のドアを通過すること）や、配達員や面接者を装うことで施設に入る人を悪用します。防御策には、受付での記帳、同行、見える位置の訪問者バッジ、監督が必要です。",
+     "vi": "Visitor vector khai thác những người vào cơ sở qua tailgating (đi theo nhân viên được phép qua cửa quẹt thẻ) hoặc giả làm tài xế giao hàng hay người đến phỏng vấn; biện pháp phòng thủ đòi hỏi ký tên khi vào, dẫn đi kèm, thẻ khách thăm dễ nhìn thấy và giám sát."
+    },
+    {
+     "i": 6,
+     "ja": "生体認証のベクターは、指紋、顔、声を偽装または窃取するもので、例えば指紋をシリコンの型に写し取ったり、AI による音声クローンで送金を承認させたりします。生体情報は決してリセットできないため、その窃取は特に危険です。",
+     "vi": "Biometric vector giả mạo hoặc đánh cắp vân tay, khuôn mặt hoặc giọng nói, chẳng hạn lấy vân tay lên khuôn silicon hoặc dùng AI voice cloning để ủy quyền chuyển khoản; sinh trắc học không bao giờ có thể đặt lại, khiến việc bị đánh cắp đặc biệt nguy hiểm."
+    },
+    {
+     "i": 7,
+     "ja": "水飲み場攻撃は、標的グループが訪れることが知られているウェブサイトを侵害し、被害者が自分から来るのを待ち受けるものです。2024年に地域の会計ソフトウェアベンダーのサイトが侵害され、経理担当者の認証情報が収集された事例があります。",
+     "vi": "Watering hole attack xâm phạm một trang web mà nhóm mục tiêu được biết là hay truy cập và chờ nạn nhân tự đến, như vụ xâm phạm năm 2024 trang web của một nhà cung cấp phần mềm kế toán khu vực đã thu thập thông tin xác thực của nhân viên tài chính."
+    },
+    {
+     "i": 8,
+     "ja": "防御策は技術的な面と手続き的な面があります。ヘルプデスクでのコールバック手順を伴う強力な本人確認はなりすましを防ぎ、堅牢な契約社員のオンボーディングとオフボーディングは契約社員のリスクを抑え、同行アクセスを伴う本格的な訪問者管理プログラムは、ほとんどの訪問者による悪用を防ぎます。",
+     "vi": "Biện pháp phòng thủ vừa mang tính kỹ thuật vừa mang tính thủ tục: xác minh danh tính mạnh với quy trình gọi lại (callback) tại help desk đánh bại mạo danh, quy trình onboarding và offboarding nhà thầu chặt chẽ giới hạn rủi ro nhà thầu, và một chương trình quản lý khách thực sự với truy cập có dẫn đi kèm đánh bại hầu hết việc khai thác qua khách đến thăm."
+    },
+    {
+     "i": 9,
+     "ja": "単一要素の生体認証への偽装を減らすため、生体認証を知識要素またはデバイス要素と組み合わせ、ウェブサイト監視と最新のウェブフィルタリングを使って水飲み場攻撃を鈍らせてください。",
+     "vi": "Hãy kết hợp xác thực sinh trắc học với một yếu tố kiến thức hoặc thiết bị để giảm giả mạo sinh trắc học đơn yếu tố, và dùng giám sát website cùng lọc web hiện đại để làm giảm tác động của watering hole attack."
+    },
+    {
+     "i": 11,
+     "ja": "攻撃者が誰かになりすます、契約社員との関係を悪用する、従業員の後ろについてドアを通過する、指紋や声を偽装する、ニッチなウェブサイトを侵害する、といったシナリオは、人的ベクターです。",
+     "vi": "Một kịch bản trong đó kẻ tấn công giả làm ai đó, lạm dụng mối quan hệ nhà thầu, đi qua cửa theo sau nhân viên, giả mạo vân tay hoặc giọng nói, hoặc xâm phạm một trang web ngách là human-based vector."
+    },
+    {
+     "i": 12,
+     "ja": "水飲み場攻撃（被害者がすでに信頼して訪れているサイトを侵害すること）と直接的なフィッシングを区別してください。キーワードは、特定の標的グループを待ち伏せるために使われる、信頼された頻繁に訪れるウェブサイトです。",
+     "vi": "Hãy phân biệt watering hole attack (xâm phạm một trang mà nạn nhân đã tin tưởng và thường truy cập) với phishing trực tiếp; từ khóa là một trang web đáng tin cậy, được truy cập thường xuyên, dùng để phục kích một nhóm mục tiêu cụ thể."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L044",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "IoT は、カメラ、センサー、プリンター、スマート家電など、従来のコンピューターではない接続デバイスを指す包括的な用語です。安価で、パッチが適用されにくく、ほとんど監視されず、既定の認証情報や古いプロトコルを使用していることが多いため、魅力的な標的です。",
+     "vi": "IoT là thuật ngữ bao quát cho các thiết bị kết nối không phải máy tính truyền thống, như camera, cảm biến, máy in và thiết bị gia dụng thông minh; chúng là mục tiêu hấp dẫn vì rẻ, ít được vá và hầu như không được giám sát, thường chạy thông tin xác thực mặc định và giao thức cũ."
+    },
+    {
+     "i": 2,
+     "ja": "IoT のベクターには3つのタイプがあります。カメラ、センサー、プリンターです。",
+     "vi": "Có ba loại IoT vector: camera, cảm biến và máy in."
+    },
+    {
+     "i": 3,
+     "ja": "IP カメラと DVR は数百万台が展開されています。2016年の Mirai ボットネットは、既定の admin/admin 認証情報を使うカメラと DVR を主に使って構築され、Dyn DNS を停止させました。2022年の Verkada の侵害では、共有された1つのスーパー管理者認証情報により約150,000台のカメラが露出しました。",
+     "vi": "Camera IP và DVR được triển khai hàng triệu chiếc; botnet Mirai năm 2016 chủ yếu được xây dựng từ camera và DVR dùng thông tin xác thực mặc định admin/admin và đã làm sập Dyn DNS, và vụ vi phạm Verkada năm 2022 làm lộ khoảng 150,000 camera qua một thông tin xác thực super-admin dùng chung duy nhất."
+    },
+    {
+     "i": 4,
+     "ja": "センサーは物理的な状態を測定し、MQTT や CoAP のような弱く保護されたプロトコルで認証や暗号化なしに通信することが多く、攻撃者がデータを読み取ったり偽装したりして機密システムにピボットすることを可能にします。Volt Typhoon は米国の重要インフラのセンサーネットワーク内に事前に潜伏しました。",
+     "vi": "Cảm biến đo các điều kiện vật lý và thường giao tiếp qua các giao thức bảo mật yếu như MQTT hoặc CoAP không có xác thực hay mã hóa, cho phép kẻ tấn công đọc hoặc giả mạo dữ liệu và pivot sang các hệ thống nhạy cảm; Volt Typhoon đã cài sẵn (pre-position) bên trong mạng cảm biến của hạ tầng trọng yếu Hoa Kỳ."
+    },
+    {
+     "i": 5,
+     "ja": "プリンターはキャッシュされた印刷ジョブを保存し、スキャンしてメール送信やスキャンしてフォルダ保存の認証情報を保持し、完全なネットワークスタックを実行しています。多くはインターネットから到達可能で、HP、Lexmark、Xerox などのベンダーは、PrintNightmare 関連の問題を含む重大な脆弱性にパッチを適用してきました。",
+     "vi": "Máy in lưu các lệnh in được cache, giữ thông tin xác thực scan-to-email hoặc scan-to-folder và chạy ngăn xếp mạng đầy đủ; nhiều máy truy cập được từ internet, và các vendor như HP, Lexmark và Xerox đã vá các lỗ hổng nghiêm trọng, bao gồm các vấn đề liên quan đến PrintNightmare."
+    },
+    {
+     "i": 6,
+     "ja": "侵害された IoT デバイスは、永続的な足がかりやピボットポイントとして機能し、DDoS、監視、認証情報の収集に利用できます。",
+     "vi": "Thiết bị IoT bị xâm phạm đóng vai trò chỗ đứng chân lâu dài và điểm pivot, và có thể dùng cho DDoS, giám sát hoặc thu thập thông tin xác thực."
+    },
+    {
+     "i": 7,
+     "ja": "防御策はカテゴリ全体で一貫しています。既定の認証情報のままデバイスを展開しない、1つが侵害されても企業サーバーに到達しないよう IoT を専用の VLAN にセグメント化する、ベンダーのファームウェアアップデートを使って実際のスケジュールでパッチを適用する、です。",
+     "vi": "Biện pháp phòng thủ nhất quán giữa các danh mục: không bao giờ triển khai thiết bị với thông tin xác thực mặc định, phân đoạn IoT vào VLAN riêng để một vụ xâm phạm không chạm tới máy chủ doanh nghiệp, và vá theo lịch thực tế bằng các bản cập nhật firmware của vendor."
+    },
+    {
+     "i": 8,
+     "ja": "カメラが見慣れない宛先への外向き接続を行うなど、IoT トラフィックの異常を監視し、デバイスのライフサイクル全体を通じてセキュリティアップデートを提供するベンダーを選んでください。",
+     "vi": "Hãy giám sát lưu lượng IoT để tìm bất thường, chẳng hạn camera tạo kết nối ra ngoài tới các đích lạ, và chọn vendor cung cấp cập nhật bảo mật trong suốt vòng đời thiết bị."
+    },
+    {
+     "i": 10,
+     "ja": "侵害された IP カメラ、ビルオートメーションのセンサー、悪用されたプリンターに関するシナリオは、IoT ベクターです。",
+     "vi": "Một kịch bản về camera IP bị xâm phạm, cảm biến tự động hóa tòa nhà hoặc máy in bị khai thác là IoT vector."
+    },
+    {
+     "i": 11,
+     "ja": "認識すべき最も重要な IoT の防御策2つは、既定の認証情報の変更と、専用の IoT VLAN へのネットワークセグメンテーションです。Mirai ボットネットは、既定の認証情報の典型的な例です。",
+     "vi": "Hai biện pháp phòng thủ IoT quan trọng nhất cần nhận ra là thay đổi thông tin xác thực mặc định và phân đoạn mạng sang một IoT VLAN chuyên dụng; botnet Mirai là ví dụ điển hình về thông tin xác thực mặc định."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L045",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "運用技術（OT）は、結果が非常に深刻になるため、独自のベクターカテゴリです。OT の障害は、データ損失やダウンタイムを引き起こす IT の障害とは異なり、人命を奪い、水を汚染し、地域全体の電力供給を妨げる可能性があります。",
+     "vi": "Operational technology (OT) là một danh mục vector riêng vì hậu quả đặc biệt nghiêm trọng; một sự cố OT có thể làm mất mạng người, gây ô nhiễm nước hoặc làm gián đoạn điện cho cả một khu vực, không như sự cố IT gây mất dữ liệu hoặc thời gian ngừng hoạt động."
+    },
+    {
+     "i": 2,
+     "ja": "OT は、発電所、水処理、パイプライン、工場の現場を動かす産業制御システム（ICS）と Supervisory Control and Data Acquisition（SCADA）システムで構成されています。",
+     "vi": "OT gồm các hệ thống điều khiển công nghiệp (ICS) và Supervisory Control and Data Acquisition (SCADA) vận hành nhà máy điện, xử lý nước, đường ống và các dây chuyền nhà máy."
+    },
+    {
+     "i": 3,
+     "ja": "ICS は、プログラマブルロジックコントローラー（PLC）、分散制御システム、ヒューマンマシンインターフェースなど、産業プロセスを監視・制御するハードウェアとソフトウェアです。Stuxnet は Natanz の Siemens S7-300 PLC を標的にし、正常な値を報告しながら約1,000台の遠心分離機を破壊しました。",
+     "vi": "ICS là phần cứng và phần mềm giám sát và điều khiển các quy trình công nghiệp, gồm programmable logic controller (PLC), hệ thống điều khiển phân tán và giao diện người-máy; Stuxnet nhắm vào PLC Siemens S7-300 tại Natanz và phá hủy khoảng một nghìn máy ly tâm trong khi báo cáo các chỉ số bình thường."
+    },
+    {
+     "i": 4,
+     "ja": "SCADA は、広域にわたって下位の ICS コンポーネントを監視・監督する上位システムを指します。2021年のフロリダ州 Oldsmar の事件では、TeamViewer で接続された SCADA システムへのリモートアクセスがあり、オペレーターが元に戻す前に水酸化ナトリウムを100倍に引き上げようとする試みがありました。",
+     "vi": "SCADA chỉ các hệ thống cấp cao hơn giám sát và điều hành các thành phần ICS bên dưới trên phạm vi rộng; sự cố Oldsmar, Florida năm 2021 liên quan đến truy cập từ xa vào một hệ thống SCADA kết nối qua TeamViewer và nỗ lực tăng natri hydroxit lên gấp trăm lần trước khi một người vận hành khôi phục lại."
+    },
+    {
+     "i": 5,
+     "ja": "OT 環境には、通常の問題をベクターに変えてしまう固有の課題があります。デバイスは10～30年にわたり、Windows XP や NT のようなサポートされていないオペレーティングシステムで稼働し、再認証なしにはパッチを適用しにくく、Modbus、DNP3、PROFINET のように認証がまったくないことが多いプロトコルを使用しています。",
+     "vi": "Môi trường OT có những thách thức riêng biến các vấn đề thông thường thành vector: thiết bị chạy từ mười đến ba mươi năm trên hệ điều hành không còn được hỗ trợ như Windows XP hoặc NT, khó vá nếu không chứng nhận lại, và dùng các giao thức như Modbus, DNP3 và PROFINET thường hoàn toàn không có xác thực."
+    },
+    {
+     "i": 6,
+     "ja": "リモート監視のための接続性の向上は、OT が前提としていた分離を損ない、OT ネットワークを企業 IT、クラウド、場合によってはインターネットから到達可能にしています。Volt Typhoon は米国の水道、エネルギー、交通の OT に事前に潜伏し、2024年にはイランのアクターが、既定の認証情報を利用して米国の水道事業者のインターネットに公開された Unitronics PLC を侵害しました。",
+     "vi": "Việc tăng kết nối để giám sát từ xa đã làm xói mòn sự cô lập mà OT được thiết kế để có, khiến mạng OT có thể truy cập từ IT doanh nghiệp, đám mây và đôi khi cả internet; Volt Typhoon đã cài sẵn trong OT nước, năng lượng và giao thông của Hoa Kỳ, và năm 2024 các tác nhân Iran đã xâm phạm các PLC Unitronics phơi ra internet tại các công ty cấp nước Hoa Kỳ qua thông tin xác thực mặc định."
+    },
+    {
+     "i": 7,
+     "ja": "防御には異なる考え方が必要です。ファイアウォールとスクリーンドサブネットで OT を IT からセグメント化する、エンジニアリングワークステーションを許可リスト化する、産業プロトコル向けに作られたパッシブ型の侵入検知で監視する、レガシーな既定の認証情報を置き換える、インターネットに公開されたリモートアクセスを無効化する、PLC のオフラインバックアップを保持する、安全な物理的停止と復旧を含むインシデント対応を訓練する、です。",
+     "vi": "Phòng thủ đòi hỏi một tư duy khác: phân đoạn OT khỏi IT bằng firewall và screened subnet, allowlist các engineering workstation, giám sát bằng hệ thống phát hiện xâm nhập thụ động được xây dựng cho giao thức công nghiệp, thay thế thông tin xác thực mặc định cũ, vô hiệu hóa truy cập từ xa phơi ra internet, giữ bản sao lưu PLC ngoại tuyến, và diễn tập ứng phó sự cố bao gồm tắt máy vật lý an toàn và khôi phục."
+    },
+    {
+     "i": 9,
+     "ja": "電力網への攻撃、水道事業者への侵入、製造業の PLC の侵害、パイプラインの妨害に関するシナリオは、OT 脅威ベクターです。",
+     "vi": "Một kịch bản về tấn công lưới điện, xâm nhập công ty cấp nước, xâm phạm PLC trong sản xuất hoặc gián đoạn đường ống là OT threat vector."
+    },
+    {
+     "i": 10,
+     "ja": "ICS コンポーネント（PLC、DCS、HMI）と SCADA（広域の監督レイヤー）の違い、そして Modbus や DNP3 のような産業プロトコルは、分離されたネットワーク向けに認証なしで設計されたことを覚えてください。",
+     "vi": "Hãy nhớ phân biệt các thành phần ICS (PLC, DCS, HMI) với SCADA (lớp giám sát diện rộng), và các giao thức công nghiệp như Modbus và DNP3 được thiết kế không có xác thực cho các mạng cô lập."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L046",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "物理ベクターは物理世界とデジタル世界の橋渡しです。あらゆるシステムは物理的な統制の背後にある建物の中にあり、物理的な侵入が成功すれば、デジタルな侵害は容易になることが多いです。",
+     "vi": "Physical vector là cầu nối giữa thế giới vật lý và số; mọi hệ thống đều nằm trong một tòa nhà sau các biện pháp kiểm soát vật lý, và một vụ đột nhập vật lý thành công thường khiến việc xâm phạm số trở nên dễ dàng."
+    },
+    {
+     "i": 2,
+     "ja": "一般的な3つの物理ベクターは、錠と鍵、アクセスベスティビュール、アクセスパスです。",
+     "vi": "Ba physical vector phổ biến là khóa và chìa, access vestibule và thẻ ra vào (access pass)."
+    },
+    {
+     "i": 3,
+     "ja": "機械式の錠は、ピッキング、シミング、バンピング、インプレッショニング、鍵の複製によって破られる可能性があります。研究者は写真から動作する TSA のマスターキーを3D プリントし、契約社員が鍵を持ち続けると鍵管理の不備が生じます。防御策には、高品質の錠、強力な鍵管理、制限された鍵溝、紛失や人員交代後の再キー化があります。",
+     "vi": "Khóa cơ có thể bị phá bằng lock picking, shimming, bumping, impressioning hoặc sao chép chìa; các nhà nghiên cứu đã in 3D chìa khóa master TSA hoạt động được từ một bức ảnh, và lỗi kiểm soát chìa khóa xảy ra khi một nhà thầu giữ chìa. Biện pháp phòng thủ gồm khóa chất lượng cao, kiểm soát chìa chặt chẽ, rãnh chìa bị hạn chế và đổi ruột khóa (rekey) sau khi mất chìa hoặc thay đổi nhân sự."
+    },
+    {
+     "i": 4,
+     "ja": "アクセスベスティビュール（以前はマントラップと呼ばれました）は、2つ目のドアが開く前に1つ目のドアをロックして、テールゲーティングを防ぐ二重扉の囲いです。ドアのこじ開け、ソーシャルエンジニアリング、サイドドアや荷積み場の利用によって回避される可能性があるため、防御には強固なドア金具と、2人目を検知するテールゲーティング防止センサーが必要です。",
+     "vi": "Access vestibule (trước đây gọi là mantrap) là một khoang hai cửa khóa cửa thứ nhất trước khi cửa thứ hai mở để đánh bại tailgating; nó có thể bị vượt qua bằng cách phá cửa, social engineering, hoặc dùng cửa phụ hay khu bốc dỡ hàng, nên phòng thủ đòi hỏi phần cứng cửa chắc chắn và cảm biến chống tailgating phát hiện người thứ hai."
+    },
+    {
+     "i": 5,
+     "ja": "アクセスパスには、バッジ、スマートカード、近接トークンが含まれます。従来の HID 125 kHz Prox カードは Proxmark で数秒でクローンでき、RFID スキマーは数フィート離れた場所からバッジを読み取り、Flipper Zero は特定のカードをクローンできます。防御策には、HID iCLASS SE や Seos のような複製耐性のある認証情報、バッジに PIN または生体認証を組み合わせること、紛失または退職した従業員のバッジの迅速な失効があります。",
+     "vi": "Thẻ ra vào gồm thẻ huy hiệu, smart card và token tiệm cận; thẻ HID 125 kHz Prox cũ có thể bị sao chép trong vài giây bằng Proxmark, thiết bị skimmer RFID đọc thẻ từ khoảng cách vài feet, và Flipper Zero có thể sao chép một số loại thẻ. Biện pháp phòng thủ gồm thông tin xác thực chống sao chép như HID iCLASS SE hoặc Seos, thẻ kèm PIN hoặc sinh trắc học, và thu hồi nhanh thẻ bị mất hoặc của nhân viên đã nghỉ việc."
+    },
+    {
+     "i": 6,
+     "ja": "テールゲーティングは、認可された人の後について制御されたドアを通過することで、ピギーバッキングは、従業員がソーシャルエンジニアリングによって見知らぬ人のためにドアを開けて押さえさせられることを指します。どちらもドアベースのアクセス制御を回避します。",
+     "vi": "Tailgating là đi theo một người được phép qua cửa có kiểm soát, còn piggybacking chỉ việc một nhân viên bị social engineering để giữ cửa mở cho người lạ; cả hai đều đánh bại kiểm soát truy cập dựa trên cửa."
+    },
+    {
+     "i": 7,
+     "ja": "広範な防御は、多層防御（defense in depth）を用います。強力な境界統制、多層の錠とカメラ、公共エリアと制限エリアの分離、同行を伴う訪問者手順、物理セキュリティ意識向上トレーニングに加え、壁面のすべてのジャックでのネットワークアクセス制御を組み合わせ、ノート PC を接続した侵入者に自動的にネットワークアクセスが与えられないようにします。",
+     "vi": "Phòng thủ rộng dùng phòng thủ nhiều lớp (defense in depth): kiểm soát vành đai mạnh, khóa và camera nhiều lớp, tách biệt khu vực công cộng và khu vực hạn chế, quy trình khách có dẫn đi kèm, và đào tạo nâng cao nhận thức an ninh vật lý, kết hợp với network access control trên mọi cổng mạng tường để kẻ đột nhập cắm laptop vào không tự động được cấp quyền truy cập mạng."
+    },
+    {
+     "i": 9,
+     "ja": "ピッキングされた錠、テールゲーティングによる侵入、クローンされた近接カード、バッジリーダーを攻撃する Flipper Zero に関するシナリオは、物理ベクターです。",
+     "vi": "Một kịch bản về khóa bị bẻ, xâm nhập bằng tailgating, thẻ tiệm cận bị sao chép hoặc Flipper Zero tấn công đầu đọc thẻ là physical vector."
+    },
+    {
+     "i": 10,
+     "ja": "アクセスベスティビュール（マントラップ）は、テールゲーティングに対する最適な答えの統制であり、壁面ジャックでのネットワークアクセス制御は、侵入者が接続したデバイスが企業ネットワークに参加することを防ぎます。",
+     "vi": "Access vestibule (mantrap) là biện pháp kiểm soát đáp án tốt nhất chống tailgating, và network access control trên cổng mạng tường ngăn thiết bị do kẻ đột nhập cắm vào tham gia mạng doanh nghiệp."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L047",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "シグナルベースのベクターは、ケーブルを接続せずに攻撃者がデバイスやネットワークに到達するために使う無線経路です。Flipper Zero や HackRF のようなツールが、攻撃者のハードルを劇的に下げました。",
+     "vi": "Signal-based vector là các đường không dây mà kẻ tấn công dùng để tiếp cận thiết bị hoặc mạng mà không cần cắm cáp; các công cụ như Flipper Zero và HackRF đã hạ thấp đáng kể rào cản đối với kẻ tấn công."
+    },
+    {
+     "i": 2,
+     "ja": "シグナルベースの3つのベクターは、Bluetooth、無線周波数（RF）、近距離無線通信（NFC）です。",
+     "vi": "Ba signal-based vector là Bluetooth, tần số vô tuyến (RF) và giao tiếp trường gần (NFC)."
+    },
+    {
+     "i": 3,
+     "ja": "Bluetooth は、ヘッドセット、キーボード、スマートロックなどに使われる近距離プロトコルです。ペアリングを操作する攻撃者は、デバイスを傍受、注入、乗っ取りできます。BlueBorne（2017年）はユーザー操作なしでの乗っ取りを可能にし、KNOB は Bluetooth Classic の暗号化を弱め、BlueDucky は CVE-2023-45866 を悪用して、パッチ未適用のデバイスにペアリングのプロンプトなしでキーストロークを注入します。",
+     "vi": "Bluetooth là giao thức tầm ngắn cho tai nghe, bàn phím, khóa thông minh và nhiều thứ khác; kẻ tấn công thao túng việc ghép đôi (pairing) có thể chặn, chèn hoặc chiếm quyền thiết bị. BlueBorne (2017) cho phép chiếm quyền mà không cần người dùng tương tác, KNOB làm yếu mã hóa Bluetooth Classic, và BlueDucky khai thác CVE-2023-45866 để chèn phím gõ vào các thiết bị chưa vá mà không có lời nhắc ghép đôi."
+    },
+    {
+     "i": 4,
+     "ja": "RF は、Wi-Fi、Zigbee、Z-Wave、LoRa、セルラー、衛星、独自プロトコルを含む、より広い無線カテゴリです。攻撃には、盗聴、ジャミング、リプレイ、そして Flipper Zero、HackRF One、YARD Stick One などのツールを使ったローリングコードの突破があります。GPS スプーフィングはドローンや船舶を惑わせ、2022年の Viasat KA-SAT 攻撃は欧州全域の衛星インターネットを妨害しました。",
+     "vi": "RF là danh mục không dây rộng hơn gồm Wi-Fi, Zigbee, Z-Wave, LoRa, mạng di động, vệ tinh và các giao thức độc quyền; các tấn công gồm nghe lén, gây nhiễu (jamming), phát lại (replay) và phá rolling code bằng các công cụ như Flipper Zero, HackRF One và YARD Stick One. GPS spoofing đã đánh lạc hướng máy bay không người lái và tàu thuyền, và vụ tấn công Viasat KA-SAT năm 2022 đã làm gián đoạn internet vệ tinh trên khắp châu Âu."
+    },
+    {
+     "i": 5,
+     "ja": "NFC は、非接触決済、交通系カード、アクセスバッジの背後にある極めて短距離のプロトコル（約1～2インチ）です。NFC リレー攻撃は有効範囲を拡大します。2023年の NGate キャンペーンでは、Android マルウェアを通じて非接触カードを遠く離れた POS 端末にリレーしました。",
+     "vi": "NFC là giao thức cực kỳ tầm ngắn (khoảng 1-2 inch) đứng sau thanh toán không tiếp xúc, thẻ giao thông và thẻ ra vào; các tấn công NFC relay mở rộng phạm vi hiệu dụng, như chiến dịch NGate năm 2023 đã chuyển tiếp thẻ không tiếp xúc qua malware Android tới các thiết bị POS ở xa."
+    },
+    {
+     "i": 6,
+     "ja": "Bluetooth の防御策には、オペレーティングシステムとファームウェアにパッチを適用し続ける、不要なときは Bluetooth を無効にする、公共の場所でのペアリングを避ける、があります。",
+     "vi": "Biện pháp phòng thủ Bluetooth gồm luôn vá hệ điều hành và firmware, tắt Bluetooth khi không cần, và tránh ghép đôi ở nơi công cộng."
+    },
+    {
+     "i": 7,
+     "ja": "RF の防御策には、ローリングコードやチャレンジレスポンス設計のような強力な認証とリプレイ防止を備えたプロトコル、および機密性の高い施設での RF 検知システムを使います。NFC の防御策は、暗号化されたトランザクショントークン、生体認証による確認を必要とするモバイルウォレット、強力な相互認証を使うバッジシステムに依存します。",
+     "vi": "Phòng thủ RF dùng các giao thức có xác thực mạnh và chống phát lại như thiết kế rolling-code hoặc challenge-response, cùng hệ thống phát hiện RF trong cơ sở nhạy cảm; phòng thủ NFC dựa vào token giao dịch mật mã, ví di động yêu cầu xác nhận sinh trắc học và hệ thống thẻ dùng xác thực lẫn nhau mạnh."
+    },
+    {
+     "i": 8,
+     "ja": "シグナルベースのベクター全体に基本的な物理的保護が当てはまります。キーフォブのリレー攻撃を防ぐための車のキー用ファラデーポーチや、スキミングを防ぐためのバッジとクレジットカード用の RFID 遮断スリーブなどです。",
+     "vi": "Các biện pháp bảo vệ vật lý cơ bản áp dụng cho mọi signal-based vector, gồm túi Faraday cho chìa khóa xe để chống tấn công relay key fob và bao chặn RFID cho thẻ ra vào và thẻ tín dụng để chống skimming."
+    },
+    {
+     "i": 10,
+     "ja": "Bluetooth でペアリングされた周辺機器、クローンされたキーフォブ、RF ジャミング攻撃、非接触決済のリレーを含むシナリオは、シグナルベースのベクターです。",
+     "vi": "Một kịch bản liên quan đến thiết bị ngoại vi ghép đôi Bluetooth, key fob bị sao chép, tấn công gây nhiễu RF hoặc relay thanh toán không tiếp xúc là signal-based vector."
+    },
+    {
+     "i": 11,
+     "ja": "範囲と技術を対応づけてください。NFC は最も短距離（1～2インチ）で、リレー耐性のある暗号化トークンで防御され、ファラデーポーチは RF キーフォブのリレー攻撃を防ぎます。",
+     "vi": "Hãy ghép phạm vi với công nghệ: NFC có tầm ngắn nhất (1-2 inch) và được phòng thủ bằng token mật mã chống relay, còn túi Faraday đánh bại tấn công relay key fob RF."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L048",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

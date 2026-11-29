@@ -1,0 +1,625 @@
+{
+ "chapter": "ch27",
+ "lessons": [
+  {
+   "lesson_id": "L293",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "インシデントレスポンス（IR）とは、マルウェア感染、ランサムウェア、ノートPCの盗難、フィッシングによる侵害、データ漏えい、内部脅威、クラウドアカウントの乗っ取りなど、セキュリティ上の問題が発生したときに組織が従う、体系化された再現可能なプロセスです。",
+     "vi": "Ứng phó sự cố (incident response, IR) là quy trình có cấu trúc, lặp lại được mà một tổ chức tuân theo khi xảy ra sự cố về mặt bảo mật, chẳng hạn như nhiễm mã độc, ransomware, mất cắp laptop, bị xâm nhập qua phishing, vi phạm dữ liệu, mối đe dọa nội bộ hoặc chiếm đoạt tài khoản đám mây."
+    },
+    {
+     "i": 2,
+     "ja": "インシデントレスポンスの目的は、起きていることをできるだけ早く検知し、被害を抑え、業務を通常の運用に戻し、そのイベントから十分に学んで次のインシデントを防止する、またはより容易に対処できるようにすることです。",
+     "vi": "Mục tiêu của ứng phó sự cố là phát hiện điều đang xảy ra nhanh nhất có thể, hạn chế thiệt hại, đưa doanh nghiệp trở lại hoạt động bình thường và học đủ từ sự kiện để ngăn chặn hoặc xử lý dễ dàng hơn sự cố tiếp theo."
+    },
+    {
+     "i": 3,
+     "ja": "Security+ 試験では、インシデントレスポンスを Domain 4（Security Operations）の目標 4.7 に沿った 8 つのフェーズに整理しています。",
+     "vi": "Kỳ thi Security+ tổ chức ứng phó sự cố thành tám giai đoạn phù hợp với mục tiêu 4.7 trong Domain 4, Security Operations."
+    },
+    {
+     "i": 4,
+     "ja": "準備（Preparation）：インシデント発生前に行うすべてのこと。プレイブックの作成、トレーニング、机上演習、役割の割り当て、ツールの導入を含みます。",
+     "vi": "Chuẩn bị (Preparation): mọi việc thực hiện trước khi xảy ra sự cố, bao gồm xây dựng playbook, đào tạo, tabletop exercise, phân công vai trò và triển khai công cụ."
+    },
+    {
+     "i": 5,
+     "ja": "識別（Identification）：イベントが一線を越えてインシデントになる瞬間。検知、内部通知、または外部通知によって引き起こされます。",
+     "vi": "Nhận diện (Identification): thời điểm một sự kiện vượt qua ranh giới và trở thành sự cố, được kích hoạt bởi phát hiện, thông báo nội bộ hoặc thông báo bên ngoài."
+    },
+    {
+     "i": 6,
+     "ja": "脅威ハンティング（Threat hunting）：自動化ツールをすり抜けた攻撃者を能動的に探すこと。識別フェーズの一部として行われます。",
+     "vi": "Săn tìm mối đe dọa (Threat hunting): chủ động tìm kiếm kẻ tấn công đã né được các công cụ tự động, diễn ra như một phần của giai đoạn nhận diện."
+    },
+    {
+     "i": 7,
+     "ja": "調査（Investigation）：デジタルフォレンジック、証拠保全の連鎖（チェーンオブカストディ）、eディスカバリ、証拠の保全が関わる段階。",
+     "vi": "Điều tra (Investigation): nơi digital forensics, chain of custody (chuỗi lưu giữ chứng cứ), e-discovery và bảo toàn chứng cứ phát huy tác dụng."
+    },
+    {
+     "i": 8,
+     "ja": "封じ込め（Containment）：影響を受けたシステムを隔離（クォランティン）および分離して、拡散を食い止めること。",
+     "vi": "Ngăn chặn (Containment): chặn sự lây lan bằng cách cách ly (quarantine) và tách biệt (isolation) các hệ thống bị ảnh hưởng."
+    },
+    {
+     "i": 9,
+     "ja": "根絶と復旧（Eradication and recovery）：脅威を除去し、システムを正常であることが分かっている状態に再構築すること。",
+     "vi": "Loại bỏ và khôi phục (Eradication and recovery): loại bỏ mối đe dọa và dựng lại hệ thống về trạng thái sạch đã biết."
+    },
+    {
+     "i": 10,
+     "ja": "通知と報告（Notification and reporting）：ステークホルダー、顧客、法執行機関、規制当局とのコミュニケーション。",
+     "vi": "Thông báo và báo cáo (Notification and reporting): trao đổi với các bên liên quan, khách hàng, cơ quan thực thi pháp luật và cơ quan quản lý."
+    },
+    {
+     "i": 11,
+     "ja": "インシデント後（Post-incident）：教訓（lessons learned）、根本原因分析、そして準備にフィードバックされるインシデント後報告書。",
+     "vi": "Sau sự cố (Post-incident): bài học kinh nghiệm, phân tích nguyên nhân gốc rễ và báo cáo sau sự cố được đưa ngược trở lại giai đoạn chuẩn bị."
+    },
+    {
+     "i": 12,
+     "ja": "各フェーズにはそれぞれ存在理由があり、独自のプレイブックを持ち、それ以前の作業の上に成り立っています。",
+     "vi": "Mỗi giai đoạn tồn tại có lý do, có playbook riêng và được xây dựng trên công việc của giai đoạn trước."
+    },
+    {
+     "i": 13,
+     "ja": "インシデントレスポンスは決して単純明快ではありません。対応担当者は、事業のニーズ、攻撃者の阻止、影響を受けたシステム上のデータの保護の間で常にバランスを取る必要があり、そのためには技術的な専門性と専門職としての専門性の両方が求められます。",
+     "vi": "Ứng phó sự cố không bao giờ đơn giản, rõ ràng vì người ứng phó liên tục phải cân bằng giữa nhu cầu của doanh nghiệp, việc chặn kẻ tấn công và việc bảo vệ dữ liệu trên các hệ thống bị ảnh hưởng, điều này đòi hỏi cả chuyên môn kỹ thuật lẫn chuyên môn nghề nghiệp."
+    },
+    {
+     "i": 15,
+     "ja": "目標 4.7 のインシデントレスポンスの 8 つのフェーズを順番に暗記してください。準備、識別、調査、封じ込め、根絶と復旧、通知と報告、インシデント後であり、脅威ハンティングは識別の間に行われます。",
+     "vi": "Hãy ghi nhớ theo thứ tự các giai đoạn ứng phó sự cố của mục tiêu 4.7: chuẩn bị, nhận diện, điều tra, ngăn chặn, loại bỏ và khôi phục, thông báo và báo cáo, và sau sự cố, với threat hunting diễn ra trong giai đoạn nhận diện."
+    },
+    {
+     "i": 16,
+     "ja": "準備は土台です。これを省くと、他のすべてのフェーズが悪影響を受けます。準備に投資する最適なタイミングは、攻撃の最中ではなく攻撃の前です。",
+     "vi": "Chuẩn bị là nền tảng; nếu bỏ qua, mọi giai đoạn khác đều bị ảnh hưởng. Thời điểm tốt nhất để đầu tư vào chuẩn bị là trước một cuộc tấn công, không phải trong lúc đang bị tấn công."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L294",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "準備は、インシデントが発生する前に行われるフェーズであり、他のすべてのフェーズがどれだけうまくいくかを決定します。",
+     "vi": "Chuẩn bị là giai đoạn diễn ra trước khi bất kỳ sự cố nào xảy ra, và nó quyết định mọi giai đoạn khác sẽ diễn ra tốt đến đâu."
+    },
+    {
+     "i": 2,
+     "ja": "準備フェーズでは 5 つの活動を行います。",
+     "vi": "Có năm hoạt động được thực hiện trong giai đoạn chuẩn bị."
+    },
+    {
+     "i": 3,
+     "ja": "トレーニング：対応担当者を準備するための正式な教育。SIEM、EDR、フォレンジックスイートに関する技術トレーニングと、組織の IR 計画に関する手順トレーニングを含み、ヘルプデスク、法務、経営幹部などの非技術系スタッフにも及びます。",
+     "vi": "Đào tạo: hướng dẫn chính thức để chuẩn bị cho người ứng phó, gồm đào tạo kỹ thuật về SIEM, EDR và bộ công cụ forensics, cùng đào tạo quy trình về kế hoạch IR của tổ chức, và mở rộng đến nhân sự phi kỹ thuật như help desk, bộ phận pháp lý và lãnh đạo."
+    },
+    {
+     "i": 4,
+     "ja": "テスト：IR の能力が実際に機能することを検証すること。連絡網を実際に動かす、バックアップからの復元で動作するシステムが得られることを確認する、帯域外チャネルに到達できることを確認する、などを含みます。",
+     "vi": "Kiểm thử: xác nhận khả năng IR thực sự hoạt động, gồm thử nghiệm cây liên lạc, xác minh việc khôi phục sao lưu tạo ra hệ thống hoạt động được, và xác nhận kênh out-of-band có thể liên lạc được."
+    },
+    {
+     "i": 5,
+     "ja": "机上演習（Tabletop exercise）：実際のキーボード操作を伴わず、チームがシナリオについて話し合う、ディスカッション形式のウォークスルー。プレッシャーの少ない環境で、計画、意思決定権限、連絡経路の不備を浮き彫りにします。",
+     "vi": "Tabletop exercise: buổi duyệt qua dựa trên thảo luận, trong đó nhóm cùng bàn về một kịch bản mà không thao tác bàn phím thật, giúp phát hiện lỗ hổng trong kế hoạch, thẩm quyền ra quyết định và đường liên lạc trong môi trường ít áp lực."
+    },
+    {
+     "i": 6,
+     "ja": "プレイブック：特定の種類のインシデントを処理するための、文書化された段階的な手順。Security Orchestration, Automation, and Response（SOAR）プラットフォームによってますます自動化されています。",
+     "vi": "Playbook: quy trình bằng văn bản, từng bước để xử lý một loại sự cố cụ thể, ngày càng được tự động hóa thông qua các nền tảng Security Orchestration, Automation, and Response (SOAR)."
+    },
+    {
+     "i": 7,
+     "ja": "シミュレーション：チームが管理された環境で実際にツールを使いコマンドを実行する、実践的な演習。ペネトレーションテストや、レッド、パープル、実弾（ライブファイア）演習を含みます。",
+     "vi": "Simulation (mô phỏng): bài tập thực hành trong đó nhóm thực sự dùng công cụ và chạy lệnh trong môi trường được kiểm soát, bao gồm penetration test và các cuộc diễn tập red, purple và live-fire."
+    },
+    {
+     "i": 8,
+     "ja": "インシデントレスポンスチームには 3 つの主な役割があります。",
+     "vi": "Một đội ứng phó sự cố có ba vai trò chính."
+    },
+    {
+     "i": 9,
+     "ja": "インシデントコマンダー：対応を指揮し、封じ込めの判断を下し、エスカレーションのタイミングを決め、ステークホルダーとのコミュニケーションを担う唯一の権限者。この人が部屋で最も技術的に詳しい人である必要はありません。",
+     "vi": "Incident commander (chỉ huy sự cố): đầu mối quyền hạn duy nhất điều hành việc ứng phó, đưa ra quyết định ngăn chặn, quyết định khi nào leo thang và chịu trách nhiệm giao tiếp với các bên liên quan; người này không nhất thiết phải là người giỏi kỹ thuật nhất trong phòng."
+    },
+    {
+     "i": 10,
+     "ja": "アナリスト：実作業を行う対応担当者。SOC アナリスト、フォレンジックアナリスト、マルウェアのリバースエンジニア、ログを取得し、エンドポイントを調べ、メモリを取得し、侵害指標を特定する脅威ハンターなどが含まれます。",
+     "vi": "Analyst: những người ứng phó trực tiếp thực hiện, gồm SOC analyst, forensic analyst, chuyên gia dịch ngược mã độc và threat hunter, những người lấy log, kiểm tra endpoint, thu bộ nhớ và xác định chỉ báo bị xâm phạm (indicators of compromise)."
+    },
+    {
+     "i": 11,
+     "ja": "ステークホルダー：中核となる技術チーム以外で正当な利害関係を持つすべての人。経営幹部、法務顧問、人事、広報、プライバシー責任者、CISO、場合によっては取締役会が含まれ、事業上の意思決定を行い、情報開示を承認します。",
+     "vi": "Các bên liên quan (stakeholder): tất cả những ai ngoài nhóm kỹ thuật cốt lõi có lợi ích chính đáng, gồm ban lãnh đạo, cố vấn pháp lý, nhân sự, quan hệ công chúng, cán bộ bảo vệ quyền riêng tư, CISO và đôi khi là hội đồng quản trị, những người đưa ra quyết định kinh doanh và phê duyệt việc công bố thông tin."
+    },
+    {
+     "i": 12,
+     "ja": "重大なイベントから最も早く復旧できる組織は、プレイブック、明確なインシデントコマンダー、適切なコミュニケーション計画を事前に準備していた組織であり、その場しのぎで対応する組織は最も長く苦しみます。",
+     "vi": "Những tổ chức phục hồi nhanh nhất sau các sự kiện lớn là những tổ chức đã chuẩn bị trước với playbook, incident commander được xác định và kế hoạch truyền thông phù hợp, còn những tổ chức ứng biến thì chịu ảnh hưởng lâu nhất."
+    },
+    {
+     "i": 14,
+     "ja": "5 つの準備活動（トレーニング、テスト、机上演習、プレイブック、シミュレーション）と、机上演習（ディスカッションのみでシステムには触れない）とシミュレーション（実践的でツールとコマンドを使用する）の違いを押さえてください。",
+     "vi": "Hãy biết năm hoạt động chuẩn bị (đào tạo, kiểm thử, tabletop exercise, playbook, simulation) và sự khác biệt giữa tabletop exercise (chỉ thảo luận, không chạm vào hệ thống) và simulation (thực hành, có dùng công cụ và lệnh)."
+    },
+    {
+     "i": 15,
+     "ja": "IR チームの 3 つの役割を区別してください。インシデントコマンダーは対応を指揮・調整し、アナリストは実際の技術作業を行い、ステークホルダーはより広い事業を代表して事業上および情報開示に関する判断を下します。",
+     "vi": "Hãy phân biệt ba vai trò trong đội IR: incident commander điều hành và phối hợp việc ứng phó, analyst thực hiện công việc kỹ thuật trực tiếp, còn stakeholder đại diện cho doanh nghiệp rộng hơn và đưa ra các quyết định về kinh doanh và công bố thông tin."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L295",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "識別とは、目にしているものがセキュリティインシデントであると認識し、その重大度を分類し、正式なインシデントレスポンスプロセスを開始する意図的な行為です。これがなければ、ライフサイクルの残りは始まりません。",
+     "vi": "Nhận diện là hành động có chủ đích nhằm nhận ra rằng điều bạn đang thấy là một sự cố bảo mật, phân loại mức độ nghiêm trọng của nó và bắt đầu quy trình ứng phó sự cố chính thức; nếu không có nó, phần còn lại của vòng đời sẽ không bao giờ bắt đầu."
+    },
+    {
+     "i": 2,
+     "ja": "識別を引き起こす入力元は 3 つあります。",
+     "vi": "Có ba nguồn đầu vào có thể kích hoạt việc nhận diện."
+    },
+    {
+     "i": 3,
+     "ja": "検知：SIEM、EDR、IDS/IPS、DLP、クラウドセキュリティ態勢管理、ユーザーおよびエンティティの行動分析などの監視ツールによる、不審な活動の技術的な発見。",
+     "vi": "Phát hiện (Detection): việc các công cụ giám sát như SIEM, EDR, IDS/IPS, DLP, quản lý tình trạng bảo mật đám mây (cloud security posture management) và phân tích hành vi người dùng và thực thể (user and entity behavior analytics) phát hiện về mặt kỹ thuật hoạt động đáng ngờ."
+    },
+    {
+     "i": 4,
+     "ja": "内部通知（Internal advisory）：自組織の一部門がセキュリティチームに何かおかしいと伝えること。たとえば、ヘルプデスクに電話が殺到したり、経理担当者が不正な電信送金に気づいたりする場合です。",
+     "vi": "Thông báo nội bộ (Internal advisory): khi một bộ phận trong chính tổ chức báo cho đội bảo mật rằng có điều gì đó bất thường, chẳng hạn help desk bị ngập cuộc gọi hoặc nhân viên tài chính phát hiện một giao dịch chuyển tiền trái phép."
+    },
+    {
+     "i": 5,
+     "ja": "外部通知（External advisory）：組織外の情報源からの警告。ベンダーからの通知、CISA、FBI、英国の NCSC などの政府機関、情報共有分析センター（ISAC）、第三者の研究者、バグバウンティの報告者、ジャーナリスト、顧客、脅威インテリジェンスフィードが含まれます。",
+     "vi": "Thông báo bên ngoài (External advisory): khi một nguồn bên ngoài tổ chức cảnh báo bạn, gồm thông báo từ nhà cung cấp, các cơ quan chính phủ như CISA, FBI và NCSC của Vương quốc Anh, các Information Sharing and Analysis Center (ISAC), nhà nghiên cứu bên thứ ba, người gửi báo cáo bug bounty, nhà báo, khách hàng và các nguồn cấp threat intelligence."
+    },
+    {
+     "i": 6,
+     "ja": "トリガーが発生したら、識別フェーズでは、イベントを迅速に分類し、その範囲を特定し、重大度を割り当てる必要があります。",
+     "vi": "Khi một tác nhân kích hoạt xảy ra, giai đoạn nhận diện đòi hỏi bạn nhanh chóng phân loại sự kiện, xác định phạm vi và gán mức độ nghiêm trọng."
+    },
+    {
+     "i": 7,
+     "ja": "分類（Categorization）：マルウェア、アカウント侵害、サービス拒否、データ持ち出し、内部脅威などの既知のタイプにイベントを当てはめ、適切なプレイブックを選択できるようにすること。",
+     "vi": "Phân loại (Categorization): xếp sự kiện vào một loại đã biết như mã độc, xâm phạm tài khoản, từ chối dịch vụ, đánh cắp dữ liệu hoặc mối đe dọa nội bộ để chọn đúng playbook."
+    },
+    {
+     "i": 8,
+     "ja": "範囲特定（Scoping）：関与しているシステムの数、ユーザー数、データ量を判断すること。",
+     "vi": "Xác định phạm vi (Scoping): xác định có bao nhiêu hệ thống, người dùng và lượng dữ liệu liên quan."
+    },
+    {
+     "i": 9,
+     "ja": "重大度（Severity）：これが営業時間内に対応すれば済む優先度の低いイベントなのか、午前 3 時の経営幹部への通知を正当化する重大なイベントなのかを判断すること。",
+     "vi": "Mức độ nghiêm trọng (Severity): xác định đây là sự kiện ưu tiên thấp có thể xử lý trong giờ làm việc hay là sự kiện nghiêm trọng đủ để biện minh cho việc thông báo lãnh đạo lúc 3 giờ sáng."
+    },
+    {
+     "i": 10,
+     "ja": "すべてのアラートがインシデントになるわけではありません。無害なイベントや誤検知を責任をもって終了させることも、アナリストがアラートを無視せず、意図的に文書化された判断を下した以上、識別の成功です。",
+     "vi": "Không phải mọi cảnh báo đều trở thành sự cố; việc đóng một sự kiện vô hại hoặc false positive một cách có trách nhiệm vẫn là nhận diện thành công vì analyst đã đưa ra quyết định có chủ đích và được ghi lại thay vì bỏ qua cảnh báo."
+    },
+    {
+     "i": 12,
+     "ja": "識別の 3 つのトリガー元は、検知（自組織の監視ツールから）、内部通知（組織内の人々から）、外部通知（ベンダー、政府機関、ISAC、研究者、脅威インテリジェンスフィードから）です。",
+     "vi": "Ba nguồn kích hoạt nhận diện là phát hiện (từ các công cụ giám sát của chính bạn), thông báo nội bộ (từ những người trong tổ chức) và thông báo bên ngoài (từ nhà cung cấp, cơ quan chính phủ, ISAC, nhà nghiên cứu và các nguồn cấp threat intelligence)."
+    },
+    {
+     "i": 13,
+     "ja": "識別の後には、何に対処しているのか（カテゴリ）、どれほどの規模か（範囲）、どれほど緊急か（重大度）が分かっているはずです。ベンダーが顧客に悪意のあるアップデートを開示することは、外部通知です。",
+     "vi": "Sau khi nhận diện, bạn cần biết mình đang đối phó với cái gì (loại), quy mô lớn đến đâu (phạm vi) và khẩn cấp ra sao (mức độ nghiêm trọng). Một nhà cung cấp công bố cho khách hàng về một bản cập nhật độc hại là thông báo bên ngoài."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L296",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "脅威ハンティングとは、自動化された防御をすり抜けた悪意ある活動を能動的に探すことであり、ハンターは敵対者がすでに環境内にいると想定し、アラートを待つのではなく探しに行きます。",
+     "vi": "Threat hunting là việc chủ động tìm kiếm hoạt động độc hại đã lọt qua các lớp phòng thủ tự động, trong đó người săn giả định rằng kẻ tấn công đã ở bên trong môi trường và đi tìm chúng thay vì chờ cảnh báo."
+    },
+    {
+     "i": 2,
+     "ja": "脅威ハンティングは、ダッシュボードを監視してアラートをトリアージするセキュリティオペレーションセンターの受け身の姿勢を逆転させます。ハンターは、既存のルールやシグネチャがすでに機能しなかったという前提から出発します。",
+     "vi": "Threat hunting đảo ngược tư thế bị động của một security operations center vốn theo dõi dashboard và phân loại cảnh báo; người săn bắt đầu từ giả định rằng các quy tắc và signature hiện có đã thất bại."
+    },
+    {
+     "i": 3,
+     "ja": "脅威ハンティングが重要なのは、現代の攻撃者が、PowerShell、PsExec、Windows Management Instrumentation などの正規ツールを使って環境寄生型（living off the land）で静かに活動し、マルウェアを設置する代わりに有効な認証情報を盗み、コマンド＆コントロール通信を通常のクラウドサービスに紛れ込ませるためです。ハンティングは攻撃者の滞留時間を短縮します。",
+     "vi": "Threat hunting quan trọng vì kẻ tấn công hiện đại giữ im lặng bằng cách living off the land với các công cụ hợp pháp như PowerShell, PsExec và Windows Management Instrumentation, đánh cắp thông tin xác thực hợp lệ thay vì cài mã độc, và hòa lưu lượng command-and-control vào các dịch vụ đám mây thông thường; săn tìm giúp rút ngắn dwell time của kẻ tấn công."
+    },
+    {
+     "i": 4,
+     "ja": "効果的な脅威ハンティングは 2 つの柱に支えられています。",
+     "vi": "Threat hunting hiệu quả được nâng đỡ bởi hai trụ cột."
+    },
+    {
+     "i": 5,
+     "ja": "仮説駆動型の調査：攻撃者がどのように活動しているかについて、実際のデータで検証できる程度に絞り込まれた、具体的でテスト可能な記述。漠然とした懸念を構造化された検索に変えます。",
+     "vi": "Điều tra dựa trên giả thuyết (hypothesis-driven investigation): một phát biểu cụ thể, có thể kiểm chứng về cách kẻ tấn công có thể đang hoạt động, đủ hẹp để kiểm tra với dữ liệu thực, biến một mối lo mơ hồ thành một cuộc tìm kiếm có cấu trúc."
+    },
+    {
+     "i": 6,
+     "ja": "脅威インテリジェンス：誰が攻撃しているか、その戦術・技術・手順（TTP）、侵害指標に関する知識の集合体。多くの場合、MITRE ATT&CK などのフレームワークに対応付けられます。",
+     "vi": "Threat intelligence: kho tri thức về ai đang tấn công, các chiến thuật, kỹ thuật và quy trình (TTP) của họ và các chỉ báo bị xâm phạm (indicators of compromise), thường được ánh xạ với các khung như MITRE ATT&CK."
+    },
+    {
+     "i": 7,
+     "ja": "ハンターは、SIEM、EDR テレメトリ、ネットワークフローデータ、DNS ログ、クラウド監査ログ、IDプロバイダーのログなど、すでに収集されている同じデータソースを使い、新しいスケジュールタスク、新しいローカル管理者アカウント、予期しない外向きの接続、大量のデータ転送、異常な横方向の移動を探します。",
+     "vi": "Người săn làm việc trên chính các nguồn dữ liệu đã được thu thập, gồm SIEM, telemetry EDR, dữ liệu luồng mạng, log DNS, log kiểm toán đám mây và log nhà cung cấp danh tính, tìm kiếm các scheduled task mới, tài khoản quản trị cục bộ mới, kết nối ra ngoài bất ngờ, chuyển dữ liệu lớn và lateral movement bất thường."
+    },
+    {
+     "i": 8,
+     "ja": "ハンティングの成果は、対応すべき新たなインシデント、またはログの欠落や新しい検知ルールの発見など、より強固な検知プログラムのいずれかです。脅威ハンティングはリソースを多く消費するため、マネージド検知・対応（MDR）プロバイダーに外部委託されることもあります。",
+     "vi": "Kết quả của một cuộc săn là một sự cố mới cần ứng phó hoặc một chương trình phát hiện mạnh hơn, chẳng hạn phát hiện khoảng trống trong logging hoặc quy tắc phát hiện mới; threat hunting tốn nhiều tài nguyên và đôi khi được thuê ngoài cho nhà cung cấp managed detection and response (MDR)."
+    },
+    {
+     "i": 10,
+     "ja": "脅威ハンティングは能動的で、すでに侵害が起きていると想定します。一方、SOC は受け身でアラートを待ちます。2 つの柱は、仮説駆動型の調査（焦点）と脅威インテリジェンス（材料）です。",
+     "vi": "Threat hunting mang tính chủ động và giả định rằng vụ xâm nhập đã xảy ra, trong khi SOC mang tính phản ứng và chờ cảnh báo. Hai trụ cột của nó là điều tra dựa trên giả thuyết (trọng tâm) và threat intelligence (nguyên liệu)."
+    },
+    {
+     "i": 11,
+     "ja": "living off the land 手法（PowerShell、PsExec、WMI）や盗まれた有効な認証情報の使用を、シグネチャベースの検知を回避する攻撃者と結び付けて覚えてください。これこそ脅威ハンティングが捉えるために設計されたものです。",
+     "vi": "Hãy liên kết các kỹ thuật living off the land (PowerShell, PsExec, WMI) và việc dùng thông tin xác thực hợp lệ bị đánh cắp với kẻ tấn công né phát hiện dựa trên signature, đó chính là thứ threat hunting được thiết kế để bắt."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L297",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "調査とは、実際に何が起きたのかを突き止めるフェーズであり、攻撃者がどのように侵入したか、何に触れたか、何を持ち出したか、まだ存在しているか、そしてそれがいつ始まったかに答えます。",
+     "vi": "Điều tra là giai đoạn bạn tìm ra điều thực sự đã xảy ra, trả lời kẻ tấn công vào bằng cách nào, đã chạm vào gì, đã lấy gì, có còn hiện diện hay không và tất cả bắt đầu từ khi nào."
+    },
+    {
+     "i": 2,
+     "ja": "調査には 4 つの重要な用語があります。",
+     "vi": "Có bốn thuật ngữ then chốt cho các cuộc điều tra."
+    },
+    {
+     "i": 3,
+     "ja": "デジタルフォレンジック：技術的に健全で法的に擁護可能な方法で、デジタル証拠を収集、分析、報告する体系的な活動。ビット単位のイメージ取得、何も変更されていないことを証明するためのハッシュ化、コピーでの作業、すべての手順の文書化が必要です。",
+     "vi": "Digital forensics: việc thu thập, phân tích và báo cáo chứng cứ số một cách có cấu trúc, đúng về kỹ thuật và có thể bảo vệ về mặt pháp lý, đòi hỏi bản sao từng bit (bit-for-bit image), băm (hashing) để chứng minh không có gì thay đổi, làm việc trên bản sao và ghi chép mọi bước."
+    },
+    {
+     "i": 4,
+     "ja": "チェーンオブカストディ：誰が、いつ、証拠をどう扱い、どのように保管したかを証明する、文書化された記録。途切れがあると、証拠に異議を唱える根拠にされる可能性があります。",
+     "vi": "Chain of custody (chuỗi lưu giữ chứng cứ): dấu vết được ghi chép chứng minh ai đã xử lý chứng cứ, khi nào, đã làm gì với nó và bảo quản ra sao; bất kỳ đứt gãy nào cũng có thể bị dùng để phản bác chứng cứ."
+    },
+    {
+     "i": 5,
+     "ja": "eディスカバリ：法的要請に応じて、電子的に保存された情報を特定、収集、提出するプロセス。電子メール、チャット、コラボレーションコンテンツ、クラウド文書など、通常のフォレンジックよりも広範なデータセットを対象とします。",
+     "vi": "E-discovery: quá trình xác định, thu thập và cung cấp thông tin được lưu trữ điện tử để đáp ứng một yêu cầu pháp lý, bao gồm tập dữ liệu rộng hơn forensics thông thường như email, chat, nội dung cộng tác và tài liệu đám mây."
+    },
+    {
+     "i": 6,
+     "ja": "保全（Preservation）：潜在的な証拠が変更、上書き、破棄されないようにすること。インシデントが疑われた瞬間から始まり、電源を切る前のメモリキャプチャ、ログ保持期間の延長、クリーンアップジョブの停止、リーガルホールドを含みます。",
+     "vi": "Bảo toàn (Preservation): đảm bảo chứng cứ tiềm năng không bị thay đổi, ghi đè hoặc phá hủy, bắt đầu ngay khi nghi ngờ có sự cố, bao gồm chụp bộ nhớ trước khi tắt nguồn, tăng thời gian lưu giữ log, tạm dừng các job dọn dẹp và legal hold (lệnh giữ tài liệu theo pháp lý)."
+    },
+    {
+     "i": 7,
+     "ja": "インシデント中のフォレンジック分析は通常、ディスクフォレンジック、メモリフォレンジック、ネットワークフォレンジック、そしてますます重要になっているクラウドおよびソフトウェア・アズ・ア・サービスのフォレンジックなど、複数の層を対象とします。",
+     "vi": "Phân tích forensics trong một sự cố thường bao gồm nhiều lớp, gồm disk forensics, memory forensics, network forensics và ngày càng nhiều là forensics đám mây và software-as-a-service."
+    },
+    {
+     "i": 8,
+     "ja": "4 つの概念は連携して機能します。デジタルフォレンジックは専門分野、チェーンオブカストディは証拠を守る書類、eディスカバリは証拠を利用する可能性のある法的プロセス、保全は他の 3 つを可能にする運用上の実践です。",
+     "vi": "Bốn khái niệm phối hợp với nhau: digital forensics là lĩnh vực chuyên môn, chain of custody là hồ sơ bảo vệ chứng cứ, e-discovery là quy trình pháp lý có thể sử dụng chứng cứ, và preservation là thực hành vận hành giúp ba điều còn lại khả thi."
+    },
+    {
+     "i": 9,
+     "ja": "よくある高くつく間違いは、フォレンジックが何も取得する前に、IT チームが感染したマシンを再イメージ化してしまうことです。これにより、後で重要な疑問に答えるために必要な証拠が破壊されます。",
+     "vi": "Một sai lầm phổ biến và tốn kém là đội IT cài lại (reimage) máy bị nhiễm trước khi forensics thu được bất cứ thứ gì, làm phá hủy chứng cứ cần thiết để trả lời các câu hỏi quan trọng sau này."
+    },
+    {
+     "i": 11,
+     "ja": "調査の 4 つの用語を区別してください。デジタルフォレンジック（厳格な収集と分析）、チェーンオブカストディ（証拠の信頼性を保つ文書化された記録）、eディスカバリ（ESI を提出するための法的プロセス）、保全（インシデントが疑われた瞬間に証拠を保護すること）です。",
+     "vi": "Hãy phân biệt bốn thuật ngữ điều tra: digital forensics (thu thập và phân tích nghiêm ngặt), chain of custody (dấu vết ghi chép giữ cho chứng cứ đáng tin cậy), e-discovery (quy trình pháp lý để cung cấp ESI) và preservation (bảo vệ chứng cứ ngay khi nghi ngờ có sự cố)."
+    },
+    {
+     "i": 12,
+     "ja": "保全はインシデントが確認された時ではなく、疑われた時に始まります。電源を切る前に揮発性メモリをキャプチャし、フォレンジックが証拠を取得する前にホストを再イメージ化しないでください。",
+     "vi": "Preservation bắt đầu khi nghi ngờ có sự cố, không phải khi đã xác nhận. Hãy chụp bộ nhớ dễ bay hơi (volatile memory) trước khi tắt nguồn, và không bao giờ reimage một host trước khi forensics thu được chứng cứ của nó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L298",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "封じ込めとは、インシデントの拡大を食い止めるフェーズであり、攻撃者の活発な活動の周囲に壁を築くことで、事業の他の部分が運用を続けられるようにします。",
+     "vi": "Ngăn chặn là giai đoạn bạn chặn sự lan rộng của sự cố, dựng một bức tường quanh hoạt động đang diễn ra của kẻ tấn công để phần còn lại của doanh nghiệp tiếp tục vận hành."
+    },
+    {
+     "i": 2,
+     "ja": "封じ込めの基本的な手法は 2 つあります。",
+     "vi": "Có hai kỹ thuật ngăn chặn nền tảng."
+    },
+    {
+     "i": 3,
+     "ja": "クォランティン（隔離保管）：環境に害を及ぼせないが破棄はされない管理された保留状態に何かを移すこと。たとえば、EDR が不審なファイルを保管庫に移す、セキュアメールゲートウェイが不審なメッセージを分析のために保留する、などです。",
+     "vi": "Quarantine (cách ly lưu giữ): chuyển một thứ vào trạng thái giữ có kiểm soát, nơi nó không thể gây hại cho môi trường nhưng cũng không bị tiêu hủy, chẳng hạn EDR đưa tệp đáng ngờ vào kho cách ly hoặc secure email gateway giữ một thông điệp đáng ngờ để phân tích."
+    },
+    {
+     "i": 4,
+     "ja": "アイソレーション（分離）：システムをネットワークの他の部分から切り離して通信できないようにすること。ケーブルを抜く、スイッチポートを無効にする、ホストを隔離 VLAN に移す、ホストファイアウォールルールを適用する、クラウドワークロードのネットワークアクセスを取り消す、などの方法で行います。",
+     "vi": "Isolation (tách biệt): cắt một hệ thống khỏi phần còn lại của mạng để nó không thể liên lạc, thực hiện bằng cách rút cáp, vô hiệu hóa cổng switch, chuyển host sang quarantine VLAN, áp dụng quy tắc tường lửa trên host hoặc thu hồi quyền truy cập mạng của một workload đám mây."
+    },
+    {
+     "i": 5,
+     "ja": "クォランティンとアイソレーションのほかに、封じ込めには、侵害されたユーザーアカウントの無効化、セッショントークンとリフレッシュトークンの失効、漏えいした API キーのローテーション、ファイアウォールと DNS レイヤーでの悪意ある IP アドレスとドメインのブロックが含まれます。",
+     "vi": "Ngoài quarantine và isolation, ngăn chặn còn bao gồm vô hiệu hóa tài khoản người dùng bị xâm phạm, thu hồi session token và refresh token, xoay vòng (rotate) các API key bị lộ, và chặn các địa chỉ IP và domain độc hại ở tầng tường lửa và DNS."
+    },
+    {
+     "i": 6,
+     "ja": "封じ込めは純粋に技術的なものではありません。誤ったシステムをオフラインにすると実際の業務に支障が出かねないため、いつ、どの程度積極的に封じ込めるかについての、セキュリティチームと事業部門の間の交渉です。",
+     "vi": "Ngăn chặn không thuần túy là kỹ thuật; đó là một cuộc thương lượng giữa đội bảo mật và doanh nghiệp về thời điểm và mức độ quyết liệt, vì đưa nhầm hệ thống ngoại tuyến có thể gây thiệt hại vận hành thực sự."
+    },
+    {
+     "i": 7,
+     "ja": "封じ込めの議論では、セキュリティ上の緊急性（遅れれば攻撃者に時間を与える）、業務への影響（積極的な封じ込めは事業に打撃を与えうる）、法的・規制上の圧力（即時の分離が義務付けられる場合がある）、証拠の保全（電源を早く抜きすぎるとメモリ上のアーティファクトが破壊される）のバランスを取らなければなりません。",
+     "vi": "Cuộc thảo luận về ngăn chặn phải cân bằng giữa tính cấp bách về bảo mật (chậm trễ cho kẻ tấn công thêm thời gian), tác động vận hành (ngăn chặn quyết liệt có thể gây hại cho doanh nghiệp), áp lực pháp lý và quy định (đôi khi bắt buộc cách ly ngay) và bảo toàn chứng cứ (rút phích cắm quá sớm sẽ phá hủy các artifact nằm trong bộ nhớ)."
+    },
+    {
+     "i": 8,
+     "ja": "成熟した組織は、事前承認済みの封じ込めアクションを使用します。どのアクションをどのアナリストでも即座に実行でき、どれにインシデントコマンダーの承認が必要で、どれに経営幹部の承認が必要かを、あらかじめ定義しておきます。",
+     "vi": "Các tổ chức trưởng thành dùng các hành động ngăn chặn được phê duyệt trước, định nghĩa sẵn hành động nào bất kỳ analyst nào cũng có thể thực hiện ngay, hành động nào cần incident commander phê duyệt và hành động nào cần lãnh đạo cấp cao ký duyệt."
+    },
+    {
+     "i": 10,
+     "ja": "違いを押さえてください。クォランティンは脅威を安全な状態に保持してさらに分析できるようにするもので、アイソレーションは影響を受けたシステムをネットワークから完全に切り離すものです。",
+     "vi": "Hãy nắm rõ sự khác biệt: quarantine giữ một mối đe dọa ở trạng thái an toàn để phân tích thêm, còn isolation cắt hoàn toàn hệ thống bị ảnh hưởng khỏi mạng."
+    },
+    {
+     "i": 11,
+     "ja": "封じ込めは技術的な判断であると同時に、事業上の判断でもあります。事前承認済みの封じ込めアクションにより、アナリストは明確な脅威に素早く対応でき、影響の大きい判断はリスクを所有する者に回されます。",
+     "vi": "Ngăn chặn vừa là quyết định kỹ thuật vừa là quyết định kinh doanh. Các hành động ngăn chặn được phê duyệt trước cho phép analyst hành động nhanh trước các mối đe dọa rõ ràng, trong khi chuyển các quyết định có tác động lớn đến những người sở hữu rủi ro."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L299",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "根絶は脅威がなくなったかを問い、復旧は事業が戻って稼働しているかを問います。根絶しないまま意味のある復旧はできず、そうしなければ攻撃者に新しい環境を差し出すだけです。",
+     "vi": "Eradication (loại bỏ) hỏi mối đe dọa đã hết chưa, còn recovery (khôi phục) hỏi doanh nghiệp đã trở lại hoạt động chưa; bạn không thể khôi phục có ý nghĩa nếu chưa loại bỏ, nếu không bạn chỉ trao cho kẻ tấn công một môi trường mới."
+    },
+    {
+     "i": 2,
+     "ja": "根絶とは、攻撃者が持ち込んだすべてのアーティファクトを意図的に除去し、使われたすべての経路を塞ぐことであり、3 つの主な対象があります。",
+     "vi": "Eradication là việc có chủ đích loại bỏ mọi artifact kẻ tấn công đưa vào và đóng mọi đường đi chúng đã dùng, nhắm vào ba mục tiêu chính."
+    },
+    {
+     "i": 3,
+     "ja": "マルウェア：悪意あるコードのすべてのインスタンスを除去すること。最も安全な方法は、深刻に侵害されたホストを正常であることが分かっているイメージから消去して再構築することです。",
+     "vi": "Mã độc: loại bỏ mọi bản thể của mã độc, trong đó cách an toàn nhất là xóa sạch và dựng lại host bị xâm phạm nghiêm trọng từ một image sạch đã biết."
+    },
+    {
+     "i": 4,
+     "ja": "脆弱性：悪用された特定の弱点にパッチを適用し、より広範なパッチを適用し、構成を堅牢化し、ファイアウォールと ID のルールを厳格化すること。",
+     "vi": "Lỗ hổng: vá điểm yếu cụ thể đã bị khai thác, áp dụng các bản vá rộng hơn, làm cứng cấu hình và siết chặt quy tắc tường lửa và danh tính."
+    },
+    {
+     "i": 5,
+     "ja": "認証情報：攻撃者が触れた可能性のあるすべての認証情報をローテーションすること。ユーザーアカウントとサービスアカウントのパスワード、API キー、OAuth トークン、SSH キー、証明書、クラウドアクセスキーが含まれます。Active Directory の深刻な侵害では、krbtgt アカウントの完全なローテーションが必要になることが多く、ドメイン内のすべての Kerberos チケットが無効になります。",
+     "vi": "Thông tin xác thực: xoay vòng mọi thông tin xác thực mà kẻ tấn công có thể đã chạm tới, gồm mật khẩu tài khoản người dùng và tài khoản dịch vụ, API key, OAuth token, SSH key, chứng chỉ và khóa truy cập đám mây; một vụ xâm phạm Active Directory sâu thường buộc phải xoay vòng toàn bộ tài khoản krbtgt, làm mất hiệu lực mọi vé Kerberos trong domain."
+    },
+    {
+     "i": 6,
+     "ja": "復旧とは、影響を受けたシステムとサービスを通常の安全な状態に復元する作業であり、クリーンなイメージからのホストの再構築、侵害前のバックアップからのデータ復元、整合性の検証、監視を強化した状態での本番への復帰、業務プロセスがエンドツーエンドで機能することの確認を含みます。",
+     "vi": "Khôi phục là công việc đưa các hệ thống và dịch vụ bị ảnh hưởng về trạng thái bình thường, an toàn, gồm dựng lại host từ image sạch, khôi phục dữ liệu từ bản sao lưu trước khi bị xâm phạm, xác thực tính toàn vẹn, đưa hệ thống trở lại production với giám sát tăng cường và xác nhận các quy trình nghiệp vụ hoạt động từ đầu đến cuối."
+    },
+    {
+     "i": 7,
+     "ja": "復旧の実現可能性はバックアッププログラムに左右されます。イミュータブルで、セグメント化され、最近テストされたバックアップは復旧を可能にしますが、攻撃者のネットワーク上にあるバックアップや、同じランサムウェアに暗号化されたバックアップは、復旧を不可能にすることがあります。",
+     "vi": "Khả năng khôi phục phụ thuộc vào chương trình sao lưu; các bản sao lưu bất biến (immutable), được phân đoạn và vừa được kiểm thử gần đây giúp việc khôi phục khả thi, trong khi các bản sao lưu nằm trên mạng của kẻ tấn công hoặc bị chính ransomware đó mã hóa có thể khiến việc khôi phục không thể thực hiện."
+    },
+    {
+     "i": 8,
+     "ja": "ランサムウェアの身代金要求に応じるかどうかには、大きなリスクがあります。",
+     "vi": "Việc có trả tiền chuộc ransomware hay không mang những rủi ro lớn."
+    },
+    {
+     "i": 9,
+     "ja": "支払っても動作する復号鍵が得られる保証はなく、犯罪者の復号ツールはバグがあったり不完全だったりすることがよくあります。",
+     "vi": "Không có gì đảm bảo việc trả tiền sẽ cho ra khóa giải mã hoạt động được, vì công cụ giải mã của tội phạm thường có lỗi hoặc chỉ giải mã một phần."
+    },
+    {
+     "i": 10,
+     "ja": "支払っても脅威は根絶されません。攻撃者は持ち出したデータを保持し、2 度目の恐喝を行う可能性があるためです。",
+     "vi": "Trả tiền không loại bỏ được mối đe dọa vì kẻ tấn công vẫn giữ dữ liệu đã đánh cắp và có thể tống tiền lần thứ hai."
+    },
+    {
+     "i": 11,
+     "ja": "支払いは犯罪エコシステムに資金を提供し、さらなる攻撃を助長します。",
+     "vi": "Trả tiền tài trợ cho hệ sinh thái tội phạm và khuyến khích thêm các cuộc tấn công."
+    },
+    {
+     "i": 12,
+     "ja": "支払いは違法となる可能性があり、特にそのグループが米国財務省外国資産管理局（OFAC）の制裁リストに載っている場合は違法です。",
+     "vi": "Việc thanh toán có thể là bất hợp pháp, đặc biệt nếu nhóm đó nằm trong danh sách trừng phạt của Office of Foreign Assets Control (OFAC) của Hoa Kỳ."
+    },
+    {
+     "i": 13,
+     "ja": "保険上の考慮事項、取締役会の承認、法執行機関との調整もすべて考慮に入れる必要があります。",
+     "vi": "Các cân nhắc về bảo hiểm, phê duyệt của hội đồng quản trị và phối hợp với cơ quan thực thi pháp luật đều phải được tính đến."
+    },
+    {
+     "i": 14,
+     "ja": "成熟した組織は、身代金の問題をインシデントの最中ではなく、法務顧問や経営幹部と事前に決定し、その条件、交渉担当者、法執行機関の連絡先をあらかじめ定めています。",
+     "vi": "Các tổ chức trưởng thành quyết định vấn đề tiền chuộc trước cùng cố vấn pháp lý và lãnh đạo thay vì trong lúc xảy ra sự cố, xác định sẵn điều kiện, người đàm phán và đầu mối liên hệ cơ quan thực thi pháp luật."
+    },
+    {
+     "i": 16,
+     "ja": "根絶はマルウェア、脆弱性、侵害された認証情報を対象とし、復旧はシステムと事業を通常に戻します。深刻に侵害されたホストに対する最も安全な根絶方法は、正常であることが分かっているイメージから消去して再構築することです。",
+     "vi": "Eradication nhắm vào mã độc, lỗ hổng và thông tin xác thực bị xâm phạm; recovery đưa hệ thống và doanh nghiệp trở lại bình thường. Cách loại bỏ an toàn nhất cho một host bị xâm phạm nghiêm trọng là xóa sạch và dựng lại từ image sạch đã biết."
+    },
+    {
+     "i": 17,
+     "ja": "身代金を支払ってもデータが復元される保証はなく、そのグループが OFAC の制裁リストに載っている場合は支払いが違法となる可能性があります。可能な限り、侵害前のクリーンなバックアップから復元してください。",
+     "vi": "Không có gì đảm bảo việc trả tiền chuộc sẽ khôi phục dữ liệu, và việc thanh toán có thể là bất hợp pháp nếu nhóm đó nằm trong danh sách trừng phạt OFAC. Luôn khôi phục từ các bản sao lưu sạch, trước khi bị xâm phạm khi có thể."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L300",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "通知と報告は、インシデントがセキュリティチームの手を離れ、外部の世界との対話になるフェーズです。何を、誰に、いつ伝えるかは、信頼、法的リスク、規制上の立場に長期的な影響を及ぼしかねません。",
+     "vi": "Thông báo và báo cáo là giai đoạn sự cố rời khỏi đội bảo mật và trở thành cuộc trò chuyện với phần còn lại của thế giới; những gì bạn nói, nói với ai và khi nào có thể gây hậu quả lâu dài đối với niềm tin, rủi ro pháp lý và vị thế quản lý."
+    },
+    {
+     "i": 2,
+     "ja": "考慮すべき主な対象者は 4 つあります。",
+     "vi": "Có bốn nhóm đối tượng chính cần cân nhắc."
+    },
+    {
+     "i": 3,
+     "ja": "ステークホルダー：経営幹部、取締役会、法務顧問、CISO、プライバシー責任者、広報、人事、ビジネスパートナー。明確で頻繁かつ正直な最新情報が必要で、多くの場合、構造化されたスタンドアップと日次の書面による状況報告で提供されます。",
+     "vi": "Các bên liên quan: ban lãnh đạo, hội đồng quản trị, cố vấn pháp lý, CISO, cán bộ bảo vệ quyền riêng tư, quan hệ công chúng, nhân sự và đối tác kinh doanh, những người cần các cập nhật rõ ràng, thường xuyên và trung thực, thường qua các buổi stand-up có cấu trúc và báo cáo tình hình bằng văn bản hằng ngày."
+    },
+    {
+     "i": 4,
+     "ja": "顧客：データが漏えいしたかどうか、何をすべきかを知る必要があります。何が起きたか、どのデータが関係したか、組織が何をしているか、顧客が何をすべきかを含め、正確でタイムリーかつ有用なコミュニケーションが求められます。",
+     "vi": "Khách hàng: cần biết dữ liệu của họ có bị lộ hay không và phải làm gì, với thông tin truyền đạt chính xác, kịp thời và hữu ích, bao gồm điều đã xảy ra, dữ liệu nào liên quan, tổ chức đang làm gì và khách hàng nên làm gì."
+    },
+    {
+     "i": 5,
+     "ja": "法執行機関：米国では FBI、シークレットサービス、CISA、海外では National Crime Agency や Europol など。常に法務顧問を通じて調整され、経営幹部が決定します。",
+     "vi": "Cơ quan thực thi pháp luật: như FBI, Secret Service và CISA ở Hoa Kỳ, hoặc National Crime Agency và Europol ở nước ngoài, luôn được phối hợp thông qua cố vấn pháp lý và do lãnh đạo quyết định."
+    },
+    {
+     "i": 6,
+     "ja": "法令・規制上の義務的報告：特定の期限を伴う特定の通知義務を課すもの。",
+     "vi": "Báo cáo bắt buộc theo quy định và pháp luật: áp đặt các nghĩa vụ thông báo cụ thể với thời hạn cụ thể."
+    },
+    {
+     "i": 7,
+     "ja": "現代の規制は、特定の報告期限を定めています。",
+     "vi": "Các quy định hiện đại áp đặt thời hạn báo cáo cụ thể."
+    },
+    {
+     "i": 8,
+     "ja": "GDPR は、個人データ侵害を認識してから 72 時間以内に主管監督機関へ通知することを求めています。",
+     "vi": "GDPR yêu cầu thông báo cho cơ quan giám sát chính trong vòng 72 giờ kể từ khi biết về một vụ vi phạm dữ liệu cá nhân."
+    },
+    {
+     "i": 9,
+     "ja": "HIPAA は、保護対象保健情報（PHI）の侵害について、60 日以内に影響を受けた個人と HHS へ通知することを求めています。",
+     "vi": "HIPAA yêu cầu thông báo cho các cá nhân bị ảnh hưởng và HHS trong vòng 60 ngày đối với các vụ vi phạm thông tin sức khỏe được bảo vệ (PHI)."
+    },
+    {
+     "i": 10,
+     "ja": "2023 年に採択された SEC 規則は、上場企業に対し、重要性を判断してから 4 営業日以内に、重大なサイバーセキュリティインシデントを Form 8-K で開示することを求めています。",
+     "vi": "Quy tắc SEC được thông qua năm 2023 yêu cầu các công ty đại chúng công bố các sự cố an ninh mạng trọng yếu trên Form 8-K trong vòng 4 ngày làm việc kể từ khi xác định tính trọng yếu."
+    },
+    {
+     "i": 11,
+     "ja": "CIRCIA は米国の重要インフラ事業者にますます適用されるようになり、PCI DSS は加盟店に義務を課し、カリフォルニア州などの州の情報漏えい通知法がさらに別の層を加えます。",
+     "vi": "CIRCIA ngày càng áp dụng cho các nhà vận hành hạ tầng trọng yếu của Hoa Kỳ, PCI DSS áp đặt nghĩa vụ lên các merchant, và các luật thông báo vi phạm của tiểu bang như của California bổ sung thêm một lớp nữa."
+    },
+    {
+     "i": 12,
+     "ja": "実務上の通知ガイドラインには、公に憶測を述べないこと、すべての外部コミュニケーションを法務顧問と広報チームを通じて調整すること、社内ステークホルダーとのコミュニケーションを、企業メールが侵害された場合に備えて準備段階で確立した暗号化された帯域外チャネルで行うことが含まれます。",
+     "vi": "Các hướng dẫn thông báo thực tế gồm không bao giờ suy đoán công khai, phối hợp mọi liên lạc bên ngoài qua cố vấn pháp lý và đội truyền thông, và giữ liên lạc với các bên liên quan nội bộ trên kênh out-of-band được mã hóa đã thiết lập trong giai đoạn chuẩn bị phòng khi email công ty bị xâm phạm."
+    },
+    {
+     "i": 14,
+     "ja": "主要な規制上の期限を暗記してください。GDPR は 72 時間、SEC Form 8-K の開示は重要性を判断してから 4 営業日後、HIPAA の侵害通知は 60 日以内です。",
+     "vi": "Hãy ghi nhớ các thời hạn quy định chính: GDPR là 72 giờ, công bố SEC Form 8-K là 4 ngày làm việc sau khi xác định tính trọng yếu, và thông báo vi phạm HIPAA là trong vòng 60 ngày."
+    },
+    {
+     "i": 15,
+     "ja": "インシデント中に公に憶測を述べず、すべての外部コミュニケーションを法務と広報を通じて調整し、侵害されたメールシステムがインシデントの最新情報を攻撃者に漏らさないよう、暗号化された帯域外チャネルを使用してください。",
+     "vi": "Không suy đoán công khai trong một sự cố, phối hợp mọi liên lạc bên ngoài qua bộ phận pháp lý và PR, và dùng kênh out-of-band được mã hóa để một hệ thống email bị xâm phạm không làm lộ các cập nhật sự cố của bạn cho kẻ tấn công."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L301",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "インシデント後の活動は、脅威が根絶され、システムが復旧し、通知が送られた後に始まる最終フェーズです。体系化されたプロセスの存在理由は、教訓を次の準備フェーズにフィードバックすることで、開始時よりも良い状態になることです。",
+     "vi": "Hoạt động sau sự cố là giai đoạn cuối bắt đầu sau khi mối đe dọa đã được loại bỏ, hệ thống đã được khôi phục và các thông báo đã được gửi; toàn bộ lý do của một quy trình có cấu trúc là để kết thúc ở trạng thái tốt hơn lúc bắt đầu bằng cách đưa các bài học trở lại giai đoạn chuẩn bị tiếp theo."
+    },
+    {
+     "i": 2,
+     "ja": "インシデント後フェーズには 3 つの主な活動があります。",
+     "vi": "Có ba hoạt động chính trong giai đoạn sau sự cố."
+    },
+    {
+     "i": 3,
+     "ja": "教訓（Lessons learned）：構造化され、非難のない（blameless）、正直で、文書化された会議（ホットウォッシュやレトロスペクティブとも呼ばれる）。理想的には 1～2 週間以内に開催し、うまくいったこと、うまくいかなかったこと、変えるべきことを特定し、各発見事項は担当者と期限を伴う具体的なアクションアイテムになります。",
+     "vi": "Bài học kinh nghiệm (Lessons learned): một cuộc họp có cấu trúc, không đổ lỗi (blameless), trung thực và được ghi lại (còn gọi là hotwash hoặc retrospective), lý tưởng là tổ chức trong vòng một hoặc hai tuần, xác định điều gì đã tốt, điều gì chưa tốt và điều gì nên thay đổi, mỗi phát hiện trở thành một action item cụ thể có người chịu trách nhiệm và hạn chót."
+    },
+    {
+     "i": 4,
+     "ja": "根本原因分析（RCA）：インシデントがなぜ起きたのかを調べる体系的な調査。なぜなぜ分析（5 Whys）などの手法を用いて、除去すればインシデントを防げたであろう根本的な原因に到達するまで「なぜ」を問い続けます。",
+     "vi": "Phân tích nguyên nhân gốc rễ (RCA): cuộc điều tra có cấu trúc về lý do sự cố xảy ra, dùng các kỹ thuật như five whys để liên tục hỏi tại sao cho đến khi tìm ra nguyên nhân nền tảng mà nếu loại bỏ thì đã ngăn được sự cố."
+    },
+    {
+     "i": 5,
+     "ja": "インシデント後報告書（PIR）：エグゼクティブサマリー、タイムライン、攻撃および影響を受けた資産の説明、対応アクション、発見事項、RCA、アクションアイテムと担当者、事業上および財務上の影響、通知活動を含む正式な文書記録。",
+     "vi": "Báo cáo sau sự cố (PIR): bản ghi chính thức bằng văn bản gồm tóm tắt điều hành, dòng thời gian, mô tả cuộc tấn công và tài sản bị ảnh hưởng, các hành động ứng phó, phát hiện, RCA, action item và người chịu trách nhiệm, tác động kinh doanh và tài chính, và các hoạt động thông báo."
+    },
+    {
+     "i": 6,
+     "ja": "優れた根本原因分析は、複数の寄与要因を文書化し、技術的な原因とプロセス上の原因を区別し、ヒューマンエラーで止まることを避けます。真の根本原因は通常、ヒューマンエラーを本格的な侵害に発展させてしまったシステムやプロセスにあるためです。",
+     "vi": "Một RCA tốt ghi lại nhiều yếu tố góp phần, phân biệt nguyên nhân kỹ thuật với nguyên nhân dựa trên quy trình và không dừng lại ở lỗi con người, vì nguyên nhân gốc rễ thực sự thường nằm ở các hệ thống và quy trình đã để một lỗi con người trở thành một vụ xâm phạm hoàn chỉnh."
+    },
+    {
+     "i": 7,
+     "ja": "インシデント後報告書は 2 層で書かれます。経営幹部、取締役会、監査人、規制当局向けの非技術的なエグゼクティブサマリーと、将来のインシデント対応担当者向けの本文中の技術的な詳細です。",
+     "vi": "Báo cáo sau sự cố được viết thành hai lớp, với phần tóm tắt điều hành phi kỹ thuật dành cho lãnh đạo, hội đồng quản trị, kiểm toán viên và cơ quan quản lý, và phần đi sâu kỹ thuật trong nội dung dành cho những người ứng phó sự cố trong tương lai."
+    },
+    {
+     "i": 8,
+     "ja": "これらの活動は、アクションアイテムが実際に実施されて初めて役に立ちます。成熟したプログラムでは、すべてのアクションアイテムに担当者を割り当て、ロードマップ上で追跡し、次の演習やインシデントで実施され、改善をもたらしたことを検証します。",
+     "vi": "Các hoạt động này chỉ hữu ích nếu các action item của chúng thực sự được triển khai; các chương trình trưởng thành giao mọi action item cho một người chịu trách nhiệm cụ thể, theo dõi trên lộ trình và xác minh trong buổi diễn tập hoặc sự cố tiếp theo rằng nó đã được triển khai và tạo ra cải thiện."
+    },
+    {
+     "i": 10,
+     "ja": "インシデント後の 3 つの活動を押さえてください。教訓の会議（非難なし、うまくいったこととうまくいかなかったことを記録）、根本原因分析（根本的な原因まで掘り下げる。多くの場合 5 Whys を使用）、インシデント後報告書（正式な文書記録）です。",
+     "vi": "Hãy biết ba hoạt động sau sự cố: buổi lessons learned (không đổ lỗi, ghi lại điều gì tốt và chưa tốt), phân tích nguyên nhân gốc rễ (đào sâu đến nguyên nhân nền tảng, thường dùng five whys) và báo cáo sau sự cố (bản ghi chính thức bằng văn bản)."
+    },
+    {
+     "i": 11,
+     "ja": "教訓の会議は、個人を罰するのではなくシステムを改善するために、非難なしで行う必要があります。真の根本原因は通常、リンクをクリックした人間ではなく、プロセスやシステムの失敗です。",
+     "vi": "Buổi lessons learned phải không đổ lỗi để cải thiện hệ thống thay vì trừng phạt cá nhân, và nguyên nhân gốc rễ thực sự thường là thất bại của quy trình hoặc hệ thống, không đơn giản là người đã nhấp vào liên kết."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L302",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について確信が持てませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

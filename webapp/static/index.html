@@ -12,37 +12,38 @@
   <aside id="sidebar">
     <div class="brand"><span class="logo">S+</span><span class="brand-text">Security+ Study Hub</span></div>
     <nav id="nav">
-      <a href="#/" data-route="">Tổng quan</a>
-      <a href="#/chapters" data-route="chapters">Học theo chương</a>
-      <a href="#/objectives" data-route="objectives">Exam Objectives</a>
-      <a href="#/search" data-route="search">Tìm kiếm</a>
-      <a href="#/acronyms" data-route="acronyms">Acronym</a>
-      <a href="#/vocab" data-route="vocab">Từ vựng</a>
-      <a href="#/flashcards" data-route="flashcards">Flashcard</a>
-      <a href="#/practice" data-route="practice">Luyện câu hỏi</a>
-      <a href="#/exam" data-route="exam">Thi thử</a>
-      <a href="#/mistakes" data-route="mistakes">Câu sai &amp; điểm yếu</a>
-      <a href="#/notes" data-route="notes">Ghi chú &amp; Bookmark</a>
-      <a href="#/settings" data-route="settings">Cài đặt</a>
+      <a href="#/" data-route="" data-i18n="Tổng quan">Tổng quan</a>
+      <a href="#/chapters" data-route="chapters" data-i18n="Học theo chương">Học theo chương</a>
+      <a href="#/objectives" data-route="objectives" data-i18n="Exam Objectives">Exam Objectives</a>
+      <a href="#/search" data-route="search" data-i18n="Tìm kiếm">Tìm kiếm</a>
+      <a href="#/acronyms" data-route="acronyms" data-i18n="Acronym">Acronym</a>
+      <a href="#/vocab" data-route="vocab" data-i18n="Từ vựng">Từ vựng</a>
+      <a href="#/flashcards" data-route="flashcards" data-i18n="Flashcard">Flashcard</a>
+      <a href="#/practice" data-route="practice" data-i18n="Luyện câu hỏi">Luyện câu hỏi</a>
+      <a href="#/exam" data-route="exam" data-i18n="Thi thử">Thi thử</a>
+      <a href="#/mistakes" data-route="mistakes" data-i18n="Câu sai &amp; điểm yếu">Câu sai &amp; điểm yếu</a>
+      <a href="#/notes" data-route="notes" data-i18n="Ghi chú &amp; Bookmark">Ghi chú &amp; Bookmark</a>
+      <a href="#/settings" data-route="settings" data-i18n="Cài đặt">Cài đặt</a>
     </nav>
-    <div class="side-foot">Chạy offline trên máy bạn · 127.0.0.1</div>
+    <div class="side-foot" data-i18n="Chạy offline trên máy bạn · 127.0.0.1">Chạy offline trên máy bạn · 127.0.0.1</div>
   </aside>
   <main id="main">
     <header id="topbar">
-      <button id="toggleSidebar" class="icon-btn" title="Ẩn/hiện menu" aria-label="Ẩn/hiện menu">☰</button>
+      <button id="toggleSidebar" class="icon-btn" data-i18n-title="Ẩn/hiện menu" title="Ẩn/hiện menu" aria-label="Menu">☰</button>
       <div id="crumb"></div>
-      <form id="quickSearch" role="search"><input id="quickSearchInput" type="search" placeholder="Tìm (EN / 日本語 / Tiếng Việt)…" aria-label="Tìm kiếm"></form>
+      <form id="quickSearch" role="search"><input id="quickSearchInput" type="search" data-i18n-placeholder="Tìm (EN / 日本語 / Tiếng Việt)…" placeholder="Tìm (EN / 日本語 / Tiếng Việt)…" aria-label="Search"></form>
     </header>
-    <div id="view" tabindex="-1"><div class="loading">Đang tải dữ liệu…</div></div>
+    <div id="view" tabindex="-1"><div class="loading">Loading…</div></div>
   </main>
 </div>
 <div id="ttsbar" hidden>
   <span id="ttsText"></span>
-  <button id="ttsPause" class="btn sm">Tạm dừng</button>
-  <button id="ttsRepeat" class="btn sm">Lặp lại</button>
-  <button id="ttsStop" class="btn sm">Dừng</button>
+  <button id="ttsPause" class="btn sm" data-i18n="Tạm dừng">Tạm dừng</button>
+  <button id="ttsRepeat" class="btn sm" data-i18n="Lặp lại">Lặp lại</button>
+  <button id="ttsStop" class="btn sm" data-i18n="Dừng">Dừng</button>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/i18n.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,645 @@
+{
+ "chapter": "ch26",
+ "lessons": [
+  {
+   "lesson_id": "L283",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アラートと監視とは、環境を継続的に観察し、データを生成するすべてのデバイスやアプリケーションからデータを収集し、そのデータに異常の兆候がないか分析し、対応が必要なときに適切な担当者へ通知するプロセスです。ネットワーク、サーバー、アプリケーションで何が起きているかを把握できなければ、それらを防御することはできません。",
+     "vi": "Cảnh báo và giám sát (alerting and monitoring) là quá trình liên tục quan sát môi trường, thu thập dữ liệu từ mọi thiết bị và ứng dụng tạo ra dữ liệu, phân tích dữ liệu đó để tìm dấu hiệu bất thường, và thông báo cho đúng người khi có vấn đề cần chú ý. Nếu không thể thấy điều gì đang diễn ra trên mạng, máy chủ và ứng dụng, bạn không thể bảo vệ chúng."
+    },
+    {
+     "i": 2,
+     "ja": "適切に行えば、監視によってランサムウェア攻撃を最初の数分で検知し、攻撃者がさらに奥深くへ侵入（ピボット）する前にアカウント乗っ取りを阻止できます。不十分な場合、組織は Target、Home Depot、MGM Resorts、Caesars Entertainment、Change Healthcare のように情報漏えいのニュースとして報じられることになり、いくつかのケースでは警告の兆候がすでにログに残っていたにもかかわらず、誰も適切な方法で監視していませんでした。",
+     "vi": "Nếu làm tốt, giám sát có thể phát hiện một cuộc tấn công ransomware trong vài phút đầu và chặn việc chiếm đoạt tài khoản trước khi kẻ tấn công di chuyển (pivot) sâu hơn. Nếu làm kém, tổ chức sẽ trở thành tiêu đề các vụ vi phạm dữ liệu như Target, Home Depot, MGM Resorts, Caesars Entertainment và Change Healthcare, trong đó ở nhiều trường hợp các dấu hiệu cảnh báo đã nằm sẵn trong log nhưng không ai theo dõi đúng cách."
+    },
+    {
+     "i": 3,
+     "ja": "このセクションは Domain 4（Security Operations）の目標 4.4 に対応しており、セキュリティのアラートおよび監視の概念とツールについて説明できることが求められます。",
+     "vi": "Phần này tương ứng với Domain 4, Security Operations, mục tiêu 4.4, yêu cầu bạn giải thích các khái niệm và công cụ về cảnh báo và giám sát bảo mật."
+    },
+    {
+     "i": 4,
+     "ja": "コンピューティングリソースの監視：CPU、メモリ、ディスク、アプリケーションの応答時間、エラー率、ネットワークデバイスとサービスの健全性。",
+     "vi": "Giám sát tài nguyên máy tính: CPU, bộ nhớ, đĩa, thời gian phản hồi của ứng dụng, tỷ lệ lỗi và tình trạng của các thiết bị mạng và dịch vụ."
+    },
+    {
+     "i": 5,
+     "ja": "ログの集約とアーカイブ：多数のソースからログを収集し、コンプライアンス、フォレンジック、調査のために保存すること。",
+     "vi": "Tổng hợp và lưu trữ log: thu thập log từ nhiều nguồn và lưu trữ để phục vụ tuân thủ, forensics và điều tra."
+    },
+    {
+     "i": 6,
+     "ja": "アラートとアラートチューニング：通知を生成し、誤検知（フォールスポジティブ）を減らしてアラート疲れ（alert fatigue）に対処すること。",
+     "vi": "Cảnh báo và tinh chỉnh cảnh báo: tạo thông báo và giảm false positive (cảnh báo sai) để chống alert fatigue (mệt mỏi vì cảnh báo)."
+    },
+    {
+     "i": 7,
+     "ja": "セキュリティ情報イベント管理（SIEM）：Splunk、IBM QRadar、ArcSight、Elastic、Microsoft Sentinel などを含む中核プラットフォーム。",
+     "vi": "Quản lý thông tin và sự kiện bảo mật (SIEM): nền tảng trung tâm, gồm Splunk, IBM QRadar, ArcSight, Elastic và Microsoft Sentinel."
+    },
+    {
+     "i": 8,
+     "ja": "監視プロトコル：NetFlow、SNMP、Syslog、およびセキュリティコンテンツ自動化プロトコル（SCAP）。",
+     "vi": "Các giao thức giám sát: NetFlow, SNMP, Syslog và Security Content Automation Protocol (SCAP)."
+    },
+    {
+     "i": 9,
+     "ja": "監視ツール：エージェント型とエージェントレス型の収集方式、Wireshark や tcpdump などのパケットアナライザー、CIS と DISA のベンチマーク。",
+     "vi": "Công cụ giám sát: thu thập dựa trên agent so với không dùng agent (agentless), các công cụ phân tích gói tin như Wireshark và tcpdump, và các benchmark của CIS và DISA."
+    },
+    {
+     "i": 10,
+     "ja": "ダッシュボードとレポート：生データを、経営層、監査人、ステークホルダー向けに人が行動に移せる形へ変換すること。",
+     "vi": "Dashboard và báo cáo: biến dữ liệu thô thành thông tin mà con người có thể hành động, dành cho lãnh đạo, kiểm toán viên và các bên liên quan."
+    },
+    {
+     "i": 11,
+     "ja": "ポートミラーリング：通常の通信を妨げずに分析用にトラフィックをコピーするための SPAN ポートの利用。",
+     "vi": "Port mirroring: dùng cổng SPAN để sao chép lưu lượng phục vụ phân tích mà không làm gián đoạn luồng thông thường."
+    },
+    {
+     "i": 12,
+     "ja": "このセクションの学習内容は確認クイズで締めくくられますが、中心となるメッセージは、攻撃者は組織がノイズが多すぎる、人手が足りない、あるいは整理されていないために不審な活動に気づけないことを当てにしているということであり、したがって防御側の仕事は、環境を継続的に観察し、被害が出る前に適切なシグナルに対して行動することです。",
+     "vi": "Nội dung của phần này kết thúc bằng một bài kiểm tra nhanh, nhưng thông điệp cốt lõi là kẻ tấn công trông cậy vào việc tổ chức quá ồn ào, thiếu nhân lực hoặc thiếu tổ chức nên không nhận ra hoạt động bất thường, vì vậy nhiệm vụ của bên phòng thủ là liên tục quan sát môi trường và hành động theo đúng tín hiệu trước khi thiệt hại xảy ra."
+    },
+    {
+     "i": 14,
+     "ja": "このセクションは目標 4.4「セキュリティのアラートおよび監視の概念とツールを説明する」に対応しています。何を監視するか、ログがどのように集約されるか、記述されたシナリオにどのプロトコルやツールが適しているか、といった問題が出題されることが想定されます。",
+     "vi": "Phần này tương ứng với mục tiêu 4.4, giải thích các khái niệm và công cụ về cảnh báo và giám sát bảo mật. Hãy chuẩn bị cho các câu hỏi về việc cần giám sát gì, log được tổng hợp như thế nào, và giao thức hay công cụ nào phù hợp với một tình huống được mô tả."
+    },
+    {
+     "i": 15,
+     "ja": "試験で繰り返し出るテーマは、警告の兆候がログに残っていても、誰も効果的に監視していなかったために情報漏えいがしばしば発生するということです。監視データは、収集され、分析され、それに基づいて行動して初めて役に立ちます。",
+     "vi": "Một chủ đề thường lặp lại trong kỳ thi là các vụ vi phạm thường xảy ra ngay cả khi dấu hiệu cảnh báo đã có trong log, vì không ai theo dõi chúng một cách hiệu quả. Dữ liệu giám sát chỉ có ích nếu được thu thập, phân tích và hành động dựa trên đó."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L284",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "インシデントを検知する前に、正常な状態がどのようなものかを把握しておく必要があります。コンピューティングリソースの監視は、システム、アプリケーション、インフラストラクチャの 3 つの主要カテゴリを対象とします。",
+     "vi": "Trước khi phát hiện sự cố, bạn phải biết trạng thái bình thường trông như thế nào. Giám sát tài nguyên máy tính bao gồm ba nhóm chính: hệ thống, ứng dụng và hạ tầng."
+    },
+    {
+     "i": 2,
+     "ja": "システム監視では、個々のサーバー、ワークステーション、仮想マシン、クラウドインスタンスのパフォーマンスと健全性を、4 つの主要なメトリクスを用いて観察します。",
+     "vi": "Giám sát hệ thống quan sát hiệu năng và tình trạng của từng máy chủ, máy trạm, máy ảo và instance đám mây bằng bốn chỉ số chính."
+    },
+    {
+     "i": 3,
+     "ja": "CPU 使用率：高い使用率が持続する場合、通常のワークロードである可能性もあれば、暗号資産マイナーである可能性もあります。",
+     "vi": "Mức sử dụng CPU: mức sử dụng cao kéo dài có thể là khối lượng công việc bình thường hoặc một cryptominer (phần mềm đào tiền mã hóa)."
+    },
+    {
+     "i": 4,
+     "ja": "メモリ消費：急激な増加は、メモリリークの場合もあれば、悪意のあるプロセスがメモリにロードされている場合もあります。",
+     "vi": "Mức tiêu thụ bộ nhớ: tăng đột ngột có thể là memory leak (rò rỉ bộ nhớ) hoặc một tiến trình độc hại đang nạp vào bộ nhớ."
+    },
+    {
+     "i": 5,
+     "ja": "ディスクアクティビティ：容量と入出力の両方を対象とし、予期しない増加はランサムウェアによる暗号化の可能性があります。",
+     "vi": "Hoạt động đĩa: bao gồm dung lượng và nhập/xuất (I/O), và sự tăng trưởng bất ngờ có thể là do ransomware mã hóa."
+    },
+    {
+     "i": 6,
+     "ja": "プロセス：実行中のプログラムを監視することで、未許可のソフトウェアや予期しない子プロセスが明らかになります。",
+     "vi": "Tiến trình: theo dõi các chương trình đang chạy sẽ phát hiện phần mềm trái phép hoặc các tiến trình con bất ngờ."
+    },
+    {
+     "i": 7,
+     "ja": "システム監視ツールには、Windows のタスクマネージャー、パフォーマンスモニター、Sysinternals Process Explorer、Linux の top、htop、systemd ジャーナル、そして多数のエンドポイントにわたる CrowdStrike Falcon、Microsoft Defender for Endpoint、SentinelOne などのエンドポイント検知・対応（EDR）プラットフォームがあります。",
+     "vi": "Các công cụ giám sát hệ thống gồm Windows Task Manager, Performance Monitor và Sysinternals Process Explorer; top, htop và systemd journal trên Linux; cùng các nền tảng Endpoint Detection and Response (EDR) như CrowdStrike Falcon, Microsoft Defender for Endpoint và SentinelOne trên nhiều endpoint."
+    },
+    {
+     "i": 8,
+     "ja": "アプリケーション監視は、ソフトウェアのパフォーマンス、可用性、セキュリティに着目し、3 つの主要メトリクスを使用します。応答時間（200 ミリ秒から 5 秒への急増は問題の兆候）、エラー（HTTP 500 エラーの急増は、不具合のあるリリースや、攻撃者によるエンドポイントへのファジングの可能性）、トランザクション（チェックアウトのような正常に完了した処理単位の減少は、可用性の問題やサービス拒否攻撃を示す可能性）です。ツールには Datadog、New Relic、AppDynamics、Dynatrace があります。",
+     "vi": "Giám sát ứng dụng tập trung vào hiệu năng, tính sẵn sàng và bảo mật của phần mềm bằng ba chỉ số chính: thời gian phản hồi (tăng từ 200 mili giây lên 5 giây là dấu hiệu có vấn đề), lỗi (số lỗi HTTP 500 tăng vọt có thể do bản phát hành lỗi hoặc kẻ tấn công đang fuzzing các endpoint) và giao dịch (số đơn vị công việc thành công như thanh toán giảm có thể cho thấy sự cố về tính sẵn sàng hoặc tấn công từ chối dịch vụ). Các công cụ gồm Datadog, New Relic, AppDynamics và Dynatrace."
+    },
+    {
+     "i": 9,
+     "ja": "インフラストラクチャ監視は、ネットワークデバイス、サーバー、サービスを対象とします。ネットワーク機器ではインターフェース使用率、エラー数、パケットドロップ、デバイスの可用性を、サーバーでは稼働時間とハードウェアの健全性を、そして DNS、DHCP、Active Directory、認証プロバイダーなどのサービスが正しく応答しているかを監視します。ツールには SolarWinds、PRTG、LibreNMS、Zabbix、Amazon CloudWatch、Azure Monitor、および Grafana、Prometheus、Datadog などのオブザーバビリティプラットフォームがあります。",
+     "vi": "Giám sát hạ tầng bao gồm thiết bị mạng, máy chủ và dịch vụ: theo dõi mức sử dụng giao diện, số lỗi, gói tin bị rớt và khả năng sẵn sàng của thiết bị đối với thiết bị mạng; thời gian hoạt động và tình trạng phần cứng đối với máy chủ; và việc các dịch vụ như DNS, DHCP, Active Directory và nhà cung cấp xác thực có phản hồi đúng hay không. Các công cụ gồm SolarWinds, PRTG, LibreNMS, Zabbix, Amazon CloudWatch, Azure Monitor và các nền tảng observability như Grafana, Prometheus và Datadog."
+    },
+    {
+     "i": 10,
+     "ja": "3 つのカテゴリすべてを組み合わせることで、通常の条件下での正常なパフォーマンスと動作を記録した文書であるベースラインが作成されます。ベースラインからの大きな逸脱、たとえばドメインコントローラーの CPU 使用率が日中の 20 パーセントから午前 3 時に 90 パーセントに跳ね上がるような場合は、調査する価値のある事象となり、アラートを発生させるべきです。",
+     "vi": "Kết hợp cả ba nhóm sẽ tạo ra một baseline (đường cơ sở), tức là bản ghi được lập thành tài liệu về hiệu năng và hành vi bình thường trong điều kiện thông thường. Bất kỳ sự lệch đáng kể nào khỏi baseline, chẳng hạn một domain controller tăng từ 20 phần trăm CPU trong giờ làm việc lên 90 phần trăm lúc 3 giờ sáng, đều đáng được điều tra và nên kích hoạt cảnh báo."
+    },
+    {
+     "i": 12,
+     "ja": "カテゴリごとのメトリクスを暗記してください。システムは CPU、メモリ、ディスク、プロセス、アプリケーションは応答時間、エラー、トランザクション、インフラストラクチャはネットワークデバイス、サーバー、サービスを対象とします。",
+     "vi": "Hãy ghi nhớ các chỉ số theo từng nhóm: hệ thống dùng CPU, bộ nhớ, đĩa và tiến trình; ứng dụng dùng thời gian phản hồi, lỗi và giao dịch; hạ tầng bao gồm thiết bị mạng, máy chủ và dịch vụ."
+    },
+    {
+     "i": 13,
+     "ja": "ベースラインの目的は、正常を定義して、意味のある逸脱を調査できるようにすることです。ランサムウェア、クリプトジャッキング、環境寄生型（living-off-the-land）手法を含む多くの現代の攻撃は、これらのメトリクスに痕跡を残します。",
+     "vi": "Mục đích của baseline là xác định trạng thái bình thường để có thể điều tra những sai lệch có ý nghĩa. Nhiều cuộc tấn công hiện đại, bao gồm ransomware, cryptojacking và các kỹ thuật living-off-the-land, để lại dấu vết trong các chỉ số này."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L285",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ログ集約とは、複数のソースからログデータを収集し、分析のために一元的な場所に統合するプロセスです。ログはそのままでは、異なる形式・異なるタイムスタンプで数千のシステムに分散しており、相互に関連付けてはじめて、パターンの検索、アラートの生成、レポートの作成に役立ちます。",
+     "vi": "Tổng hợp log (log aggregation) là quá trình thu thập dữ liệu log từ nhiều nguồn và hợp nhất vào một vị trí tập trung để phân tích. Nếu không, log nằm rải rác trên hàng nghìn hệ thống với định dạng và dấu thời gian khác nhau, và chỉ trở nên hữu ích khi được đối chiếu với nhau để tìm mẫu, tạo cảnh báo và lập báo cáo."
+    },
+    {
+     "i": 2,
+     "ja": "多くのログソースが集約プラットフォームにデータを供給し、それぞれが異なるセキュリティ上の価値を提供します。",
+     "vi": "Nhiều nguồn log cấp dữ liệu cho nền tảng tổng hợp, mỗi nguồn mang lại giá trị bảo mật riêng."
+    },
+    {
+     "i": 3,
+     "ja": "アンチウイルスおよびエンドポイント保護のログ：どのマルウェアが検出、ブロック、隔離されたか（CrowdStrike Falcon、Microsoft Defender for Endpoint、SentinelOne）。",
+     "vi": "Log antivirus và bảo vệ endpoint: phần mềm độc hại nào bị phát hiện, chặn hoặc cách ly (CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne)."
+    },
+    {
+     "i": 4,
+     "ja": "データ損失防止（DLP）ログ：機密データを組織外へ送信しようとする試み。内部者リスクやデータ持ち出しを明らかにします。",
+     "vi": "Log phòng chống mất dữ liệu (DLP): các nỗ lực gửi dữ liệu nhạy cảm ra ngoài tổ chức, cho thấy rủi ro nội bộ và việc đánh cắp dữ liệu (exfiltration)."
+    },
+    {
+     "i": 5,
+     "ja": "脆弱性スキャナーのログ：どのシステムにどの脆弱性が時間の経過とともに存在するか（Nessus、Qualys、Rapid7 InsightVM）。",
+     "vi": "Log của công cụ quét lỗ hổng: hệ thống nào có lỗ hổng nào theo thời gian (Nessus, Qualys, Rapid7 InsightVM)."
+    },
+    {
+     "i": 6,
+     "ja": "オーケストレーションログ：Splunk SOAR、Cortex XSOAR、Sentinel プレイブックなどの SOAR ツールによる自動アクションとプレイブックの実行。",
+     "vi": "Log orchestration: các hành động tự động và lần chạy playbook từ các công cụ SOAR như Splunk SOAR, Cortex XSOAR và Sentinel playbook."
+    },
+    {
+     "i": 7,
+     "ja": "オペレーティングシステムのログ：Windows イベントログと Linux syslog によるログイン、権限昇格、サービス変更、ファイル変更。",
+     "vi": "Log hệ điều hành: đăng nhập, leo thang đặc quyền, thay đổi dịch vụ và thay đổi tệp từ Windows Event Logs và Linux syslog."
+    },
+    {
+     "i": 8,
+     "ja": "ファイアウォールのログ：許可および拒否されたトラフィック。ポートスキャンやコマンド＆コントロール通信を明らかにします（Palo Alto、Cisco、Fortinet、Check Point）。",
+     "vi": "Log tường lửa: lưu lượng được phép và bị từ chối, cho thấy quét cổng và command-and-control (Palo Alto, Cisco, Fortinet, Check Point)."
+    },
+    {
+     "i": 9,
+     "ja": "侵入検知・防御システムのログ：Snort、Suricata、Cisco Firepower によるシグネチャおよび振る舞いベースのアラート。",
+     "vi": "Log hệ thống phát hiện và ngăn chặn xâm nhập: cảnh báo dựa trên signature và hành vi từ Snort, Suricata và Cisco Firepower."
+    },
+    {
+     "i": 10,
+     "ja": "Web プロキシのログ：閲覧されたサイトとダウンロードされたファイル。フィッシングのクリックやマルウェアを発見できます（Zscaler、Cisco Umbrella、Squid）。",
+     "vi": "Log web proxy: các trang đã truy cập và tệp đã tải xuống, giúp phát hiện cú nhấp vào phishing và phần mềm độc hại (Zscaler, Cisco Umbrella, Squid)."
+    },
+    {
+     "i": 11,
+     "ja": "IDプロバイダーのログ：誰が、どこから、ログインに成功したかどうか。クレデンシャルスタッフィングや不可能な移動（impossible travel）を検知できます（Microsoft Entra ID、Okta、Ping Identity、Google Workspace）。",
+     "vi": "Log nhà cung cấp danh tính: ai đã đăng nhập, từ đâu và có thành công hay không, giúp phát hiện credential stuffing và impossible travel (di chuyển bất khả thi) (Microsoft Entra ID, Okta, Ping Identity, Google Workspace)."
+    },
+    {
+     "i": 12,
+     "ja": "クラウドプラットフォームのログ：すべての API 呼び出しとリソース変更（AWS CloudTrail、Azure Activity Logs、Google Cloud Audit Logs）。",
+     "vi": "Log nền tảng đám mây: mọi lệnh gọi API và thay đổi tài nguyên (AWS CloudTrail, Azure Activity Logs, Google Cloud Audit Logs)."
+    },
+    {
+     "i": 13,
+     "ja": "基幹業務アプリケーションのログ：CRM、ERP、EHR、および業務上重要なデータを扱う独自アプリケーション。",
+     "vi": "Log ứng dụng nghiệp vụ (line-of-business): CRM, ERP, EHR và các ứng dụng tùy chỉnh xử lý dữ liệu quan trọng đối với doanh nghiệp."
+    },
+    {
+     "i": 14,
+     "ja": "アーカイブとは、通常 SIEM のホット検索階層から古くなった後に行う、ログデータの長期保存です。ログは、コンプライアンス、フォレンジック、調査という 3 つの理由でアーカイブされます。",
+     "vi": "Lưu trữ (archiving) là việc lưu giữ dữ liệu log dài hạn, thường sau khi dữ liệu cũ đi khỏi tầng tìm kiếm nóng (hot) của SIEM. Log được lưu trữ vì ba lý do: tuân thủ, forensics và điều tra."
+    },
+    {
+     "i": 15,
+     "ja": "コンプライアンスフレームワークは最低保存期間を定めています。PCI DSS バージョン 4.0 では監査ログを少なくとも 12 か月保持し、直近 3 か月分はすぐに参照できる状態にすることが求められ、HIPAA では特定の記録について事実上 6 年間の保持が求められます。これを満たさないと、罰金、監査不合格、契約上のペナルティにつながる可能性があります。",
+     "vi": "Các khung tuân thủ quy định thời gian lưu giữ tối thiểu. PCI DSS phiên bản 4.0 yêu cầu lưu giữ log kiểm toán ít nhất mười hai tháng, trong đó ba tháng gần nhất phải sẵn sàng truy cập ngay, còn HIPAA trên thực tế yêu cầu lưu giữ sáu năm đối với một số hồ sơ nhất định. Không đáp ứng có thể dẫn đến phạt tiền, không đạt kiểm toán hoặc bị phạt theo hợp đồng."
+    },
+    {
+     "i": 16,
+     "ja": "フォレンジックでは、情報漏えいが数か月間発見されないことが多いため、長期保存が必要です。Mandiant の M-Trends レポートでは、滞留時間（dwell time）は数週間単位で測定され、侵入が 1 年近く続いた例もあることが示されているため、ログを 30 日分しか保持していないと、6 か月前に始まった攻撃を再構築することはできません。",
+     "vi": "Forensics đòi hỏi lưu giữ lâu vì các vụ vi phạm thường không được phát hiện trong nhiều tháng. Các báo cáo M-Trends của Mandiant cho thấy dwell time (thời gian kẻ tấn công ẩn náu) được tính bằng tuần, với một số vụ xâm nhập kéo dài gần một năm, nên chỉ giữ log ba mươi ngày thì không thể dựng lại một cuộc tấn công đã bắt đầu từ sáu tháng trước."
+    },
+    {
+     "i": 17,
+     "ja": "現代の環境では、Amazon S3、S3 Glacier、Azure Blob Storage、Google Cloud Storage などの安価なオブジェクトストレージにログをアーカイブし、データが古くなるにつれてホット階層からコールド階層へ自動的に移動する階層化ポリシーを使用しつつ、アーカイブされたログを改ざんから保護し、調査のために取り出せる状態に保ちます。",
+     "vi": "Các môi trường hiện đại lưu trữ log vào object storage giá rẻ như Amazon S3, S3 Glacier, Azure Blob Storage hoặc Google Cloud Storage, dùng chính sách phân tầng tự động chuyển dữ liệu từ tầng nóng sang tầng lạnh khi dữ liệu cũ đi, đồng thời giữ cho log đã lưu trữ được bảo vệ khỏi bị giả mạo và có thể truy xuất để điều tra."
+    },
+    {
+     "i": 19,
+     "ja": "違いを押さえてください。ログ集約は分析のためにログを収集して一元化すること、アーカイブはコンプライアンスを満たし、フォレンジックを支援し、後の調査を可能にするための長期保存です。",
+     "vi": "Hãy nắm rõ sự khác biệt: tổng hợp log là thu thập và tập trung log để phân tích, còn lưu trữ là lưu giữ dài hạn để đáp ứng tuân thủ, hỗ trợ forensics và cho phép điều tra sau này."
+    },
+    {
+     "i": 20,
+     "ja": "保存期間の数値を覚えてください。PCI DSS 4.0 は少なくとも 12 か月分のログ（3 か月分はすぐに参照可能）を求め、HIPAA は事実上 6 年を求めます。滞留時間が長いことが、短い保存期間が危険である理由です。",
+     "vi": "Hãy nhớ các con số về thời gian lưu giữ: PCI DSS 4.0 yêu cầu log ít nhất mười hai tháng (ba tháng sẵn sàng truy cập ngay), và HIPAA trên thực tế yêu cầu sáu năm. Dwell time dài là lý do khiến cửa sổ lưu giữ ngắn trở nên nguy hiểm."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L286",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "アラートとは、監視対象の条件が満たされたときに通知を生成するプロセスです。その条件は、ドメイン管理者が新しい国からログインするといった単一のイベントの場合もあれば、10 回のログイン失敗の後に 60 秒以内に別の IP からのログイン成功が続くといったパターンの場合もあります。目的は、適切な情報を適切な人に適切なタイミングで届けることです。",
+     "vi": "Cảnh báo (alerting) là quá trình tạo thông báo khi một điều kiện được giám sát được đáp ứng, dù là một sự kiện đơn lẻ như quản trị viên domain đăng nhập từ một quốc gia mới, hay một mẫu như mười lần đăng nhập thất bại theo sau là một lần thành công từ một IP khác trong vòng 60 giây. Mục tiêu là đưa đúng thông tin đến đúng người vào đúng thời điểm."
+    },
+    {
+     "i": 2,
+     "ja": "アラートは、メール、SMS、プッシュ通知、Microsoft Teams や Slack などのチャットプラットフォーム、ServiceNow や Jira の IT サービス管理チケット、PagerDuty や Opsgenie などのオンコール呼び出しシステムを通じて配信できます。チャネルの違いよりも、アラートが対応可能な内容であり、対応できる人に届くことの方が重要です。",
+     "vi": "Cảnh báo có thể được gửi qua email, SMS, thông báo đẩy, các nền tảng chat như Microsoft Teams hoặc Slack, ticket quản lý dịch vụ IT trong ServiceNow hoặc Jira, và các hệ thống gọi trực (paging) on-call như PagerDuty hoặc Opsgenie. Kênh gửi ít quan trọng hơn việc đảm bảo cảnh báo có thể hành động được và đến được người có thể xử lý."
+    },
+    {
+     "i": 3,
+     "ja": "現代のアラートの多くは自動化されており、人が手動で条件を探すことなく、あらかじめ定義されたルール、クエリ、検知ロジックに基づいて、監視ツールや SIEM が生成します。相関ルールは、ユーザーが離れた 2 か所から不可能な時間内にログインするたびに作動し、不可能な移動を自動的に検知できます。1 台のファイアウォールが 1 日に数百万件のログエントリを生成することがあるため、自動化は不可欠です。",
+     "vi": "Phần lớn cảnh báo hiện đại được tự động hóa, do các công cụ giám sát và SIEM tạo ra dựa trên các quy tắc, truy vấn hoặc logic phát hiện được định nghĩa trước, mà không cần con người thủ công đi tìm điều kiện. Một quy tắc tương quan (correlation rule) có thể tự động phát hiện impossible travel, kích hoạt mỗi khi người dùng đăng nhập từ hai vị trí xa nhau trong khoảng thời gian bất khả thi. Tự động hóa là thiết yếu vì một tường lửa duy nhất có thể tạo ra hàng triệu bản ghi log mỗi ngày."
+    },
+    {
+     "i": 4,
+     "ja": "アラート疲れ（alert fatigue）とは、アナリストが、特に質の低い大量のアラートに襲われ、それらを無視したり、却下したり、燃え尽きたりしてしまう状態です。これはインシデントを見逃す主な原因の 1 つです。2013 年の Target の情報漏えいでは、監視ツールは実際に攻撃マルウェアに関するアラートを生成していましたが、大量の通知に埋もれてしまい、間に合うように対応されませんでした。",
+     "vi": "Alert fatigue (mệt mỏi vì cảnh báo) xảy ra khi các analyst bị dồn dập quá nhiều cảnh báo, đặc biệt là cảnh báo chất lượng thấp, đến mức họ bắt đầu phớt lờ, bỏ qua hoặc kiệt sức. Đây là một trong những nguyên nhân hàng đầu khiến bỏ sót sự cố. Trong vụ vi phạm Target năm 2013, các công cụ giám sát thực sự đã tạo cảnh báo về phần mềm độc hại của cuộc tấn công, nhưng chúng bị lẫn trong biển thông báo và không được xử lý kịp thời."
+    },
+    {
+     "i": 5,
+     "ja": "アラートチューニングとは、アラートルールと検知ロジックを改善して、誤検知を減らし、ノイズを抑制し、本物の脅威が浮かび上がるようにするプロセスです。",
+     "vi": "Tinh chỉnh cảnh báo (alert tuning) là quá trình cải thiện các quy tắc cảnh báo và logic phát hiện để giảm false positive, loại bỏ nhiễu và đảm bảo các mối đe dọa thật nổi lên."
+    },
+    {
+     "i": 6,
+     "ja": "しきい値の調整：バックアップ時間帯の短時間のスパイクではなく、数分間持続する高い CPU 使用率を条件にします。",
+     "vi": "Điều chỉnh ngưỡng: yêu cầu CPU cao kéo dài trong vài phút thay vì chỉ một đợt tăng đột biến ngắn trong khung giờ sao lưu."
+    },
+    {
+     "i": 7,
+     "ja": "コンテキストと条件の追加：個々のログイン失敗ごとではなく、同じ IP からの複数アカウントにわたる複数回のログイン失敗に対してアラートを出します。",
+     "vi": "Thêm ngữ cảnh và điều kiện: cảnh báo khi có nhiều lần đăng nhập thất bại từ cùng một IP trên nhiều tài khoản thay vì cho từng lần thất bại riêng lẻ."
+    },
+    {
+     "i": 8,
+     "ja": "既知の正常な動作の抑制：IDS を作動させてしまう、承認済みの脆弱性スキャナーのトラフィックに対して例外を設定します。",
+     "vi": "Loại trừ hành vi đã biết là tốt: tạo ngoại lệ cho lưu lượng của công cụ quét lỗ hổng đã được phê duyệt vốn làm IDS kích hoạt."
+    },
+    {
+     "i": 9,
+     "ja": "優先順位付け：アラートを重大度で階層化し、重大なイベントはオンコールのアナリストを呼び出し、重大度の低いイベントは日中のキューに送ります。",
+     "vi": "Ưu tiên: phân tầng cảnh báo theo mức độ nghiêm trọng để sự kiện nghiêm trọng gọi analyst trực on-call, còn sự kiện mức thấp hơn đi vào hàng đợi ban ngày."
+    },
+    {
+     "i": 10,
+     "ja": "測定と反復：誤検知率、調査されずに却下された割合、トリアージまでの時間を追跡し、ノイズの多い検知を改善または廃止します。",
+     "vi": "Đo lường và lặp lại: theo dõi tỷ lệ false positive, tỷ lệ bị bỏ qua mà không điều tra và thời gian đến khi phân loại (time-to-triage), rồi tinh chỉnh hoặc loại bỏ các phát hiện gây nhiễu."
+    },
+    {
+     "i": 11,
+     "ja": "Microsoft Sentinel、CrowdStrike Falcon、Palo Alto Cortex XDR などの現代の SIEM や拡張検知・対応（XDR）プラットフォームは、機械学習とアナリストのフィードバックを使ってノイズの多いアラートを抑制し、疑わしいものを優先順位付けします。一方、SOAR プラットフォームはアラートにコンテキストを付加し、無害な一致を自動的にクローズします。",
+     "vi": "Các nền tảng SIEM và Extended Detection and Response (XDR) hiện đại như Microsoft Sentinel, CrowdStrike Falcon và Palo Alto Cortex XDR dùng machine learning và phản hồi của analyst để loại bỏ cảnh báo nhiễu và ưu tiên cảnh báo đáng ngờ, trong khi các nền tảng SOAR bổ sung ngữ cảnh cho cảnh báo và tự động đóng các trường hợp khớp vô hại."
+    },
+    {
+     "i": 13,
+     "ja": "試験では、アラート疲れを、本物のアラートがノイズに埋もれた Target の情報漏えいのような見逃されたインシデントと結び付けています。解決策は、アラートをさらに増やすことではなく、誤検知を減らすためのアラートチューニングです。",
+     "vi": "Kỳ thi gắn alert fatigue với các sự cố bị bỏ sót như vụ vi phạm Target, nơi các cảnh báo thật bị nhấn chìm bởi nhiễu. Cách khắc phục là tinh chỉnh cảnh báo để giảm false positive, chứ không phải tạo thêm cảnh báo."
+    },
+    {
+     "i": 14,
+     "ja": "シナリオ内でチューニング手法を見分けてください。しきい値の調整、コンテキストの追加、既知の正常なトラフィックの抑制、重大度による優先順位付け、誤検知率の測定は、いずれもアラートチューニングの形態です。",
+     "vi": "Hãy nhận biết các kỹ thuật tinh chỉnh trong tình huống: điều chỉnh ngưỡng, thêm ngữ cảnh, loại trừ lưu lượng đã biết là tốt, ưu tiên theo mức độ nghiêm trọng và đo tỷ lệ false positive đều là các hình thức tinh chỉnh cảnh báo."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L287",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "セキュリティ情報イベント管理システム（SIEM）は、環境全体からログデータを収集し、正規化し、異なるソース間でイベントを相関付け、セキュリティアラートのリアルタイムまたはほぼリアルタイムの分析を提供する一元的なプラットフォームです。すべてのログの上にセキュリティの頭脳を加えることで、アナリストが全体像を把握できるようにします。",
+     "vi": "Hệ thống quản lý thông tin và sự kiện bảo mật (SIEM) là một nền tảng tập trung thu thập dữ liệu log từ khắp môi trường, chuẩn hóa, đối chiếu sự kiện giữa các nguồn khác nhau và cung cấp phân tích các cảnh báo bảo mật theo thời gian thực hoặc gần thời gian thực. Nó bổ sung một \"bộ não bảo mật\" lên trên toàn bộ log để analyst có thể thấy bức tranh toàn cảnh."
+    },
+    {
+     "i": 2,
+     "ja": "相関付けは SIEM の中核的な価値です。単独では特に目立たない 2 つのイベント、たとえばテキサス州オースティンのコーヒーショップからのユーザーのログインと、その 10 分後のニューヨークでの同じユーザーのバッジのスワイプは、両方が同時に成り立つことはあり得ず、不正を示します。SIEM は異なるデータソース間でこの相関付けを数秒で自動的に行い、そうでなければ決して結び付けられなかったかもしれない関連を見つけ出します。",
+     "vi": "Tương quan (correlation) là giá trị cốt lõi của SIEM. Hai sự kiện riêng lẻ không có gì đáng chú ý, chẳng hạn một người dùng đăng nhập từ quán cà phê ở Austin và chính người dùng đó quẹt thẻ ra vào ở New York mười phút sau, khi đặt cạnh nhau là điều bất khả thi và cho thấy gian lận. SIEM thực hiện sự tương quan đó tự động giữa các nguồn dữ liệu khác nhau trong vài giây, một mối liên hệ mà nếu không có thể sẽ không bao giờ được nhận ra."
+    },
+    {
+     "i": 3,
+     "ja": "現代のセキュリティオペレーションセンター（SOC）では、SIEM、SOAR、XDR を併用していることがよくあります。SIEM は長期的な記録システムとして機能し、SOAR はアカウントの無効化やエンドポイントの隔離などの自動アクションを実行し、XDR はエンドポイント、ID、メールのシグナルにより深く焦点を当てます。",
+     "vi": "Một Security Operations Center (SOC) hiện đại thường vận hành SIEM, SOAR và XDR cùng nhau. SIEM đóng vai trò hệ thống ghi nhận lâu dài (system of record), SOAR thực hiện các hành động tự động như vô hiệu hóa tài khoản hoặc cách ly endpoint, còn XDR tập trung sâu hơn vào các tín hiệu từ endpoint, danh tính và email."
+    },
+    {
+     "i": 4,
+     "ja": "押さえておくべき主要な SIEM プラットフォームは、Splunk、IBM QRadar、ArcSight、Elastic Security の 4 つです。",
+     "vi": "Bốn nền tảng SIEM chính cần biết là Splunk, IBM QRadar, ArcSight và Elastic Security."
+    },
+    {
+     "i": 5,
+     "ja": "Splunk：Search Processing Language を備えた、主要な SIEM およびビッグデータ分析プラットフォーム。Cisco は 2024 年にその買収を完了しました。",
+     "vi": "Splunk: nền tảng SIEM và phân tích dữ liệu lớn hàng đầu với Search Processing Language; Cisco hoàn tất việc mua lại vào năm 2024."
+    },
+    {
+     "i": 6,
+     "ja": "IBM QRadar：強力な相関エンジンと、HIPAA、SOX、PCI DSS のコンプライアンスレポートで知られています。IBM は 2024 年に QRadar SaaS 事業の一部を Palo Alto Networks に売却すると発表しました。",
+     "vi": "IBM QRadar: nổi tiếng với công cụ tương quan mạnh và báo cáo tuân thủ cho HIPAA, SOX và PCI DSS; IBM đã thông báo bán một phần mảng kinh doanh QRadar SaaS cho Palo Alto Networks vào năm 2024."
+    },
+    {
+     "i": 7,
+     "ja": "ArcSight：現在は OpenText が所有する長年の実績あるプラットフォームで、ログ管理、相関付け、コンプライアンスに使用されます。",
+     "vi": "ArcSight: nền tảng lâu đời hiện thuộc sở hữu của OpenText, dùng cho quản lý log, tương quan và tuân thủ."
+    },
+    {
+     "i": 8,
+     "ja": "Elastic Security：しばしば ELK スタック（Elasticsearch、Logstash、Kibana）と呼ばれ、無料またはオープンな選択肢と商用 SIEM として利用できます。",
+     "vi": "Elastic Security: thường được gọi là ELK Stack (Elasticsearch, Logstash, Kibana), có sẵn dưới dạng lựa chọn miễn phí hoặc mở và dưới dạng SIEM thương mại."
+    },
+    {
+     "i": 9,
+     "ja": "知っておくべき現代のクラウドネイティブ SIEM には、Microsoft Sentinel（Azure 上に構築され、SIEM と SOAR を統合）、Google Security Operations（旧 Chronicle）、CrowdStrike Falcon Next-Gen SIEM、そして SIEM、XDR、SOAR を 1 つのプラットフォームに統合した Palo Alto Networks Cortex XSIAM があります。組織がコストと複雑さを減らすためにレガシーツールから移行しているため、SIEM 市場は統合が進んでいます。",
+     "vi": "Các SIEM cloud-native hiện đại cần biết gồm Microsoft Sentinel (xây dựng trên Azure, kết hợp SIEM và SOAR), Google Security Operations (trước đây là Chronicle), CrowdStrike Falcon Next-Gen SIEM và Palo Alto Networks Cortex XSIAM, kết hợp SIEM, XDR và SOAR trong một nền tảng. Thị trường SIEM đang hợp nhất khi các tổ chức chuyển khỏi các công cụ cũ để giảm chi phí và độ phức tạp."
+    },
+    {
+     "i": 10,
+     "ja": "SIEM を効果的に導入するには、ソフトウェアをインストールするだけでは不十分です。対象とするイベントを定義し、検知ユースケースを構築し、インシデント対応アクションを計画し、チケット管理プロセスを確立し、アラートが見逃すものを捉えるために定期的な脅威ハンティングを計画し、監査人に明確な証拠の記録を提供する必要があります。",
+     "vi": "Triển khai SIEM hiệu quả đòi hỏi nhiều hơn việc cài phần mềm. Bạn phải xác định các sự kiện trong phạm vi, xây dựng các use case phát hiện, lập kế hoạch các hành động ứng phó sự cố, thiết lập quy trình ticket, lên lịch threat hunting định kỳ để bắt những gì cảnh báo bỏ sót, và cung cấp dấu vết bằng chứng rõ ràng cho kiểm toán viên."
+    },
+    {
+     "i": 12,
+     "ja": "SIEM を特徴づける機能を押さえてください。企業全体のログデータを収集、正規化、相関付け、分析することです。試験の典型例は、2 つのデータソースを相関付けて不可能な移動を検知するものです。",
+     "vi": "Hãy nắm khả năng đặc trưng của SIEM: thu thập, chuẩn hóa, đối chiếu và phân tích dữ liệu log từ toàn doanh nghiệp. Ví dụ kinh điển trong kỳ thi là đối chiếu hai nguồn dữ liệu để phát hiện impossible travel."
+    },
+    {
+     "i": 13,
+     "ja": "4 つの主要な SIEM（Splunk、IBM QRadar、ArcSight、Elastic）を思い出せるようにし、Microsoft Sentinel、Google Security Operations、CrowdStrike Falcon、Cortex XSIAM などの現代のプレーヤーを見分けられるようにしてください。",
+     "vi": "Hãy có thể nhớ bốn SIEM chính (Splunk, IBM QRadar, ArcSight, Elastic) và nhận ra các sản phẩm hiện đại như Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon và Cortex XSIAM."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L288",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "監視プロトコルとは、デバイス、システム、アプリケーションが自身に関する情報を報告するための標準化された方法であり、中央のプラットフォームがそれを収集、分析し、対応できるようにします。主要な 4 つのプロトコルは NetFlow、SNMP、Syslog、SCAP です。",
+     "vi": "Giao thức giám sát là cách chuẩn hóa để thiết bị, hệ thống và ứng dụng báo cáo thông tin về chính chúng, nhờ đó một nền tảng trung tâm có thể thu thập, phân tích và hành động. Bốn giao thức chính là NetFlow, SNMP, Syslog và SCAP."
+    },
+    {
+     "i": 2,
+     "ja": "NetFlow は Cisco が開発したプロトコルで、すべてのバイトをキャプチャするのではなく、ネットワークトラフィックフローに関するメタデータを収集し、送信元と宛先の IP、送信元と宛先のポート、プロトコル、パケット数とバイト数、タイムスタンプを記録します。通話履歴のように、内容を記録せずに、誰が誰とどれくらいの時間話したかを示し、データ持ち出し、コマンド＆コントロールのビーコニング、横方向の移動（ラテラルムーブメント）の発見に役立ちます。標準化されたバージョンは IPFIX で、sFlow は他のベンダーが使用するサンプリング型フローの派生版です。",
+     "vi": "NetFlow là giao thức do Cisco phát triển, thu thập metadata về các luồng lưu lượng mạng thay vì ghi lại từng byte, ghi nhận IP nguồn và đích, cổng nguồn và đích, giao thức, số gói tin và số byte, cùng dấu thời gian. Giống như nhật ký cuộc gọi điện thoại, nó cho biết ai đã nói chuyện với ai và trong bao lâu mà không ghi nội dung, và hữu ích để phát hiện đánh cắp dữ liệu, command-and-control beaconing và lateral movement (di chuyển ngang). Phiên bản chuẩn hóa là IPFIX, còn sFlow là biến thể lấy mẫu luồng do các nhà cung cấp khác sử dụng."
+    },
+    {
+     "i": 3,
+     "ja": "シンプルネットワーク管理プロトコル（SNMP）は、ルーター、スイッチ、ファイアウォール、アクセスポイント、プリンター、サーバーなどのネットワークデバイスを監視および管理します。管理ステーションはインターフェース使用率、CPU とメモリの使用量、エラーカウンター、稼働時間をデバイスにポーリングし、デバイスは注目すべきことが起きると自発的に SNMP トラップを送信します。SNMPv1 と SNMPv2c はコミュニティ文字列を使ってデータを平文で送信するため安全ではなく、SNMPv3 は強力な認証と暗号化を追加しており、使用すべきバージョンです。",
+     "vi": "Simple Network Management Protocol (SNMP) giám sát và quản lý các thiết bị mạng như router, switch, tường lửa, access point, máy in và máy chủ. Một trạm quản lý thăm dò (poll) thiết bị để lấy mức sử dụng giao diện, mức sử dụng CPU và bộ nhớ, bộ đếm lỗi và thời gian hoạt động, còn thiết bị gửi các SNMP trap chủ động khi có điều đáng chú ý xảy ra. SNMPv1 và SNMPv2c gửi dữ liệu dạng cleartext bằng community string và không an toàn, trong khi SNMPv3 bổ sung xác thực và mã hóa mạnh và là phiên bản nên dùng."
+    },
+    {
+     "i": 4,
+     "ja": "Syslog は、デバイスやアプリケーションから一元的なコレクターへログメッセージを送信するための標準化されたプロトコルです。各メッセージには、ファシリティ、0 から 7 までの重大度レベル、タイムスタンプ、送信元ホスト名、メッセージが含まれます。現代的なバリエーションには、Linux の rsyslog や syslog-ng、そして RFC 5424 の IETF 標準があります。改ざんを防ぐため、Syslog は TLS などの安全なチャネルで送信すべきです。",
+     "vi": "Syslog là giao thức chuẩn hóa để gửi thông điệp log từ thiết bị và ứng dụng đến một bộ thu thập tập trung. Mỗi thông điệp gồm facility, mức độ nghiêm trọng từ không đến bảy, dấu thời gian, tên máy chủ nguồn và nội dung thông điệp. Các biến thể hiện đại gồm rsyslog và syslog-ng trên Linux và chuẩn IETF trong RFC 5424. Syslog nên được gửi qua kênh an toàn như TLS để tránh bị giả mạo."
+    },
+    {
+     "i": 5,
+     "ja": "0 Emergency：システムが使用不能。",
+     "vi": "0 Emergency: hệ thống không thể sử dụng."
+    },
+    {
+     "i": 6,
+     "ja": "1 Alert：直ちに対応が必要。",
+     "vi": "1 Alert: phải hành động ngay lập tức."
+    },
+    {
+     "i": 7,
+     "ja": "2 Critical：システムに影響する重大な状態。",
+     "vi": "2 Critical: tình trạng nghiêm trọng ảnh hưởng đến hệ thống."
+    },
+    {
+     "i": 8,
+     "ja": "3 Error：調査が必要なエラー。",
+     "vi": "3 Error: lỗi cần được điều tra."
+    },
+    {
+     "i": 9,
+     "ja": "4 Warning：放置すると問題になる可能性があるもの。",
+     "vi": "4 Warning: điều có thể trở thành vấn đề nếu bị bỏ qua."
+    },
+    {
+     "i": 10,
+     "ja": "5 Notice：正常だが注目すべきイベント。",
+     "vi": "5 Notice: sự kiện bình thường nhưng đáng chú ý."
+    },
+    {
+     "i": 11,
+     "ja": "6 Informational：システムの動作に関する一般的な情報。",
+     "vi": "6 Informational: thông tin chung về những gì hệ thống đang làm."
+    },
+    {
+     "i": 12,
+     "ja": "7 Debug：トラブルシューティング用の詳細情報。",
+     "vi": "7 Debug: thông tin chi tiết phục vụ khắc phục sự cố."
+    },
+    {
+     "i": 13,
+     "ja": "セキュリティコンテンツ自動化プロトコル（SCAP）は、脆弱性管理、構成評価、ポリシー準拠を自動化する NIST のオープン標準群です。他のプロトコルが「何が起きているか」を報告するのに対し、SCAP はそもそもシステムが安全に構成されているかどうかを判定します。OVAL、XCCDF、ARF などの形式と、CVE、CPE、CCE などの列挙体系を含み、SCAP 準拠のスキャナーは CIS ベンチマークや DISA STIG をシステムに対して実行し、合格・不合格のコントロールを報告できます。特に米国連邦政府の環境で一般的です。",
+     "vi": "Security Content Automation Protocol (SCAP) là một bộ tiêu chuẩn mở của NIST giúp tự động hóa quản lý lỗ hổng, đánh giá cấu hình và tuân thủ chính sách. Trong khi các giao thức khác báo cáo điều gì đang xảy ra, SCAP xác định liệu hệ thống có được cấu hình an toàn ngay từ đầu hay không. Nó bao gồm các định dạng như OVAL, XCCDF và ARF, và các enumeration như CVE, CPE và CCE, và một công cụ quét tuân thủ SCAP có thể chạy CIS benchmark hoặc DISA STIG lên các hệ thống để báo cáo các biện pháp kiểm soát đạt và không đạt. Nó đặc biệt phổ biến trong các môi trường liên bang Hoa Kỳ."
+    },
+    {
+     "i": 15,
+     "ja": "各プロトコルを目的で見分けてください。NetFlow はトラフィックフローのメタデータ、SNMP はデバイスの監視と管理、Syslog は標準化されたログメッセージング、SCAP は NIST 標準による自動化された構成および脆弱性の評価です。",
+     "vi": "Hãy nhận biết từng giao thức theo mục đích: NetFlow là metadata luồng lưu lượng, SNMP là giám sát và quản lý thiết bị, Syslog là truyền thông điệp log chuẩn hóa, và SCAP là đánh giá cấu hình và lỗ hổng tự động bằng các chuẩn của NIST."
+    },
+    {
+     "i": 16,
+     "ja": "SNMP を安全に構成するよう求められた場合は、v1 と v2c はコミュニティ文字列を使ってデータを平文で送信するため、常に SNMPv3 を選んでください。",
+     "vi": "Nếu được yêu cầu cấu hình SNMP an toàn, hãy luôn chọn SNMPv3, vì v1 và v2c gửi dữ liệu dạng cleartext với community string."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L289",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "監視データを収集する主なアプローチは、エージェント型とエージェントレス型の 2 つです。ほとんどの組織は両方を併用し、深い可視性が必要な場所にはエージェントを導入し、それ以外にはエージェントレス収集を使用します。",
+     "vi": "Có hai cách tiếp cận chính để thu thập dữ liệu giám sát: dựa trên agent và không dùng agent (agentless). Hầu hết tổ chức dùng kết hợp, đặt agent ở nơi cần khả năng quan sát sâu và dùng thu thập agentless cho mọi nơi còn lại."
+    },
+    {
+     "i": 2,
+     "ja": "エージェント型監視は、監視対象の各システムにソフトウェアをインストールし、実行中のプロセス、ファイルシステムやレジストリの変更、パフォーマンスカウンター、セキュリティイベントなどの詳細なローカル情報を収集して、中央のプラットフォームへ転送します。最も深い可視性が得られ、リアルタイム収集に対応し、デバイスがたまにしかチェックインしない場合でも機能します。例としては、CrowdStrike Falcon、SentinelOne、Microsoft Defender for Endpoint などの EDR プラットフォームや、Splunk Universal Forwarder、Elastic Beats などの SIEM フォワーダーがあります。欠点はエージェントを維持管理する負担であり、2024 年の CrowdStrike の不具合のあるチャネルファイル更新が Windows の広範な障害を引き起こした事例がそれを示しています。",
+     "vi": "Giám sát dựa trên agent cài phần mềm lên từng hệ thống được giám sát để thu thập thông tin cục bộ chi tiết như tiến trình đang chạy, thay đổi hệ thống tệp và registry, bộ đếm hiệu năng và sự kiện bảo mật, rồi chuyển tiếp đến nền tảng trung tâm. Nó cho khả năng quan sát sâu nhất, hỗ trợ thu thập theo thời gian thực và hoạt động ngay cả khi thiết bị chỉ thỉnh thoảng mới kết nối. Ví dụ gồm các nền tảng EDR như CrowdStrike Falcon, SentinelOne và Microsoft Defender for Endpoint, cùng các SIEM forwarder như Splunk Universal Forwarder và Elastic Beats. Nhược điểm là gánh nặng bảo trì agent, như đã thấy qua bản cập nhật channel file lỗi của CrowdStrike năm 2024 gây ra sự cố Windows trên diện rộng."
+    },
+    {
+     "i": 3,
+     "ja": "エージェントレス監視は、ソフトウェアをインストールせずに、ネットワークデバイス向けの SNMP、Windows 向けの Windows Management Instrumentation（WMI）、Unix 系システム向けの SSH、クラウドワークロード向けのネイティブクラウド API、あるいは Syslog といった既存のプロトコルを使ってデータを収集します。導入が容易で、サードパーティ製アプライアンスでは唯一の選択肢であることも多いですが、一般に得られる詳細度は低く、リアルタイムではない場合があり、ネットワーク接続に依存します。",
+     "vi": "Giám sát agentless thu thập dữ liệu mà không cài phần mềm, dùng các giao thức sẵn có như SNMP cho thiết bị mạng, Windows Management Instrumentation (WMI) cho Windows, SSH cho các hệ thống giống Unix, API đám mây gốc cho khối lượng công việc trên đám mây, hoặc Syslog. Cách này dễ triển khai và thường là lựa chọn duy nhất cho các thiết bị của bên thứ ba, nhưng nhìn chung cung cấp ít chi tiết hơn, có thể không theo thời gian thực và phụ thuộc vào kết nối mạng."
+    },
+    {
+     "i": 4,
+     "ja": "パケットアナライザーは、ネットワークトラフィックをキャプチャしてデコードし、詳細な調査を可能にします。Wireshark はすべてのプロトコル層を掘り下げられるグラフィカルなクロスプラットフォームのアナライザーで、tcpdump はヘッドレスサーバーに最適な軽量でスクリプト化可能なコマンドラインツールです。どちらも libpcap ライブラリに依存しているため、互いのキャプチャファイルを読み込めます。不審なトラフィックの調査、プロトコルのトラブルシューティング、インシデント対応中の証拠の取得に不可欠です。",
+     "vi": "Trình phân tích gói tin (packet analyzer) bắt và giải mã lưu lượng mạng để kiểm tra chi tiết. Wireshark là công cụ phân tích đồ họa, đa nền tảng, đi sâu vào mọi tầng giao thức, còn tcpdump là công cụ dòng lệnh nhẹ, có thể viết script, lý tưởng cho máy chủ không có giao diện (headless). Cả hai đều dựa trên thư viện libpcap nên có thể đọc tệp capture của nhau. Chúng thiết yếu để điều tra lưu lượng đáng ngờ, khắc phục sự cố giao thức và thu thập bằng chứng trong quá trình ứng phó sự cố."
+    },
+    {
+     "i": 5,
+     "ja": "ベンチマークとは、システムを堅牢化するための推奨構成設定を文書化したものであり、監査時に実際の構成を測る基準として使われます。主な提供元は CIS Benchmarks と DISA STIG の 2 つです。",
+     "vi": "Benchmark là một tập hợp các thiết lập cấu hình khuyến nghị được lập thành tài liệu để làm cứng hệ thống, được dùng làm chuẩn để đo các cấu hình thực tế trong quá trình kiểm toán. Hai nguồn chính là CIS Benchmarks và DISA STIG."
+    },
+    {
+     "i": 6,
+     "ja": "Center for Internet Security の CIS Benchmarks は、オペレーティングシステム、クラウドプラットフォーム、ネットワークデバイス、アプリケーションに対する、コンセンサスに基づいて策定されたベンダー中立のガイドラインで、人間が読める形式と SCAP 互換形式で提供されるため、CIS-CAT などのツールでチェックを自動化できます。DISA STIG（Security Technical Implementation Guides）は米軍の標準化された構成ガイドで、CIS よりも規範的で厳格であり、多くの軍事システムで必須とされ、SCAP 互換形式でも公開されています。",
+     "vi": "CIS Benchmarks của Center for Internet Security là các hướng dẫn trung lập với nhà cung cấp, được xây dựng theo đồng thuận cho hệ điều hành, nền tảng đám mây, thiết bị mạng và ứng dụng, được cung cấp ở định dạng con người đọc được và tương thích SCAP để các kiểm tra có thể tự động hóa bằng công cụ như CIS-CAT. DISA STIG (Security Technical Implementation Guides) là các hướng dẫn cấu hình chuẩn hóa của quân đội Hoa Kỳ, mang tính quy định chặt chẽ hơn CIS, bắt buộc với nhiều hệ thống quân sự và cũng được công bố ở định dạng tương thích SCAP."
+    },
+    {
+     "i": 8,
+     "ja": "方式を区別してください。エージェント型は深いリアルタイムの可視性を提供しますが、ソフトウェアのインストールと維持管理が必要です。エージェントレス型は標準プロトコルを使い、インストール不要ですが詳細度は低くなります。2024 年の CrowdStrike 障害は、エージェント型のリスクの例です。",
+     "vi": "Hãy phân biệt các cách tiếp cận: dựa trên agent cho khả năng quan sát sâu, thời gian thực nhưng đòi hỏi cài đặt và bảo trì phần mềm, còn agentless dùng giao thức chuẩn, không cần cài đặt nhưng ít chi tiết hơn. Sự cố CrowdStrike năm 2024 là ví dụ về rủi ro của giải pháp dựa trên agent."
+    },
+    {
+     "i": 9,
+     "ja": "ベンチマークを文脈に合わせて使い分けてください。CIS Benchmarks はベンダー中立のコンセンサスガイドラインで広く使われ、DISA STIG はより厳格で米軍システムでは必須です。どちらも自動スキャンのために SCAP に対応しています。",
+     "vi": "Hãy chọn benchmark phù hợp ngữ cảnh: CIS Benchmarks là hướng dẫn đồng thuận, trung lập với nhà cung cấp và được dùng rộng rãi, còn DISA STIG nghiêm ngặt hơn và bắt buộc với các hệ thống quân sự Hoa Kỳ. Cả hai đều tương thích SCAP để quét tự động."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L290",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ダッシュボードとレポートは、収集された膨大な監視データを、人が意思決定に使える形に変え、適切な視点を適切な対象者に提示します。3 つの要素は、ダッシュボード、ネットワーク管理システム、レポートです。",
+     "vi": "Dashboard và báo cáo biến khối lượng lớn dữ liệu giám sát đã thu thập thành thứ con người có thể dùng để ra quyết định, trình bày góc nhìn phù hợp cho đúng đối tượng. Ba thành phần là dashboard, hệ thống quản lý mạng và báo cáo."
+    },
+    {
+     "i": 2,
+     "ja": "ダッシュボードは、グラフ、表、カウンター、ステータスインジケーターを使って監視データとアラートをリアルタイムに要約する視覚的な表示で、特定の対象者の特定の疑問に一目で答えます。SOC ダッシュボードは重大度別の未対応アラートとログイン失敗数を表示し、IT 運用ダッシュボードは稼働時間とパフォーマンスを重視し、経営層向けダッシュボードは全体的なリスク態勢、未解決の重大インシデント、コンプライアンス状況に集約されます。",
+     "vi": "Dashboard là màn hình hiển thị trực quan tóm tắt dữ liệu giám sát và cảnh báo theo thời gian thực bằng biểu đồ, bảng, bộ đếm và chỉ báo trạng thái, trả lời một câu hỏi cụ thể cho một đối tượng cụ thể chỉ trong nháy mắt. Dashboard của SOC hiển thị các cảnh báo đang mở theo mức độ nghiêm trọng và số lần đăng nhập thất bại, dashboard vận hành IT nhấn mạnh thời gian hoạt động và hiệu năng, còn dashboard dành cho lãnh đạo tổng hợp lên tình hình rủi ro chung, các sự cố nghiêm trọng đang mở và trạng thái tuân thủ."
+    },
+    {
+     "i": 3,
+     "ja": "ダッシュボードは通常、SIEM、XDR プラットフォーム、または可視化ツールに組み込まれており、例として Splunk ダッシュボード、Microsoft Sentinel ワークブック、Elastic と Kibana のダッシュボード、Grafana ダッシュボード、Microsoft Defender XDR や CrowdStrike Falcon のダッシュボードがあります。Power BI や Tableau などのビジネスインテリジェンスツールは、セキュリティデータをより広範な運用データや財務データと組み合わせるために使われます。",
+     "vi": "Dashboard thường được tích hợp sẵn trong SIEM, nền tảng XDR hoặc công cụ trực quan hóa, với các ví dụ như dashboard Splunk, workbook Microsoft Sentinel, dashboard Elastic và Kibana, dashboard Grafana, và dashboard trong Microsoft Defender XDR hoặc CrowdStrike Falcon. Các công cụ business intelligence như Power BI và Tableau được dùng để kết hợp dữ liệu bảo mật với dữ liệu vận hành hoặc tài chính rộng hơn."
+    },
+    {
+     "i": 4,
+     "ja": "優れたダッシュボード設計は、明確さと関連性を生み出します。乱雑さを避け、対象者にとって重要なメトリクスだけを表示し、すべてを明確にラベル付けし、色は控えめに使い、重要な項目を見つけやすくします。50 個の小さなグラフを表示するダッシュボードは役に立ちませんが、アナリストが行動すべき 5 つの項目を表示するダッシュボードは実用的です。",
+     "vi": "Thiết kế dashboard tốt tạo ra sự rõ ràng và phù hợp: tránh lộn xộn, chỉ hiển thị các chỉ số quan trọng với đối tượng, gắn nhãn rõ ràng mọi thứ, dùng màu tiết chế và làm cho các mục quan trọng dễ nhận thấy. Một dashboard hiển thị 50 biểu đồ nhỏ là vô dụng, trong khi dashboard hiển thị 5 điều analyst cần hành động thì có thể hành động được."
+    },
+    {
+     "i": 5,
+     "ja": "ネットワーク管理システム（NMS）は、SNMP、NetFlow、ICMP、Syslog などのプロトコルを使って、ネットワークインフラ全体の運用データとパフォーマンスデータを統合ビューに集約します。ツールには SolarWinds、PRTG、ManageEngine OpManager、LibreNMS、Zabbix、Cisco Meraki と DNA Center があります。NMS は運用上の健全性に、SIEM はセキュリティの相関付けに重点を置いており、両者は補完関係にあります。フローデータや認証ログなど重複するデータは両方に供給できます。",
+     "vi": "Hệ thống quản lý mạng (NMS) tổng hợp dữ liệu vận hành và hiệu năng từ toàn bộ hạ tầng mạng thành một góc nhìn thống nhất, dùng các giao thức như SNMP, NetFlow, ICMP và Syslog. Các công cụ gồm SolarWinds, PRTG, ManageEngine OpManager, LibreNMS, Zabbix, và Cisco Meraki cùng DNA Center. NMS tập trung vào tình trạng vận hành còn SIEM tập trung vào tương quan bảo mật, và chúng bổ sung cho nhau; dữ liệu chồng lấn như dữ liệu luồng và log xác thực có thể được đưa vào cả hai."
+    },
+    {
+     "i": 6,
+     "ja": "レポートは、調査結果をステークホルダーと共有するための要約文書や詳細文書を生成するもので、通常は定期またはオンデマンドで、対象者に合わせて作成されます。経営層には高レベルのリスク、事業への影響、コンプライアンス態勢が必要で、監査・コンプライアンスの関係者には PCI DSS、HIPAA、SOC 2、ISO 27001、政府のフレームワークに対する詳細な証拠が必要で、運用の関係者には脆弱性の件数、パッチ適用状況、MTTD、MTTR、対応したインシデント数など、行動に移せる詳細が必要です。SIEM や SOAR プラットフォームは、定期レポートの生成、PDF のエクスポート、メールでの自動送信ができます。",
+     "vi": "Báo cáo tạo ra các tài liệu tóm tắt và chi tiết để chia sẻ kết quả với các bên liên quan, thường được lên lịch hoặc theo yêu cầu và được điều chỉnh theo đối tượng. Lãnh đạo cần rủi ro ở mức cao, tác động kinh doanh và tình hình tuân thủ; các bên liên quan về kiểm toán và tuân thủ cần bằng chứng chi tiết cho PCI DSS, HIPAA, SOC 2, ISO 27001 và các khung của chính phủ; còn các bên liên quan về vận hành cần chi tiết có thể hành động như số lượng lỗ hổng, tình trạng vá lỗi, MTTD, MTTR và số sự cố đã xử lý. Các nền tảng SIEM và SOAR có thể tạo báo cáo theo lịch, xuất PDF và tự động gửi email."
+    },
+    {
+     "i": 8,
+     "ja": "出力を対象者に合わせてください。ダッシュボードは視覚的でリアルタイム、レポートは定期またはオンデマンドの文書であり、どちらも経営層、コンプライアンス担当、運用担当の読み手に合わせて作成する必要があります。乱雑さよりも明確さが、ダッシュボード設計の原則です。",
+     "vi": "Hãy khớp đầu ra với đối tượng: dashboard mang tính trực quan và theo thời gian thực, báo cáo là tài liệu theo lịch hoặc theo yêu cầu, và cả hai phải được điều chỉnh cho người đọc là lãnh đạo, tuân thủ hoặc vận hành. Rõ ràng hơn lộn xộn là nguyên tắc thiết kế dashboard."
+    },
+    {
+     "i": 9,
+     "ja": "NMS と SIEM を区別してください。ネットワーク管理システムは運用とパフォーマンスの健全性に、SIEM はセキュリティの相関付けと脅威検知に重点を置きます。両者は補完関係にあり、データを共有することがよくあります。",
+     "vi": "Hãy phân biệt NMS với SIEM: hệ thống quản lý mạng tập trung vào tình trạng vận hành và hiệu năng, còn SIEM tập trung vào tương quan bảo mật và phát hiện mối đe dọa. Chúng bổ sung cho nhau và thường chia sẻ dữ liệu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L291",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ポートミラーリングとは、ネットワークスイッチを設定して、1 つ以上の送信元ポートまたは VLAN からのトラフィックを、監視デバイスが分析できる宛先ポートへコピーするプロセスです。Cisco スイッチではこの機能は Switched Port Analyzer（SPAN）と呼ばれ、SPAN ポートという用語はポートミラーリングと同じ意味で使われます。",
+     "vi": "Port mirroring là quá trình cấu hình switch mạng để sao chép lưu lượng từ một hoặc nhiều cổng nguồn hoặc VLAN sang một cổng đích nơi thiết bị giám sát có thể phân tích. Trên switch Cisco, tính năng này được gọi là Switched Port Analyzer (SPAN), và thuật ngữ SPAN port được dùng thay thế cho port mirroring."
+    },
+    {
+     "i": 2,
+     "ja": "主な利点は、ポートミラーリングが非破壊的であることです。元のトラフィックは通常どおり流れ続け、監視デバイスはそのコピーを受け取るため、インラインにならずに侵入検知システム、パケットアナライザー、ネットワーク検知・対応ツールを導入できます。監視デバイスが故障したり過負荷になったりしても、そのデバイスはデータパス上にないため、本番のトラフィックは影響を受けません。",
+     "vi": "Lợi ích chính là port mirroring không gây gián đoạn: lưu lượng gốc tiếp tục chạy bình thường trong khi thiết bị giám sát nhận một bản sao, nên bạn có thể triển khai hệ thống phát hiện xâm nhập, trình phân tích gói tin hoặc công cụ network detection and response mà không cần đặt inline. Nếu thiết bị giám sát hỏng hoặc quá tải, lưu lượng production không bị ảnh hưởng vì thiết bị không nằm trên đường truyền dữ liệu."
+    },
+    {
+     "i": 3,
+     "ja": "ポートミラーリングは、いくつかのセキュリティ上のユースケースをサポートします。",
+     "vi": "Port mirroring hỗ trợ nhiều use case bảo mật."
+    },
+    {
+     "i": 4,
+     "ja": "パケット分析：ミラーリングされた重要なリンク上で Wireshark や tcpdump を実行し、ホストがコマンド＆コントロール IP と通信しているか、データを持ち出しているかを確認します。",
+     "vi": "Phân tích gói tin: chạy Wireshark hoặc tcpdump trên một liên kết quan trọng được mirror để xác nhận máy chủ có đang liên lạc với IP command-and-control hoặc đang đánh cắp dữ liệu hay không."
+    },
+    {
+     "i": 5,
+     "ja": "侵入検知：Zeek、Suricata、ExtraHop、Vectra AI、Corelight、Darktrace などのネットワーク IDS や NDR ツールは、ミラーリングされたフィード上で動作し、アラートを SIEM に送り返します。",
+     "vi": "Phát hiện xâm nhập: các công cụ IDS mạng và NDR như Zeek, Suricata, ExtraHop, Vectra AI, Corelight và Darktrace chạy trên các luồng được mirror và gửi cảnh báo trở lại SIEM."
+    },
+    {
+     "i": 6,
+     "ja": "フロー分析：上流のデバイスがフローエクスポートに対応していない場合でも、ミラーリングされたトラフィックから NetFlow や IPFIX レコードを生成するツールがあります。",
+     "vi": "Phân tích luồng: một số công cụ tạo bản ghi NetFlow hoặc IPFIX từ lưu lượng được mirror ngay cả khi thiết bị phía trên không hỗ trợ xuất luồng."
+    },
+    {
+     "i": 7,
+     "ja": "コンプライアンスとフォレンジック：データセンターのエッジや IT/OT の境界などの戦略的な地点でトラフィックをキャプチャし、監視していることを証明して証拠を保全します。",
+     "vi": "Tuân thủ và forensics: bắt lưu lượng tại các điểm chiến lược như biên trung tâm dữ liệu hoặc ranh giới IT/OT để chứng minh việc giám sát và bảo toàn bằng chứng."
+    },
+    {
+     "i": 8,
+     "ja": "ポートミラーリングを導入する際には、4 つの考慮事項があります。",
+     "vi": "Có bốn điều cần cân nhắc khi triển khai port mirroring."
+    },
+    {
+     "i": 9,
+     "ja": "帯域幅：宛先ポートはすべての送信元ポートの合計トラフィックを処理できなければならず、たとえば 8 つの 1 ギガビットポートを 1 つの 1 ギガビットポートへミラーリングすると、ピーク時にトラフィックが欠落します。",
+     "vi": "Băng thông: cổng đích phải xử lý được tổng lưu lượng của tất cả cổng nguồn, nên mirror 8 cổng 1 gigabit sang một cổng 1 gigabit sẽ làm rớt lưu lượng vào giờ cao điểm."
+    },
+    {
+     "i": 10,
+     "ja": "暗号化：SPAN ポートは TLS で暗号化されたトラフィックをそのままコピーしますが、監視ツールは TLS 検査プロキシのような復号なしにはその内容を検査できません。",
+     "vi": "Mã hóa: cổng SPAN sao chép đúng nguyên lưu lượng được mã hóa TLS, nhưng công cụ giám sát không thể kiểm tra nội dung nếu không giải mã, chẳng hạn bằng proxy kiểm tra TLS."
+    },
+    {
+     "i": 11,
+     "ja": "ネットワークタップと SPAN ポートの違い：ネットワークタップは専用のインラインハードウェアで、より高い忠実度でパケット欠落のリスクなくトラフィックをコピーし、高スループット環境で好まれます。一方、SPAN ポートは設定だけで済むため、より一般的で柔軟です。",
+     "vi": "Network tap so với cổng SPAN: network tap là phần cứng inline chuyên dụng sao chép lưu lượng với độ trung thực cao hơn và không có nguy cơ rớt gói tin, được ưa chuộng trong môi trường thông lượng cao, trong khi cổng SPAN phổ biến và linh hoạt hơn vì chỉ cần cấu hình."
+    },
+    {
+     "i": 12,
+     "ja": "セグメンテーション：SPAN の宛先は、機密性のあるミラーリングされたトラフィックが無関係なデバイスに露出しないよう、専用の分離された監視ネットワーク上に置くべきです。",
+     "vi": "Phân đoạn mạng: đích của SPAN nên nằm trên một mạng giám sát chuyên dụng, cô lập để lưu lượng nhạy cảm được mirror không bị lộ cho các thiết bị không liên quan."
+    },
+    {
+     "i": 13,
+     "ja": "ポートミラーリングは仮想環境やクラウド環境でも機能します。VMware vSphere、Microsoft Hyper-V、およびほとんどのハイパーバイザーが仮想ポートミラーリングをサポートしており、クラウドプロバイダーは AWS VPC Traffic Mirroring、Azure Virtual Network TAP、Google Cloud Packet Mirroring を提供して、同じ機能をクラウドワークロードに拡張しています。",
+     "vi": "Port mirroring cũng hoạt động trong môi trường ảo và đám mây. VMware vSphere, Microsoft Hyper-V và hầu hết hypervisor hỗ trợ virtual port mirroring, và các nhà cung cấp đám mây cung cấp AWS VPC Traffic Mirroring, Azure Virtual Network TAP và Google Cloud Packet Mirroring để mở rộng cùng khả năng này cho khối lượng công việc trên đám mây."
+    },
+    {
+     "i": 15,
+     "ja": "ポートミラーリングと SPAN ポートは同じ概念であり、その決定的な利点は、監視デバイスがコピーを受け取り本番トラフィックとインラインではないため、非破壊的であることだと理解してください。",
+     "vi": "Hãy biết rằng port mirroring và SPAN port là cùng một khái niệm, và ưu điểm đặc trưng của nó là không gây gián đoạn vì thiết bị giám sát nhận một bản sao và không nằm inline với lưu lượng production."
+    },
+    {
+     "i": 16,
+     "ja": "ネットワークタップと SPAN ポートを区別してください。タップは専用のインラインハードウェアで、忠実度が高くパケット欠落がなく、高スループット環境で好まれます。SPAN ポートは安価で柔軟ですが、オーバーサブスクライブ時にトラフィックが欠落することがあります。",
+     "vi": "Hãy phân biệt network tap với cổng SPAN: tap là phần cứng inline chuyên dụng với độ trung thực cao hơn và không rớt gói tin, được ưa chuộng trong môi trường thông lượng cao, trong khi cổng SPAN rẻ và linh hoạt hơn nhưng có thể rớt lưu lượng khi bị quá tải đăng ký (oversubscribed)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L292",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について確信が持てませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

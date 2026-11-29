@@ -1,0 +1,151 @@
+CHAPTER ch06: Malware
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L058 | Malware (OBJ. 2.5) ===
+   (Key Takeaways)
+[L058#1] Malware (malicious software) is any program or code designed to infiltrate, damage, disrupt, or steal from a system without the owner's knowledge or consent.
+[L058#2] On the exam you must recognize each malware type by its behavior, how it spreads, and what makes it distinct from other types; you are not asked to write malicious code, only to match a scenario to the correct type.
+[L058#3] Malware is a family of related but distinct threats, distinguished by these named types:
+[L058#4]   Virus: code that attaches to a host file and spreads only when a user runs the infected file (requires user action).
+[L058#5]   Worm: self-propagating malware that spreads across networks on its own by exploiting vulnerabilities, needing no host file or user action.
+[L058#6]   Trojan: malware disguised as something useful that the user installs voluntarily; includes remote access trojans (RATs) that create backdoors.
+[L058#7]   Ransomware: encrypts files or locks systems and demands cryptocurrency payment; modern crews like LockBit, BlackCat, and Cl0p use double extortion.
+[L058#8]   Spyware and adware: spyware secretly monitors and exfiltrates user activity; adware bombards the user with unwanted ads and tracks browsing.
+[L058#9]   Rootkit: gains privileged root-level access and hides itself from the OS and security tools at the deepest layers of the system.
+[L058#10]   Keylogger: captures every keystroke to steal passwords, card numbers, and messages; can be software-based or hardware-based.
+[L058#11]   Logic bomb: dormant code that detonates only when a specific trigger condition (date, event, or absence of an account) is met.
+[L058#12]   Fileless malware: lives entirely in memory and abuses legitimate tools like PowerShell or WMI, evading traditional file-based antivirus.
+[L058#13] Each malware type has a unique fingerprint, so for every type focus on what it does, how it spreads or activates, and what differentiates it from the others.
+   (Exam Tips)
+[L058#15] This section maps to Domain 2, Objective 2.5: given a scenario, analyze indicators of malicious activity, focused on the malware-attack bullets.
+[L058#16] The recurring exam pattern is a scenario that describes a behavior and asks which malware type best matches; identify by behavior, spread method, and activation rather than by code.
+
+=== L059 | Viruses (OBJ. 2.5) ===
+   (Key Takeaways)
+[L059#1] A virus is malicious code that attaches itself to a host program or file and spreads when that host is executed; its defining characteristic is that it requires user action to activate, such as opening a file, running a program, or enabling a macro.
+[L059#2] Like a biological virus, a computer virus cannot reproduce on its own and must hijack a host file (a document, executable, or script) to replicate, spread, and deliver its payload.
+[L059#3] You should recognize these common virus categories:
+[L059#4]   Boot sector virus: loads into the first sector of a drive or boot media and executes before the OS starts, letting it hide from OS-based antivirus.
+[L059#5]   Macro virus: lives inside an Office document and runs when the user opens the file and enables macros; the Emotet family (active roughly 2014-2023) is a famous example.
+[L059#6]   Program virus: infects executable files, running its payload when the program runs and spreading to other executables for persistence.
+[L059#7]   Multipartite virus: combines two infection methods (typically boot sector and program), making it harder to remove because it can re-infect from the other location.
+[L059#8]   Polymorphic virus: changes its own code each time it spreads (usually by re-encrypting with a new key) to evade signature-based detection; the metamorphic virus goes further and rewrites its own logic on each infection.
+[L059#9] Viruses spread through any channel where a user runs a file, including email attachments, infected USB drives, malicious downloads, infected installers, and macro-enabled documents.
+[L059#10] Defenses include keeping antivirus updated, training users to distrust unexpected attachments and macros, disabling macros by default, patching operating systems and applications, and using application allow-listing on critical systems.
+   (Exam Tips)
+[L059#12] The single biggest differentiator: a virus requires user action and a host file, whereas a worm self-replicates over the network with neither. If a scenario describes code activating only after a user opens or runs something, the answer is a virus.
+[L059#13] A polymorphic or metamorphic virus is the keyword trigger for malware that changes its own code specifically to evade signature-based antivirus.
+
+=== L060 | Worms (OBJ. 2.5) ===
+   (Key Takeaways)
+[L060#1] A worm is self-propagating malware that spreads across networks without user interaction and without needing a host file; it scans the network on its own, finds vulnerable systems, and exploits them automatically to install copies of itself.
+[L060#2] The lack of required user interaction is the single biggest difference between a worm and a virus, and it is why worms can spread to millions of systems in hours and grow at an exponential rate.
+[L060#3] Worms spread by exploiting unpatched vulnerabilities in operating systems, network services, or applications; each newly infected machine becomes a launching pad for further spread.
+[L060#4] Worms can deliver any payload (ransomware, a backdoor, a cryptominer, or data theft tools), and the constant scanning and exploitation traffic alone can saturate a network and cause a denial-of-service condition even before the payload runs.
+[L060#5] Real-world examples show the danger of unpatched systems:
+[L060#6]   WannaCry (May 2017) infected over 230,000 systems across 150 countries in a weekend by exploiting the SMB EternalBlue vulnerability (patched in MS17-010 two months earlier) and carried a ransomware payload.
+[L060#7]   NotPetya (June 2017) was a wiper disguised as ransomware that used EternalBlue plus credential theft, started via a compromised M.E.Doc update in Ukraine, and caused over ten billion dollars in damage.
+[L060#8]   Cl0p (2023) showed worm-like auto-exploitation by spreading through a MOVEit file transfer vulnerability across thousands of organizations.
+[L060#9] Defenses include fast patching (the number one defense), network segmentation, disabling unneeded legacy protocols like SMBv1, deploying EDR to detect lateral scanning, and monitoring for sudden bursts of east-west (lateral) traffic.
+   (Exam Tips)
+[L060#11] If a scenario describes malware spreading across the network by itself with no user action and no host file, the answer is a worm, not a virus.
+[L060#12] Sudden bursts of east-west (lateral) network traffic and rapid self-propagation are the classic fingerprints of a worm; patching and segmentation are the strongest defenses.
+
+=== L061 | Trojans (OBJ. 2.5) ===
+   (Key Takeaways)
+[L061#1] A trojan is malware disguised as legitimate software; it hides malicious functionality inside a program that looks useful or desirable and relies on the user to install it voluntarily.
+[L061#2] The key distinction from a virus: a virus needs a user to run an infected file but does not pretend to be something wanted, whereas a trojan specifically masquerades as a legitimate program (a free game, cracked software, a player update, a PDF reader) so the user installs it on purpose.
+[L061#3] Trojans are delivered through pirated software, fake update prompts, malicious advertisements, phishing emails with attached installers, and compromised app stores.
+[L061#4] A remote access trojan (RAT) is a specific trojan that gives the attacker remote control of the machine, allowing them to browse files, capture screenshots, enable the webcam and microphone, log keystrokes, install more malware, and run commands as if at the keyboard.
+[L061#5] A backdoor is any method that bypasses normal authentication to give an attacker covert access; a RAT effectively creates a backdoor, so trojan, RAT, and backdoor are operationally linked (the trojan delivers the RAT, the RAT creates and maintains the backdoor).
+[L061#6] Real-world examples include the DarkComet and njRAT families, the SolarWinds supply chain attack (late 2020) where a signed Orion update delivered the SUNBURST backdoor, and the AsyncRAT family (since 2022) delivered as trojanized invoices and shipping notices.
+[L061#7] Defenses include installing software only from trusted sources, verifying digital signatures, deploying EDR to watch for command-and-control traffic, segmenting and applying least privilege, monitoring outbound traffic for suspicious domains, and training users about fake installers and update prompts.
+   (Exam Tips)
+[L061#9] If a scenario describes a user voluntarily installing a program that turns out to be malicious because it pretended to be legitimate, the answer is a trojan.
+[L061#10] RAT is the keyword for remote control of a victim machine; backdoor is the keyword for persistent, authentication-bypassing covert access. Expect these three terms to appear together.
+
+=== L062 | Ransomware (OBJ. 2.5) ===
+   (Key Takeaways)
+[L062#1] Ransomware is malware that encrypts or locks a victim's data and demands payment, almost always in cryptocurrency, in exchange for restoration; if the victim pays they are supposed to receive a decryption key, and if they do not, the files stay locked.
+[L062#2] Modern ransomware almost always uses double extortion: attackers exfiltrate sensitive data before encrypting, then threaten both to withhold the decryption key and to leak the stolen data publicly; some groups escalate to triple extortion by adding DDoS attacks or contacting customers directly.
+[L062#3] Major modern operators include LockBit (the most prolific from roughly 2022-2024, disrupted by Operation Cronos in February 2024), BlackCat/ALPHV (written in Rust, hit MGM Resorts and Change Healthcare, seized by the FBI in late 2023), Cl0p (aggressive at exploiting file-transfer software like the 2023 MOVEit zero-day), and Conti and Ryuk (dominant in the late 2010s and early 2020s).
+[L062#4] Many of these groups run a ransomware-as-a-service model where affiliates carry out attacks and share proceeds with the operators.
+[L062#5] Common initial access methods are phishing emails, exploitation of unpatched internet-facing systems like VPNs and RDP, compromised credentials from initial access brokers, and supply chain compromises; attackers then spend days or weeks moving laterally and exfiltrating data before detonating.
+[L062#6] Key defenses are tested offline backups (follow the 3-2-1 rule: three copies, two media types, one off-site or offline), aggressive patching of internet-facing systems, MFA on every remote, admin, and email account, behavioral EDR that spots mass encryption or shadow copy deletion, network segmentation with least privilege, and a rehearsed incident response plan.
+   (Exam Tips)
+[L062#8] The FBI and CISA guidance is to not pay, because payment funds future attacks, does not guarantee recovery, and marks the organization as a repeat target; ultimately whether to pay is a business decision.
+[L062#9] The keyword for backups against ransomware is offline (the 3-2-1 rule), because ransomware operators specifically hunt for and encrypt connected backups.
+[L062#10] Double extortion (stealing data and threatening to leak it in addition to encrypting) is the defining feature of modern ransomware and a likely exam distinguisher.
+
+=== L063 | Spyware and Adware (OBJ. 2.5) ===
+   (Key Takeaways)
+[L063#1] Spyware is malware that secretly monitors and collects user activity (keystrokes, browsing, files, applications, microphone, and webcam) and sends that information to a third party without the user's knowledge or consent; it is fundamentally about surveillance.
+[L063#2] Spyware is often bundled with free software and hidden behind unread end-user license agreements, but it is also delivered through malicious websites, drive-by downloads, malicious browser extensions, and trojanized installers.
+[L063#3] High-end spyware includes Pegasus by the NSO Group, mercenary spyware sold to governments that used zero-click exploits to compromise journalists and dissidents (2018-2024) and could read encrypted messages, listen to calls, and track location; lower-end stalkerware like mSpy and FlexiSPY behaves the same way at the consumer level.
+[L063#4] Adware is software that displays unwanted advertisements (pop-ups, redirects, banners, injected ads) and may track browsing behavior to feed those ads; its goal is advertising revenue rather than espionage, so it is generally less malicious than spyware.
+[L063#5] The line between adware and spyware blurs: if adware exfiltrates detailed browsing history, search terms, or demographic data without consent, it crosses into spyware territory. Both violate privacy and both degrade system performance by consuming memory, CPU, and bandwidth.
+[L063#6] Defenses include installing only from trusted sources, declining bundled offers during installation, using anti-spyware and anti-adware endpoint protection, patching browsers and operating systems, auditing browser extensions, monitoring outbound traffic, and on mobile installing only from official app stores while reviewing app permissions.
+   (Exam Tips)
+[L063#8] Distinguish by intent: spyware is about surveillance and stolen data, while adware is about ad revenue and is mostly an annoyance with some privacy implications.
+[L063#9] Bundled installers from sketchy free-software sites are the number one delivery vector for both spyware and adware.
+
+=== L064 | Rootkits (OBJ. 2.5) ===
+   (Key Takeaways)
+[L064#1] A rootkit is malware that gains and maintains privileged, root-level access to a system while concealing its presence from the operating system and security tools; the name comes from the Unix root account, equivalent to a Windows administrator.
+[L064#2] The combination of high privilege plus active concealment is what makes rootkits more dangerous than other malware; a rootkit hooks the OS at a deep level and lies to anyone querying it, hiding its processes, files, and network connections from listings.
+[L064#3] Rootkits are classified by where they operate, from least to most difficult to detect:
+[L064#4]   User-mode rootkit: runs with admin privileges inside the user-mode portion of the OS; easiest to write and to detect.
+[L064#5]   Kernel-mode rootkit: runs at the kernel's privilege level and can intercept and rewrite essentially any system call, making detection extraordinarily difficult.
+[L064#6]   Firmware rootkit (UEFI or BIOS): lives in firmware that runs before the OS loads, so it survives an OS reinstall and even drive replacement; MoonBounce and BlackLotus (2022-2023) bypassed Secure Boot.
+[L064#7]   Hypervisor rootkit: installs a malicious hypervisor beneath the OS so the OS unknowingly runs as a guest VM; mostly research-grade today.
+[L064#8] Real-world examples include CosmicStrand (2022), a UEFI firmware rootkit that survived Windows reinstalls and drive changes, and BlackLotus, the first publicly known UEFI bootkit to bypass Secure Boot on a fully patched Windows 11 system; kernel-mode rootkits are still used by advanced actors for hidden long-term persistence after an initial compromise.
+[L064#9] Detection and defense are hard because the rootkit actively hides; rely on Secure Boot and measured boot with a TPM to validate boot integrity, integrity-checking and rootkit scanners that compare OS reports against lower-level forensics, offline scanning from a known-good external boot disk, behavioral EDR that monitors kernel activity, firmware and BIOS updates, and, when confirmed, wiping and rebuilding from clean media.
+   (Exam Tips)
+[L064#11] If a scenario describes malware with deep, privileged access that hides its own processes, files, or connections from the OS and security tools, the answer is a rootkit.
+[L064#12] Firmware/UEFI rootkits are the keyword trigger for malware that survives an OS reinstall and drive replacement; the safest remediation for a confirmed rootkit is to wipe and rebuild from clean media.
+
+=== L065 | Keyloggers (OBJ. 2.5) ===
+   (Key Takeaways)
+[L065#1] A keylogger is software or hardware that captures keystrokes as a user types them, used to steal credentials, financial information, private communications, and any other sensitive data entered through the keyboard.
+[L065#2] Keyloggers come in two forms:
+[L065#3]   Software keylogger: a malicious program that intercepts keystrokes through the OS (hooking the keyboard API or running as a kernel driver), logs them, and uploads them to an attacker server; usually one module of a larger malware package like Emotet, TrickBot, Qakbot, RedLine Stealer, or Raccoon Stealer.
+[L065#4]   Hardware keylogger: a physical device, often an inline USB adapter between the keyboard and computer, that silently records keystrokes; invisible to antivirus and EDR, works on fully patched systems, and captures keys before any OS encryption, but requires physical access to plant.
+[L065#5] Hardware keyloggers are limited to insider threats, evil-maid attacks against unattended devices, or supply chain attacks where the device ships pre-installed.
+[L065#6] Keyloggers raise serious privacy and security concerns: personally they can drain bank accounts and steal identities, and at the corporate level they can leak customer databases, intellectual property, and the credentials needed to compromise the rest of the network.
+[L065#7] Defenses include strong EDR that detects keylogger signatures and API hooking, enforcing MFA everywhere, preferring phishing-resistant authentication like FIDO2 keys and passkeys, using a password manager that autofills credentials instead of typing them, patching the OS and browser, phishing awareness training, and physical inspection of high-value workstations for unfamiliar inline USB devices.
+   (Exam Tips)
+[L065#9] MFA is the strongest practical defense against the impact of a keylogger, because a captured password alone is not enough when a second factor is required.
+[L065#10] Password managers (autofill) and FIDO2 keys/passkeys defeat both software and hardware keyloggers because no useful secret is typed on the keyboard; remember that a hardware keylogger is undetectable by antivirus and EDR and requires physical access.
+
+=== L066 | Logic Bombs (OBJ. 2.5) ===
+   (Key Takeaways)
+[L066#1] A logic bomb is malicious code that lies dormant inside a system until a specific trigger condition causes it to detonate and execute its payload; the trigger can be a date and time, a user logging in or out, an event, or the absence of a particular account in Active Directory.
+[L066#2] The danger is patience: unlike most malware that reveals itself immediately, a logic bomb can sit silent for days, weeks, months, or years, embedded in a script or legitimate-looking code, doing nothing until its condition is met.
+[L066#3] Logic bombs are most commonly associated with insider threats, particularly disgruntled employees and malicious developers; the classic scenario is a developer inserting code that, for example, deletes databases or encrypts file shares if their account disappears from Active Directory after termination.
+[L066#4] The Roger Duronio case is a famous example: a UBS PaineWebber system administrator planted a logic bomb in Unix servers that took down about two thousand servers and caused roughly three million dollars in damage; he was sentenced to just over eight years under the Computer Fraud and Abuse Act.
+[L066#5] Logic bombs are not only inside jobs; external attackers can plant them for long-term persistence, dropping scripts set to execute on a future date or condition as a fallback if their other access is discovered.
+[L066#6] Defenses include strong code review and version control, separation of duties so no single person can write and deploy and approve changes, regular code audits for suspicious conditional logic, monitoring scheduled tasks and cron jobs and startup scripts, least privilege to limit blast radius, careful offboarding that immediately revokes access for departing employees, and tested backups for recovery.
+   (Exam Tips)
+[L066#8] If a scenario describes dormant code that detonates on a specific trigger such as a date or the deletion of an employee account, the answer is a logic bomb, and the insider/disgruntled-developer angle is the classic association.
+[L066#9] Separation of duties and code review are the keyword defenses against logic bombs planted by insiders, since the bomb must be inserted somewhere a reviewer can catch.
+
+=== L067 | Fileless Malware (OBJ. 2.5) ===
+   (Key Takeaways)
+[L067#1] Fileless malware operates entirely in memory and abuses legitimate system tools to carry out its objectives rather than dropping a malicious executable to disk, so there is no file for traditional signature-based antivirus to scan.
+[L067#2] This evasion approach is called living off the land, where the attacker uses the legitimate, signed, built-in tools of the operating system against the victim; the abused native binaries are called LOLBins (living off the land binaries).
+[L067#3] Commonly abused tools include:
+[L067#4]   PowerShell: the most heavily abused vector, able to download, decrypt, and execute payloads in memory with no file written to disk.
+[L067#5]   Windows Management Instrumentation (WMI): abused to run commands remotely, establish persistence in the WMI repository, and run scheduled malicious tasks.
+[L067#6]   Macros: especially when used to invoke PowerShell or other built-in tools to run an attack from memory.
+[L067#7]   Other LOLBins such as rundll32.exe, regsvr32.exe, mshta.exe, certutil.exe, and bitsadmin.exe, all legitimate utilities weaponized to download or execute code.
+[L067#8] Fileless attacks frequently use reflective DLL loading (loading a DLL into a process directly from memory) and process injection (writing malicious code into a legitimate process's memory so it inherits that process's identity), making activity look like normal Windows operations.
+[L067#9] Real-world examples include the Kovter trojan, which stored its payload as obfuscated data in the Windows registry and executed it in memory, and the Astaroth campaign, which used phishing plus BITSAdmin and WMI to load its final payload entirely into memory.
+[L067#10] Because there is no file to scan, defense relies on behavioral EDR and XDR (which monitor process behavior, command lines, and parent-child relationships), centralized PowerShell logging (module, script block, and transcription), constrained language mode and application control like WDAC or AppLocker, least privilege, and active threat hunting in the SOC.
+   (Exam Tips)
+[L067#12] If a scenario describes an attack that leaves no file on disk and abuses tools like PowerShell or WMI, the answer is fileless malware; the keywords living off the land and LOLBins point to the same concept.
+[L067#13] Fileless malware is the reason defenders shifted from signature-based antivirus to behavioral EDR/XDR; a PowerShell process spawned by a Word macro that then makes an outbound connection is a high-fidelity indicator of a fileless attack.
+
+=== L068 | Section Review ===
+[L068#0] What are the most important things you learned in this section?
+[L068#1] What concept or principle(s) are you unsure of?
+

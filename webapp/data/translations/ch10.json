@@ -1,0 +1,425 @@
+{
+ "chapter": "ch10",
+ "lessons": [
+  {
+   "lesson_id": "L106",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "サードパーティベンダーリスクとは、外部企業を自組織の環境に受け入れることで、組織が引き継ぐことになるセキュリティ上、運用上、財務上、コンプライアンス上の課題のことです。ベンダーとの関係が増えるたびに、攻撃対象領域は広がります。",
+     "vi": "Rủi ro nhà cung cấp bên thứ ba là những thách thức về bảo mật, vận hành, tài chính và tuân thủ mà tổ chức phải gánh chịu khi đưa các công ty bên ngoài vào môi trường của mình. Mỗi mối quan hệ với nhà cung cấp đều làm mở rộng bề mặt tấn công."
+    },
+    {
+     "i": 2,
+     "ja": "近年の大規模な情報漏えいの多くは、被害組織自身の内部ではなく、信頼されていたベンダーから始まっています。例として、SolarWinds Orion（2020年）、Cl0pに悪用されたMOVEit Transferのゼロデイ脆弱性（2023年）、Snowflakeの顧客アカウント侵害（2024年）があります。",
+     "vi": "Phần lớn các vụ xâm phạm lớn gần đây bắt đầu từ một nhà cung cấp đáng tin cậy chứ không phải từ bên trong tổ chức nạn nhân, bao gồm SolarWinds Orion (2020), lỗ hổng zero-day của MOVEit Transfer bị Cl0p khai thác (2023) và các vụ xâm phạm tài khoản khách hàng của Snowflake (2024)."
+    },
+    {
+     "i": 3,
+     "ja": "このセクションは、ドメイン5「セキュリティプログラムの管理と監督」の目標5.3に対応しており、サードパーティリスクに関連する評価・管理プロセスを説明できることが求められます。",
+     "vi": "Phần này tương ứng với Domain 5: Security Program Management and Oversight (Quản lý và giám sát chương trình bảo mật), Objective 5.3, yêu cầu bạn giải thích các quy trình đánh giá và quản lý liên quan đến rủi ro bên thứ ba."
+    },
+    {
+     "i": 4,
+     "ja": "このセクションでは、ベンダー選定、サービスレベル契約、契約の種類、ベンダー監視、制限と制約、交戦規則という、ベンダーライフサイクル全体を順に扱います。",
+     "vi": "Phần này đi theo toàn bộ vòng đời nhà cung cấp: lựa chọn nhà cung cấp, thỏa thuận mức dịch vụ, các loại thỏa thuận, giám sát nhà cung cấp, hạn chế và ràng buộc, và quy tắc tham gia (rules of engagement)."
+    },
+    {
+     "i": 5,
+     "ja": "ベンダー選定では、調達に関する用語（RFP、RFI、RFQ、EOI）、デューデリジェンス（契約前の身元調査）、および利益相反（個人的または金銭的な関係が選定を歪めること）を扱います。",
+     "vi": "Lựa chọn nhà cung cấp bao gồm thuật ngữ mua sắm (RFP, RFI, RFQ, EOI), thẩm định (due diligence – việc kiểm tra lý lịch trước khi ký) và xung đột lợi ích (khi các mối quan hệ cá nhân hoặc tài chính làm sai lệch việc lựa chọn)."
+    },
+    {
+     "i": 7,
+     "ja": "このセクション全体で出題される7つの契約の略語を覚えておきましょう。SLA（サービスレベル契約）、MOU（覚書）、MOA（合意覚書）、MSA（基本サービス契約）、SOW（作業範囲記述書）、NDA（秘密保持契約）、BPA（事業提携契約）です。",
+     "vi": "Hãy nắm rõ bảy từ viết tắt về thỏa thuận sẽ được kiểm tra trong phần này: SLA (thỏa thuận mức dịch vụ), MOU (biên bản ghi nhớ), MOA (biên bản thỏa thuận), MSA (thỏa thuận dịch vụ khung), SOW (bản mô tả công việc), NDA (thỏa thuận không tiết lộ) và BPA (thỏa thuận hợp tác kinh doanh)."
+    },
+    {
+     "i": 8,
+     "ja": "SLA - サービスレベル契約",
+     "vi": "SLA - thỏa thuận mức dịch vụ"
+    },
+    {
+     "i": 9,
+     "ja": "MOU - 覚書（了解覚書）",
+     "vi": "MOU - biên bản ghi nhớ"
+    },
+    {
+     "i": 10,
+     "ja": "MOA - 合意覚書",
+     "vi": "MOA - biên bản thỏa thuận"
+    },
+    {
+     "i": 11,
+     "ja": "MSA - 基本サービス契約",
+     "vi": "MSA - thỏa thuận dịch vụ khung"
+    },
+    {
+     "i": 12,
+     "ja": "SOW - 作業範囲記述書",
+     "vi": "SOW - bản mô tả công việc"
+    },
+    {
+     "i": 13,
+     "ja": "NDA - 秘密保持契約",
+     "vi": "NDA - thỏa thuận không tiết lộ"
+    },
+    {
+     "i": 14,
+     "ja": "BPA - 事業提携契約",
+     "vi": "BPA - thỏa thuận hợp tác kinh doanh"
+    }
+   ]
+  },
+  {
+   "lesson_id": "L107",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ベンダー選定とは、組織が外部の提供事業者を評価・比較し、選択するための体系的なプロセスです。選ばれたベンダーは事実上、自社のセキュリティ境界の一部となるため、このプロセスは慎重に行い、文書化し、説明責任を果たせるものでなければなりません。",
+     "vi": "Lựa chọn nhà cung cấp là quy trình có cấu trúc mà tổ chức dùng để đánh giá, so sánh và chọn một nhà cung cấp bên ngoài. Nhà cung cấp được chọn trên thực tế trở thành một phần của vành đai bảo mật của bạn, nên quy trình phải được thực hiện thận trọng, có tài liệu và có thể bảo vệ được."
+    },
+    {
+     "i": 2,
+     "ja": "提案依頼書（RFP）は、最も詳細な調達文書です。購入者が課題を説明し、ベンダーに対して、提案する解決策、アプローチ、体制、スケジュール、費用の全体を提出するよう求めます。ベンダーが価格だけでなくソリューションの質で競う、複雑な調達に使われます。",
+     "vi": "Request for proposal (RFP – yêu cầu đề xuất) là tài liệu mua sắm chi tiết nhất; bên mua mô tả vấn đề và yêu cầu các nhà cung cấp nộp một đề xuất hoàn chỉnh gồm giải pháp, cách tiếp cận, đội ngũ, tiến độ và chi phí. Được dùng cho các giao dịch mua phức tạp, nơi các nhà cung cấp cạnh tranh về chất lượng giải pháp chứ không chỉ về giá."
+    },
+    {
+     "i": 3,
+     "ja": "情報提供依頼書（RFI）は、調査段階で一般的な能力に関する情報を集め、市場を把握するために使われます。探索的なものであり、競争的ではありません。見積依頼書（RFQ）は、欲しいものが正確に決まっていて価格だけが必要な場合に使われ、汎用品でよく用いられます。",
+     "vi": "Request for information (RFI – yêu cầu cung cấp thông tin) được dùng trong giai đoạn nghiên cứu để thu thập dữ liệu chung về năng lực và tìm hiểu thị trường; mang tính thăm dò, không cạnh tranh. Request for quote (RFQ – yêu cầu báo giá) được dùng khi bạn đã biết chính xác mình muốn gì và chỉ cần giá, thường dùng cho hàng hóa thông dụng."
+    },
+    {
+     "i": 4,
+     "ja": "関心表明（EOI）は、ベンダーに競争参加の意思があるかどうかを示してもらう、初期の非公式な招待です。後のRFPやRFQのプロセスに向けた候補の絞り込み（ショートリスト）を作るための最初のフィルターとなります。",
+     "vi": "Expression of interest (EOI – bày tỏ quan tâm) là lời mời sớm, không chính thức, yêu cầu các nhà cung cấp cho biết họ có muốn tham gia cạnh tranh hay không; đây là bộ lọc đầu tiên để lập danh sách rút gọn cho quy trình RFP hoặc RFQ sau đó."
+    },
+    {
+     "i": 5,
+     "ja": "デューデリジェンスとは、契約前に各候補に対して行う詳細な身元調査であり、財務の健全性、所有構造、訴訟履歴、セキュリティ認証（SOC 2、ISO 27001）、情報漏えいの履歴、下請け業者、規制環境などを対象とします。",
+     "vi": "Due diligence (thẩm định) là cuộc điều tra lý lịch chuyên sâu được thực hiện với từng ứng viên trước khi ký, bao gồm tình hình tài chính, quyền sở hữu, lịch sử kiện tụng, chứng nhận bảo mật (SOC 2, ISO 27001), lịch sử xảy ra xâm phạm, nhà thầu phụ và môi trường pháp lý."
+    },
+    {
+     "i": 6,
+     "ja": "利益相反とは、ベンダー選定に関与する人物が、その判断に不当な影響を与えかねない個人的または金銭的な関係を持っている状態を指します。書面による開示声明と、利益相反を開示した者の関与排除（忌避）によって管理されます（例：2019年に中止されたJEDI契約）。",
+     "vi": "Xung đột lợi ích tồn tại khi một người tham gia chọn nhà cung cấp có mối quan hệ cá nhân hoặc tài chính có thể ảnh hưởng không đúng đến quyết định. Nó được quản lý bằng bản khai báo bằng văn bản và việc rút lui (recusal) của bất kỳ ai đã khai báo xung đột (ví dụ: hợp đồng JEDI bị hủy năm 2019)."
+    },
+    {
+     "i": 8,
+     "ja": "調達文書は、目的によってシナリオに対応づけましょう。RFPは複雑な課題に対する完全なソリューションを求め、RFIは調査中に一般的な能力情報を求め、RFQは既知の仕様に対する価格を求め、EOIは初期のショートリスト作成のための招待です。",
+     "vi": "Hãy ghép tài liệu mua sắm với tình huống theo mục đích: RFP yêu cầu giải pháp đầy đủ cho một vấn đề phức tạp, RFI yêu cầu thông tin năng lực chung trong giai đoạn nghiên cứu, RFQ yêu cầu báo giá cho một đặc tả đã biết, còn EOI là lời mời sớm để lập danh sách rút gọn."
+    },
+    {
+     "i": 9,
+     "ja": "RFP - 複雑な課題に対する完全なソリューション",
+     "vi": "RFP - giải pháp đầy đủ cho một vấn đề phức tạp"
+    },
+    {
+     "i": 10,
+     "ja": "RFI - 一般的な能力データ、調査段階",
+     "vi": "RFI - dữ liệu năng lực chung, giai đoạn nghiên cứu"
+    },
+    {
+     "i": 11,
+     "ja": "RFQ - 既知の仕様に対する価格",
+     "vi": "RFQ - báo giá cho một đặc tả đã biết"
+    },
+    {
+     "i": 12,
+     "ja": "EOI - ショートリスト作成のための初期の招待",
+     "vi": "EOI - lời mời sớm để lập danh sách rút gọn"
+    },
+    {
+     "i": 13,
+     "ja": "契約前にベンダーの認証、財務状況、情報漏えいの履歴を確認する場面が出題された場合、答えはデューデリジェンスです。調達担当者が落札したベンダーと親族関係にある場面であれば、答えは利益相反です。",
+     "vi": "Nếu câu hỏi mô tả việc xác minh chứng nhận, tài chính hoặc lịch sử xâm phạm của nhà cung cấp trước khi ký, đáp án là due diligence. Nếu mô tả một nhân viên mua sắm có quan hệ họ hàng với nhà thầu trúng thầu, đáp án là xung đột lợi ích."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L108",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "サービスレベル契約（SLA）は、サービス提供者と顧客の間で交わされる正式な書面による約束で、顧客が期待できるサービスのレベルを定めます。曖昧な約束を、具体的で測定可能、かつ契約上強制力のある数値と、定められた救済措置に変えます。",
+     "vi": "Service-level agreement (SLA – thỏa thuận mức dịch vụ) là cam kết bằng văn bản chính thức giữa nhà cung cấp dịch vụ và khách hàng, xác định mức dịch vụ mà khách hàng có thể kỳ vọng. Nó biến những lời hứa mơ hồ thành các con số cụ thể, đo lường được, có hiệu lực thực thi theo hợp đồng, kèm các biện pháp khắc phục được xác định."
+    },
+    {
+     "i": 2,
+     "ja": "よく書かれたSLAは、当事者を特定し、サービスを説明し、測定する指標を定義し、報告の頻度を定め、未達の場合の救済措置（サービスクレジット、料金減額、解約）を定義し、計画メンテナンスや不可抗力などの除外事項を定義します。",
+     "vi": "Một SLA được viết tốt sẽ nêu rõ các bên, mô tả dịch vụ, xác định các chỉ số đo lường, quy định tần suất báo cáo, xác định biện pháp khắc phục khi không đạt (tín dụng dịch vụ, giảm phí hoặc chấm dứt hợp đồng) và xác định các trường hợp loại trừ như bảo trì định kỳ hoặc bất khả kháng."
+    },
+    {
+     "i": 3,
+     "ja": "サービスレベル目標（SLO）は、SLAの中にある具体的で測定可能な目標です。SLAは文書であり、SLOはその中の箇条書き項目にあたります。",
+     "vi": "Service-level objective (SLO – mục tiêu mức dịch vụ) là mục tiêu cụ thể, đo lường được nằm bên trong SLA. SLA là tài liệu; các SLO là những gạch đầu dòng bên trong tài liệu đó."
+    },
+    {
+     "i": 4,
+     "ja": "可用性SLO - 例：99.9%（スリーナイン、月あたり約43分）、99.99%（フォーナイン、月あたり約4分）、99.999%（ファイブナイン、月あたり約26秒）",
+     "vi": "SLO về tính sẵn sàng (availability) - ví dụ: 99.9% (ba số chín, ~43 phút/tháng), 99.99% (bốn số chín, ~4 phút/tháng), 99.999% (năm số chín, ~26 giây/tháng)"
+    },
+    {
+     "i": 5,
+     "ja": "応答時間SLO - ベンダーがチケットを受領して応答するまでの速さ",
+     "vi": "SLO về thời gian phản hồi - nhà cung cấp xác nhận ticket nhanh đến mức nào"
+    },
+    {
+     "i": 6,
+     "ja": "解決時間SLO - ベンダーが実際に問題を修正するまでの速さ",
+     "vi": "SLO về thời gian giải quyết - nhà cung cấp thực sự khắc phục sự cố nhanh đến mức nào"
+    },
+    {
+     "i": 7,
+     "ja": "パフォーマンスSLO - 速度／スループット。例：最大50 ms のレイテンシ",
+     "vi": "SLO về hiệu năng - tốc độ/thông lượng, ví dụ: độ trễ tối đa 50 ms"
+    },
+    {
+     "i": 8,
+     "ja": "セキュリティSLO - 例：72時間以内の侵害通知、15日以内のパッチ適用",
+     "vi": "SLO về bảo mật - ví dụ: thông báo xâm phạm trong 72 giờ, vá lỗi trong 15 ngày"
+    },
+    {
+     "i": 9,
+     "ja": "SLAは、その裏付けとなる監視の質で価値が決まります。稼働時間を独自に測定できなければ、ベンダーに自己採点を任せていることになります。そのため成熟した組織は、自らサービスレベル監視を行い、ベンダーの報告と照合しています。",
+     "vi": "Một SLA chỉ tốt khi việc giám sát đứng sau nó tốt. Nếu bạn không thể tự đo độc lập thời gian hoạt động, bạn đang tin vào việc nhà cung cấp tự chấm bài của chính mình, đó là lý do các tổ chức trưởng thành tự thực hiện giám sát mức dịch vụ và đối chiếu với báo cáo của nhà cung cấp."
+    },
+    {
+     "i": 11,
+     "ja": "違いを覚えておきましょう。SLAは契約／文書であり、SLOはその中にある具体的で測定可能な目標（99.9%の稼働率、15分の応答時間、72時間の侵害通知期限など）です。",
+     "vi": "Hãy nhớ sự khác biệt: SLA là hợp đồng/tài liệu, còn SLO là mục tiêu cụ thể, đo lường được bên trong nó (chẳng hạn thời gian hoạt động 99.9%, thời gian phản hồi 15 phút hoặc thời hạn thông báo xâm phạm 72 giờ)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L109",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "覚書（MOU）は、当事者間の相互の意思を書面で表明したものです。一般に法的拘束力はありません。当事者が共通の目標に向けて取り組む意思があることを記録した、握手を文書にしたものです。",
+     "vi": "Memorandum of understanding (MOU – biên bản ghi nhớ) là bản tuyên bố bằng văn bản về ý định chung giữa các bên. Nó nói chung KHÔNG có ràng buộc pháp lý; đó là phiên bản được văn bản hóa của một cái bắt tay, ghi nhận rằng các bên có ý định hướng tới một mục tiêu chung."
+    },
+    {
+     "i": 2,
+     "ja": "合意覚書（MOA）は、MOUのより正式な親戚にあたります。協力関係を記述する点は同じですが、具体的な役割、責任、義務を明記するため、契約により近いものになります。MOUは「一緒に取り組みます」と述べ、MOAは「具体的にどのように」を述べます。",
+     "vi": "Memorandum of agreement (MOA – biên bản thỏa thuận) là \"người anh em\" trang trọng hơn của MOU. Nó vẫn mô tả một mối quan hệ hợp tác nhưng nêu rõ vai trò, trách nhiệm và nghĩa vụ cụ thể, nên gần với một hợp đồng hơn. MOU nói \"chúng ta sẽ làm việc cùng nhau\"; MOA nói \"chính xác là như thế nào\"."
+    },
+    {
+     "i": 3,
+     "ja": "秘密保持契約（NDA）は、当事者に特定の情報の機密保持を義務づける、法的拘束力のある契約です。通常、機微な話し合いの前に最初に署名されます。NDAには、双方向（両者が義務を負う）のものと、片方向（受領側のみが義務を負う）のものがあります。",
+     "vi": "Non-disclosure agreement (NDA – thỏa thuận không tiết lộ) là hợp đồng có ràng buộc pháp lý yêu cầu các bên giữ bí mật một số thông tin nhất định. Thường được ký đầu tiên, trước các cuộc trao đổi nhạy cảm. NDA có thể là hai chiều (cả hai bên) hoặc một chiều (chỉ bên nhận bị ràng buộc)."
+    },
+    {
+     "i": 4,
+     "ja": "基本サービス契約（MSA）は、継続的な関係を規律する長期的な枠組み契約であり、支払条件、IP（知的財産）の帰属、責任制限、補償、紛争解決、終了などの大枠のルールを定めます。最初に一度署名し、その後のすべてのプロジェクトの土台となります。",
+     "vi": "Master services agreement (MSA – thỏa thuận dịch vụ khung) là hợp đồng khung dài hạn điều chỉnh một mối quan hệ liên tục, xác định các quy tắc chung như điều khoản thanh toán, quyền sở hữu trí tuệ (IP), giới hạn trách nhiệm, bồi thường, giải quyết tranh chấp và chấm dứt. Được ký một lần ngay từ đầu và nằm bên dưới mọi dự án sau đó."
+    },
+    {
+     "i": 5,
+     "ja": "作業範囲記述書（SOW）は、MSAのもとで実行される個別のプロジェクトを定義し、その案件に関する成果物、スケジュール、マイルストーン、受入基準、人員体制、価格を記載します。通常、1つのMSAに対して多数のSOWが組み合わされます。",
+     "vi": "Statement of work (SOW – bản mô tả công việc) xác định một dự án cụ thể được thực hiện theo MSA, liệt kê sản phẩm bàn giao, tiến độ, các cột mốc, tiêu chí nghiệm thu, nhân sự và giá cho riêng hợp đồng đó. Một MSA thường đi kèm với nhiều SOW."
+    },
+    {
+     "i": 6,
+     "ja": "典型的な導入の順序は次のとおりです。自由に話し合えるようNDAを締結し、交渉し、場合によってはMOUまたはMOAで意思を記録し、長期的な枠組みとしてMSAを締結し、その後プロジェクトごとにSOWを締結します。並行して、パフォーマンス基準を定めるSLAが運用されます。",
+     "vi": "Thứ tự onboarding điển hình: ký NDA để có thể trao đổi thoải mái, đàm phán, đôi khi ghi nhận ý định bằng MOU hoặc MOA, ký MSA cho khung dài hạn, sau đó ký một SOW cho mỗi dự án, trong khi SLA chạy song song để xác định các tiêu chuẩn hiệu năng."
+    },
+    {
+     "i": 8,
+     "ja": "シナリオ問題に備えて、契約の略語とその違いを暗記しておきましょう。",
+     "vi": "Hãy ghi nhớ các từ viết tắt về thỏa thuận và sự khác biệt giữa chúng cho các câu hỏi tình huống."
+    },
+    {
+     "i": 9,
+     "ja": "MOU - 相互の意思の表明、一般に拘束力なし",
+     "vi": "MOU - tuyên bố ý định chung, nói chung không ràng buộc"
+    },
+    {
+     "i": 10,
+     "ja": "MOA - 正式であり、具体的な役割と責任を明記",
+     "vi": "MOA - trang trọng, nêu rõ vai trò và trách nhiệm cụ thể"
+    },
+    {
+     "i": 11,
+     "ja": "NDA - 機密保持に関する法的拘束力のある約束",
+     "vi": "NDA - cam kết bảo mật có ràng buộc pháp lý"
+    },
+    {
+     "i": 12,
+     "ja": "MSA - 関係全体を規律する長期的な枠組み",
+     "vi": "MSA - khung dài hạn điều chỉnh toàn bộ mối quan hệ"
+    },
+    {
+     "i": 13,
+     "ja": "SOW - MSAのもとでのプロジェクト固有の成果物、スケジュール、価格",
+     "vi": "SOW - sản phẩm bàn giao, tiến độ và giá riêng cho dự án theo MSA"
+    },
+    {
+     "i": 14,
+     "ja": "SLA - パフォーマンス基準／サービスレベルを定義",
+     "vi": "SLA - xác định tiêu chuẩn hiệu năng/mức dịch vụ"
+    },
+    {
+     "i": 15,
+     "ja": "重要な落とし穴：MOUには拘束力がない一方、MOAとNDAはより正式で拘束力があります。MSAは包括的な枠組みであり、SOWはその下の個別プロジェクトです。あるシナリオで1つのプロジェクトの成果物と価格を定義する文書がどれかを問われたら、答えはSOWです。",
+     "vi": "Những bẫy chính: MOU không ràng buộc trong khi MOA và NDA trang trọng/ràng buộc hơn; MSA là khung bao trùm còn SOW là dự án riêng lẻ nằm dưới nó. Nếu một tình huống hỏi tài liệu nào xác định sản phẩm bàn giao và giá cho một dự án, đáp án là SOW."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L110",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ベンダー監視とは、契約締結後にベンダーを継続的に監督することです。ベンダーは時間とともに買収され、人員を削減し、下請けを追加し、侵害を受けるため、契約締結はスタートラインであってゴールではありません（例：SolarWinds 2020年、Kaseya 2021年、Okta 2022-2023年）。",
+     "vi": "Giám sát nhà cung cấp là việc giám sát liên tục nhà cung cấp sau khi hợp đồng được ký. Ký hợp đồng là vạch xuất phát chứ không phải vạch đích, vì theo thời gian nhà cung cấp có thể bị mua lại, cắt giảm nhân sự, thêm nhà thầu phụ và bị xâm phạm (ví dụ: SolarWinds 2020, Kaseya 2021, Okta 2022-2023)."
+    },
+    {
+     "i": 2,
+     "ja": "監査権は、ベンダーの環境、統制、記録を検査する法的権限を自組織に与える契約条項です。この条項がなければ、ベンダーは確認を拒否できます。条項があるだけで、ベンダーの誠実さが保たれやすくなります。",
+     "vi": "Quyền kiểm toán (right to audit) là điều khoản hợp đồng trao cho tổ chức của bạn thẩm quyền pháp lý để kiểm tra môi trường, các biện pháp kiểm soát và hồ sơ của nhà cung cấp. Nếu không có nó, nhà cung cấp có thể từ chối cho bạn xem; riêng điều khoản này thường đã giúp giữ cho nhà cung cấp trung thực."
+    },
+    {
+     "i": 3,
+     "ja": "サービスレベル監視とは、SLAのSLOに対するベンダーのパフォーマンスを継続的かつ独立して測定し、ベンダー自身の報告と照合することです。これにより、サービスクレジットを請求でき、目標未達の際にはより踏み込んだ問いを投げかけることができます。",
+     "vi": "Giám sát mức dịch vụ là việc đo lường liên tục, độc lập hiệu năng của nhà cung cấp so với các SLO trong SLA, đối chiếu với báo cáo của chính nhà cung cấp để bạn có thể yêu cầu tín dụng dịch vụ và đặt những câu hỏi khó hơn khi không đạt mục tiêu."
+    },
+    {
+     "i": 4,
+     "ja": "ベンダーレジストリとは、すべてのサードパーティを一元的に管理する台帳で、社内の関係責任者、扱うデータ、接続されるシステム、適用される規制、契約／SLAの期限、最終評価日と結果、リスク評価を記録します。存在を把握していないものは守れません。",
+     "vi": "Vendor registry (sổ đăng ký nhà cung cấp) là kho kiểm kê tập trung về mọi bên thứ ba, ghi lại người phụ trách mối quan hệ nội bộ, dữ liệu được tiếp cận, hệ thống được kết nối, các quy định áp dụng, thời hạn hợp đồng/SLA, ngày và kết quả đánh giá gần nhất, và xếp hạng rủi ro. Bạn không thể bảo vệ thứ mà bạn không biết là có tồn tại."
+    },
+    {
+     "i": 5,
+     "ja": "ベンダー評価とは、ベンダーのセキュリティとリスクの状況を定期的に再評価することで、SIG（Standardized Information Gathering）やCAIQ（Consensus Assessment Initiative Questionnaire）などの質問票がよく使われます。高リスクのベンダーほど頻繁に評価されます。",
+     "vi": "Đánh giá nhà cung cấp là việc định kỳ đánh giá lại tình trạng bảo mật và rủi ro của nhà cung cấp, thường dùng các bảng câu hỏi như SIG (Standardized Information Gathering) hoặc CAIQ (Consensus Assessment Initiative Questionnaire). Nhà cung cấp rủi ro cao được đánh giá thường xuyên hơn."
+    },
+    {
+     "i": 6,
+     "ja": "コンプライアンス証明（アテステーション）とは、上級役員または独立監査人が署名する、ベンダーが特定の基準（SOC 2 Type 2、ISO 27001、PCI DSS、HIPAA、FedRAMP）を満たしているという正式な声明です。ペネトレーションテストは、統制が攻撃を受けても実際に機能することを敵対的に証明します。",
+     "vi": "Chứng thực tuân thủ (compliance attestation) là tuyên bố chính thức, do một cán bộ cấp cao hoặc kiểm toán viên độc lập ký, rằng nhà cung cấp đáp ứng một tiêu chuẩn cụ thể (SOC 2 Type 2, ISO 27001, PCI DSS, HIPAA, FedRAMP). Kiểm thử xâm nhập (penetration testing) cung cấp bằng chứng mang tính đối kháng rằng các biện pháp kiểm soát thực sự trụ vững khi bị tấn công."
+    },
+    {
+     "i": 8,
+     "ja": "ベンダーの記録や環境を検査する法的権限が何によって与えられるかを問うシナリオでは、答えは監査権条項であり、これは契約締結前に交渉して契約に盛り込んでおく必要があります。",
+     "vi": "Nếu một tình huống hỏi điều gì trao thẩm quyền pháp lý để kiểm tra hồ sơ và môi trường của nhà cung cấp, đáp án là điều khoản right-to-audit, phải được đàm phán đưa vào hợp đồng trước khi ký."
+    },
+    {
+     "i": 9,
+     "ja": "監督手段を区別しましょう。サービスレベル監視はSLAに対するパフォーマンスを測定し、ベンダーレジストリはマスターとなる台帳であり、ベンダー評価は定期的な再評価であり、コンプライアンス証明は署名付きの第三者による証明（SOC 2、ISO 27001）であり、ペネトレーションテストは敵対的な検証です。",
+     "vi": "Hãy phân biệt các công cụ giám sát: giám sát mức dịch vụ đo hiệu năng so với SLA, vendor registry là bản kiểm kê chính, đánh giá nhà cung cấp là việc đánh giá lại định kỳ, chứng thực tuân thủ là bằng chứng có chữ ký từ bên thứ ba (SOC 2, ISO 27001), và kiểm thử xâm nhập là sự xác thực mang tính đối kháng."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L111",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "人員の制約とリソースの可用性は、双方が実際に提供できる範囲に上限を設けます。小規模なチームでは数百のベンダーを評価できませんし、ベンダー側も、24/7の監視を約束していても、その帯域、ハードウェア、ライセンス、人員が不足している場合があります。",
+     "vi": "Hạn chế về nhân sự và nguồn lực sẵn có giới hạn những gì cả hai bên thực sự có thể cung cấp. Một đội nhỏ không thể đánh giá hàng trăm nhà cung cấp, và nhà cung cấp có thể thiếu băng thông, phần cứng, giấy phép hoặc nhân sự để cung cấp giám sát 24/7 dù đã hứa."
+    },
+    {
+     "i": 2,
+     "ja": "環境とは、ベンダーが運用する場所と方法（技術面、物理面、運用面）を指し、どの脅威が現実的で、どの統制が適切かを左右します。例：レガシーなオンプレミスとクラウドネイティブなアーキテクチャ。",
+     "vi": "Môi trường (environment) là nơi và cách nhà cung cấp vận hành (về kỹ thuật, vật lý và vận hành), quyết định những mối đe dọa nào là thực tế và biện pháp kiểm soát nào là phù hợp, ví dụ: kiến trúc on-premise cũ so với cloud-native."
+    },
+    {
+     "i": 3,
+     "ja": "法規制上の要因とは、ユーザーに代わって規制対象データを処理するベンダーが、それらの義務の一部を引き継ぐことを意味します（HIPAA、PCI DSS、GDPR、NERC CIP）。契約でこれを明示し、ベンダーの統制が要件を満たしている必要があります。",
+     "vi": "Các yếu tố pháp lý và quy định nghĩa là nhà cung cấp xử lý dữ liệu chịu quy định thay mặt bạn sẽ kế thừa một phần các nghĩa vụ đó (HIPAA, PCI DSS, GDPR, NERC CIP). Hợp đồng phải nêu rõ điều này và các biện pháp kiểm soát của nhà cung cấp phải đáp ứng các yêu cầu."
+    },
+    {
+     "i": 4,
+     "ja": "地理とは、ベンダーとデータが物理的に存在する場所であり、管轄とは、どの政府の法律が適用されるかです。両者はしばしば食い違います。例：ダブリンにあるデータが米国法の対象となる場合や、本国が暗号鍵の引き渡しを強制する場合（Schrems II判決はPrivacy Shieldを無効としました）。",
+     "vi": "Địa lý (geography) là nơi nhà cung cấp và dữ liệu thực sự tồn tại; thẩm quyền tài phán (jurisdiction) là luật của chính phủ nào được áp dụng. Chúng thường khác nhau, ví dụ dữ liệu ở Dublin vẫn chịu luật Hoa Kỳ, hoặc nước sở tại buộc giao nộp khóa mã hóa (phán quyết Schrems II đã vô hiệu hóa Privacy Shield)."
+    },
+    {
+     "i": 5,
+     "ja": "財務とROIの考慮では、セキュリティ上の利点がコストを上回るか、乗り換えのほうが現状維持よりコストがかかるかを問います。ROIは、表示価格だけでなく総所有コスト（TCO）で考えるものです。",
+     "vi": "Cân nhắc tài chính và ROI đặt câu hỏi liệu lợi ích bảo mật có vượt chi phí không và việc chuyển đổi có tốn hơn việc ở lại không; ROI liên quan đến tổng chi phí sở hữu, không chỉ giá niêm yết."
+    },
+    {
+     "i": 6,
+     "ja": "ベンダーロックインとは、乗り換えにかかるコスト、時間、運用上の苦痛があまりにも大きく、事実上身動きが取れなくなり、交渉力が弱まる状態です。ポータブルなアーキテクチャ、オープン標準、マルチクラウド設計、契約上の終了条項、データポータビリティ要件によって軽減できます。",
+     "vi": "Vendor lock-in (bị khóa chặt vào nhà cung cấp) là khi chi phí, thời gian và khó khăn vận hành của việc chuyển đổi cao đến mức bạn thực tế bị mắc kẹt, làm suy yếu vị thế đàm phán. Giảm thiểu bằng kiến trúc di động (portable), tiêu chuẩn mở, thiết kế multi-cloud, điều khoản thoát ra trong hợp đồng và yêu cầu về khả năng di chuyển dữ liệu."
+    },
+    {
+     "i": 7,
+     "ja": "保証メカニズムとは、これらの制約を管理するための手段です。監査権条項、第三者による証明（SOC 2 Type 2、ISO 27001）、独立したペネトレーションテスト、ソースコードエスクロー、サイバー保険、契約上の補償などがあります。",
+     "vi": "Cơ chế đảm bảo (assurance mechanisms) là các công cụ dùng để quản lý những ràng buộc này: điều khoản right-to-audit, chứng thực của bên thứ ba (SOC 2 Type 2, ISO 27001), kiểm thử xâm nhập độc lập, ký quỹ mã nguồn (source-code escrow), bảo hiểm an ninh mạng và bồi thường theo hợp đồng."
+    },
+    {
+     "i": 9,
+     "ja": "地理（データが物理的にどこにあるか）と管轄（どの国の法律が適用されるか）を区別しましょう。あるデータが一つの国に保存されているのに別の国の法律が適用される、というシナリオの問題は、この違いを問うています。",
+     "vi": "Hãy phân biệt địa lý (dữ liệu thực sự nằm ở đâu) với thẩm quyền tài phán (luật của ai điều chỉnh nó); câu hỏi mô tả dữ liệu lưu ở một nước nhưng chịu luật của nước khác là đang kiểm tra sự khác biệt này."
+    },
+    {
+     "i": 10,
+     "ja": "移行コストが高すぎてプロバイダーに縛られているというシナリオでは、答えはベンダーロックインです。ソースコードエスクローは、ベンダーが廃業した場合に顧客を守る保証メカニズムです。",
+     "vi": "Nếu một tình huống mô tả việc bị mắc kẹt với nhà cung cấp vì chuyển đổi quá tốn kém, đáp án là vendor lock-in. Source-code escrow là cơ chế đảm bảo bảo vệ khách hàng nếu nhà cung cấp ngừng kinh doanh."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L112",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "交戦規則（ROE）は、ベンダーが何をしてよいか、何をしてはならないか、いつ、どのように連絡しなければならないかを正確に定める、書面のルール一式です。この用語は軍事に由来し、ペネトレーションテストと最も関連づけられますが、あらゆるベンダー活動に適用されます。",
+     "vi": "Rules of engagement (ROE – quy tắc tham gia) là bộ quy tắc cơ bản bằng văn bản xác định chính xác nhà cung cấp được phép làm gì, không được phép làm gì, khi nào và phải giao tiếp như thế nào. Thuật ngữ này xuất phát từ quân đội và gắn nhiều nhất với kiểm thử xâm nhập nhưng áp dụng cho mọi hoạt động của nhà cung cấp."
+    },
+    {
+     "i": 2,
+     "ja": "許可される活動は、ベンダーが行ってよいこと（例：脆弱性スキャン、エクスプロイト、承認されたソーシャルエンジニアリング）を定め、同様に重要なこととして、禁止されること（破壊的なDoS、データの破壊、他のテナントへの攻撃、テスト期間外のあらゆる行為）を定めます。",
+     "vi": "Các hoạt động được phép xác định những gì nhà cung cấp có thể làm (ví dụ: quét lỗ hổng, khai thác, social engineering đã được phê duyệt) và, quan trọng không kém, những gì bị cấm (DoS gây phá hủy, hủy dữ liệu, tấn công các tenant khác hoặc bất cứ điều gì ngoài khung thời gian kiểm thử)."
+    },
+    {
+     "i": 3,
+     "ja": "スコープの境界とは、IPレンジ、URL、ホスト名、アプリケーション、事業部門、時間枠によって定められた、案件の範囲を区切る線です。あるシステムの評価が、人事データベースや他のテナントの環境といった許可されていないシステムに波及することを防ぎます。",
+     "vi": "Ranh giới phạm vi (scope boundaries) là các đường giới hạn quanh hợp đồng, được xác định bằng dải IP, URL, hostname, ứng dụng, đơn vị kinh doanh và khung thời gian. Chúng ngăn việc đánh giá một hệ thống lan sang các hệ thống không được phép như cơ sở dữ liệu nhân sự hoặc môi trường của tenant khác."
+    },
+    {
+     "i": 4,
+     "ja": "手法は、作業をどのように行うかを定め、PTES、OWASP Web Security Testing Guide、NIST SP 800-115などの標準を参照し、テストが未知環境、部分既知環境、既知環境のいずれか、事前通知ありかなしか、手動か自動かを規定します。",
+     "vi": "Phương pháp luận (methodologies) xác định công việc được thực hiện như thế nào, tham chiếu các tiêu chuẩn như PTES, OWASP Web Security Testing Guide hoặc NIST SP 800-115, và cho biết bài kiểm thử là môi trường không biết trước, biết một phần hay biết đầy đủ, có thông báo hay không thông báo trước, thủ công hay tự động."
+    },
+    {
+     "i": 5,
+     "ja": "報告要件は、ベンダーが誰に、いつ、どのように連絡するかを定めます。状況報告の頻度、連絡チャネル、最終報告書の形式、重大度の高い発見事項のエスカレーション経路、収集したデータの安全な取り扱いなどです。重大な発見事項があれば、最終報告書を待たずに直ちに作業を停止して通知する必要があります。",
+     "vi": "Yêu cầu báo cáo xác định nhà cung cấp giao tiếp như thế nào, khi nào và với ai: tần suất cập nhật tình trạng, kênh liên lạc, định dạng báo cáo cuối, đường leo thang cho các phát hiện mức độ nghiêm trọng cao và việc xử lý an toàn dữ liệu thu thập được. Các phát hiện nghiêm trọng phải kích hoạt việc dừng ngay và thông báo ngay, không chờ báo cáo cuối."
+    },
+    {
+     "i": 6,
+     "ja": "強力なROEはさらに、双方の連絡窓口を明記し、開始時刻と終了時刻を定め、権限を持つ役員が署名した承認書（「get-out-of-jail-free」レター）を含み、データの保持／破棄に対応し、基礎となるNDAとMSAを参照します。",
+     "vi": "Một ROE mạnh còn nêu tên đầu mối liên lạc của cả hai bên, xác định thời gian bắt đầu và kết thúc, bao gồm thư ủy quyền có chữ ký (\"get-out-of-jail-free\") từ một lãnh đạo có thẩm quyền, đề cập việc lưu giữ/hủy dữ liệu, và tham chiếu NDA và MSA nền tảng."
+    },
+    {
+     "i": 8,
+     "ja": "交戦規則は、ペネトレーションテストの文脈で最もよく出題されます。4つの構成要素を対応づけましょう。許可される活動（何が許可され、何が許可されないか）、スコープの境界（どのシステムと時間枠か）、手法（標準と技術）、報告要件（発見事項をどのように、いつ伝えるか）です。",
+     "vi": "Rules of engagement thường được kiểm tra nhất trong bối cảnh kiểm thử xâm nhập. Hãy ghép bốn thành phần: hoạt động được phép (cái gì được/không được phép), ranh giới phạm vi (hệ thống và khung thời gian nào), phương pháp luận (tiêu chuẩn và kỹ thuật) và yêu cầu báo cáo (cách thức và thời điểm thông báo phát hiện)."
+    },
+    {
+     "i": 9,
+     "ja": "権限を持つ役員が署名する承認書、すなわち「get-out-of-jail-free」レターは、テスト活動を法的に許可し、テスターを保護するものです。なぜあらゆる案件の開始前に必要なのかを問う問題が出ると考えておきましょう。",
+     "vi": "Thư ủy quyền hay thư \"get-out-of-jail-free\", do một lãnh đạo có thẩm quyền ký, là thứ cho phép hợp pháp hoạt động kiểm thử và bảo vệ người kiểm thử. Hãy chuẩn bị gặp câu hỏi về lý do tại sao nó được yêu cầu trước khi bất kỳ hợp đồng nào bắt đầu."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L113",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

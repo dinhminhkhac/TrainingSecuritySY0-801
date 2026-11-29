@@ -1,0 +1,106 @@
+CHAPTER ch24: Network Defenses
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L262 | Network Defenses (OBJ. 4.1) ===
+   (Key Takeaways)
+[L262#1] Network defenses are the controls and technologies used to keep attackers out, detect them when they get in, and limit the damage once inside. The job is to make traffic flow where it should, get inspected at the right places, and get blocked when it looks malicious.
+[L262#2] This section maps to objective 4.1, applying mitigating controls, techniques, and solutions to secure the environment.
+[L262#3] The defenses covered are network segmentation, firewalls, web application firewalls, intrusion detection and prevention systems, wireless intrusion prevention, network access control, content filtering and data loss prevention, email security, and deception technology.
+[L262#4] Each control fits into a layered defensive architecture, from segmentation that limits lateral movement to deception technology that lures attackers into traps.
+   (Exam Tips)
+[L262#6] For scenario questions, match the defense to the layer and goal: segmentation contains breaches, firewalls and WAFs filter traffic, IDS/IPS detect and block, NAC controls device admission, DLP stops data exfiltration, and deception detects intruders early.
+
+=== L263 | Network Segmentation (OBJ. 4.1) ===
+   (Key Takeaways)
+[L263#1] Network segmentation divides a flat network into smaller isolated zones and enforces strict rules about which zones can communicate, so a compromise of one host does not give a clear path to everything else. A flat network is an attacker's dream because they can move laterally with little resistance, as in the 2013 Target breach that pivoted from an HVAC vendor to point-of-sale terminals.
+[L263#2] VLANs are Layer 2 segmentation, logical broadcast domains configured by assigning switch ports to VLAN IDs, so hosts on different VLANs cannot reach each other without a Layer 3 device. Subnets are Layer 3 segmentation, routing between IP ranges through a firewall to create inspection points.
+[L263#3] A screened subnet (formerly DMZ) is an isolated segment between the trusted internal network and the untrusted internet, hosting public-facing servers so that a compromise of a web server leaves the attacker stuck there and unable to reach internal systems.
+[L263#4] Security groups are the cloud-native way to segment in AWS, Azure, and Google Cloud, acting as stateful instance-level firewalls attached to a VM, container, or database. They have largely replaced VLAN-based segmentation in the cloud because workloads move too fast for static boundaries.
+[L263#5] Microsegmentation enforces policy down to the individual workload level (this app server may only talk to this database on this port) using tools like VMware NSX, Cisco Secure Workload, and service meshes.
+   (Exam Tips)
+[L263#7] Segmentation also eases compliance (scoping cardholder data into its own segment), improves performance, and aids detection. Know that VLANs are Layer 2 and subnets are Layer 3, and that a screened subnet is the modern name for a DMZ.
+
+=== L264 | Firewalls (OBJ. 4.1) ===
+   (Key Takeaways)
+[L264#1] A firewall is a device or software that inspects network traffic and makes an allow-or-deny decision based on rules. The two behaviors are stateless and stateful.
+[L264#2] A stateless (packet-filtering) firewall examines each packet in isolation by source/destination IP, ports, and protocol, remembering nothing about previous packets. It is fast and lightweight but cannot tell whether an inbound packet is part of a legitimate conversation. A stateful firewall keeps a state table of active connections and automatically allows matching return traffic, and is the modern default.
+[L264#3] Firewalls are driven by rule-based policies specifying source, destination, port/service, and action (allow, deny, log), evaluated top to bottom and usually ending with a default-deny rule. Rule sprawl is how attackers find unexpected paths.
+[L264#4] A Layer 4 (traditional) firewall decides based only on IP addresses and TCP/UDP ports, so it cannot tell whether port 443 traffic is a banking site or a C2 channel. A Layer 7 next-generation firewall (NGFW) inspects the application payload, identifies specific applications, and adds TLS inspection, integrated IPS, sandboxing, and identity-based rules. Even firewalls have flaws, as in the actively exploited Palo Alto PAN-OS CVE-2024-3400.
+[L264#5] A unified threat management (UTM) appliance bundles firewall, IPS, antivirus, web content filtering, VPN, and email filtering into one box, popular with small and mid-sized businesses, but it is a single point of failure and does not scale as well as dedicated devices.
+   (Exam Tips)
+[L264#7] Stateful is the modern default. Layer 4 firewalls filter on IPs and ports while Layer 7 NGFWs inspect application payloads. UTM combines multiple security functions into a single integrated platform.
+
+=== L265 | Web Application Firewalls (OBJ. 4.1) ===
+   (Key Takeaways)
+[L265#1] A web application firewall (WAF) is a Layer 7 device or service in front of a web application that inspects every HTTP and HTTPS request, parsing the URL, headers, cookies, and body to decide if a request looks malicious. While a traditional firewall only sees traffic to port 443, a WAF understands the HTTP content.
+[L265#2] WAFs are needed because most modern attacks (OWASP Top Ten items like injection, broken access control, XSS, and SSRF) ride on perfectly valid HTTPS connections that a Layer 4 firewall cannot see.
+[L265#3] WAF capabilities are signature-based protection (often using the OWASP Core Rule Set to block SQL injection, XSS, command injection, and path traversal), anomaly and behavior-based detection (machine-learning baselines of normal behavior), rate-limiting (capping requests to stop credential stuffing, scraping, and application-layer DoS), bot management and DDoS protection, and virtual patching.
+[L265#4] Virtual patching writes a WAF rule to block an exploit pattern at the edge while developers work on a long-term fix, useful for vulnerabilities like Log4j or Spring4Shell. Cloud WAFs (Cloudflare, Akamai, AWS WAF, Imperva) absorb enormous attacks, such as the October 2023 HTTP/2 Rapid Reset DDoS peaking at over 398 million requests per second.
+[L265#5] WAFs deploy in reverse-proxy mode, inline as a transparent bridge, or as cloud services where you point DNS at the WAF.
+   (Exam Tips)
+[L265#7] A WAF is not a replacement for secure code; it adds defense in depth. Attackers bypass WAF rules with encoding tricks, so you still need input validation, parameterized queries, and proper authentication in the application itself.
+
+=== L266 | Intrusion Detection and Prevention (OBJ. 4.1) ===
+   (Key Takeaways)
+[L266#1] An intrusion detection system (IDS) is a passive monitoring tool that analyzes activity and raises an alert on suspicious behavior, but does not block it. An intrusion prevention system (IPS) sits inline in the traffic path and can actively block or drop malicious activity in real time. The simple memory aid is that an IDS detects and alerts, while an IPS detects and prevents.
+[L266#2] Network-based systems (NIDS/NIPS) sit at a chokepoint and inspect all traffic, with a NIDS using a SPAN port or tap to passively copy traffic and a NIPS sitting inline to drop packets. Open-source examples are Snort, Suricata (multi-threaded, same rule format as Snort), and Zeek (formerly Bro, focused on protocol analysis).
+[L266#3] Host-based systems (HIDS/HIPS) run as an agent on one machine and watch file integrity, registry changes, process behavior, logs, and local network connections. Open-source examples are OSSEC and Wazuh, and EDR platforms like CrowdStrike Falcon and Microsoft Defender for Endpoint include HIPS capabilities.
+[L266#4] Network sensors give broad visibility across many systems including unmanaged devices, while host agents see what a network sensor cannot, such as activity inside an encrypted session and on-endpoint process behavior. The best protection uses both.
+[L266#5] The three detection methods are signature-based (matches known attack patterns, fast and accurate but blind to new threats), anomaly-based (baselines normal behavior and alerts on deviations, catches novel attacks but more false positives), and behavior-based (combines both and matches attacker technique sequences, mapped to frameworks like MITRE ATT&CK).
+   (Exam Tips)
+[L266#7] An IPS that drops legitimate traffic can take a business down, so many organizations deploy sensors in IDS (detection) mode first, tune the rules, and only then flip trusted rules to IPS (prevention) mode.
+
+=== L267 | Wireless Intrusion Prevention (OBJ. 4.1) ===
+   (Key Takeaways)
+[L267#1] A wireless intrusion prevention system (WIPS) monitors the radio frequency airspace around a facility to protect against attacks that wired security tools cannot see, since Wi-Fi signals extend outside the building's walls. It uses sensors in access points or dedicated overlays to scan the 2.4, 5, and 6 GHz bands, and can alert and actively disrupt threats with deauthentication frames.
+[L267#2] A WIPS detects rogue access points (any unauthorized AP connected to the corporate network, whether a careless employee's home router or an attacker's plant) by correlating wireless beacons against what is physically plugged into the wired switches.
+[L267#3] It detects evil twin attacks (an attacker AP broadcasting a legitimate SSID with a stronger signal) by noticing the wrong BSSID, wrong vendor MAC prefix, or anomalous behavior.
+[L267#4] It watches for deauthentication and disassociation attacks (forged management frames that kick clients off so they reconnect to an evil twin), which WPA3 and 802.11w protected management frames largely fixed, plus unauthorized clients, ad-hoc networks and hotspots, and signatures for KRACK, dictionary attacks, and KARMA-style attacks.
+[L267#5] WIPS functionality is built into enterprise wireless platforms like Cisco Catalyst Wireless, Aruba, Juniper Mist, Fortinet FortiAP, and Ruckus, integrating with the SIEM and directory service.
+   (Exam Tips)
+[L267#7] A WIPS sees wireless-specific threats (rogue APs, evil twins, deauth floods) that a wired firewall or network IPS never would. Pair it with a wireless usage policy, WPA3 with strong authentication, and regular wireless site surveys.
+
+=== L268 | Network Access Control (OBJ. 4.1) ===
+   (Key Takeaways)
+[L268#1] Network access control (NAC) decides whether a device is allowed to join the network by checking two things before granting a usable IP: who you are (authenticated and authorized) and what shape you are in (meeting security policy). A failing device is blocked, sent to a remediation network, or given limited guest access. The mechanisms are captive portals, 802.1X authentication, and endpoint posture checks.
+[L268#2] A captive portal is the web page seen on hotel, coffee shop, and airport Wi-Fi where the user accepts terms or logs in, commonly used for enterprise guest Wi-Fi. It is user-friendly but weak on its own, so it is combined with stronger controls for corporate users.
+[L268#3] 802.1X is the IEEE standard for port-based access control and the gold standard for enterprise NAC. The port stays closed until the device authenticates, with the switch or AP as the authenticator, the device as the supplicant, and a RADIUS server as the authentication server, using EAP methods like EAP-TLS (certificate) or PEAP (username and password). It works identically on wired and wireless networks.
+[L268#4] Endpoint posture and compliance checking assesses a device's security state (OS patched, full-disk encryption, antivirus running, host firewall on, domain-joined or MDM-enrolled) before granting access, quarantining failing devices onto a remediation VLAN until they comply.
+[L268#5] Modern NAC platforms like Cisco Identity Services Engine (ISE), Aruba ClearPass, and Forescout integrate with the directory, CA, endpoint protection, and MDM. NAC is also a building block of zero-trust networking, providing initial enrollment, ongoing compliance checks, and dynamic segmentation.
+   (Exam Tips)
+[L268#7] 802.1X is the strong, port-based identity verification for wired and wireless networks; captive portals are for guest and self-registration; and posture checking enforces the security baseline. NAC products themselves need patching, as shown by 2023 Cisco ISE vulnerabilities.
+
+=== L269 | Content Filtering and DLP (OBJ. 4.1) ===
+   (Key Takeaways)
+[L269#1] Content filtering and data loss prevention inspect data flowing across the network to decide what may enter and leave. Content filtering is the broader category, examining web pages, files, emails, and messages to block malware, enforce acceptable use, comply with regulations, or keep data inside, with subcategories like web filtering, DNS filtering, and email filtering.
+[L269#2] Data loss prevention (DLP) detects and stops sensitive data from leaving the organization, whether accidental or malicious, inspecting data in three states: data at rest (file shares, endpoints, cloud storage), data in motion (network and email), and data in use (active manipulation like copying to USB or pasting into personal email).
+[L269#3] DLP works by classifying data then enforcing policies, using exact pattern matching (Social Security numbers, credit card numbers passing the Luhn check), document fingerprinting, and machine learning with labels from platforms like Microsoft Purview.
+[L269#4] Agent-based controls install software on each endpoint to enforce policy locally, working anywhere the device goes and seeing data in use like clipboard, USB, and screen captures that network DLP cannot. Centralized proxy solutions funnel all traffic through a central inspection point (cloud secure web gateways and CASBs like Zscaler, Netskope, Cisco Umbrella, and Cloudflare Gateway) that decrypts TLS and inspects against policy.
+[L269#5] Mature organizations use both, with the agent handling offline and data-in-use scenarios and the cloud proxy handling broad inspection and unmanaged devices, packaged as Secure Service Edge (SSE), the security half of SASE.
+   (Exam Tips)
+[L269#7] Know the three data states DLP inspects: at rest, in motion, and in use, with only agent-based DLP able to see data in use. Content filtering and DLP support compliance with HIPAA, PCI DSS, and GDPR by proving control over sensitive data.
+
+=== L270 | Email Security (OBJ. 4.1) ===
+   (Key Takeaways)
+[L270#1] Email is the number one delivery vehicle for phishing, business email compromise, and malware, because SMTP, designed in 1982, has no built-in way to verify the From address. The four authentication standards to prevent domain spoofing are SPF, DKIM, DMARC, and BIMI.
+[L270#2] SPF (Sender Policy Framework) publishes a DNS TXT record listing the IP addresses authorized to send mail for a domain, and receivers reject or flag mail from unlisted IPs. SPF is simple but only validates the envelope sender and breaks when messages are forwarded.
+[L270#3] DKIM (DomainKeys Identified Mail) attaches a cryptographic signature to outbound messages using a private key, with the public key in DNS, so receivers verify the message came from the domain and was not modified. DKIM survives forwarding but does not tell receivers what to do on failure.
+[L270#4] DMARC (Domain-based Message Authentication, Reporting, and Conformance) is the policy layer tying SPF and DKIM together, declaring whether they align with the visible From address, what receivers should do on failure (none, quarantine, or reject), and where to send reports. In 2024 Google and Yahoo began requiring DMARC for bulk senders over 5,000 messages per day.
+[L270#5] BIMI (Brand Indicators for Message Identification) is the newest standard, built on DMARC, publishing a pointer to a logo and an optional verified mark certificate so a verified brand logo appears next to messages that pass a strict DMARC policy. It is both a security control and a marketing benefit, supported by Gmail, Apple Mail, Yahoo Mail, and Fastmail.
+   (Exam Tips)
+[L270#7] Memorize the roles: SPF authorizes sending IPs, DKIM cryptographically signs messages, DMARC ties them together with an enforcement policy, and BIMI displays a verified brand logo when DMARC passes. Layer on secure email gateways (Proofpoint, Mimecast, Microsoft Defender for Office 365) and user training.
+
+=== L271 | Deception Technology (OBJ. 4.1) ===
+   (Key Takeaways)
+[L271#1] Deception technology plants fake assets, systems, files, and credentials that look enticing to attackers but that real users have no reason to touch, so any interaction is suspicious and produces a high-fidelity alert. The five types are honeypots, honeynets, honeyfiles, honeytokens, and canary accounts.
+[L271#2] A honeypot is a single decoy system intentionally exposed to attackers to study their tools, techniques, and procedures (TTPs) and detect intruders who breached the perimeter, using tools like T-Pot and Cowrie (an SSH/Telnet decoy). A honeynet is a whole network of honeypots that lets defenders watch an attacker move laterally and escalate within a controlled area.
+[L271#3] A honeyfile is a single decoy document on a real file server (such as Executive_Compensation.xlsx) that is instrumented to alert when opened, copied, or accessed, catching attackers already inside file shares. A honeytoken is fake data designed to be detected when used, such as a fake API key, AWS credential pair, database record, or URL, deployable trivially with Thinkst Canary or the free Canarytokens service.
+[L271#4] A canary account is a fake directory user that no real human uses, often with a tempting name like backup_admin or svc_finance and apparent elevated privileges, so any login, password reset, or privilege use against it is a red flag. Platforms like Thinkst Canary, Illusive Networks, and Attivo Networks (now part of SentinelOne) package these together and feed alerts to the SIEM or XDR.
+[L271#5] Beyond detection, deception slows attackers down by making them waste time investigating fake systems, validating fake credentials, and exfiltrating fake data, buying defenders time to detect, contain, and evict them.
+   (Exam Tips)
+[L271#7] Because legitimate users never touch deception assets, deception alerts have an extremely low false-positive rate and are trusted. Note the legal caution: public-facing honeypots raise entrapment and liability concerns if attackers pivot to a third party, so most enterprises deploy deception internally.
+
+=== L272 | Section Review ===
+[L272#0] What are the most important things you learned in this section?
+[L272#1] What concept or principle(s) are you unsure of?
+

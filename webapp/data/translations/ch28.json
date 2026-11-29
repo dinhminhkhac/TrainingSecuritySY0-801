@@ -1,0 +1,665 @@
+{
+ "chapter": "ch28",
+ "lessons": [
+  {
+   "lesson_id": "L303",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "デジタルフォレンジックとは、法的に擁護可能で科学的に妥当な方法で、デジタル証拠を特定、収集、保全、分析、報告する体系的なプロセスです。",
+     "vi": "Digital forensics là quy trình có hệ thống nhằm xác định, thu thập, bảo toàn, phân tích và báo cáo về chứng cứ số theo cách có thể bảo vệ về mặt pháp lý và đúng về mặt khoa học."
+    },
+    {
+     "i": 2,
+     "ja": "フォレンジック作業では、純粋な技術力よりも、プロセスの合法性、正確性、再現性が重視されます。適切なプロセスに従わなかったために法廷で却下された証拠は、その内容に関わらず役に立たないからです。",
+     "vi": "Công việc forensics tập trung vào tính hợp pháp, độ chính xác và khả năng lặp lại của quy trình hơn là kỹ năng kỹ thuật thuần túy, vì chứng cứ bị tòa loại bỏ do không tuân theo quy trình đúng thì vô dụng dù nội dung của nó là gì."
+    },
+    {
+     "i": 3,
+     "ja": "このセクションは Domain 4（Security Operations）に対応しており、目標 4.7（インシデントレスポンス活動に関連する概念の要約。デジタル証拠の収集に焦点）と目標 4.8（データ、アーティファクト、ソースを使ったセキュリティ調査の支援）を扱います。",
+     "vi": "Phần này tương ứng với Domain 4, Security Operations, bao gồm mục tiêu 4.7 (tóm tắt các khái niệm liên quan đến hoạt động ứng phó sự cố, tập trung vào thu thập chứng cứ số) và mục tiêu 4.8 (sử dụng dữ liệu, artifact và nguồn để hỗ trợ điều tra bảo mật)."
+    },
+    {
+     "i": 4,
+     "ja": "このセクションでは、幅広いフォレンジックのトピックを扱います。",
+     "vi": "Phần này bao quát một loạt chủ đề forensics rộng."
+    },
+    {
+     "i": 5,
+     "ja": "デジタル証拠：証拠保全の連鎖（チェーンオブカストディ）、揮発性の順序やライトブロッカーを含む証拠の保全、リーガルホールドを伴う e ディスカバリ。",
+     "vi": "Chứng cứ số: chain of custody, bảo toàn chứng cứ gồm thứ tự biến động (order of volatility) và write-blocker, và e-discovery cùng legal hold."
+    },
+    {
+     "i": 6,
+     "ja": "ユーザーアクティビティログ：誰が、何を、どこで、いつ行ったかを記録するアクセスログおよびアカウンティングログ、認証ログ、監査ログ。",
+     "vi": "Log hoạt động người dùng: log truy cập và kế toán (accounting), log xác thực và log kiểm toán ghi lại ai đã làm gì, ở đâu và khi nào."
+    },
+    {
+     "i": 7,
+     "ja": "システムログ：デバイス、サーバー、アプリケーション、エンドポイントのログ。",
+     "vi": "Log hệ thống: log của thiết bị, máy chủ, ứng dụng và endpoint."
+    },
+    {
+     "i": 8,
+     "ja": "ネットワークおよびメタデータログ：ファイアウォール、IDS、ルーターのログ、電子メール、IM、VoIP の通信ログ、そしてメタデータ。",
+     "vi": "Log mạng và metadata: log tường lửa, IDS và router, log liên lạc từ email, IM và VoIP, và metadata."
+    },
+    {
+     "i": 9,
+     "ja": "ファイルとログの完全性：MD5 や SHA-256 などの暗号学的ハッシュ、デジタル署名、完全性監視。",
+     "vi": "Tính toàn vẹn của tệp và log: hàm băm mật mã như MD5 và SHA-256, chữ ký số và giám sát tính toàn vẹn."
+    },
+    {
+     "i": 10,
+     "ja": "ログ解析技術：コマンドラインツール、正規表現、SIEM クエリ、ログ分析プラットフォーム。",
+     "vi": "Kỹ thuật phân tích cú pháp log: công cụ dòng lệnh, biểu thức chính quy (regular expression), truy vấn SIEM và các nền tảng phân tích log."
+    },
+    {
+     "i": 11,
+     "ja": "その他のデータソース：脆弱性スキャン、自動レポート、NetFlow と IPFIX、監視カメラ映像、セキュリティツール、ダッシュボード、パケットキャプチャ。",
+     "vi": "Các nguồn dữ liệu khác: quét lỗ hổng, báo cáo tự động, NetFlow và IPFIX, hình ảnh camera giám sát, công cụ bảo mật, dashboard và packet capture."
+    },
+    {
+     "i": 12,
+     "ja": "システムイメージ：メモリダンプ、ビットレベルコピー、スナップショット。",
+     "vi": "Ảnh hệ thống (system imaging): memory dump, bản sao mức bit và snapshot."
+    },
+    {
+     "i": 13,
+     "ja": "フォレンジックのステークホルダー：人事（Human Resources）、経理（Accounts）、法務（Legal）。",
+     "vi": "Các bên liên quan trong forensics: Nhân sự (Human Resources), Kế toán (Accounts) và Pháp lý (Legal)."
+    },
+    {
+     "i": 15,
+     "ja": "デジタルフォレンジックは、証拠が法的に擁護可能となるよう、厳格なプロセス（特定、収集、保全、分析、報告）に従います。収集した証拠の量よりも、プロセスの完全性と再現性の方が重要です。",
+     "vi": "Digital forensics tuân theo một quy trình nghiêm ngặt (xác định, thu thập, bảo toàn, phân tích, báo cáo) để chứng cứ có thể bảo vệ về mặt pháp lý. Tính toàn vẹn và khả năng lặp lại của quy trình quan trọng hơn khối lượng chứng cứ thu thập được."
+    },
+    {
+     "i": 16,
+     "ja": "このセクションは 2 つの目標にまたがります。4.7（インシデントレスポンス中のデジタル証拠の収集）と 4.8（データ、アーティファクト、ソースを使ったセキュリティ調査の支援）です。",
+     "vi": "Phần này bao gồm hai mục tiêu: 4.7 (thu thập chứng cứ số trong quá trình ứng phó sự cố) và 4.8 (sử dụng dữ liệu, artifact và nguồn để hỗ trợ điều tra bảo mật)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L304",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "デジタル証拠とは、ハードドライブの内容、メモリイメージ、ネットワークキャプチャ、ログファイル、電子メール、チャットメッセージ、モバイルデバイスのデータ、クラウドの記録など、デジタル形式で保存または送信される、証拠価値のあるあらゆる情報です。壊れやすく、不注意なコマンドや転送記録の欠落によって容易に無効化されます。",
+     "vi": "Chứng cứ số là bất kỳ thông tin nào có giá trị chứng minh được lưu trữ hoặc truyền ở dạng số, gồm nội dung ổ cứng, ảnh bộ nhớ, bản capture mạng, tệp log, email, tin nhắn chat, dữ liệu thiết bị di động và hồ sơ đám mây; nó mong manh và dễ bị làm mất hiệu lực bởi một lệnh bất cẩn hoặc thiếu nhật ký chuyển giao."
+    },
+    {
+     "i": 2,
+     "ja": "チェーンオブカストディとは、すべての証拠について、収集から法廷での提示または返却までの間の押収、保管、移転、分析、処分を追跡する、文書化され検証可能な記録です。わずか数時間でも所在が不明な空白があれば、その証拠は証拠能力を失う可能性があります。",
+     "vi": "Chain of custody là bản ghi được lập thành tài liệu và có thể kiểm chứng, theo dõi việc thu giữ, lưu giữ, chuyển giao, phân tích và xử lý của từng mẩu chứng cứ từ lúc thu thập cho đến khi được trình ra tòa hoặc trả lại; bất kỳ khoảng trống nào, dù chỉ vài giờ không giải trình được, cũng có thể khiến chứng cứ không được chấp nhận."
+    },
+    {
+     "i": 3,
+     "ja": "証拠の保全は、2 つの主要な概念を用いて証拠の元の状態を保護します。",
+     "vi": "Bảo toàn chứng cứ bảo vệ trạng thái nguyên bản của chứng cứ bằng hai khái niệm then chốt."
+    },
+    {
+     "i": 4,
+     "ja": "揮発性の順序（Order of volatility）：最も揮発性の高いデータから先に収集します。順序は、CPU レジスタとキャッシュ、次にシステムメモリ（RAM）、次にネットワーク状態とルーティングテーブル、次に一時ファイルとスワップ領域、次にハードドライブや SSD などの不揮発性ストレージ、次にリモートに記録されたデータ、最後にバックアップテープや印刷物などのアーカイブ媒体です。",
+     "vi": "Thứ tự biến động (Order of volatility): thu thập dữ liệu dễ biến động nhất trước, theo thứ tự thanh ghi CPU và cache, rồi bộ nhớ hệ thống (RAM), rồi trạng thái mạng và bảng định tuyến, rồi tệp tạm và không gian swap, rồi bộ nhớ không biến động như ổ cứng và SSD, rồi dữ liệu được ghi log từ xa, và cuối cùng là phương tiện lưu trữ lâu dài như băng sao lưu và bản in."
+    },
+    {
+     "i": 5,
+     "ja": "ライトブロッカー（Write-blocker）：フォレンジックワークステーションと調査対象の媒体の間に置かれるハードウェアまたはソフトウェアのデバイスで、書き込みコマンドが媒体に届くことを物理的に防ぎ、オペレーティングシステムがタイムスタンプを変更したり、ファイルを書き込んだり、マスターブートレコードを変更したりできないようにします。",
+     "vi": "Write-blocker: thiết bị phần cứng hoặc phần mềm đặt giữa máy trạm forensics và phương tiện đang bị nghi ngờ, ngăn chặn về mặt vật lý mọi lệnh ghi đến phương tiện, nhờ đó hệ điều hành không thể thay đổi dấu thời gian, ghi tệp hoặc đổi master boot record."
+    },
+    {
+     "i": 6,
+     "ja": "eディスカバリは、訴訟、規制当局の調査、政府の捜査に応じて、電子的に保存された情報を特定、収集、提出する法的プロセスです。訴訟が合理的に予想される場合、法務チームはリーガルホールドを発行し、全員に関連しうるデータの削除や変更をやめるよう指示し、通常の保持ポリシーを停止します。",
+     "vi": "E-discovery là quy trình pháp lý xác định, thu thập và cung cấp thông tin được lưu trữ điện tử để đáp ứng một vụ kiện, yêu cầu của cơ quan quản lý hoặc cuộc điều tra của chính phủ; khi có thể lường trước một vụ kiện một cách hợp lý, đội pháp lý ban hành một legal hold hướng dẫn mọi người ngừng xóa hoặc sửa dữ liệu có khả năng liên quan và đình chỉ các chính sách lưu giữ thường lệ."
+    },
+    {
+     "i": 7,
+     "ja": "リーガルホールドの後、e ディスカバリチームは、Relativity、Logikcull、Microsoft Purview eDiscovery などのプラットフォームを使うことが多く、関連する用語を検索し、重複を排除し、秘匿特権のある内容をマスキングし、残りの資料を法的に擁護可能な形式で相手方弁護人に提出します。",
+     "vi": "Sau một legal hold, các đội e-discovery, thường dùng các nền tảng như Relativity, Logikcull hoặc Microsoft Purview eDiscovery, tìm kiếm các thuật ngữ liên quan, loại bỏ trùng lặp, che (redact) nội dung được đặc quyền bảo vệ và cung cấp phần tài liệu còn lại cho luật sư bên đối lập theo định dạng có thể bảo vệ về mặt pháp lý."
+    },
+    {
+     "i": 8,
+     "ja": "これらの対応関係を押さえてください。チェーンオブカストディは「誰がいつ証拠を保有していたか」、証拠の保全は「証拠が変化しないようどう保ったか」、e ディスカバリは「証拠を裁判所や規制当局にどう提出するか」に答えます。",
+     "vi": "Hãy ghi nhớ các liên kết sau: chain of custody trả lời ai đã giữ chứng cứ và khi nào, bảo toàn chứng cứ trả lời chúng ta đã giữ chứng cứ không bị thay đổi bằng cách nào, và e-discovery trả lời chúng ta cung cấp chứng cứ cho tòa án hoặc cơ quan quản lý bằng cách nào."
+    },
+    {
+     "i": 10,
+     "ja": "揮発性の順序を、最も揮発しやすいものから順に暗記してください。CPU レジスタとキャッシュ、RAM、ネットワーク状態とルーティングテーブル、一時ファイルとスワップ、不揮発性ストレージ（ディスクと SSD）、リモートに記録されたデータ、そしてアーカイブ媒体です。電源を切る前に必ず RAM をキャプチャしてください。",
+     "vi": "Hãy ghi nhớ thứ tự biến động từ dễ biến động nhất đến ít nhất: thanh ghi CPU và cache, RAM, trạng thái mạng và bảng định tuyến, tệp tạm và swap, bộ nhớ không biến động (đĩa và SSD), dữ liệu được ghi log từ xa, rồi phương tiện lưu trữ lâu dài. Luôn thu RAM trước khi tắt nguồn."
+    },
+    {
+     "i": 11,
+     "ja": "ライトブロッカーは、収集中に調査対象の媒体への書き込みを防ぎ、オリジナルを保全します。リーガルホールドは通常のデータ削除を停止し、e ディスカバリのために証拠を保全します。",
+     "vi": "Write-blocker ngăn mọi thao tác ghi lên phương tiện bị nghi ngờ trong quá trình thu thập, bảo toàn bản gốc. Legal hold đình chỉ việc xóa dữ liệu thông thường để chứng cứ được bảo toàn cho e-discovery."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L305",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ユーザーアクティビティログは、最も重要なフォレンジック上の問い、すなわち誰が、何を、どこで、いつ行ったかに答えるもので、アクセスログおよびアカウンティングログ、認証ログ、監査ログの 3 つの形式があります。",
+     "vi": "Log hoạt động người dùng trả lời câu hỏi forensics quan trọng nhất, tức là ai đã làm gì, ở đâu và khi nào, và có ba dạng: log truy cập và kế toán (accounting), log xác thực và log kiểm toán."
+    },
+    {
+     "i": 2,
+     "ja": "アクセスログは、誰がリソースへのアクセスを試み、それが許可されたか拒否されたかを記録し、アカウンティングログは、アクセスが許可された後にユーザーが何を行ったか、セッションがどれくらい続いたか、どのリソースが消費されたかを記録します。いずれも論理アクセスと物理アクセスの両方を対象とします。",
+     "vi": "Log truy cập ghi lại ai đã cố truy cập một tài nguyên và việc đó được cho phép hay bị từ chối, còn log accounting ghi lại người dùng đã làm gì khi được cấp quyền truy cập, phiên kéo dài bao lâu và những tài nguyên nào đã được tiêu thụ, bao gồm cả truy cập logic lẫn truy cập vật lý."
+    },
+    {
+     "i": 3,
+     "ja": "論理アクセスログは、ファイル共有を開く、データベースクエリを実行する、SharePoint フォルダーにアクセスするなど、デジタルシステム上の活動を追跡します。",
+     "vi": "Log truy cập logic theo dõi hoạt động trên các hệ thống số, chẳng hạn mở một file share, chạy một truy vấn cơ sở dữ liệu hoặc truy cập một thư mục SharePoint."
+    },
+    {
+     "i": 4,
+     "ja": "物理アクセスログは、データセンターのドアでのバッジのスワイプや指紋リーダーなど、現実世界の活動を追跡し、誰かがどこにいたかを証明し、不可能な移動（impossible travel）のシナリオを検知するために重要です。",
+     "vi": "Log truy cập vật lý theo dõi hoạt động trong thế giới thực như quẹt thẻ ra vào ở cửa trung tâm dữ liệu hoặc đầu đọc vân tay, và rất quan trọng để chứng minh ai đó đã ở đâu và phát hiện các tình huống impossible travel."
+    },
+    {
+     "i": 5,
+     "ja": "認証ログは、成功したログイン、失敗した試行、パスワード変更、多要素認証のプロンプト、特権アカウントへの昇格など、ユーザーの身元を確認しようとするすべての試みを記録します。",
+     "vi": "Log xác thực ghi lại mọi nỗ lực xác minh danh tính người dùng, gồm đăng nhập thành công, các lần thất bại, đổi mật khẩu, lời nhắc xác thực đa yếu tố và việc nâng quyền tài khoản đặc quyền."
+    },
+    {
+     "i": 6,
+     "ja": "Windows では、これらは 4624（ログオン成功）、4625（ログオン失敗）、4672（新しいログオンに特別な権限が割り当てられた）などの ID を持つセキュリティイベントログです。",
+     "vi": "Trên Windows, đây là các security event log với ID như 4624 (đăng nhập thành công), 4625 (đăng nhập thất bại) và 4672 (đặc quyền đặc biệt được gán cho một lần đăng nhập mới)."
+    },
+    {
+     "i": 7,
+     "ja": "Linux では、/var/log/auth.log または /var/log/secure にあります。",
+     "vi": "Trên Linux, chúng nằm trong /var/log/auth.log hoặc /var/log/secure."
+    },
+    {
+     "i": 8,
+     "ja": "クラウドでは、Microsoft Entra ID のサインインログ、AWS CloudTrail、Google Workspace のログイン監査レポートから取得されます。",
+     "vi": "Trên đám mây, chúng đến từ log đăng nhập Microsoft Entra ID, AWS CloudTrail hoặc báo cáo kiểm toán đăng nhập của Google Workspace."
+    },
+    {
+     "i": 9,
+     "ja": "認証ログは通常、認証情報窃取の調査でアナリストが最初に見る場所であり、見慣れない IP アドレスからの異常なサインイン、異常なユーザーエージェント、golden SAML 手法で生成されるような偽造トークンを探します。",
+     "vi": "Log xác thực thường là nơi đầu tiên analyst xem trong một cuộc điều tra đánh cắp thông tin xác thực, tìm các lần đăng nhập bất thường từ địa chỉ IP lạ, user agent bất thường và token giả mạo như những token tạo ra bằng kỹ thuật golden SAML."
+    },
+    {
+     "i": 10,
+     "ja": "監査ログは、ユーザーアカウントの作成、一括エクスポートの実行、セキュリティグループルールの変更など、セキュリティやコンプライアンスに影響する機密性の高い操作や特権操作を記録します。規制当局が完全な記録を求めるため、意図的に大量に記録され、Sarbanes-Oxley、HIPAA、PCI DSS で義務付けられています。",
+     "vi": "Log kiểm toán ghi lại các hành động nhạy cảm hoặc đặc quyền ảnh hưởng đến bảo mật hoặc tuân thủ, chẳng hạn tạo tài khoản người dùng, chạy xuất hàng loạt hoặc đổi quy tắc security group, và chúng cố ý rất nhiều nhiễu vì cơ quan quản lý muốn có dấu vết đầy đủ; chúng được yêu cầu bởi Sarbanes-Oxley, HIPAA và PCI DSS."
+    },
+    {
+     "i": 11,
+     "ja": "典型的なフォレンジックのワークフローはログの種類を結び付けます。認証ログ（どのアカウントが、いつ、どこからログインしたか）から始め、アクセスログ（何に触れたか）、アカウンティングログ（どれくらいの時間、どのリソース）、最後に監査ログ（機密性の高い特権操作）へと進み、すべてを相関付けてタイムラインを再構築します。",
+     "vi": "Một quy trình forensics điển hình nối các loại log lại với nhau: bắt đầu với log xác thực (tài khoản nào đăng nhập, khi nào, từ đâu), chuyển sang log truy cập (họ đã chạm vào gì), rồi log accounting (bao lâu và tài nguyên nào), và cuối cùng là log kiểm toán (các hành động đặc quyền nhạy cảm), đối chiếu tất cả để dựng lại dòng thời gian."
+    },
+    {
+     "i": 13,
+     "ja": "Windows では、主要なセキュリティイベント ID を暗記してください。4624 はログオン成功、4625 はログオン失敗、4672 は特別な権限の割り当てです。Linux では、認証イベントは /var/log/auth.log または /var/log/secure に記録されます。",
+     "vi": "Trên Windows, hãy ghi nhớ các security event ID chính: 4624 cho đăng nhập thành công, 4625 cho đăng nhập thất bại và 4672 cho đặc quyền đặc biệt được gán. Trên Linux, các sự kiện xác thực nằm trong /var/log/auth.log hoặc /var/log/secure."
+    },
+    {
+     "i": 14,
+     "ja": "認証ログは、認証情報窃取の調査で最初に見る場所です。物理アクセスログ（バッジのスワイプ）と認証ログの比較は、不可能な移動によるアカウント侵害を検知するための鍵です。",
+     "vi": "Log xác thực là nơi đầu tiên cần xem trong điều tra đánh cắp thông tin xác thực. Log truy cập vật lý (quẹt thẻ) so với log xác thực là chìa khóa để phát hiện xâm phạm tài khoản kiểu impossible travel."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L306",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "システムログは、ユーザーではなくシステム自身が生成するもので、起動イベント、サービスのクラッシュ、構成変更、ソフトウェア更新、ハードウェア障害、運用状態を記録します。ユーザーが操作している間にマシン上で何が起きていたかを教えてくれます。",
+     "vi": "Log hệ thống do chính các hệ thống tạo ra thay vì người dùng, ghi lại sự kiện khởi động, sự cố dịch vụ, thay đổi cấu hình, cập nhật phần mềm, hỏng phần cứng và trạng thái vận hành; chúng cho bạn biết điều gì đang diễn ra trên máy trong lúc người dùng thao tác."
+    },
+    {
+     "i": 2,
+     "ja": "システムログには 4 つの主要なカテゴリがあります。",
+     "vi": "Có bốn nhóm log hệ thống chính."
+    },
+    {
+     "i": 3,
+     "ja": "デバイスログ：スイッチ、ルーター、ファイアウォール、アクセスポイント、ロードバランサー、ストレージアレイなどのネットワークおよびインフラデバイスが生成し、リンクアップ・ダウンのイベント、構成変更、ファームウェア更新、ルーティング活動を記録します。通常は syslog で中央サーバーや SIEM に送られます。",
+     "vi": "Log thiết bị: do các thiết bị mạng và hạ tầng như switch, router, tường lửa, access point, load balancer và storage array tạo ra, ghi lại sự kiện link-up và link-down, thay đổi cấu hình, cập nhật firmware và hoạt động định tuyến, thường được gửi qua syslog đến máy chủ trung tâm hoặc SIEM."
+    },
+    {
+     "i": 4,
+     "ja": "サーバーログ：オペレーティングシステムが生成し、Windows の System、Application、Security イベントログ（イベントビューアーで表示、または PowerShell や wevtutil で取得）や、syslog、messages、kern.log、dmesg など /var/log にある Linux のファイルを含みます。",
+     "vi": "Log máy chủ: do hệ điều hành tạo ra, gồm các event log System, Application và Security của Windows (xem trong Event Viewer hoặc lấy bằng PowerShell hay wevtutil), và các tệp Linux trong /var/log như syslog, messages, kern.log và dmesg."
+    },
+    {
+     "i": 5,
+     "ja": "アプリケーションログ：個々のアプリケーションが生成するもので、Apache の access.log と error.log、inetpub ログディレクトリにある Microsoft IIS の W3C 形式のログ、SQL Server のエラーログ、Exchange のメッセージ追跡ログとトランスポートログなどがあります。",
+     "vi": "Log ứng dụng: do từng ứng dụng riêng lẻ tạo ra, chẳng hạn access.log và error.log của Apache, log định dạng W3C của Microsoft IIS trong thư mục log inetpub, error log của SQL Server, và log theo dõi thư và log transport của Exchange."
+    },
+    {
+     "i": 6,
+     "ja": "エンドポイントログ：ノート PC、デスクトップ、モバイルデバイスからのもので、CrowdStrike Falcon、Microsoft Defender for Endpoint、SentinelOne などの EDR プラットフォームがすべてのプロセス起動、ファイル書き込み、ネットワーク接続、PowerShell コマンドをストリーミングするため、現在では最も価値の高いフォレンジックソースです。",
+     "vi": "Log endpoint: từ laptop, desktop và thiết bị di động, hiện là nguồn forensics có giá trị nhất nhờ các nền tảng EDR như CrowdStrike Falcon, Microsoft Defender for Endpoint và SentinelOne truyền liên tục mọi lần khởi động tiến trình, ghi tệp, kết nối mạng và lệnh PowerShell."
+    },
+    {
+     "i": 7,
+     "ja": "エンドポイント検知・対応（EDR）のデータは、悪意あるプロセスの起動に使われた実際のコマンドラインや、プロセス間の親子関係を取得するため特に価値があり、従来のログでは完全に見逃されます。",
+     "vi": "Dữ liệu endpoint detection and response (EDR) đặc biệt có giá trị vì nó ghi lại các dòng lệnh thực tế dùng để khởi chạy tiến trình độc hại và mối quan hệ cha-con giữa các tiến trình, thứ mà log truyền thống hoàn toàn bỏ sót."
+    },
+    {
+     "i": 8,
+     "ja": "4 種類のログをタイムスタンプで結び付けることで相関付けが可能になり、デバイスログ、サーバーログ、アプリケーションログ、EDR エンドポイントログがそれぞれ一片を提供し、それらを結び付けると全体像が浮かび上がります。",
+     "vi": "Kết hợp bốn loại log bằng dấu thời gian cho phép đối chiếu, trong đó log thiết bị, log máy chủ, log ứng dụng và log endpoint EDR mỗi loại đóng góp một mảnh, khi ghép lại sẽ kể toàn bộ câu chuyện."
+    },
+    {
+     "i": 10,
+     "ja": "システムログの 4 つのカテゴリを区別してください。デバイスログ（ネットワーク機器）、サーバーログ（オペレーティングシステム）、アプリケーションログ（個々のアプリケーション）、エンドポイントログ（EDR が組み込まれたワークステーションやノート PC）です。",
+     "vi": "Hãy phân biệt bốn nhóm log hệ thống: log thiết bị (thiết bị mạng), log máy chủ (hệ điều hành), log ứng dụng (từng ứng dụng) và log endpoint (máy trạm và laptop có tích hợp EDR)."
+    },
+    {
+     "i": 11,
+     "ja": "EDR のエンドポイントログは、従来のログでは取得できないプロセスのコマンドラインや親子関係を取得できるため、現代で最も価値の高いフォレンジックソースです。",
+     "vi": "Log endpoint EDR là nguồn forensics hiện đại có giá trị nhất vì chúng ghi lại dòng lệnh của tiến trình và mối quan hệ cha-con giữa các tiến trình mà log truyền thống không thể."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L307",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ネットワークログ、通信ログ、メタデータログは、環境全体の会話を記述します。システムログが単一のホスト上で何が起きているかを示すのに対し、これらはそのホストや人々が外部とどのようにやり取りしているかを示します。",
+     "vi": "Log mạng, log liên lạc và log metadata mô tả các cuộc trao đổi trên toàn môi trường của bạn; trong khi log hệ thống cho biết điều gì đang xảy ra trên một host đơn lẻ, những log này cho biết host đó và con người của bạn đang giao tiếp với phần còn lại của thế giới như thế nào."
+    },
+    {
+     "i": 2,
+     "ja": "ネットワークログは、ネットワークセキュリティ機器とルーティング機器が生成し、3 つの主なソースがあります。",
+     "vi": "Log mạng do các thiết bị bảo mật mạng và định tuyến tạo ra và đến từ ba nguồn chính."
+    },
+    {
+     "i": 3,
+     "ja": "ファイアウォールログ：送信元と宛先の IP、送信元と宛先のポート、プロトコル、アクションを含む、許可または拒否されたすべての接続を記録します。Palo Alto、Fortinet、Cisco の次世代ファイアウォールは、アプリケーションの識別、ユーザーの識別、URL カテゴリ、脅威判定も記録します。",
+     "vi": "Log tường lửa: ghi lại mọi kết nối được phép hoặc bị từ chối, gồm IP nguồn và đích, cổng nguồn và đích, giao thức và hành động; tường lửa thế hệ mới của Palo Alto, Fortinet và Cisco còn ghi danh tính ứng dụng, danh tính người dùng, danh mục URL và phán quyết mối đe dọa."
+    },
+    {
+     "i": 4,
+     "ja": "IDS および IPS ログ：トラフィックが既知の悪意あるシグネチャや振る舞いの異常に一致したときに発火するアラートを記録します。Suricata、Snort、Zeek などのツールから得られ、エクスプロイトの試行、ポートスキャン、コマンド＆コントロールのビーコンの発見に役立ちます。",
+     "vi": "Log IDS và IPS: ghi lại các cảnh báo kích hoạt khi lưu lượng khớp với signature độc hại đã biết hoặc bất thường về hành vi, từ các công cụ như Suricata, Snort và Zeek, hữu ích để phát hiện nỗ lực khai thác, quét cổng và command-and-control beacon."
+    },
+    {
+     "i": 5,
+     "ja": "ルーターログ：ルーティングの変更、インターフェースの状態、アクセス制御リストのヒットを記録し、トラフィックがネットワーク内でたどった経路を追跡するために重要です。",
+     "vi": "Log router: ghi lại thay đổi định tuyến, trạng thái giao diện và số lần khớp access-control list, quan trọng để truy vết đường đi của lưu lượng qua mạng."
+    },
+    {
+     "i": 6,
+     "ja": "通信ログは、人と人、またはシステムと人の間の会話を記録します。",
+     "vi": "Log liên lạc ghi lại các cuộc trao đổi giữa người với người hoặc giữa hệ thống với người."
+    },
+    {
+     "i": 7,
+     "ja": "電子メールログ：Microsoft Exchange Online や Google Workspace などのサーバーからのもので、送信者、受信者、件名、メッセージ ID、添付ファイル名、転送経路を記録します。",
+     "vi": "Log email: từ các máy chủ như Microsoft Exchange Online và Google Workspace, ghi lại người gửi, người nhận, chủ đề, message ID, tên tệp đính kèm và đường truyền."
+    },
+    {
+     "i": 8,
+     "ja": "インスタントメッセージングログ：Microsoft Teams、Slack、Zoom Chat からのもので、メッセージの内容とメタデータを記録します。",
+     "vi": "Log nhắn tin tức thời: từ Microsoft Teams, Slack và Zoom Chat, ghi nội dung thông điệp và metadata."
+    },
+    {
+     "i": 9,
+     "ja": "Voice over IP（VoIP）ログ：Cisco Webex Calling、Microsoft Teams Phone、Zoom Phone などのプラットフォームからのもので、発信者 ID、着信番号、開始時刻、通話時間、通話品質を記録し、有効な場合は録音を保存します。",
+     "vi": "Log Voice over IP (VoIP): từ các nền tảng như Cisco Webex Calling, Microsoft Teams Phone và Zoom Phone, ghi caller ID, số được gọi, thời gian bắt đầu, thời lượng và chất lượng cuộc gọi, và lưu bản ghi âm nếu được bật."
+    },
+    {
+     "i": 10,
+     "ja": "メタデータとは「データに関するデータ」であり、他のデータの内容そのものを含まずに、そのプロパティや文脈を記述するものです。たとえば、誰が誰にどれくらいの時間電話したかは分かるが、何を話したかは分からない通話履歴がそうです。",
+     "vi": "Metadata là dữ liệu về dữ liệu, mô tả thuộc tính hoặc ngữ cảnh của một dữ liệu khác mà không chứa nội dung của nó, chẳng hạn nhật ký cuộc gọi cho biết ai gọi ai và trong bao lâu nhưng không cho biết đã nói gì."
+    },
+    {
+     "i": 11,
+     "ja": "調査で使われる一般的なメタデータの形式には、ファイルメタデータ（作成、変更、最終アクセスのタイムスタンプ、サイズ、所有者、権限）、電子メールメタデータ（送信者、受信者、時刻、件名、ヘッダー内の SMTP 転送経路）、写真の EXIF データ（GPS 座標、カメラのメーカーとモデル、撮影時刻）、文書メタデータ（作成者、会社、改訂履歴、埋め込まれたコメント）があります。",
+     "vi": "Các dạng metadata phổ biến dùng trong điều tra gồm metadata tệp (dấu thời gian tạo, sửa đổi và truy cập lần cuối, kích thước, chủ sở hữu, quyền), metadata email (người gửi, người nhận, thời gian, chủ đề, đường định tuyến SMTP trong header), dữ liệu EXIF của ảnh (tọa độ GPS, hãng và mẫu máy ảnh, thời điểm chụp) và metadata tài liệu (tác giả, công ty, lịch sử chỉnh sửa, ghi chú nhúng)."
+    },
+    {
+     "i": 12,
+     "ja": "メタデータは、内容が改変されたり一部削除されたりしても残るため強力であり、写真の EXIF データは容疑者を特定の場所と時刻に結び付けるために使われてきました。",
+     "vi": "Metadata mạnh vì nó tồn tại ngay cả khi nội dung đã bị thay đổi hoặc xóa một phần, và dữ liệu EXIF của ảnh đã được dùng để đặt nghi phạm vào những địa điểm và thời điểm cụ thể."
+    },
+    {
+     "i": 14,
+     "ja": "ネットワークログのソースをその役割と対応付けてください。ファイアウォールログは許可および拒否された接続を 5-tuple とともに記録し、IDS/IPS ログはシグネチャと異常のアラートを記録し、ルーターログはトラフィックの経路を追跡します。通信ログ（電子メール、IM、VoIP）は、人々がどのようにやり取りしているかを示します。",
+     "vi": "Hãy khớp nguồn log mạng với nhiệm vụ của nó: log tường lửa ghi các kết nối được phép và bị từ chối cùng 5-tuple, log IDS/IPS ghi cảnh báo signature và bất thường, và log router truy vết đường đi của lưu lượng. Log liên lạc (email, IM, VoIP) cho biết mọi người đang giao tiếp như thế nào."
+    },
+    {
+     "i": 15,
+     "ja": "メタデータは「データに関するデータ」であり、内容の改変や削除後も残ることがよくあります。ファイルのタイムスタンプ、電子メールの SMTP 転送ヘッダー、写真の EXIF GPS 座標などの例を押さえてください。",
+     "vi": "Metadata là dữ liệu về dữ liệu và thường còn tồn tại sau khi nội dung bị thay đổi hoặc xóa. Hãy biết các ví dụ như dấu thời gian của tệp, header định tuyến SMTP của email và tọa độ GPS EXIF của ảnh."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L308",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ファイルとログの完全性とは、証拠が作成または収集された時点から、分析または法廷で提示される時点まで、改変、破損、改ざんされていないことを証明することです。これがなければ、調査全体が崩壊します。",
+     "vi": "Tính toàn vẹn của tệp và log là việc chứng minh một mẩu chứng cứ không bị thay đổi, hỏng hoặc can thiệp từ lúc nó được tạo ra hoặc thu thập cho đến lúc nó được phân tích hoặc trình ra tòa; nếu không có nó, toàn bộ cuộc điều tra sụp đổ."
+    },
+    {
+     "i": 2,
+     "ja": "完全性を確立し検証するための主な手法は 3 つあります。",
+     "vi": "Có ba kỹ thuật chính để thiết lập và xác minh tính toàn vẹn."
+    },
+    {
+     "i": 3,
+     "ja": "暗号学的ハッシュ：ハッシュ関数は任意の入力から固定長のダイジェスト（フィンガープリント）を生成し、1 ビットの変更でもまったく異なる出力になるため、データが変更されていないことを証明します。",
+     "vi": "Hàm băm mật mã: một hàm băm nhận bất kỳ đầu vào nào và tạo ra một digest hoặc dấu vân tay có độ dài cố định, và thay đổi một bit duy nhất cho ra đầu ra hoàn toàn khác, chứng minh dữ liệu không thay đổi."
+    },
+    {
+     "i": 4,
+     "ja": "デジタル署名：署名者がデータをハッシュ化し、そのハッシュを自身の秘密鍵で暗号化することで作成され、完全性、真正性、否認防止を提供し、公開鍵を持つ誰もが検証できます。",
+     "vi": "Chữ ký số: được tạo khi người ký băm dữ liệu và mã hóa giá trị băm bằng khóa riêng của mình, cung cấp tính toàn vẹn, tính xác thực và chống chối bỏ (non-repudiation), có thể được bất kỳ ai có khóa công khai xác minh."
+    },
+    {
+     "i": 5,
+     "ja": "完全性監視：重要なファイル、ログ、レジストリエントリ、構成に対する不正な変更を継続的かつ自動的に監視する実践。",
+     "vi": "Giám sát tính toàn vẹn: thực hành liên tục, tự động theo dõi các tệp, log, mục registry và cấu hình quan trọng để phát hiện thay đổi trái phép."
+    },
+    {
+     "i": 6,
+     "ja": "最も一般的なフォレンジック用ハッシュアルゴリズムは MD5 と SHA-256 の 2 つです。",
+     "vi": "Hai thuật toán băm forensics phổ biến nhất là MD5 và SHA-256."
+    },
+    {
+     "i": 7,
+     "ja": "MD5（Message Digest 5）は 128 ビットのハッシュを生成し、32 桁の 16 進数で表示されます。高速で広くサポートされていますが、意図的な衝突が可能なため、2000 年代半ば以降は暗号学的に破られたとみなされています。",
+     "vi": "MD5 (Message Digest 5) tạo ra giá trị băm 128 bit được hiển thị bằng 32 ký tự thập lục phân; nó nhanh và được hỗ trợ rộng rãi nhưng bị coi là đã bị phá vỡ về mặt mật mã từ giữa những năm 2000 do các va chạm (collision) cố ý."
+    },
+    {
+     "i": 8,
+     "ja": "SHA-256 は SHA-2 ファミリーの一部で、256 ビットのハッシュを生成し、64 桁の 16 進数で表示されます。暗号学的に強力とされ、新しいフォレンジック作業のデフォルトです。",
+     "vi": "SHA-256, thuộc họ SHA-2, tạo ra giá trị băm 256 bit được hiển thị bằng 64 ký tự thập lục phân, được coi là mạnh về mặt mật mã và là mặc định cho công việc forensics mới."
+    },
+    {
+     "i": 9,
+     "ja": "デジタル署名は、実行ファイルが特定のベンダーからのものであることを証明するコード署名証明書や、メールが送信元ドメインからのものであることを証明する S/MIME 署名や DKIM ヘッダーに見られます。署名の信頼性は、それを生成した秘密鍵の信頼性に左右されます。",
+     "vi": "Chữ ký số xuất hiện trong chứng chỉ ký mã chứng minh một tệp thực thi đến từ một nhà cung cấp cụ thể, và trong chữ ký S/MIME và header DKIM chứng minh một email đến từ domain gửi nó; một chữ ký chỉ đáng tin cậy bằng khóa riêng đã tạo ra nó."
+    },
+    {
+     "i": 10,
+     "ja": "完全性監視ツールは、しばしばファイル完全性監視（FIM）と呼ばれ、保護対象のすべてのオブジェクトのハッシュをスケジュールに従って計算し、保存済みのベースラインと比較して、不正な変更をアラートします。一般的なツールには Tripwire、OSSEC、Wazuh、EDR プラットフォームの FIM 機能があります。",
+     "vi": "Các công cụ giám sát tính toàn vẹn, thường gọi là giám sát tính toàn vẹn tệp (FIM), tính giá trị băm của mọi đối tượng được bảo vệ theo lịch và so sánh với baseline đã lưu, cảnh báo khi có thay đổi trái phép; các công cụ phổ biến gồm Tripwire, OSSEC, Wazuh và các tính năng FIM trong nền tảng EDR."
+    },
+    {
+     "i": 11,
+     "ja": "ファイル完全性監視は、重要なファイルの変更検知に関する PCI DSS 要件 11.5 をはじめ、HIPAA、NIST 800-53、CIS Critical Security Controls にも言及があり、主要なコンプライアンスフレームワークで求められています。ファイルのサイズとハッシュが突然変わるため、攻撃者によるログファイルの消去を検知できます。",
+     "vi": "Giám sát tính toàn vẹn tệp được các khung tuân thủ lớn yêu cầu, gồm PCI DSS Requirement 11.5 về phát hiện thay đổi trên các tệp quan trọng, với các tham chiếu trong HIPAA, NIST 800-53 và CIS Critical Security Controls; nó có thể phát hiện kẻ tấn công xóa một tệp log vì kích thước và giá trị băm của tệp đột ngột thay đổi."
+    },
+    {
+     "i": 13,
+     "ja": "ハッシュの詳細を押さえてください。MD5 は 128 ビット（16 進数 32 桁）で、衝突により暗号学的に破られています。SHA-256 は 256 ビット（16 進数 64 桁）で強力であり、フォレンジック作業の推奨デフォルトです。",
+     "vi": "Hãy nắm chi tiết về hàm băm: MD5 là 128 bit (32 ký tự hex) và bị phá vỡ về mặt mật mã do collision, còn SHA-256 là 256 bit (64 ký tự hex), mạnh và là mặc định được khuyến nghị cho công việc forensics."
+    },
+    {
+     "i": 14,
+     "ja": "暗号学的ハッシュが証明するのは完全性のみで、デジタル署名は完全性、真正性、否認防止を証明します。ファイル完全性監視（FIM）は、攻撃者によるログファイルの消去を含む改ざんを検知します。",
+     "vi": "Hàm băm mật mã chỉ chứng minh tính toàn vẹn, còn chữ ký số chứng minh tính toàn vẹn, tính xác thực và chống chối bỏ. Giám sát tính toàn vẹn tệp (FIM) phát hiện can thiệp, bao gồm việc kẻ tấn công xóa một tệp log."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L309",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "現代の環境は、中規模の企業でも 1 日に数テラバイトに及ぶ膨大な量のログデータを生成するため、アナリストはノイズから意味のあるイベントを抽出するためにログ解析技術に頼らなければなりません。",
+     "vi": "Các môi trường hiện đại tạo ra khối lượng dữ liệu log khổng lồ, dễ dàng vài terabyte mỗi ngày ở một doanh nghiệp cỡ vừa, nên analyst phải dựa vào các kỹ thuật phân tích cú pháp log để trích xuất các sự kiện có ý nghĩa từ nhiễu."
+    },
+    {
+     "i": 2,
+     "ja": "ログ解析技術には 4 つの主なカテゴリがあります。",
+     "vi": "Có bốn nhóm kỹ thuật phân tích cú pháp log chính."
+    },
+    {
+     "i": 3,
+     "ja": "grep、awk、sed などのコマンドラインツール。",
+     "vi": "Các công cụ dòng lệnh như grep, awk và sed."
+    },
+    {
+     "i": 4,
+     "ja": "柔軟なパターンマッチングのための正規表現（regex）。",
+     "vi": "Biểu thức chính quy (regex) để khớp mẫu linh hoạt."
+    },
+    {
+     "i": 5,
+     "ja": "SIEM クエリ言語。",
+     "vi": "Ngôn ngữ truy vấn SIEM."
+    },
+    {
+     "i": 6,
+     "ja": "専用のログ分析プラットフォーム。",
+     "vi": "Các nền tảng phân tích log chuyên dụng."
+    },
+    {
+     "i": 7,
+     "ja": "従来のコマンドラインツールは、それぞれ異なる目的を持っています。",
+     "vi": "Các công cụ dòng lệnh kinh điển mỗi công cụ phục vụ một mục đích riêng."
+    },
+    {
+     "i": 8,
+     "ja": "grep（global regular expression print）はテキストを検索し、パターンに一致する行を返します。-i（大文字小文字を区別しない）、-v（一致を反転）、-c（件数）、-E（拡張正規表現）などのフラグがあります。",
+     "vi": "grep (global regular expression print) tìm kiếm văn bản và trả về các dòng khớp với một mẫu, với các cờ như -i (không phân biệt hoa thường), -v (đảo ngược khớp), -c (đếm) và -E (regex mở rộng)."
+    },
+    {
+     "i": 9,
+     "ja": "awk は構造化された列形式のテキストを処理するための小さなプログラミング言語で、合計、カウント、グループ化に強みがあります。",
+     "vi": "awk là một ngôn ngữ lập trình nhỏ để xử lý văn bản có cấu trúc dạng cột, mạnh về cộng tổng, đếm và nhóm."
+    },
+    {
+     "i": 10,
+     "ja": "sed（stream editor）は検索と置換およびインライン変換を行い、フィールドのマスキング、タイムスタンプの正規化、ログ行の再フォーマットなどに使われます。",
+     "vi": "sed (stream editor) thực hiện tìm và thay thế cùng các phép biến đổi tại chỗ, dùng để che các trường, chuẩn hóa dấu thời gian hoặc định dạng lại các dòng log."
+    },
+    {
+     "i": 11,
+     "ja": "正規表現は、grep、awk、sed、そしてほぼすべての SIEM クエリ言語を支えるパターンマッチングの構文であり、アナリストはログファイルからすべての IPv4 アドレス、メールアドレス、ビットコインウォレット、base64 のかたまりを数秒で抽出できます。",
+     "vi": "Biểu thức chính quy là cú pháp khớp mẫu vận hành grep, awk, sed và hầu hết mọi ngôn ngữ truy vấn SIEM, cho phép analyst lấy ra mọi địa chỉ IPv4, địa chỉ email, ví Bitcoin hoặc khối base64 từ một tệp log trong vài giây."
+    },
+    {
+     "i": 12,
+     "ja": "SIEM クエリ言語として押さえておくべき代表的な 2 つは、Splunk の Search Processing Language（SPL）と Microsoft の Kusto Query Language（KQL）です。",
+     "vi": "Hai ngôn ngữ truy vấn SIEM lớn cần nhận biết là Search Processing Language (SPL) của Splunk và Kusto Query Language (KQL) của Microsoft."
+    },
+    {
+     "i": 13,
+     "ja": "専用のログ分析プラットフォームは、大規模なログの解析、インデックス化、分析のために設計されており、Splunk と Elastic Stack（ELK。Elasticsearch、Logstash、Kibana の略）が最も一般的で、Microsoft Sentinel、IBM QRadar、Sumo Logic、Graylog、Datadog、Google Chronicle もあります。コネクタ、構築済みパーサー、ダッシュボード、アラート、ベースライン作成のための機械学習を備えています。",
+     "vi": "Các nền tảng phân tích log chuyên dụng được xây dựng chuyên biệt để phân tích cú pháp, lập chỉ mục và phân tích log ở quy mô lớn, trong đó Splunk và Elastic Stack (ELK, viết tắt của Elasticsearch, Logstash và Kibana) là hai nền tảng phổ biến nhất, cùng với Microsoft Sentinel, IBM QRadar, Sumo Logic, Graylog, Datadog và Google Chronicle; chúng có bộ kết nối, parser dựng sẵn, dashboard, cảnh báo và machine learning để lập baseline."
+    },
+    {
+     "i": 15,
+     "ja": "コマンドラインツールをその役割と対応付けてください。grep は検索して一致した行を返し、awk は構造化された列を処理して合計やグループ化を行い、sed は検索と置換およびストリーム編集を行います。",
+     "vi": "Hãy khớp công cụ dòng lệnh với nhiệm vụ của nó: grep tìm kiếm và trả về các dòng khớp, awk xử lý các cột có cấu trúc để cộng tổng và nhóm, còn sed thực hiện tìm và thay thế và chỉnh sửa luồng."
+    },
+    {
+     "i": 16,
+     "ja": "2 つの主要な SIEM クエリ言語を名前で見分けてください。Splunk SPL（Search Processing Language）と Microsoft KQL（Kusto Query Language）です。正規表現は、これらほぼすべてのツールの根底にあるパターンマッチングエンジンです。",
+     "vi": "Hãy nhận biết hai ngôn ngữ truy vấn SIEM lớn theo tên: Splunk SPL (Search Processing Language) và Microsoft KQL (Kusto Query Language). Regex là công cụ khớp mẫu nền tảng của hầu hết mọi công cụ này."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L310",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ログ以外にも、デジタルフォレンジックで一般的に使われる 7 つのログ以外のデータソースがあります。脆弱性スキャン、自動レポート、NetFlow と IPFIX、監視カメラ映像、セキュリティツール、ダッシュボード、パケットキャプチャです。",
+     "vi": "Ngoài log, có bảy nguồn dữ liệu không phải log thường dùng trong digital forensics: quét lỗ hổng, báo cáo tự động, NetFlow và IPFIX, hình ảnh camera giám sát, công cụ bảo mật, dashboard và packet capture."
+    },
+    {
+     "i": 2,
+     "ja": "脆弱性スキャンは、Tenable Nessus、Qualys、Rapid7 InsightVM、Microsoft Defender Vulnerability Management などのツールによるもので、パッチの未適用、脆弱な構成、デフォルトの認証情報、公開されたサービスなどの既知の弱点を記録します。インシデント前のスキャンは、攻撃者がどの穴を使った可能性が高いかを正確に示すことがあります。",
+     "vi": "Quét lỗ hổng, từ các công cụ như Tenable Nessus, Qualys, Rapid7 InsightVM và Microsoft Defender Vulnerability Management, ghi lại các điểm yếu đã biết như thiếu bản vá, cấu hình yếu, thông tin xác thực mặc định và dịch vụ bị phơi bày; một lần quét trước sự cố có thể cho thấy chính xác kẻ tấn công có khả năng đã dùng lỗ hổng nào."
+    },
+    {
+     "i": 3,
+     "ja": "自動レポートは、日次のエンドポイントサマリー、週次のコンプライアンスレポート、月次の SIEM ダッシュボードなどのスケジュールされた出力で、環境のある時点のスナップショットを記録します。これを後のスナップショットと比較することで、インシデント前にドリフト、欠落しているコントロール、異常な変更を特定できます。",
+     "vi": "Báo cáo tự động là các đầu ra theo lịch như tóm tắt endpoint hằng ngày, báo cáo tuân thủ hằng tuần và dashboard SIEM hằng tháng, ghi lại ảnh chụp tại một thời điểm của môi trường, có thể so sánh với các ảnh chụp sau đó để xác định drift (lệch cấu hình), biện pháp kiểm soát bị thiếu hoặc thay đổi bất thường trước một sự cố."
+    },
+    {
+     "i": 4,
+     "ja": "NetFlow（Cisco が開発）と IPFIX（そのオープン標準の後継）は、パケットの内容全体ではなく、ネットワーク通信に関するメタデータを記録します。各フローには、送信元と宛先の IP とポート、プロトコル、転送されたバイト数とパケット数、開始と終了のタイムスタンプが含まれ、完全なパケットキャプチャのストレージコストをかけずに、誰が誰と何日間も通信したかを確認できます。",
+     "vi": "NetFlow (do Cisco phát triển) và IPFIX (người kế nhiệm theo chuẩn mở của nó) ghi metadata về các cuộc trao đổi mạng chứ không phải toàn bộ nội dung gói tin, mỗi luồng chứa IP và cổng nguồn và đích, giao thức, số byte và gói tin đã truyền, cùng dấu thời gian bắt đầu và kết thúc, cho phép bạn thấy ai đã nói chuyện với ai trong nhiều ngày mà không tốn chi phí lưu trữ của full packet capture."
+    },
+    {
+     "i": 5,
+     "ja": "監視カメラ映像は、内部者によるノート PC の窃盗や、データセンターへの共連れ侵入など、調査に物理的な要素がある場合に重要になります。現代のシステムは映像を 30～90 日しか保持しないため、IR 計画の一部として、インシデントが宣言された瞬間に関連するカメラに保全措置（ホールド）をかけることを含めるべきです。",
+     "vi": "Hình ảnh camera giám sát trở nên quan trọng khi cuộc điều tra có yếu tố vật lý như người trong nội bộ đánh cắp laptop hoặc tailgating (đi lọt theo người khác) vào trung tâm dữ liệu; các hệ thống hiện đại chỉ lưu hình ảnh từ 30 đến 90 ngày, nên một phần của kế hoạch IR là đặt hold lên các camera liên quan ngay khi sự cố được tuyên bố."
+    },
+    {
+     "i": 6,
+     "ja": "データソースとしてのセキュリティツールとは、すべてのセキュリティ製品（EDR、XDR、アンチウイルス、Web プロキシ、メールゲートウェイ、DLP、CASB、ID 脅威検知）の出力を意味し、それぞれがアラートやケースデータを生成しますが、中央の SIEM に流れ込まない場合があるため、アナリストは各コンソールに直接ログインすることがよくあります。ダッシュボードは、インシデント発生時の環境に対する人間の視点を捉えた視覚的な集約です。",
+     "vi": "Công cụ bảo mật như một nguồn dữ liệu nghĩa là đầu ra của mọi sản phẩm bảo mật (EDR, XDR, antivirus, web proxy, email gateway, DLP, CASB, identity threat detection), mỗi sản phẩm tạo ra cảnh báo và dữ liệu case có thể không chảy vào một SIEM trung tâm, nên analyst thường đăng nhập trực tiếp vào từng console; dashboard là các tổng hợp trực quan ghi lại góc nhìn của con người về môi trường tại thời điểm xảy ra sự cố."
+    },
+    {
+     "i": 7,
+     "ja": "パケットキャプチャ（pcap）は、ネットワークセグメント上の実際のフレームをビット単位で記録したもので、Wireshark、tcpdump、あるいは Corelight、Endace、Arkime のアプライアンスなどのツールで取得されます。NetFlow と異なり、pcap にはペイロード全体が含まれるため、最も詳細なネットワークフォレンジックソースですが、保存コストが非常に高いため、通常は価値の高いセグメントで選択的に使用されるか、オンデマンドでトリガーされます。",
+     "vi": "Packet capture (pcap) là bản ghi từng bit của các frame thực tế trên một phân đoạn mạng, được thu bằng các công cụ như Wireshark, tcpdump hoặc các thiết bị của Corelight, Endace hay Arkime; không giống NetFlow, một pcap chứa toàn bộ payload, khiến nó là nguồn forensics mạng chi tiết nhất nhưng rất tốn kém để lưu trữ, nên thường được dùng có chọn lọc trên các phân đoạn giá trị cao hoặc kích hoạt theo yêu cầu."
+    },
+    {
+     "i": 9,
+     "ja": "重要な違いを押さえてください。NetFlow と IPFIX はネットワーク通信に関するメタデータ（5-tuple、バイト数、タイムスタンプ）のみを記録し、保存コストが低いのに対し、パケットキャプチャ（pcap）はペイロード全体を記録し、最も詳細ですが最もコストのかかるネットワークソースです。",
+     "vi": "Hãy nắm sự khác biệt then chốt: NetFlow và IPFIX chỉ ghi metadata về các cuộc trao đổi mạng (5-tuple, số byte, dấu thời gian) và lưu trữ rẻ, trong khi packet capture (pcap) ghi toàn bộ payload và là nguồn mạng chi tiết nhất nhưng tốn kém nhất."
+    },
+    {
+     "i": 10,
+     "ja": "監視カメラ映像は 30～90 日しか保持されないことが多いため、インシデントが宣言されたらすぐに関連するカメラにホールドをかけてください。インシデント前の脆弱性スキャンは、攻撃者が悪用した正確な弱点を明らかにすることがあります。",
+     "vi": "Hình ảnh camera giám sát thường chỉ được lưu 30 đến 90 ngày, vì vậy hãy đặt hold lên các camera liên quan ngay khi sự cố được tuyên bố. Các lần quét lỗ hổng trước sự cố có thể tiết lộ chính xác điểm yếu mà kẻ tấn công đã khai thác."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L311",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "システムイメージとは、特定の時点におけるシステムの状態をフォレンジックの手法で取得したコピーです。稼働中のシステムに触れた瞬間から、それを変更し始めることになるため、アナリストは、原状の証拠状態を保全するために、メモリダンプ、ビットレベルコピー、スナップショットの 3 種類のイメージングを使用します。",
+     "vi": "Ảnh hệ thống (system image) là bản sao được thu thập theo phương pháp forensics về trạng thái của một hệ thống tại một thời điểm cụ thể; ngay khi bạn chạm vào một hệ thống đang chạy là bạn bắt đầu thay đổi nó, nên analyst dùng ba loại tạo ảnh để bảo toàn trạng thái chứng cứ nguyên sơ: memory dump, bản sao mức bit và snapshot."
+    },
+    {
+     "i": 2,
+     "ja": "メモリダンプ（RAM イメージ）は、実行中のプロセス、ロードされたドライバー、開いているネットワーク接続、復号されたデータ、メモリ内マルウェア、コマンド＆コントロールのビーコン、暗号鍵、セッショントークン、入力されたばかりのパスワードを含む、揮発性メモリの完全なスナップショットです。これが、CPU レジスタに次いでメモリが揮発性の順序で最優先となる理由です。",
+     "vi": "Memory dump (ảnh RAM) là ảnh chụp đầy đủ của bộ nhớ dễ biến động chứa các tiến trình đang chạy, driver đã nạp, kết nối mạng đang mở, dữ liệu đã giải mã, mã độc trong bộ nhớ, command-and-control beacon, khóa mã hóa, session token và mật khẩu vừa gõ; đây là lý do bộ nhớ có độ ưu tiên cao nhất trong thứ tự biến động sau thanh ghi CPU."
+    },
+    {
+     "i": 3,
+     "ja": "メモリは、Magnet RAM Capture、FTK Imager、WinPmem、Linux の LiME などのツールで取得されます。",
+     "vi": "Bộ nhớ được thu bằng các công cụ như Magnet RAM Capture, FTK Imager, WinPmem và LiME trên Linux."
+    },
+    {
+     "i": 4,
+     "ja": "Volatility フレームワークは最も広く使われているメモリ分析ツールで、pslist、netscan、malfind などのプラグインを使って、プロセス、接続、注入されたコードを特定します。",
+     "vi": "Framework Volatility là công cụ phân tích bộ nhớ được dùng rộng rãi nhất, với các plug-in như pslist, netscan và malfind để xác định tiến trình, kết nối và mã bị chèn vào."
+    },
+    {
+     "i": 5,
+     "ja": "ビットレベルコピー（フォレンジックイメージ、ビット単位コピー、物理ディスクイメージとも呼ばれる）は、稼働中のファイルシステム、削除されたファイル、スラック領域、未割り当て領域、不良セクターを含め、ストレージデバイスのすべてのビットを複製し、論理コピーでは決して触れられないデータを保全します。",
+     "vi": "Bản sao mức bit (còn gọi là forensic image, bản sao từng bit hoặc ảnh đĩa vật lý) sao chép mọi bit của một thiết bị lưu trữ, gồm hệ thống tệp đang hoạt động, tệp đã xóa, slack space, vùng chưa phân bổ và sector hỏng, bảo toàn dữ liệu mà một bản sao logic sẽ không bao giờ chạm tới."
+    },
+    {
+     "i": 6,
+     "ja": "ビットレベルコピーは、FTK Imager、Linux の dd、dcfldd、EnCase などのツールで作成され、イメージングがオリジナルを変更しないよう、常にライトブロッカーを介して行います。",
+     "vi": "Bản sao mức bit được tạo bằng các công cụ như FTK Imager, dd trên Linux, dcfldd và EnCase, luôn thực hiện qua write-blocker để việc tạo ảnh không sửa đổi bản gốc."
+    },
+    {
+     "i": 7,
+     "ja": "元のドライブとイメージの両方を MD5 と SHA-256 でハッシュ化してチェーンオブカストディの記録に残し、すべての分析はコピーに対して行います。",
+     "vi": "Cả ổ nguồn lẫn ảnh đều được băm bằng MD5 và SHA-256 và ghi vào nhật ký chain-of-custody, và mọi phân tích được thực hiện trên bản sao."
+    },
+    {
+     "i": 8,
+     "ja": "Autopsy（The Sleuth Kit のフロントエンド）、FTK、EnCase などのフォレンジックスイートは、ブラウザ履歴、レジストリハイブ、リンクファイル、プリフェッチ記録、USB デバイス履歴、シャドウコピーなどのアーティファクトを抽出できます。",
+     "vi": "Các bộ công cụ forensics như Autopsy (giao diện của The Sleuth Kit), FTK và EnCase có thể trích xuất các artifact như lịch sử trình duyệt, registry hive, tệp link, bản ghi prefetch, lịch sử thiết bị USB và shadow copy."
+    },
+    {
+     "i": 9,
+     "ja": "スナップショットは、仮想マシンや仮想化されたストレージボリュームのある時点のコピーで、VMware vSphere や Microsoft Hyper-V などのプラットフォーム、AWS EBS スナップショット、Azure マネージドディスクスナップショット、Google Compute Engine 永続ディスクスナップショットなどのクラウドに組み込まれており、ディスク全体と、オプションで実行中のメモリも取得します。アナリストは、侵害されたクラウドインスタンスを分離する前にスナップショットを取り、別の VPC やサブスクリプション内のクリーンなフォレンジックワークステーションにマウントすることがよくあります。",
+     "vi": "Snapshot là bản sao tại một thời điểm của một máy ảo hoặc volume lưu trữ ảo hóa, được tích hợp sẵn trong các nền tảng như VMware vSphere và Microsoft Hyper-V và các đám mây như AWS EBS snapshot, Azure managed disk snapshot và Google Compute Engine persistent disk snapshot, ghi lại toàn bộ đĩa và tùy chọn cả bộ nhớ đang chạy; analyst thường chụp snapshot một instance đám mây bị xâm phạm trước khi cách ly nó, rồi mount nó vào một máy trạm forensics sạch trong một VPC hoặc subscription riêng."
+    },
+    {
+     "i": 10,
+     "ja": "3 つの手法は、揮発性の順序に従って組み合わされます。RAM は最も早く消えるため最初にメモリダンプを取り、次にディスクのビットレベルコピーを取り、クラウドや仮想化環境ではディスクとメモリの両方を複製可能な 1 つのアーティファクトとして取得するスナップショットを取り、常にハッシュ化してチェーンオブカストディを文書化します。",
+     "vi": "Ba kỹ thuật ăn khớp với nhau theo thứ tự biến động: lấy memory dump trước vì RAM biến mất nhanh nhất, rồi bản sao mức bit của đĩa, và trong môi trường đám mây hoặc ảo hóa thì chụp snapshot ghi lại cả đĩa lẫn bộ nhớ trong một artifact có thể nhân bản, luôn băm và ghi lại chain of custody."
+    },
+    {
+     "i": 12,
+     "ja": "イメージングの成果物を分析ツールと対応付けてください。メモリダンプ（RAM）は Volatility で、ディスクのビットレベルコピーは FTK と Autopsy で分析し、スナップショットは仮想マシンやクラウドボリュームのある時点の状態を取得します。",
+     "vi": "Hãy khớp artifact tạo ảnh với công cụ phân tích: memory dump (RAM) được phân tích bằng Volatility, bản sao mức bit của đĩa được phân tích bằng FTK và Autopsy, còn snapshot ghi lại trạng thái tại một thời điểm của máy ảo hoặc volume đám mây."
+    },
+    {
+     "i": 13,
+     "ja": "RAM が最も揮発性が高いため、ディスクイメージの前にメモリダンプを取得してください。常にライトブロッカーを介してイメージングし、MD5 と SHA-256 でハッシュ化してチェーンオブカストディに記録し、すべての分析はコピーに対して行います。",
+     "vi": "Hãy thu memory dump trước ảnh đĩa vì RAM là dễ biến động nhất. Luôn tạo ảnh qua write-blocker, sau đó băm bằng MD5 và SHA-256 và ghi vào chain of custody, thực hiện mọi phân tích trên bản sao."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L312",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "フォレンジック調査が単一の対象者のためだけに行われることはほとんどありません。同じ証拠が複数のステークホルダーを支えることがあり、それぞれ目標、時間軸、成功の定義が異なり、それが何を収集し、どう文書化し、調査結果をどう伝えるかを直接左右します。",
+     "vi": "Các cuộc điều tra forensics hầu như không bao giờ phục vụ một đối tượng duy nhất; cùng một chứng cứ có thể hỗ trợ nhiều bên liên quan, mỗi bên có mục tiêu, mốc thời gian và định nghĩa thành công khác nhau, điều này trực tiếp quyết định bạn thu thập gì, ghi chép thế nào và truyền đạt kết quả ra sao."
+    },
+    {
+     "i": 2,
+     "ja": "フォレンジックの一般的なステークホルダーグループは 3 つあります。人事（Human Resources）、経理（Accounts）、法務（Legal）です。",
+     "vi": "Có ba nhóm bên liên quan phổ biến trong forensics: Nhân sự (Human Resources), Kế toán (Accounts) và Pháp lý (Legal)."
+    },
+    {
+     "i": 3,
+     "ja": "人事は、知的財産を盗む内部者、会社のデバイス上の不適切なコンテンツ、嫌がらせのメッセージなど、人事に関する問題の主要なステークホルダーです。人事は、社内規則と雇用法の下での証拠能力、個人のプライバシー、平易な言葉による説明を重視し、通常はディスクイメージやメモリダンプではなく、チェーンオブカストディを伴う擁護可能な要約と少数のアーティファクトを必要とします。",
+     "vi": "Nhân sự là bên liên quan chính cho các vấn đề nhân sự như người trong nội bộ đánh cắp tài sản trí tuệ, nội dung không phù hợp trên thiết bị công ty hoặc tin nhắn quấy rối; HR quan tâm đến khả năng được chấp nhận theo chính sách công ty và luật lao động, quyền riêng tư của cá nhân và một bản trình bày bằng ngôn ngữ dễ hiểu, và thường cần một bản tóm tắt có thể bảo vệ kèm chain of custody cùng một tập nhỏ artifact thay vì ảnh đĩa hoặc memory dump."
+    },
+    {
+     "i": 4,
+     "ja": "経理（財務、内部監査、コントローラー、CFO）は、金融詐欺、横領、ビジネスメール詐欺（BEC）、ベンダー請求書詐欺、決済データの窃取に関する主要なステークホルダーです。経理は、保険金の回収や SEC の開示義務を支えるため、財務記録のチェーンオブカストディ、正確な金額、取引レベルの詳細、正確なタイミングを重視します。",
+     "vi": "Kế toán (tài chính, kiểm toán nội bộ, controller và CFO) là bên liên quan chính cho gian lận tài chính, biển thủ, business email compromise, gian lận hóa đơn nhà cung cấp hoặc đánh cắp dữ liệu thanh toán; Accounts quan tâm đến chain of custody của hồ sơ tài chính, số tiền chính xác, chi tiết ở cấp giao dịch và thời điểm chính xác để hỗ trợ việc đòi bảo hiểm và nghĩa vụ công bố thông tin với SEC."
+    },
+    {
+     "i": 5,
+     "ja": "法務（社内の法務責任者と外部の法律事務所）は、訴訟が合理的に予想される場合、規制当局や法執行機関が関与する場合、または証拠が法廷に出る可能性がある場合の主要なステークホルダーです。法務は何よりも証拠能力を重視し、厳格なチェーンオブカストディ、ハッシュ検証を伴う擁護可能なイメージング、ライトブロッカー、適切に発行されたリーガルホールド、擁護可能な e ディスカバリ、専門家証人に耐えうる文書化を求め、また、弁護人の指示で行われた作業は弁護士の作業成果物（attorney work product）として保護される可能性があるため、秘匿特権も重視します。",
+     "vi": "Pháp lý (tổng cố vấn nội bộ và các công ty luật bên ngoài) là bên liên quan chính bất cứ khi nào có thể lường trước một vụ kiện một cách hợp lý, có cơ quan quản lý hoặc cơ quan thực thi pháp luật tham gia, hoặc chứng cứ có thể được đưa ra tòa; Legal quan tâm trên hết đến khả năng được chấp nhận, đòi hỏi chain of custody nghiêm ngặt, tạo ảnh có thể bảo vệ kèm xác minh băm, write-blocker, legal hold được ban hành đúng cách, e-discovery có thể bảo vệ và tài liệu đủ tốt cho một nhân chứng chuyên gia, đồng thời quan tâm đến đặc quyền (privilege) vì công việc được thực hiện theo chỉ đạo của luật sư có thể được bảo vệ như sản phẩm công việc của luật sư (attorney work product)."
+    },
+    {
+     "i": 6,
+     "ja": "実際の調査では、複数のステークホルダーに同時に対応することがよくあるため、関与するすべてのステークホルダーの中で最も高い水準を満たすように収集と文書化を設計してください。法務が関わる場合は、最初のアーティファクトから法廷水準で構築してください。ケースの水準を人事や経理向けに下げることはできても、法務向けに後から引き上げることは決してできないためです。",
+     "vi": "Trong các cuộc điều tra thực tế, bạn thường phục vụ đồng thời nhiều hơn một bên liên quan, vì vậy hãy thiết kế việc thu thập và ghi chép để đáp ứng tiêu chuẩn cao nhất của bất kỳ bên liên quan nào; bất cứ khi nào Legal tham gia, hãy xây dựng theo chuẩn phòng xử án ngay từ artifact đầu tiên, vì bạn có thể hạ chuẩn một vụ việc cho HR hoặc Accounts nhưng không bao giờ có thể nâng nó lên cho Legal một cách hồi tố."
+    },
+    {
+     "i": 8,
+     "ja": "ステークホルダーをそのニーズと対応付けてください。人事は人事措置のための擁護可能で平易な要約、経理は保険や開示のための正確な金額と取引の詳細、法務は法廷水準の証拠取扱いを必要とします。",
+     "vi": "Hãy khớp bên liên quan với nhu cầu của họ: HR cần bản tóm tắt có thể bảo vệ, bằng ngôn ngữ dễ hiểu cho các hành động nhân sự, Accounts cần số tiền chính xác và chi tiết giao dịch cho bảo hiểm và công bố thông tin, và Legal cần xử lý chứng cứ đạt chuẩn phòng xử án."
+    },
+    {
+     "i": 9,
+     "ja": "常に、関与するいずれかのステークホルダーが求める最高水準で収集し文書化し、すべてのケースを法務が関与しているものとして扱ってください。ケースの水準を下げることはできても、後から法廷水準に引き上げることはできないためです。",
+     "vi": "Luôn thu thập và ghi chép theo tiêu chuẩn cao nhất mà bất kỳ bên liên quan nào yêu cầu, và coi mọi vụ việc như thể có Legal tham gia, vì bạn có thể hạ chuẩn một vụ việc xuống nhưng không bao giờ có thể nâng nó lên chuẩn phòng xử án một cách hồi tố."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L313",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について確信が持てませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}

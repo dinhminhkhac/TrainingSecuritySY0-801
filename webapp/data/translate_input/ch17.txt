@@ -1,0 +1,170 @@
+CHAPTER ch17: Identity and Access Management
+Format of each line:  [LESSON_ID#i] English text   -> translate each into ja + vi with the same i
+
+=== L181 | Identity and Access Management (OBJ. 4.5) ===
+   (Key Takeaways)
+[L181#1] Identity and access management (IAM) is the discipline that ensures the right people have the right access to the right systems at the right time, and nobody else does. It ties every login, connection, administrative action, and API call back to an identity the system can recognize and trust, from the moment an employee is hired until they leave.
+[L181#2] Identity has replaced the network perimeter as the new security boundary. With remote work, cloud applications, and external partners, you can no longer rely on a firewall at the edge; you must verify every user and device, every time they connect, which is exactly what IAM provides.
+[L181#3] Almost every major breach in recent years has involved identity in some way, which is why identity is considered the front door to the enterprise. If that door is weak, everything behind it is at risk.
+[L181#4] IAM covers the full identity lifecycle, and this objective walks through it in order.
+[L181#5]   Identity proofing - verifying a person really is who they claim before issuing an account.
+[L181#6]   Provisioning and deprovisioning - creating and assigning access, then removing it when no longer needed.
+[L181#7]   Account types - user, privileged, service, third-party, and emergency access accounts.
+[L181#8]   Authentication and MFA - the authentication factors and common MFA methods.
+[L181#9]   Federation and single sign-on - trusting outside identities and logging in once for many apps.
+[L181#10]   Access control models - rule-based, role-based, time-based, mandatory, discretionary, and just-in-time.
+[L181#11]   Access management and review - the policies and review process that govern access over time.
+[L181#12]   Passwords - modern password concepts and password best practices.
+   (Exam Tips)
+[L181#14] This entire section maps to Domain 4 (Security Operations), objective 4.5: given a scenario, apply concepts related to identity and access management. Treat identity as the modern security boundary rather than the network perimeter.
+
+=== L182 | Identity Proofing (OBJ. 4.5) ===
+   (Key Takeaways)
+[L182#1] Identity proofing is the process of verifying a user's claimed identity before you ever issue them an account or grant access. It is the foundation of every other IAM process, and it happens at the beginning of the lifecycle during enrollment or onboarding.
+[L182#2] Identity proofing is not the same as authentication. Authentication asks whether you are the same person who registered the account, while identity proofing asks the more fundamental question of whether you really are who you claim to be in the first place.
+[L182#3] There are three main identity proofing techniques you need to know.
+[L182#4]   Documentation verification - validating government-issued or trusted documents such as a driver's license, passport, national ID, or birth certificate, increasingly done remotely with OCR, tampering checks, and a selfie comparison.
+[L182#5]   Biometric verification - confirming identity by comparing a measurable physical or behavioral trait, such as a fingerprint, face, iris, or voice, against an enrolled sample, often with a liveness check.
+[L182#6]   Knowledge-based authentication (KBA) - asking questions only the real user should be able to answer; static KBA uses chosen security questions, while dynamic KBA pulls questions from credit bureau or authoritative records.
+[L182#7] Static KBA has fallen out of favor because the answers are easy to guess, find on social media, or steal in a breach. Dynamic KBA is stronger but was weakened by large breaches like Equifax in 2017, which exposed the very records used to generate the questions.
+[L182#8] Modern identity proofing rarely relies on a single technique. NIST SP 800-63A defines three identity assurance levels, and higher assurance requires combining more techniques, so a high-assurance enrollment may demand an in-person visit, multiple documents, biometric capture, and authoritative-record checks.
+[L182#9] Combining techniques reduces the risk of a single failure compromising the whole process, because documents can be forged, biometrics can be spoofed with deepfakes, and KBA answers can be stolen, but defeating all three at once is far harder.
+   (Exam Tips)
+[L182#11] Remember the three identity proofing techniques: documentation verification (government IDs), biometric verification (physical traits like face or fingerprint), and knowledge-based authentication (questions only the real user should answer). Identity proofing happens before an account exists; authentication happens afterward.
+
+=== L183 | Provisioning and Deprovisioning (OBJ. 4.5) ===
+   (Key Takeaways)
+[L183#1] Provisioning is the process of creating user accounts, assigning permissions, and granting access to systems and applications. Deprovisioning is the opposite, removing access, disabling or deleting accounts, and recovering assigned resources when a user no longer needs them.
+[L183#2] In a modern enterprise this work is automated through identity governance and administration platforms that integrate with the HR system, so a new hire automatically triggers account creation and access, and a termination automatically triggers account disablement and access revocation across every connected system.
+[L183#3] The account lifecycle moves through four stages.
+[L183#4]   Provisioning - create accounts and grant only the access the user actually needs, following the principle of least privilege.
+[L183#5]   Permissions assignments - grant access either by direct assignment to a single user or, preferably, by group or role-based assignment that scales and audits better.
+[L183#6]   Lifecycle changes - when an employee changes roles, add the new access and, just as importantly, remove the old access.
+[L183#7]   Deprovisioning - disable or remove every account, group membership, and credential in a timely way when the user leaves.
+[L183#8] Privilege creep is the accumulation of access over time, usually because old permissions are not removed during role changes, leaving a user with far more access than their current job requires. It is one of the most common access-review findings and a prime target when a long-tenured account is compromised.
+[L183#9] Orphaned accounts are accounts that still exist and still have access but are no longer tied to an active employee. Attackers favor them because nobody is watching, so password resets or MFA prompts on them raise no suspicion, and former employees are a consistent insider-threat source when access is not removed quickly.
+[L183#10] Getting these processes wrong has clear security implications: over-provisioning at hire creates excess privilege from day one, failing to update access during role changes creates privilege creep, and failing to deprovision quickly creates orphaned accounts. Mature organizations rely on automated joiner-mover-leaver processes, regular access reviews, just-in-time provisioning, and audit trails of every action.
+   (Exam Tips)
+[L183#12] Group or role-based permission assignment is almost always the best answer in an enterprise because it scales, audits cleanly, and avoids stray permissions, whereas direct assignment creates an unauditable mess.
+[L183#13] Match the symptom to the cause: leftover access after a role change is privilege creep; an active account with no current owner is an orphaned account; both are caught by access reviews and prevented by timely deprovisioning.
+
+=== L184 | Account Types (OBJ. 4.5) ===
+   (Key Takeaways)
+[L184#1] Enterprise networks use five account types, each with a different purpose, risk profile, and set of controls: user, privileged, service, third-party, and emergency access accounts. Treating them all the same is a fast path to a security incident.
+[L184#2] A user account is the standard account assigned to an individual employee or contractor for day-to-day work. It should follow least privilege and be protected with strong passwords, MFA, and standard endpoint controls; user accounts are the most numerous and the most common entry point for attackers.
+[L184#3] Privileged accounts have elevated permissions to perform administrative actions and come in two variants.
+[L184#4]   Global privileged account - administrative privileges across an entire domain or tenant, such as a Domain Admin, Microsoft Entra Global Administrator, Okta Organization Owner, or AWS root user; compromise effectively gives the attacker the whole environment.
+[L184#5]   Local privileged account - administrative privileges on a single system, such as the local Windows Administrator or Linux root; dangerous when the same password is reused across systems, which Microsoft LAPS counters by randomizing the local admin password per endpoint.
+[L184#6] Privileged accounts should be protected with privileged access management tools that enforce password vaulting, session recording, just-in-time access, and strong MFA, and they should be separate from the administrator's everyday user account.
+[L184#7] A service account is a non-human account used by an application, script, or system service to authenticate to other systems. Service accounts often have broad permissions and rarely change passwords; best practice is strong unique credentials or, better, managed identities and workload identities that eliminate static credentials, and they should never be used for interactive human logins.
+[L184#8] Third-party accounts are created for non-employees such as contractors, vendors, auditors, or partners, who fall outside the normal HR joiner-mover-leaver workflow. They should have a defined internal sponsor, an explicit expiration date, restricted access, mandatory MFA, and active monitoring; the 2013 Target breach via an HVAC vendor's stolen credentials is the textbook example.
+[L184#9] Emergency access accounts, or break-glass accounts, are highly privileged accounts used only when normal authentication paths are unavailable, such as an SSO outage or a lockout. They should be cloud-only, exempt from policies that could lock them out, protected by extremely strong authentication like a FIDO2 hardware key, stored securely, and monitored aggressively so any login fires a high-priority alert.
+   (Exam Tips)
+[L184#11] Memorize the five account types and their signature control: user (MFA and least privilege), privileged (PAM with vaulting and session control), service (managed identities or strong unique credentials, never interactive), third-party (sponsor, expiration, monitoring), and emergency access (strongest controls, alert on every use).
+[L184#12] Distinguish global versus local privileged accounts. A scenario describing administrative power across the whole domain or tenant points to a global account; power limited to one machine points to a local account, where LAPS prevents lateral movement from reused passwords.
+
+=== L185 | Authentication and MFA (OBJ. 4.5) ===
+   (Key Takeaways)
+[L185#1] Authentication is the process of verifying the identity of a user, device, or system, answering whether someone really is who they claim to be. It happens after identification (announcing who you are with a username) and before authorization (deciding what you are allowed to do).
+[L185#2] Authentication is built around factors, and there are five categories you need to know.
+[L185#3]   Something you know - a knowledge factor such as a password, PIN, or security question answer; the oldest and weakest.
+[L185#4]   Something you have - a possession factor such as a smart card, hardware security key, smartphone authenticator app, or OTP token.
+[L185#5]   Something you are - an inherence (biometric) factor such as a fingerprint, face, iris, or voice.
+[L185#6]   Somewhere you are - a location factor using GPS, IP geolocation, or a known network.
+[L185#7]   Something you do - a behavioral factor such as keystroke dynamics or mouse movement patterns.
+[L185#8] Using one factor alone is single-factor authentication. Multifactor authentication (MFA) combines two or more factors from different categories, so a password plus a code from your phone is MFA (something you know plus something you have), but a username and password is single-factor because both are something you know.
+[L185#9] MFA is effective because it forces an attacker to compromise more than one independent thing, which is dramatically harder than just stealing a password.
+[L185#10] There are five MFA methods you should know.
+[L185#11]   Hard token - a dedicated physical device such as an RSA SecurID fob or a FIDO2 key like a YubiKey or Google Titan; hardware keys are the phishing-resistant gold standard.
+[L185#12]   Soft token - authenticator app software on a device the user already owns, generating time-based one-time passwords and supporting push notifications with number matching.
+[L185#13]   Biometrics - Touch ID, Face ID, Windows Hello, or fingerprint scanners; convenient but cannot be reset like a password if compromised.
+[L185#14]   One-time password (OTP) - a code valid for a single login or short window, either time-based (changes every 30 to 60 seconds) or SMS-based.
+[L185#15]   Backup code - a pre-generated list of one-time-use codes stored ahead of time in case the primary MFA method is unavailable.
+[L185#16] SMS-based OTP is considered the weakest form of MFA by NIST and most security teams because it is vulnerable to SIM swapping, where an attacker tricks the carrier into transferring the victim's number to a phone they control. Number matching in authenticator apps was rolled out broadly in 2023 to defeat MFA fatigue attacks like the one used against Uber in 2022.
+   (Exam Tips)
+[L185#18] Know the five factors cold: something you know, have, are, somewhere you are, and something you do. The test for MFA is whether the factors come from different categories; two knowledge items (password plus security question) is still single-factor.
+[L185#19] When a scenario asks for the strongest, most phishing-resistant MFA, choose a FIDO2 hardware security key; when it asks for the weakest, choose SMS-based OTP due to SIM-swapping risk.
+
+=== L186 | Federation and Single Sign-On (OBJ. 4.5) ===
+   (Key Takeaways)
+[L186#1] Federation is the process of establishing a trust relationship between two or more separate identity domains, so that users in one domain can access resources in another without a separate account. One organization acts as the identity provider (IdP) and another as the service provider (SP), and the SP trusts the IdP to vouch for the user.
+[L186#2] Single sign-on (SSO) is the user-facing experience of logging in once and then accessing many applications without re-authenticating. SSO is often built on top of federation but can also exist inside a single domain; the user has one strong authentication event and a session token is passed to every app that trusts it.
+[L186#3] SSO delivers major benefits: users have fewer passwords to remember, administrators get a central place to enforce MFA, conditional access, and account disablement, and disabling an account at the IdP revokes access to every connected application at once.
+[L186#4] The main risk of SSO is that the identity provider becomes a single point of failure, which is why incidents like the Okta support-case breaches in 2022 and 2023 drew so much attention and why strong authentication at the IdP is critical.
+[L186#5] Three core protocols make federation and SSO possible.
+[L186#6]   SAML (Security Assertions Markup Language) - an XML-based standard for enterprise SSO where the IdP returns a digitally signed SAML assertion containing the user's identity and attributes; it is the long-standing backbone of enterprise and corporate-to-cloud SSO.
+[L186#7]   LDAP (Lightweight Directory Access Protocol) - a protocol to query and manage directory services such as Active Directory and OpenLDAP, holding the accounts, group memberships, and attributes that authentication relies on; use the encrypted LDAPS variant over plain LDAP.
+[L186#8]   OAuth (Open Authorization) - an authorization framework that grants applications limited access to a user's resources without sharing the password, paired with OpenID Connect (OIDC) on top of OAuth 2.0 to add an authentication identity layer.
+[L186#9] A useful rule of thumb: SAML dominates legacy and traditional enterprise SSO, OAuth 2.0 with OpenID Connect dominates modern web, mobile, and API-driven applications, and LDAP is the back-end directory protocol that often holds the underlying account data.
+   (Exam Tips)
+[L186#11] Do not confuse the protocols. SAML is XML-based enterprise SSO with signed assertions; LDAP is the directory protocol (use LDAPS for encryption); OAuth handles delegated authorization, while OpenID Connect adds authentication on top of OAuth 2.0 and powers sign in with Google or Microsoft buttons.
+[L186#12] Federation establishes trust between separate identity domains; SSO is the one-login-many-apps experience. Remember that consolidating to a single IdP makes that one login a high-value single point of failure.
+
+=== L187 | Access Control Models (OBJ. 4.5) ===
+   (Key Takeaways)
+[L187#1] An access control model is a framework that defines how access decisions are made after a user is authenticated, determining whether they may perform a specific action on a specific resource. Mature organizations combine several models at once.
+[L187#2] The six models you need to know each solve a different problem.
+[L187#3]   Rule-based access control - administrator-defined rules that apply equally to everyone, usually conditional on time, location, or device posture; modern conditional access policies are advanced rule-based systems.
+[L187#4]   Role-based access control (RBAC) - permissions assigned to roles based on job function, with users added to roles; the most common enterprise model because it scales well and is easy to audit.
+[L187#5]   Time-based access control - access restricted by time of day, day of week, or other temporal conditions, reducing the attack surface when no legitimate activity should occur.
+[L187#6]   Mandatory access control (MAC) - security labels and a centrally enforced policy the user cannot override, where a subject's clearance must dominate an object's classification; used in military and intelligence systems and implemented by SELinux and Windows Mandatory Integrity Control.
+[L187#7]   Discretionary access control (DAC) - the resource owner decides who else can access it; flexible and the default in most file systems but harder to govern.
+[L187#8]   Just-in-time access (JIT) - elevated permissions granted only when needed and only for a limited time, requiring request and approval and auto-revoking afterward; a core component of modern privileged access management.
+[L187#9] Role-based access control is the most common model in enterprises because it scales and audits cleanly: adding a new salesperson to the Sales role instantly grants the right access, and removing them instantly revokes it.
+[L187#10] Mandatory access control is non-discretionary and enforced by the system, whereas discretionary access control leaves the decision to the resource owner. MAC fits highly classified or strictly regulated environments; DAC fits collaborative content and personal files.
+[L187#11] Just-in-time access dramatically reduces standing privilege, the permanent access attackers target after compromising an account, and is the right answer almost any time you are dealing with privileged permissions or accounts.
+[L187#12] In the real world you combine models, typically using RBAC as the foundation, layered with rule-based conditional access, time-based restrictions, MAC inside the operating system, DAC for end-user file sharing, and JIT elevation for privileged tasks.
+   (Exam Tips)
+[L187#14] Match the model to the keyword: clearance and classification labels enforced by the system mean MAC; job-function roles mean RBAC; the resource owner deciding means DAC; conditional rules for everyone mean rule-based; temporary on-demand elevation means just-in-time.
+[L187#15] Remember MAC is non-discretionary and the user cannot override it, while DAC gives the owner discretion. RBAC is the default best answer for general-purpose enterprise access management.
+
+=== L188 | Access Management and Review (OBJ. 4.5) ===
+   (Key Takeaways)
+[L188#1] Access management is the ongoing operational discipline of ensuring the right people have the right access at the right time, every day, across every system. It is everything that happens between provisioning and deprovisioning, built from authentication mechanisms, policies, and a regular access review process.
+[L188#2] Access management has three building blocks.
+[L188#3]   Authentication - matching the right authentication to the right risk, allowing a simple password for low-risk managed-device access but requiring MFA (ideally phishing-resistant FIDO2) for sensitive or unmanaged-device access, tuned with conditional access policies.
+[L188#4]   Policies - both layers of policy that govern access.
+[L188#5]   Access review - the periodic process that verifies access is still appropriate.
+[L188#6] Access policies exist in two layers that should stay aligned.
+[L188#7]   Logical and technical policies - controls enforced by the technology itself, such as password complexity, session timeouts, conditional access rules, MFA requirements, group memberships, and least privilege configurations.
+[L188#8]   Administrative and business policies - the written, human-readable policies that describe how access should be granted and managed, including the access control policy, joiner-mover-leaver process, privileged access policy, third-party access policy, and emergency access rules.
+[L188#9] Access review is the periodic process of verifying that every user's access is still appropriate for their current role, closing the gap that grows as users change jobs, projects end, and contractors come and go.
+[L188#10] Access reviews are designed to catch three problems.
+[L188#11]   Privilege creep - accumulated permissions a user no longer needs, usually from keeping old access after a role change.
+[L188#12]   Orphaned accounts - active accounts no longer tied to a current employee or business need.
+[L188#13]   Policy violations - access that exists in the technology but should not per written policy, such as a user in both a finance approver and finance auditor group, which breaks segregation of duties.
+[L188#14] A typical review has the identity governance platform report who has access to what, managers or data owners certify each person's access, and anything uncertified is flagged for revocation and tracked. Frameworks such as SOX, HIPAA, PCI DSS, and ISO 27001 require regular reviews, often quarterly for sensitive systems and at least annually otherwise.
+   (Exam Tips)
+[L188#16] Distinguish the two policy layers: logical and technical policies are enforced by the system, while administrative and business policies are the written rules humans follow. A mature program keeps every technical control traceable to a written policy and vice versa.
+[L188#17] Access reviews exist to catch privilege creep, orphaned accounts, and policy violations such as a segregation-of-duties conflict. Expect scenario questions where a recurring review (often quarterly for sensitive systems) is the required control.
+
+=== L189 | Modern Password Concepts (OBJ. 4.5) ===
+   (Key Takeaways)
+[L189#1] Passwords have long-standing weaknesses: users pick weak ones, reuse them, and fall for phishing, while breaches have leaked billions of password hashes that feed credential stuffing. Three modern concepts address these problems: passkeys, password managers, and passwordless authentication.
+[L189#2] A passkey is a cryptographic credential that replaces the password entirely, built on the FIDO2 and WebAuthn standards. It generates a public-private key pair where the public key is stored on the service and the private key never leaves the user's device, and the user authorizes signing with a PIN or local biometric like Face ID, Touch ID, or Windows Hello.
+[L189#3] Passkeys solve several password problems at once: they are unique to each site so they cannot be reused, they are never sent over the network so they cannot be intercepted or stolen in a server breach, and they are bound to the legitimate site's origin so they are inherently phishing-resistant.
+[L189#4] A password manager is an application that generates, stores, and fills strong, unique passwords for every site behind a single master password or biometric unlock, and auto-fills by actual URL so it refuses to fill credentials on a phishing domain. Many now also store passkeys and two-factor codes.
+[L189#5] Password managers do not eliminate the password problem but make it manageable; the master password and vault become the new high-value target, so a strong master password and MFA on the vault are essential, as the 2022 LastPass breach of encrypted vault data demonstrated.
+[L189#6] Passwordless authentication is the broader category of any flow with no user-typed password at all, covering passkeys, FIDO2 security keys, certificate-based authentication, biometric login on a trusted device, and magic links. Its benefit is that there is no shared secret to phish, no hash to steal, and no password to reuse, as with Windows Hello for Business using a TPM-protected key and biometric.
+   (Exam Tips)
+[L189#8] Know the distinctions: a passkey is a single cryptographic credential (public-private key pair, FIDO2/WebAuthn) tied to a device; a password manager stores many strong unique passwords behind one master credential; passwordless is the umbrella category that removes the typed password entirely. Passkeys are inherently phishing-resistant because they are bound to the site's origin.
+
+=== L190 | Password Best Practices (OBJ. 4.5) ===
+   (Key Takeaways)
+[L190#1] Passwords are not disappearing soon, so building a strong password policy remains a critical skill. The most authoritative guidance is NIST Special Publication 800-63B, which covers length, complexity, reuse, expiration, age, compromised credential monitoring, account auditing, and policy reporting.
+[L190#2] Length is the most important property of a strong password because each additional character increases the search space exponentially, so length matters far more than complexity. NIST recommends a minimum of eight characters and allowing at least 64, while modern best practice requires at least 12 to 15 characters and encourages passphrases.
+[L190#3] Current NIST guidance has backed away from arbitrary complexity rules because they push users toward predictable patterns. Instead, screen new passwords against blocklists of weak, common, or breached passwords and reject any match, shifting from forcing complexity to preventing weak choices.
+[L190#4] Reuse, using the same password across multiple sites, is one of the most dangerous user behaviors because credential stuffing relies on it; attackers replay stolen credentials against banks, email, and VPNs. Best practice prohibits reuse, and password managers make unique passwords easy.
+[L190#5] NIST now explicitly recommends against arbitrary periodic expiration because it pushes users toward small predictable changes like incrementing a number, and instead recommends forcing a password change only when there is evidence of compromise. Password age can be a minimum age (often one day, to prevent cycling through history) or a maximum age (still used for service and privileged accounts).
+[L190#6] Compromised credential monitoring continuously checks credentials against known breach data and dark web sources, and modern identity platforms can automatically force a reset when a match is found, shrinking the exposure window.
+[L190#7] Two practices round out the policy.
+[L190#8]   Account auditing - regularly reviewing accounts and authentication activity for unused accounts, weak or reused passwords, accounts not enrolled in MFA, and failed-login or password-spray patterns, feeding into the access review process.
+[L190#9]   Policy reporting - producing regular reports such as percentage of users with MFA, accounts violating length or reuse rules, accounts matching breach data, and stale account counts, to show leaders and auditors where the program stands.
+   (Exam Tips)
+[L190#11] Know the modern NIST shifts cold: prioritize length over complexity, use blocklists instead of arbitrary complexity rules, prohibit reuse, drop arbitrary periodic expiration in favor of changing only on evidence of compromise, and monitor continuously for breached credentials, all backed by MFA.
+[L190#12] Be ready to identify minimum age (prevents rapid password cycling to defeat history) versus maximum age (longest a password can be used, still relevant for service and privileged accounts).
+
+=== L191 | Section Review ===
+[L191#0] What are the most important things you learned in this section?
+[L191#1] What concept or principle(s) are you unsure of?
+

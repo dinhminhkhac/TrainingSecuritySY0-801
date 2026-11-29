@@ -1,0 +1,400 @@
+{
+ "chapter": "ch05",
+ "lessons": [
+  {
+   "lesson_id": "L049",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ソーシャルエンジニアリングとは、攻撃者が技術的な脆弱性ではなく人間の心理を突いて、システム、データ、または物理的な場所への不正アクセスを得る、人を操る手法です。",
+     "vi": "Social engineering (kỹ thuật tấn công phi kỹ thuật) là chiến lược thao túng trong đó kẻ tấn công khai thác tâm lý con người, thay vì các lỗ hổng kỹ thuật, để truy cập trái phép vào hệ thống, dữ liệu hoặc không gian vật lý."
+    },
+    {
+     "i": 2,
+     "ja": "これらの攻撃は人間の要素を標的にするため、ソフトウェアのパッチやハードウェア機器では完全に排除することはできません。唯一最善の防御は、攻撃を見抜き、対処方法を知っている、訓練された懐疑的な従業員です。",
+     "vi": "Vì các cuộc tấn công này nhắm vào yếu tố con người, không có bản vá phần mềm hay thiết bị phần cứng nào có thể loại bỏ chúng hoàn toàn; biện pháp phòng thủ tốt nhất duy nhất là một đội ngũ nhân viên được đào tạo bài bản, hay hoài nghi, biết nhận ra các cuộc tấn công và biết cách phản ứng."
+    },
+    {
+     "i": 3,
+     "ja": "ソーシャルエンジニアリング攻撃は、権威、緊急性、希少性、社会的証明、恐怖、親近感といった予測可能な動機付けのトリガーを悪用して成立します。",
+     "vi": "Các cuộc tấn công social engineering hoạt động bằng cách khai thác những yếu tố kích thích động cơ có thể đoán trước, gồm uy quyền (authority), tính khẩn cấp (urgency), sự khan hiếm (scarcity), bằng chứng xã hội (social proof), nỗi sợ (fear) và sự quen thuộc (familiarity)."
+    },
+    {
+     "i": 4,
+     "ja": "なりすまし（Impersonation）とは、他人、役割、または信頼されたエンティティのふりをすることであり、プリテキスティング（pretexting）とは、そのなりすましを信じ込ませるために捏造された背景設定です。この2つはセットで出題されます。",
+     "vi": "Impersonation (mạo danh) là giả vờ là một người, một vai trò hoặc một thực thể đáng tin cậy khác, còn pretexting là câu chuyện nền được bịa ra để khiến việc mạo danh trở nên đáng tin; hai khái niệm này được kiểm tra cùng nhau."
+    },
+    {
+     "i": 5,
+     "ja": "フィッシング（Phishing）は不正なメールまたはデジタル通信を用いる手法で、標的型の派生として、スピアフィッシング（特定の個人または組織を狙う）とホエーリング（経営幹部や上級管理職を狙う）があります。",
+     "vi": "Phishing sử dụng email hoặc giao tiếp kỹ thuật số lừa đảo, với các biến thể nhắm mục tiêu là spear phishing (nhắm vào một cá nhân hoặc tổ chức cụ thể) và whaling (nhắm vào các giám đốc điều hành và lãnh đạo cấp cao)."
+    },
+    {
+     "i": 6,
+     "ja": "スマートフォンを使ったフィッシングには、スミッシング（SMSテキスト）、ビッシング（音声通話・ボイスメール）、クイッシング（悪意のあるQRコード）があります。",
+     "vi": "Phishing dựa trên điện thoại thông minh gồm smishing (tin nhắn SMS), vishing (cuộc gọi thoại/thư thoại) và quishing (mã QR độc hại)."
+    },
+    {
+     "i": 7,
+     "ja": "ディープフェイク（deepfake）とは、信頼できる人物になりすまして詐欺や操作を行うために使われる、AI生成の合成音声、動画、または画像のことであり、誰かの姿を見たり声を聞いたりしても、もはや本人確認の証拠にはならないことを意味します。",
+     "vi": "Deepfake là âm thanh, video hoặc hình ảnh tổng hợp do AI tạo ra, được dùng để mạo danh một cá nhân đáng tin cậy nhằm lừa đảo hoặc thao túng, nghĩa là việc nhìn thấy hoặc nghe thấy ai đó không còn là bằng chứng về danh tính."
+    },
+    {
+     "i": 8,
+     "ja": "物理的なソーシャルエンジニアリング攻撃には、認可された人物に続いて入退室管理されたエントリーポイントを通過するテールゲーティング（tailgating）とピギーバッキング（piggybacking）、および、画面、キーボード、デバイスを観察して機密情報を盗み取るショルダーサーフィン（shoulder surfing）があります。",
+     "vi": "Các cuộc tấn công social engineering vật lý gồm tailgating và piggybacking, tức là đi theo một người được ủy quyền qua điểm vào được kiểm soát, và shoulder surfing, tức là quan sát màn hình, bàn phím hoặc thiết bị để thu thập thông tin nhạy cảm."
+    },
+    {
+     "i": 10,
+     "ja": "ソーシャルエンジニアリングの内容はすべて、Objective 2.5「Given a scenario, analyze indicators of malicious activity.」に含まれます。どの具体的な攻撃またはトリガーが述べられているかを特定させるシナリオ問題が出題されると考えてください。",
+     "vi": "Toàn bộ nội dung về social engineering thuộc Objective 2.5: 'Given a scenario, analyze indicators of malicious activity.' Hãy chuẩn bị gặp các câu hỏi tình huống yêu cầu bạn xác định cuộc tấn công hoặc yếu tố kích thích cụ thể nào đang được mô tả."
+    },
+    {
+     "i": 11,
+     "ja": "ソーシャルエンジニアリングが標的にするのは技術ではなく人であることを忘れないでください。したがって、防御に関する最善の答えは、ほとんどの場合、技術的な統制ではなく、ユーザー意識向上トレーニングと確認（検証）です。",
+     "vi": "Hãy nhớ rằng social engineering nhắm vào con người chứ không phải công nghệ, nên câu trả lời tốt nhất để phòng thủ hầu như luôn là đào tạo nhận thức cho người dùng và xác minh, chứ không phải một biện pháp kiểm soát kỹ thuật."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L050",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ソーシャルエンジニアは、権威、緊急性、希少性、社会的証明、恐怖、親近感という6つの予測可能な心理的トリガーを悪用して、標的を操り従わせます。",
+     "vi": "Những kẻ social engineering khai thác sáu yếu tố tâm lý có thể đoán trước để thao túng mục tiêu tuân theo: uy quyền, tính khẩn cấp, sự khan hiếm, bằng chứng xã hội, nỗi sợ và sự quen thuộc."
+    },
+    {
+     "i": 2,
+     "ja": "権威は、認識された権力を利用するため、CEO、IT部門長、監査人、連邦捜査官を装う攻撃者は疑いなく従われてしまいます。IRS詐欺が一般的な例ですが、IRSは決して電話をかけず、郵送による通知のみを送ります。",
+     "vi": "Uy quyền (authority) tận dụng quyền lực được nhận thức, nên những kẻ tấn công giả làm CEO, giám đốc IT, kiểm toán viên hoặc đặc vụ liên bang sẽ được tuân lệnh mà không nghi ngờ; lừa đảo IRS là một ví dụ phổ biến, mặc dù IRS không bao giờ gọi điện và chỉ gửi thông báo bằng thư giấy."
+    },
+    {
+     "i": 3,
+     "ja": "緊急性は、時間的プレッシャーを利用して批判的思考を回避させ、標的が考える前に行動するよう仕向けます。例えば、今すぐパスワードを確認しない限り60分以内にアカウントが停止されると警告するメールがあります。",
+     "vi": "Tính khẩn cấp (urgency) dùng áp lực thời gian để vượt qua tư duy phản biện, thúc ép mục tiêu hành động trước khi kịp suy xét, chẳng hạn như email cảnh báo tài khoản sẽ bị đình chỉ trong vòng 60 phút trừ khi xác minh mật khẩu ngay bây giờ."
+    },
+    {
+     "i": 4,
+     "ja": "希少性は、限定的な入手可能性に基づくプレッシャーを生み出します。例えば、期間限定のオファーや、残り数枠のみのプレゼント企画などで、被害者に乗り遅れることへの不安を抱かせ、確認する前にクリックさせます。",
+     "vi": "Sự khan hiếm (scarcity) tạo áp lực dựa trên số lượng có hạn, chẳng hạn như ưu đãi có thời hạn hoặc chương trình tặng quà chỉ còn vài suất, khiến nạn nhân sợ bỏ lỡ và nhấp chuột trước khi kịp xác minh."
+    },
+    {
+     "i": 5,
+     "ja": "社会的証明は、他人の行動に倣う傾向を悪用し、偽のレビュー、偽のフォロワー数、バズっているように見える投稿を使います。暗号資産のプレゼント詐欺における偽の「いいね」やシェアは現代的な例です。",
+     "vi": "Bằng chứng xã hội (social proof) khai thác xu hướng làm theo hành vi của người khác, sử dụng đánh giá giả, số lượng người theo dõi giả và các bài đăng trông như đang lan truyền; lượt thích và chia sẻ giả trong một trò lừa đảo tặng tiền mã hóa là một ví dụ hiện đại."
+    },
+    {
+     "i": 6,
+     "ja": "恐怖は、ランサムウェアの脅迫文、偽のウイルススキャナー、セクストーション（性的脅迫）メール、偽の法執行機関の警告などを通じて、結果への脅威を武器にします。攻撃者は通常、恐怖以外に何も持っていませんが、その恐怖だけで支払いに至ります。",
+     "vi": "Nỗi sợ (fear) biến mối đe dọa về hậu quả thành vũ khí thông qua thư đòi tiền chuộc ransomware, trình quét virus giả, email sextortion (tống tiền bằng chuyện nhạy cảm) và cảnh báo giả mạo từ cơ quan thực thi pháp luật; kẻ tấn công thường không có gì ngoài nỗi sợ, và chỉ riêng nỗi sợ đó đã thúc đẩy việc trả tiền."
+    },
+    {
+     "i": 7,
+     "ja": "親近感（好感度とも呼ばれます）は、ラポールを築いて標的が助けたいと思うようにするものです。人は知っている人や好感を持つ人を信頼し、助けるためです。攻撃者は意図的に温かく、親しみやすく、魅力的に振る舞います。",
+     "vi": "Sự quen thuộc (familiarity, còn gọi là likability – sự dễ mến) xây dựng mối quan hệ thân thiết để mục tiêu muốn giúp đỡ, vì con người tin tưởng và giúp đỡ những người họ quen biết hoặc quý mến; kẻ tấn công cố tình tỏ ra ấm áp, thân thiện và cuốn hút."
+    },
+    {
+     "i": 9,
+     "ja": "6つのトリガーは単独で使われるわけではなく、最も効果的な攻撃は2つまたは3つを同時に重ねます。IRS詐欺は権威と恐怖を組み合わせ、ホエーリング攻撃は権威、緊急性、親近感を組み合わせることがあります。",
+     "vi": "Sáu yếu tố kích thích này không được dùng riêng lẻ; các cuộc tấn công hiệu quả nhất chồng hai hoặc ba yếu tố cùng lúc. Lừa đảo IRS kết hợp uy quyền và nỗi sợ, còn một cuộc tấn công whaling có thể kết hợp uy quyền, tính khẩn cấp và sự quen thuộc."
+    },
+    {
+     "i": 10,
+     "ja": "シナリオ問題では、述べられているプレッシャーを正しいトリガーに対応させてください。時間的プレッシャーは緊急性、限定的な入手可能性は希少性、「みんながやっている」は社会的証明、認識された権力は権威です。",
+     "vi": "Trong các câu hỏi tình huống, hãy ghép áp lực được mô tả với đúng yếu tố kích thích: áp lực thời gian là urgency, số lượng hạn chế là scarcity, 'mọi người khác đều đang làm' là social proof, và quyền lực được nhận thức là authority."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L051",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "なりすまし（Impersonation）とは、アクセスを得たり情報を引き出したりするために、攻撃者が他人、役割、または信頼されたエンティティのふりをすることであり、その場に属していそうな人や、なじみのある役割を名乗る人を信頼してしまう私たちの傾向を悪用します。",
+     "vi": "Impersonation (mạo danh) là khi kẻ tấn công giả vờ là một người, một vai trò hoặc một thực thể đáng tin cậy khác để có được quyền truy cập hoặc trích xuất thông tin, khai thác xu hướng của chúng ta là tin những người có vẻ thuộc về nơi đó hoặc tự nhận một vai trò quen thuộc."
+    },
+    {
+     "i": 2,
+     "ja": "プリテキスティング（Pretexting）とは、なりすましを信じ込ませるために攻撃者が作り上げる捏造された背景設定やシナリオのことです。なりすましが衣装で、プリテキスティングが台本であり、この2つはほぼ必ず組み合わせて使われます。",
+     "vi": "Pretexting là câu chuyện nền hoặc kịch bản được bịa ra mà kẻ tấn công tạo nên để khiến việc mạo danh trở nên đáng tin; mạo danh là bộ trang phục còn pretexting là kịch bản, và hai thứ này hầu như luôn đi cùng nhau."
+    },
+    {
+     "i": 3,
+     "ja": "優れたプリテキストは3つのことを行います。攻撃者が誰であるか、なぜ今連絡してきたのか、そしてなぜ標的が協力すべきかを説明します。これらが具体的でもっともらしいほど、攻撃の効果は高まります。",
+     "vi": "Một pretext tốt làm được ba việc: giải thích kẻ tấn công là ai, tại sao họ liên hệ ngay lúc này và tại sao mục tiêu nên giúp đỡ; những điều này càng cụ thể và hợp lý thì cuộc tấn công càng hiệu quả."
+    },
+    {
+     "i": 4,
+     "ja": "熟練したソーシャルエンジニアは、LinkedIn、企業のウェブサイト、求人情報、ニュース記事を使って事前に標的を調査し、実在する従業員の名前を挙げ、実際のプロジェクトに言及し、正しいベンダー名を使えるようにします。",
+     "vi": "Những kẻ social engineering lão luyện nghiên cứu mục tiêu từ trước bằng LinkedIn, website công ty, tin tuyển dụng và các bài báo, để có thể nêu tên nhân viên thật, nhắc đến các dự án thật và dùng đúng tên nhà cung cấp."
+    },
+    {
+     "i": 5,
+     "ja": "なりすましはあらゆるチャネルで発生し得ます。電話（ベンダーや同僚を装う）、メール（送信者の偽装や類似ドメインの使用）、対面（制服を着て、セキュアなエリアに案内してもらう）などです。",
+     "vi": "Mạo danh có thể xảy ra qua bất kỳ kênh nào: qua điện thoại (giả làm nhà cung cấp hoặc đồng nghiệp), qua email (giả mạo người gửi hoặc dùng tên miền trông giống thật), hoặc trực tiếp (mặc đồng phục để được dẫn vào khu vực an toàn)."
+    },
+    {
+     "i": 6,
+     "ja": "防御策は、検証の文化（普段と異なる依頼には、行動する前に別の信頼できるチャネルで確認する）、明確な情報開示ポリシー（電話やメールで共有してよい内容を制限する）、そして継続的なセキュリティ意識向上トレーニングです。",
+     "vi": "Các biện pháp phòng thủ gồm văn hóa xác minh (xác nhận các yêu cầu bất thường qua một kênh tin cậy riêng trước khi hành động), chính sách tiết lộ thông tin rõ ràng (giới hạn những gì được phép chia sẻ qua điện thoại hoặc email) và đào tạo nhận thức bảo mật liên tục."
+    },
+    {
+     "i": 8,
+     "ja": "用語を区別してください。なりすましは攻撃者が名乗るアイデンティティであり、プリテキスティングはそのアイデンティティを説得力のあるものにする捏造されたストーリーです。シナリオ問題ではセットで出題されると考えてください。",
+     "vi": "Hãy phân biệt các thuật ngữ: impersonation là danh tính mà kẻ tấn công tự nhận, còn pretexting là câu chuyện bịa đặt khiến danh tính đó trở nên thuyết phục. Hãy chuẩn bị gặp chúng được kiểm tra cùng nhau trong các câu hỏi tình huống."
+    },
+    {
+     "i": 9,
+     "ja": "シナリオで、経営幹部を名乗る人物からの緊急の依頼が描かれている場合、最善の対応は、電話を切って社内ディレクトリにある番号でかけ直すなどの、帯域外（out-of-band）での確認です。",
+     "vi": "Khi một tình huống mô tả yêu cầu khẩn cấp từ một người được cho là giám đốc điều hành, phản ứng tốt nhất là xác minh ngoài băng tần (out-of-band), chẳng hạn như cúp máy và gọi lại bằng số trong danh bạ công ty."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L052",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "フィッシング（Phishing）とは、標的を騙して機密情報を明かさせたり、悪意のあるリンクをクリックさせたり、武器化された添付ファイルを開かせたりするために設計された、不正なメールまたはデジタル通信であり、Verizon DBIRによると、確認されたデータ侵害の約3分の1で初期アクセスの経路となっています。",
+     "vi": "Phishing là email hoặc giao tiếp kỹ thuật số lừa đảo được thiết kế để lừa mục tiêu tiết lộ thông tin nhạy cảm, nhấp vào liên kết độc hại hoặc mở tệp đính kèm bị vũ khí hóa, và theo Verizon DBIR, đây là vector truy cập ban đầu trong khoảng một phần ba tất cả các vụ vi phạm dữ liệu đã được xác nhận."
+    },
+    {
+     "i": 2,
+     "ja": "バルクフィッシング（コモディティフィッシングとも呼ばれます）は、広範囲に網を張り、Microsoft、Google、Amazon、FedEx、銀行などの信頼されたブランドを装った汎用的なメールを大量に送信し、緊急性や恐怖を利用してクリックを促します。",
+     "vi": "Bulk phishing (còn gọi là commodity phishing) giăng lưới rộng, gửi số lượng lớn email chung chung mạo danh các thương hiệu đáng tin như Microsoft, Google, Amazon, FedEx hoặc một ngân hàng, dựa vào tính khẩn cấp hoặc nỗi sợ để thúc đẩy người dùng nhấp chuột."
+    },
+    {
+     "i": 3,
+     "ja": "スピアフィッシング（Spear phishing）は、特定の個人または組織向けにパーソナライズされた標的型の派生であり、多くの場合10〜100人程度の小規模なリストを対象に、実在する同僚、プロジェクト、ベンダーに言及するため、見破りにくく、成功率もはるかに高くなります。",
+     "vi": "Spear phishing là biến thể có mục tiêu được cá nhân hóa cho một cá nhân hoặc tổ chức cụ thể, thường nhắm vào danh sách nhỏ hơn gồm 10 đến 100 người, nhắc đến đồng nghiệp, dự án hoặc nhà cung cấp có thật, khiến nó khó phát hiện hơn và thành công cao hơn nhiều."
+    },
+    {
+     "i": 4,
+     "ja": "ホエーリング（Whaling）は、経営幹部、取締役、上級管理職などの著名な個人を標的とするスピアフィッシングの一形態であり、より多くの調査を必要としますが、経営幹部は多額の電信送金を承認でき、戦略的情報にアクセスできるため、莫大な見返りが得られます。",
+     "vi": "Whaling là một dạng spear phishing nhắm vào các cá nhân có vị thế cao như giám đốc điều hành, thành viên hội đồng quản trị và lãnh đạo cấp cao; nó đòi hỏi nhiều nghiên cứu hơn nhưng mang lại lợi ích khổng lồ vì các giám đốc điều hành có thể phê duyệt các khoản chuyển khoản lớn và truy cập thông tin chiến lược."
+    },
+    {
+     "i": 5,
+     "ja": "ビジネスメール詐欺（Business Email Compromise、BEC）とは、攻撃者が実在する経営幹部のメールアカウントを偽装または乗っ取り、従業員、ベンダー、顧客に指示を送るものであり、FBIは、2025年までにBECが世界中の組織に500億ドル以上の損害を与えたと報告しています。",
+     "vi": "Business Email Compromise (BEC) là khi kẻ tấn công giả mạo hoặc chiếm quyền tài khoản email của một giám đốc điều hành thật để gửi chỉ thị cho nhân viên, nhà cung cấp hoặc khách hàng; FBI báo cáo rằng BEC đã gây thiệt hại cho các tổ chức trên toàn thế giới hơn 50 tỷ đô la tính đến năm 2025."
+    },
+    {
+     "i": 6,
+     "ja": "防御策には、最新のメールセキュリティゲートウェイ、強制された多要素認証、なりすまし防止のためのメールドメインでのDMARC/DKIM/SPF、認識向上トレーニングを伴う定期的なフィッシングシミュレーション、そして簡単なワンボタン報告プロセスが含まれます。",
+     "vi": "Các biện pháp phòng thủ gồm cổng bảo mật email hiện đại, xác thực đa yếu tố được bắt buộc, DMARC/DKIM/SPF trên tên miền email để ngăn giả mạo, mô phỏng phishing định kỳ kèm đào tạo nhận thức, và quy trình báo cáo chỉ bằng một nút bấm dễ dàng."
+    },
+    {
+     "i": 8,
+     "ja": "階層構造を理解してください。フィッシングは広範で標的を絞らないもの、スピアフィッシングは特定の個人または組織向けにパーソナライズされたもの、ホエーリングは経営幹部や上級管理職を特に狙ったスピアフィッシングです。",
+     "vi": "Hãy nắm rõ thứ bậc: phishing là rộng và không nhắm mục tiêu, spear phishing được cá nhân hóa cho một cá nhân hoặc tổ chức cụ thể, và whaling là spear phishing nhắm riêng vào giám đốc điều hành và lãnh đạo cấp cao."
+    },
+    {
+     "i": 9,
+     "ja": "網が広いほど成功率は低くなりますが、標的1件あたりの労力は少なくて済みます。標的が絞られるほど、労力は増え、見返りも大きくなります。このトレードオフを使って、シナリオ内で適切な用語を選んでください。",
+     "vi": "Lưới càng rộng thì tỷ lệ thành công càng thấp nhưng công sức cho mỗi mục tiêu cũng thấp hơn; mục tiêu càng hẹp thì công sức càng cao và lợi ích càng lớn. Hãy dùng sự đánh đổi này để chọn đúng thuật ngữ trong một tình huống."
+    },
+    {
+     "i": 10,
+     "ja": "DMARC、DKIM、SPFは、攻撃者が送信者ドメインを偽装することを困難にするメール認証の統制であり、なりすまし対策の最善の答えとして出題されると考えてください。",
+     "vi": "DMARC, DKIM và SPF là các biện pháp kiểm soát xác thực email giúp kẻ tấn công khó giả mạo tên miền người gửi của bạn hơn; hãy chuẩn bị gặp chúng là câu trả lời tốt nhất cho chống giả mạo (anti-spoofing)."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L053",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "スマートフォンは、常に電源が入っていて、常に持ち歩かれ、画面が小さいためワークステーションよりも警告サインを見つけにくいことから、フィッシングの標的として魅力的です。3つの派生は、スミッシング、ビッシング、クイッシングです。",
+     "vi": "Điện thoại thông minh là mục tiêu phishing hấp dẫn vì chúng luôn bật, luôn được mang theo, và màn hình nhỏ khiến các dấu hiệu cảnh báo khó phát hiện hơn so với máy trạm; ba biến thể là smishing, vishing và quishing."
+    },
+    {
+     "i": 2,
+     "ja": "スミッシング（Smishing）は、SMSテキストメッセージで配信されるフィッシングであり、被害者を誘導して悪意のあるリンクをクリックさせたり、不正な番号に電話をかけさせたりします。人々はメールよりもテキストメッセージを信頼し、スマートフォンにはデスクトップのメールで使われるようなセキュリティゲートウェイがないため、効果的です。荷物配達詐欺が一般的な例です。",
+     "vi": "Smishing là phishing được gửi qua tin nhắn SMS, dụ nạn nhân nhấp vào liên kết độc hại hoặc gọi đến một số điện thoại lừa đảo; nó hiệu quả vì mọi người tin tin nhắn văn bản hơn email và điện thoại không có các cổng bảo mật như email trên máy tính để bàn. Lừa đảo giao hàng bưu kiện là một ví dụ phổ biến."
+    },
+    {
+     "i": 3,
+     "ja": "ビッシング（Vishing）は、電話通話またはボイスメールで行われる音声フィッシングであり、多くの場合、偽装された発信者番号（caller ID）が使われます。生身の人間の声は権威と感情的なプレッシャーを伴い、一般的なシナリオは、攻撃者が銀行の不正対策担当者を装い、被害者が読み上げるワンタイムパスコードを聞き出すというものです。",
+     "vi": "Vishing là phishing bằng giọng nói được thực hiện qua cuộc gọi điện thoại hoặc thư thoại, thường dùng số hiển thị người gọi (caller ID) bị giả mạo; giọng nói thật của con người mang tính uy quyền và áp lực cảm xúc, và một tình huống phổ biến là kẻ tấn công giả làm nhân viên chống gian lận của ngân hàng để lấy mã một lần (one-time passcode) mà nạn nhân đọc to lên."
+    },
+    {
+     "i": 4,
+     "ja": "クイッシング（Quishing）は、悪意のあるQRコードを使って被害者を攻撃者が管理するサイトにリダイレクトするフィッシングであり、2023年以降、爆発的に増加しています。",
+     "vi": "Quishing là phishing sử dụng mã QR độc hại để chuyển hướng nạn nhân đến các trang do kẻ tấn công kiểm soát, và đã bùng nổ về mức độ phổ biến kể từ năm 2023."
+    },
+    {
+     "i": 5,
+     "ja": "クイッシングは、悪意のあるURLがゲートウェイでは読み取れない画像の中に埋め込まれているため、メールセキュリティゲートウェイを回避します。メールはそのまま通過し、ユーザーは企業の統制外にある個人のスマートフォンでコードをスキャンします。偽のMFA登録メール、駐車違反、レストランのメニュー、充電ステーションのコードが一般的な誘い文句です。",
+     "vi": "Quishing vượt qua các cổng bảo mật email vì URL độc hại được nhúng bên trong một hình ảnh mà cổng không đọc được; email lọt qua, và người dùng quét mã bằng điện thoại cá nhân nằm ngoài sự kiểm soát của doanh nghiệp. Email đăng ký MFA giả, vi phạm đỗ xe, thực đơn nhà hàng và mã ở trạm sạc là những mồi nhử phổ biến."
+    },
+    {
+     "i": 6,
+     "ja": "防御策は多層的なアプローチを用います。テキスト、通話、QRコードに対して懐疑的になるようユーザーをトレーニングすること、スプーフィングは容易なので発信者番号だけを決して信頼しないこと、スキャンする前にQRコードの宛先URLを確認すること、会社支給のスマートフォンでモバイルデバイス管理を使用すること、そしてFIDO2ハードウェアキーなどのフィッシング耐性のあるMFAを強制することです。",
+     "vi": "Các biện pháp phòng thủ dùng cách tiếp cận nhiều lớp: đào tạo người dùng hoài nghi với tin nhắn, cuộc gọi và mã QR; không bao giờ chỉ tin vào caller ID vì việc giả mạo rất dễ dàng; xác minh URL đích của mã QR trước khi quét; sử dụng quản lý thiết bị di động trên điện thoại của công ty; và bắt buộc dùng MFA chống phishing như khóa phần cứng FIDO2."
+    },
+    {
+     "i": 8,
+     "ja": "配信チャネルを用語に対応させてください。SMSテキストはスミッシング、電話通話またはボイスメールはビッシング、QRコードはクイッシングです。",
+     "vi": "Hãy ghép kênh phân phối với thuật ngữ: tin nhắn SMS là smishing, cuộc gọi điện thoại hoặc thư thoại là vishing, và mã QR là quishing."
+    },
+    {
+     "i": 9,
+     "ja": "クイッシングの最大の利点は、URLが画像の中に隠されているためメールセキュリティゲートウェイを回避できることであり、発信者番号（caller ID）は常に偽装可能なので、決して本人確認の証拠にならないことを覚えておいてください。",
+     "vi": "Hãy nhớ rằng lợi thế chính của quishing là né tránh các cổng bảo mật email vì URL bị ẩn bên trong hình ảnh, và caller ID luôn có thể bị giả mạo nên không bao giờ là bằng chứng về danh tính."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L054",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ディープフェイク（Deepfake）とは、信頼できる人物になりすまして詐欺や操作を行うために使われる、AI生成の合成音声、動画、または画像のことです。この名称は、deep learning（AI技術）と fake（偽物）という言葉を組み合わせたものです。",
+     "vi": "Deepfake là âm thanh, video hoặc hình ảnh tổng hợp do AI tạo ra, được dùng để mạo danh một cá nhân đáng tin cậy nhằm lừa đảo hoặc thao túng; cái tên này kết hợp deep learning (kỹ thuật AI) với từ fake (giả)."
+    },
+    {
+     "i": 2,
+     "ja": "ディープフェイクは、標的の実際の写真、動画、または音声で機械学習モデルを訓練し、標的が実際には言ったりしたりしていないことを言ったりしているように見える新しいコンテンツを生成することで作られ、場合によってはリアルタイムで反応します。",
+     "vi": "Deepfake được tạo ra bằng cách huấn luyện một mô hình machine learning trên ảnh, video hoặc âm thanh thật của mục tiêu, sau đó tạo nội dung mới trong đó mục tiêu có vẻ nói hoặc làm những điều họ chưa bao giờ làm, đôi khi phản ứng theo thời gian thực."
+    },
+    {
+     "i": 3,
+     "ja": "ディープフェイクには3つの種類があります。音声ディープフェイク（音声クローン）、動画ディープフェイク（顔がリアルタイムで話し、反応する）、画像ディープフェイク（静止した合成写真）です。音声ディープフェイクは、わずか30秒の元音声で説得力のある音声クローンを作成できるため、特に危険です。",
+     "vi": "Có ba dạng: audio deepfake (nhân bản giọng nói), video deepfake (một khuôn mặt nói và phản ứng theo thời gian thực) và image deepfake (ảnh tổng hợp tĩnh); audio deepfake đặc biệt nguy hiểm vì chỉ cần 30 giây âm thanh nguồn là có thể tạo ra bản nhân bản giọng nói thuyết phục."
+    },
+    {
+     "i": 4,
+     "ja": "ディープフェイクにより、電話やビデオチャットで相手に確認して本人確認を行うという従来のアドバイスは無効になりました。人の姿を見たり声を聞いたりしても、その人と話している証拠にはならないためです。実際の事例には、完全にディープフェイクで作られたビデオ会議による香港での約2,500万ドルの損失、クローンされたCEOの音声による243,000ドルの損失があり、祖父母詐欺では現在、クローンされた孫の声が使われています。",
+     "vi": "Deepfake đã làm vô hiệu lời khuyên cũ là xác minh danh tính bằng cách gọi điện hoặc gọi video cho ai đó, vì việc nhìn thấy hoặc nghe thấy một người không còn là bằng chứng rằng bạn đang nói chuyện với họ. Các trường hợp thực tế gồm khoản thiệt hại khoảng 25 triệu đô la ở Hồng Kông từ một cuộc họp video được deepfake hoàn toàn và khoản thiệt hại 243,000 đô la do giọng CEO bị nhân bản; các vụ lừa đảo ông bà (grandparent scams) hiện nay dùng giọng cháu bị nhân bản."
+    },
+    {
+     "i": 5,
+     "ja": "最善の防御は、技術的なものではなく手続き的なものです。電信送金、認証情報のリセット、アクセス変更といった高額・重要な依頼に対する帯域外（out-of-band）での確認です。",
+     "vi": "Các biện pháp phòng thủ tốt nhất mang tính quy trình hơn là công nghệ: xác minh ngoài băng tần (out-of-band) cho các yêu cầu có giá trị cao như chuyển khoản, đặt lại thông tin xác thực và thay đổi quyền truy cập."
+    },
+    {
+     "i": 6,
+     "ja": "追加の防御策には、共有された秘密のフレーズやローテーションするコードワードを使うチャレンジレスポンス手順、実例とテーブルトップ演習を用いた従業員トレーニング、ディープフェイク検出ツールを多層防御（defense-in-depth）の1つの層として扱うこと、そして元素材として使われる経営幹部の音声・動画の公開を減らすことが含まれます。",
+     "vi": "Các biện pháp phòng thủ bổ sung gồm quy trình challenge-response dùng cụm từ bí mật chung hoặc mã hiệu luân phiên, đào tạo nhân viên bằng các ví dụ thực tế và bài tập tabletop, coi công cụ phát hiện deepfake là một lớp trong phòng thủ chiều sâu (defense-in-depth), và giảm việc công khai âm thanh và video của giám đốc điều hành được dùng làm tài liệu nguồn."
+    },
+    {
+     "i": 8,
+     "ja": "シナリオでビデオ通話や電話通話が偽物だったと判明する場合、答えはディープフェイクであり、正しい防御は手続き的なもの、つまり帯域外での確認またはチャレンジレスポンスの合言葉であって、検出ツールだけではありません。",
+     "vi": "Nếu một tình huống mô tả cuộc gọi video hoặc cuộc gọi điện thoại hóa ra là giả, đáp án là deepfake, và biện pháp phòng thủ đúng là mang tính quy trình: xác minh ngoài băng tần hoặc cụm từ mã challenge-response, chứ không phải chỉ dùng công cụ phát hiện."
+    },
+    {
+     "i": 9,
+     "ja": "ディープフェイク検出ツールは、多層防御（defense-in-depth）戦略の1つの層として扱うべきであり、決して万能の解決策と見なしてはいけません。人の声や顔は、もはや信頼できる本人確認の証拠ではありません。",
+     "vi": "Công cụ phát hiện deepfake nên được coi là một lớp trong chiến lược phòng thủ chiều sâu (defense-in-depth), không bao giờ là giải pháp thần kỳ; giọng nói và khuôn mặt con người không còn là bằng chứng đáng tin cậy về danh tính."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L055",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "テールゲーティング（Tailgating）とは、認可された人物に、その人物の知らないうちに、または同意なしに続いて、入退室管理されたエントリーポイントを通過することで不正な物理的アクセスを得ることです。攻撃者はタイミングを計って近づき、ドアが閉まる前にすり抜けます。",
+     "vi": "Tailgating là việc có được quyền truy cập vật lý trái phép bằng cách đi theo một người được ủy quyền qua điểm vào được kiểm soát mà người đó không hay biết hoặc không đồng ý; kẻ tấn công canh thời điểm tiếp cận để lọt qua cửa trước khi nó đóng lại."
+    },
+    {
+     "i": 2,
+     "ja": "ピギーバッキング（Piggybacking）は、認可された人物が攻撃者のために故意にドアを開けて押さえる、密接に関連した派生です。両者の唯一の違いは、従業員が攻撃者を入れたことを認識していたかどうかです。",
+     "vi": "Piggybacking là biến thể có liên quan chặt chẽ, trong đó người được ủy quyền cố ý giữ cửa cho kẻ tấn công; điểm khác biệt duy nhất giữa hai hình thức là nhân viên có biết mình đã cho kẻ tấn công vào hay không."
+    },
+    {
+     "i": 3,
+     "ja": "テールゲーティングは、混雑した朝のロビーや、閉まるのが遅い設計不良の自動ドアなどの混雑した環境で最も効果を発揮し、攻撃者は疑われないよう、現地の従業員に溶け込む服装をします。",
+     "vi": "Tailgating hiệu quả nhất trong các môi trường đông đúc như sảnh đông người vào buổi sáng hoặc cửa tự động đóng chậm do thiết kế kém, và kẻ tấn công ăn mặc để hòa lẫn với nhân viên tại địa phương nhằm tránh bị nghi ngờ."
+    },
+    {
+     "i": 4,
+     "ja": "ピギーバッキングは、礼儀正しく親切にしたいという人間の本能を悪用します。典型的には、荷物を両手いっぱいに抱えた攻撃者が従業員にバッジで入れてほしいと頼む配達員の口実が使われ、断ることが失礼に感じられるようになります。",
+     "vi": "Piggybacking khai thác bản năng lịch sự và muốn giúp đỡ của con người, thường dùng lý do giao hàng, trong đó kẻ tấn công ôm đầy hộp nhờ nhân viên quẹt thẻ cho vào, khiến việc từ chối có cảm giác thô lỗ."
+    },
+    {
+     "i": 5,
+     "ja": "内部に入ると、攻撃者は不正なデバイスをネットワークポートに接続したり、悪意のあるUSBドライブをデスクに置いたり、文書を撮影したり、ハードウェアキーロガーを設置したり、ノートパソコンを盗んだりできます。公表されている物理ペネトレーションテストでは、テールゲーティングまたはピギーバッキングだけで対象ビルの80パーセント以上に侵入できました。",
+     "vi": "Khi đã vào bên trong, kẻ tấn công có thể cắm thiết bị giả mạo (rogue device) vào cổng mạng, thả USB độc hại lên bàn làm việc, chụp ảnh tài liệu, cài keylogger phần cứng hoặc đánh cắp laptop; một cuộc pen test vật lý được công bố đã đột nhập được hơn 80 phần trăm các tòa nhà mục tiêu chỉ bằng tailgating hoặc piggybacking."
+    },
+    {
+     "i": 6,
+     "ja": "防御策は多層的です。2つのドアを連動させて一度に1人しか通過できないようにするアクセス制御ヴェスティビュール（マントラップ）、個人ごとの認証を強制するターンスタイルや全高ゲート、見慣れない人に声をかけるためのトレーニング、全員の見えるIDバッジ、エントリーポイントでのカメラと警備員、そして「毎回、全員がバッジを使う」文化です。",
+     "vi": "Phòng thủ nhiều lớp: access control vestibule (mantrap – phòng đệm kiểm soát ra vào) liên động hai cửa để mỗi lần chỉ một người đi qua, cửa xoay (turnstile) hoặc cổng cao toàn phần buộc xác thực từng cá nhân, đào tạo để chất vấn những người lạ, thẻ ID hiển thị rõ cho mọi người, camera kèm bảo vệ tại các điểm vào, và văn hóa 'mỗi thẻ, mỗi lần' (every badge, every time)."
+    },
+    {
+     "i": 8,
+     "ja": "出題される重要な区別は意図です。テールゲーティングは、認可された従業員が攻撃者に続いて入られたことに気づいていない場合であり、ピギーバッキングは、従業員が故意にドアを開けて押さえた場合です。",
+     "vi": "Điểm phân biệt then chốt được kiểm tra là ý định: tailgating nghĩa là nhân viên được ủy quyền không biết kẻ tấn công đã đi theo vào, còn piggybacking nghĩa là nhân viên cố ý giữ cửa."
+    },
+    {
+     "i": 9,
+     "ja": "アクセス制御ヴェスティビュール（マントラップ）は、テールゲーティングを防ぐために特に挙げられている最善の物理的統制です。最初のドアが閉まるまで2つ目のドアが開かないため、一度に1人しか通過できません。",
+     "vi": "Access control vestibule (mantrap) là biện pháp kiểm soát vật lý tốt nhất được nêu đích danh để ngăn tailgating, vì cửa thứ hai sẽ không mở cho đến khi cửa thứ nhất đã đóng, chỉ cho phép một người đi qua mỗi lần."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L056",
+   "blocks": [
+    {
+     "i": 1,
+     "ja": "ショルダーサーフィン（Shoulder surfing）とは、認証情報、PIN、その他の機密情報を盗み取るために、標的の画面、キーボード、またはデバイスを観察する行為であり、攻撃者に技術的なスキルは必要ありません。",
+     "vi": "Shoulder surfing là hành vi quan sát màn hình, bàn phím hoặc thiết bị của mục tiêu để thu thập thông tin xác thực, mã PIN hoặc thông tin nhạy cảm khác, và không đòi hỏi kỹ năng kỹ thuật nào từ kẻ tấn công."
+    },
+    {
+     "i": 2,
+     "ja": "古典的な対面でのショルダーサーフィンは、コーヒーショップ、空港のゲート、電車、ATM、POS端末、ガソリンスタンドのカードリーダーなどの公共の場で発生し、近くにいる誰かがパスワードの入力やPINの入力を見ています。",
+     "vi": "Shoulder surfing trực tiếp kiểu cổ điển xảy ra ở những nơi công cộng như quán cà phê, cổng sân bay, tàu hỏa, máy ATM, thiết bị POS và đầu đọc thẻ ở trạm xăng, nơi ai đó ở gần quan sát bạn gõ mật khẩu hoặc nhập mã PIN."
+    },
+    {
+     "i": 3,
+     "ja": "職場でのショルダーサーフィンは、オープンフロアやキュービクル型のオフィスで発生し、同僚、請負業者、清掃員、訪問者が、顧客記録、給与、戦略計画を表示しているモニターをちらりと見ます。これは過小評価されているインサイダー脅威です。",
+     "vi": "Shoulder surfing tại nơi làm việc xảy ra ở các văn phòng không gian mở hoặc dạng cubicle, nơi đồng nghiệp, nhà thầu, nhân viên vệ sinh hoặc khách liếc nhìn màn hình đang hiển thị hồ sơ khách hàng, bảng lương hoặc kế hoạch chiến lược; đây là một mối đe dọa nội bộ bị đánh giá thấp."
+    },
+    {
+     "i": 4,
+     "ja": "長距離のショルダーサーフィンでは、高倍率の望遠レンズで通りの向かい側から画面を読み取ったり、スマートフォンのスローモーション動画で20〜30フィート離れた場所からPINの入力順を撮影したり、侵害されたCCTVカメラで世界中のどこからでも認証情報の入力を監視したりします。",
+     "vi": "Shoulder surfing từ khoảng cách xa dùng ống kính tele công suất cao để đọc màn hình từ bên kia đường, video quay chậm bằng điện thoại để ghi lại chuỗi mã PIN từ cách 20 hoặc 30 feet, hoặc camera CCTV bị xâm nhập để theo dõi việc nhập thông tin xác thực từ bất cứ nơi nào trên thế giới."
+    },
+    {
+     "i": 5,
+     "ja": "プライバシーフィルターは主要な防御策です。画面に貼る薄い偏光フィルムで視野角を狭め、横から見ている人には黒しか見えないようにし、最も一般的な形態の攻撃を安価に阻止します。",
+     "vi": "Màng lọc quyền riêng tư (privacy filter) là biện pháp phòng thủ chính: một lớp màng phân cực mỏng phủ lên màn hình làm hẹp góc nhìn để bất kỳ ai nhìn từ bên cạnh chỉ thấy màu đen, ngăn chặn dạng tấn công phổ biến nhất với chi phí thấp."
+    },
+    {
+     "i": 6,
+     "ja": "追加の防御策には、状況認識トレーニング、シールド付きキーパッドやPINパッドのシュラウド、クリーンデスクポリシー、パスワードのマスク表示や30〜60秒後に画面をロックする自動ロックタイマーなどのデバイスの堅牢化、そして盗み取られたパスワードだけでは無効になるようにする多要素認証が含まれます。",
+     "vi": "Các biện pháp phòng thủ bổ sung gồm đào tạo nhận thức về tình huống xung quanh, bàn phím có che chắn hoặc tấm che bàn phím PIN, chính sách bàn làm việc gọn gàng (clean desk), củng cố thiết bị như che mật khẩu và hẹn giờ tự động khóa màn hình sau 30 đến 60 giây, và xác thực đa yếu tố để chỉ riêng mật khẩu bị lấy được là vô dụng."
+    },
+    {
+     "i": 8,
+     "ja": "シナリオでプライバシーフィルターや画面の偏光フィルムが述べられている場合、それはショルダーサーフィンに対する防御です。これはその攻撃に対して最も一般的に挙げられる統制です。",
+     "vi": "Nếu một tình huống mô tả privacy filter hoặc màng phân cực màn hình, thì nó đang phòng thủ chống shoulder surfing; đây là biện pháp kiểm soát được nêu phổ biến nhất cho kiểu tấn công này."
+    },
+    {
+     "i": 9,
+     "ja": "多要素認証は最後の砦となる統制です。ショルダーサーフィンでパスワードが盗み取られても、攻撃者は2つ目の要素がなければログインできないためです。",
+     "vi": "Xác thực đa yếu tố là biện pháp kiểm soát dự phòng, vì ngay cả khi mật khẩu bị lấy bằng shoulder surfing, kẻ tấn công vẫn không thể đăng nhập nếu không có yếu tố thứ hai."
+    }
+   ]
+  },
+  {
+   "lesson_id": "L057",
+   "blocks": [
+    {
+     "i": 0,
+     "ja": "このセクションで学んだ最も重要なことは何ですか？",
+     "vi": "Những điều quan trọng nhất bạn đã học được trong phần này là gì?"
+    },
+    {
+     "i": 1,
+     "ja": "どの概念や原則について自信がありませんか？",
+     "vi": "Bạn chưa chắc chắn về khái niệm hoặc nguyên tắc nào?"
+    }
+   ]
+  }
+ ]
+}
